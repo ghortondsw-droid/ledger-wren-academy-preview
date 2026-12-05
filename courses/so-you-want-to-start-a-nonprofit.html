@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>So You Want to Start a Nonprofit — Ledger Wren Online Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#1c2b45; --navy-2:#24365a; --cream:#f7f5f0; --paper:#fffdf8;
+  --ink:#23272e; --muted:#5a6068; --green:#2e6b4f; --green-dark:#245540;
+  --green-tint:#e7f0ea; --gold:#b98a2f; --line:#ddd6c8; --warn-bg:#fdf3e3; --warn-line:#e3c98a;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+h1,h2,h3,h4{font-family:"Lora",Georgia,serif;color:var(--navy);line-height:1.25;margin:0}
+a{color:var(--green-dark)}
+button,[role="button"],summary{min-height:2.25rem}
+.layout{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto}
+/* Sidebar */
+.sidebar{width:290px;flex:0 0 290px;background:var(--navy);color:#eef1f6;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 22px 32px}
+.brand{font-family:"Lora",serif;font-size:1.05rem;font-weight:600;letter-spacing:.02em;color:#fff}
+.brand small{display:block;font-family:"Public Sans",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a9b8d0;margin-top:3px}
+.side-course{font-family:"Lora",serif;font-size:1.35rem;line-height:1.3;color:#fff;margin:22px 0 6px}
+.side-sub{font-size:.85rem;color:#c3cede;margin:0 0 18px}
+.progress-wrap{margin:0 0 20px}
+.progress-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a9b8d0;margin-bottom:7px}
+.progress-track{height:9px;background:#31456b;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#7fc49b;border-radius:99px;transition:width .35s ease}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav a{color:#dbe3ef;text-decoration:none;font-size:.92rem;padding:9px 11px;border-radius:7px;display:flex;gap:9px;align-items:baseline}
+.side-nav a .n{font-size:.72rem;font-weight:700;color:#8fa5c6;min-width:20px}
+.side-nav a:hover{background:var(--navy-2)}
+.side-nav a.active{background:var(--green);color:#fff}
+.side-nav a.active .n{color:#cfe8da}
+.side-note{margin-top:24px;border-top:1px solid #31456b;padding-top:16px;font-size:.83rem;color:#c3cede;line-height:1.55}
+.side-note strong{color:#fff}
+.reset-btn{margin-top:14px;background:transparent;border:1px solid #4a618c;color:#c3cede;border-radius:7px;padding:8px 12px;font:inherit;font-size:.8rem;cursor:pointer;min-height:2.25rem}
+.reset-btn:hover{background:var(--navy-2);color:#fff}
+/* Main */
+main{flex:1;min-width:0;padding:40px 48px 80px}
+.wrap{max-width:800px;margin:0 auto}
+section{margin-bottom:64px;scroll-margin-top:24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.badge{font-size:.76rem;font-weight:600;letter-spacing:.04em;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--navy)}
+.badge.price{background:var(--green);border-color:var(--green);color:#fff}
+.badge.preview{background:#f3e8cf;border-color:var(--warn-line);color:#7a5b14}
+h1.course-title{font-size:2.5rem;font-weight:600;margin-bottom:10px}
+.subtitle{font-family:"Lora",serif;font-style:italic;font-size:1.18rem;color:#3d4656;margin:0 0 18px;line-height:1.5}
+.lede{font-size:1.1rem;line-height:1.7;color:#333a44;margin:0 0 20px}
+.price-line{background:var(--green-tint);border:1px solid #c3d9cb;border-radius:var(--radius);padding:14px 18px;margin:0 0 22px;font-size:.98rem}
+h2.lesson-title{font-size:1.85rem;font-weight:600;margin-bottom:6px}
+.lesson-meta{font-size:.85rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h3{font-size:1.22rem;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 14px}
+ol,ul{margin:0 0 16px;padding-left:24px}
+li{margin-bottom:7px}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 20px;margin:0 0 24px}
+.warnbox strong.t{display:block;font-family:"Lora",serif;color:#7a5b14;margin-bottom:5px;font-size:1.02rem}
+.warnbox p{margin:0}
+.example{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:var(--radius);padding:18px 22px;margin:22px 0}
+.example .tag,.exercise .tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;display:block}
+.example .tag{color:var(--green)}
+.example p:last-child,.exercise p:last-child{margin-bottom:0}
+.exercise{background:#eef3ee;border:1px solid #c9d8cc;border-radius:var(--radius);padding:18px 22px;margin:22px 0}
+.exercise .tag{color:var(--green-dark)}
+.reveal-btn{background:var(--green);color:#fff;border:none;border-radius:8px;padding:10px 18px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;margin-top:6px}
+.reveal-btn:hover{background:var(--green-dark)}
+.model-answer{display:none;background:#fff;border:1px dashed #9db8a6;border-radius:8px;padding:14px 18px;margin-top:14px}
+.model-answer.open{display:block}
+.model-answer .ma-t{font-weight:700;color:var(--green-dark);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+.model-answer p:last-child{margin-bottom:0}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table.template{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:14px 0 8px;font-size:.95rem}
+table.template caption{text-align:left;font-family:"Lora",serif;font-weight:600;color:var(--navy);font-size:1.05rem;padding:0 0 8px}
+table.template th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+table.template td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+table.template td.fill{color:#9aa0a8;min-width:180px;border-left:1px solid var(--line)}
+table.compare{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);margin:14px 0 20px;font-size:.95rem}
+table.compare th{background:var(--green);color:#fff;text-align:left;padding:10px 14px}
+table.compare td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.check-note{font-size:.9rem;color:var(--muted);font-style:italic;margin:4px 0 20px}
+.complete-row{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:13px 18px;margin-top:26px}
+.complete-row label{display:flex;align-items:center;gap:11px;cursor:pointer;font-weight:600;color:var(--navy);min-height:2.25rem}
+.complete-row input[type="checkbox"]{width:21px;height:21px;accent-color:var(--green);flex:0 0 auto}
+.complete-row .done-msg{font-size:.88rem;color:var(--green-dark);font-weight:600;display:none}
+.complete-row.is-done{border-color:#9db8a6;background:var(--green-tint)}
+.complete-row.is-done .done-msg{display:inline}
+.state-step{background:#eef1f7;border:1px solid #c6d0e2;border-radius:var(--radius);padding:14px 18px;margin:18px 0;font-size:.96rem}
+.state-step strong{color:var(--navy)}
+.smallprint{font-size:.85rem;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+.sources-list{font-size:.93rem}
+.sources-list li{margin-bottom:10px}
+.finish-box{background:var(--navy);color:#e8edf5;border-radius:var(--radius);padding:22px 26px;margin:26px 0}
+.finish-box h3{color:#fff;margin-top:0}
+.finish-box p{margin-bottom:0}
+footer{border-top:1px solid var(--line);padding-top:18px;font-size:.83rem;color:var(--muted)}
+.mobile-bar{display:none}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{display:none}
+  .mobile-bar{display:block;background:var(--navy);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:20}
+  .mobile-bar .brand{font-size:.98rem}
+  .mobile-bar .progress-wrap{margin:12px 0 0}
+  .mobile-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .mobile-nav a{color:#dbe3ef;text-decoration:none;font-size:.8rem;border:1px solid #4a618c;border-radius:99px;padding:7px 12px;min-height:2rem;display:inline-flex;align-items:center}
+  main{padding:26px 20px 60px}
+  h1.course-title{font-size:1.95rem}
+  table.template td.fill{min-width:90px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress-fill{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="mobile-bar">
+  <div class="brand">Ledger Wren <small style="display:block;font-family:'Public Sans',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a9b8d0;margin-top:2px">Online Academy</small></div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Your progress</span><span class="pct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+  </div>
+  <nav class="mobile-nav" aria-label="Course sections">
+    <a href="#overview">Overview</a><a href="#lesson-1">1</a><a href="#lesson-2">2</a><a href="#lesson-3">3</a><a href="#lesson-4">4</a><a href="#lesson-5">5</a><a href="#lesson-6">6</a><a href="#lesson-7">7</a><a href="#lesson-8">8</a><a href="#lesson-9">9</a><a href="#lesson-10">10</a><a href="#toolkit">Toolkit</a><a href="#sources">Sources</a>
+  </nav>
+</div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Ledger Wren<small>Online Academy</small></div>
+    <p class="side-course">So You Want to Start a Nonprofit</p>
+    <p class="side-sub">From an idea to a real nonprofit — in order, with the numbers checked.</p>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Your progress</span><span class="pct">0%</span></div>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+    <nav class="side-nav" aria-label="Course sections">
+      <a href="#overview"><span class="n">—</span>Overview: start here</a>
+      <a href="#lesson-1"><span class="n">1</span>Is a nonprofit the right vehicle?</a>
+      <a href="#lesson-2"><span class="n">2</span>Name, mission, and the problem</a>
+      <a href="#lesson-3"><span class="n">3</span>Incorporate in your state</a>
+      <a href="#lesson-4"><span class="n">4</span>Your first board</a>
+      <a href="#lesson-5"><span class="n">5</span>Bylaws and the first meeting</a>
+      <a href="#lesson-6"><span class="n">6</span>Money from day one</a>
+      <a href="#lesson-7"><span class="n">7</span>501(c)(3): 1023 vs 1023-EZ</a>
+      <a href="#lesson-8"><span class="n">8</span>State filings after incorporation</a>
+      <a href="#lesson-9"><span class="n">9</span>Staying compliant: the annual cycle</a>
+      <a href="#lesson-10"><span class="n">10</span>Your first year</a>
+      <a href="#toolkit"><span class="n">—</span>Toolkit: templates to keep</a>
+      <a href="#sources"><span class="n">—</span>Sources</a>
+    </nav>
+    <div class="side-note">
+      <p><strong>Planned price: $147</strong> for individual enrollment.</p>
+      <p>10 lessons · About 4 hours · Self-paced · Text-first</p>
+      <button type="button" class="reset-btn" id="resetProgress">Reset my progress</button>
+    </div>
+  </aside>
+
+  <main>
+  <div class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview">
+    <div class="badges">
+      <span class="badge">Course</span>
+      <span class="badge">10 lessons</span>
+      <span class="badge">About 4 hours</span>
+      <span class="badge">Self-paced</span>
+      <span class="badge price">Planned price: $147</span>
+      <span class="badge preview">Preview course</span>
+    </div>
+    <h1 class="course-title">So You Want to Start a Nonprofit</h1>
+    <p class="subtitle">From an idea to a real nonprofit — incorporation, 501(c)(3), state filings, and the first year, in order, with the numbers checked.</p>
+    <p class="lede">A nonprofit is not a form you file. It is a corporation, a board, a tax application, a set of state filings, and a first year of keeping the books — and the order matters. This course walks the whole path, in order, with a founder you follow and a founder you practice on.</p>
+    <p class="price-line"><strong>Planned price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+    <p>Founders are the upstream audience for half of this Academy. Someone who takes this course is the person who later needs Clean Books for Nonprofits, Board Member Essentials, and Fundraising Beyond Grants. It is the front door. You will follow one fictional founder — Denise Walker, starting a meal program in Elkhart, Indiana — from the first question (“is a nonprofit even the right vehicle?”) through incorporation, the IRS application, the state filings, and the first year. The exercises use a different fictional founder, James Okafor, starting a mentoring program in Fort Wayne, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page. Indiana is the worked example wherever a state filing is involved, and every lesson that involves a state filing ends with a “find your state's version” step, because state fees, forms, and deadlines vary and this course never guesses another state's numbers.</p>
+
+    <div class="warnbox">
+      <strong class="t">What this course is not</strong>
+      <p>This course is general information, not legal or tax advice. Every person and case name in it is fictional — the cases name no real person or organization. Fees, forms, and timelines change: check the current fee and form with the agency before you file, and check the figures in this course again every year. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers. It is a working skill, not a credential.</p>
+    </div>
+
+    <h3>What makes this course different from the free material</h3>
+    <ol>
+      <li>One complete path in order — idea to incorporation to the IRS to state filings to the first year — in a single course, not five websites and a dozen tabs.</li>
+      <li>A worked case and an exercise case, with model answers. You practice on someone else's nonprofit before risking your own. None of the free sources above does this end to end.</li>
+      <li>The failure points, not just the steps: the dissolution clause is one founders often leave out, and without it the IRS can reject the application; the family-only board the IRS flags; filing Form 1023-EZ when you are not eligible; missing the 27-month window; fundraising without registration; three missed 990s and your status is automatically revoked.</li>
+      <li>National scope with a worked state example. Not generic, not Indiana-only: every lesson that involves a state filing shows the Indiana filing and then the “find your state's version” step.</li>
+      <li>Templates you keep: startup checklist, articles clause checklist, first-meeting agenda and minutes, compliance calendar, budget sketch, and the donor-letter wording for gifts while 501(c)(3) is pending.</li>
+      <li>Verified facts, with sources. Fees and thresholds checked against IRS and state sources, with a check-it-yearly note — not copied from a blog.</li>
+      <li>It does not end at the determination letter. The first year, the annual cycle, and the path into Clean Books for Nonprofits, Board Member Essentials, and Fundraising Beyond Grants.</li>
+      <li>Plain language for people without a legal background. Text-first, self-paced.</li>
+    </ol>
+
+    <h3>What is already out there, free — and what it leaves out</h3>
+    <div class="tscroll"><table class="compare">
+      <tr><th style="width:38%">Free source</th><th>What it leaves out</th></tr>
+      <tr><td>Candid's free one-hour course “Is Starting a Nonprofit Right for You?”</td><td>The decision only; no filing walkthrough, no templates, no cases.</td></tr>
+      <tr><td>National Council of Nonprofits' guide</td><td>The best free overview, but articles, not a course: no exercises, no worked case, no templates.</td></tr>
+      <tr><td>IRS Stay Exempt</td><td>Authoritative and free, but federal only, dry, no state content, no hand-holding.</td></tr>
+      <tr><td>NonprofitReady</td><td>free bite-size courses and free certificates, but scattered across topics: no single path from idea to first year, no worked case, no state walkthrough, no templates to keep.</td></tr>
+      <tr><td>Filing-company lead magnets</td><td>Free step lists built to sell filing services; they stop at the determination letter and skip the ongoing compliance that actually costs founders later.</td></tr>
+    </table></div>
+
+    <h3>What you will be able to do</h3>
+    <ol>
+      <li>Decide whether a nonprofit is the right vehicle — or whether fiscal sponsorship, a for-profit, an unincorporated association, or waiting fits better.</li>
+      <li>Write a mission statement that survives an IRS reading, and clear the name.</li>
+      <li>File Articles of Incorporation — including the four clauses the IRS requires that the state form does not supply.</li>
+      <li>Seat a legal, working board, and check that it is independent.</li>
+      <li>Adopt bylaws and hold a first board meeting that creates a real record.</li>
+      <li>Set up the money from day one: bank account, separate funds, basic books.</li>
+      <li>Choose between Form 1023 and Form 1023-EZ, and know the cost and the wait.</li>
+      <li>Handle the state filings people miss: sales tax exemption, solicitation registration, the corporate report.</li>
+      <li>Keep the status you worked for: the annual return, the calendar, the records.</li>
+      <li>Leave with a first-year plan: the four documents that prove it — the completed startup checklist, the 501(c)(3) readiness assessment, the first-year budget, and the first-year compliance calendar.</li>
+    </ol>
+
+    <h3>Your two cases</h3>
+    <ul>
+      <li><strong>Denise Walker and Second Table (worked example)</strong> — a fictional meal program in Elkhart, Indiana; $4,000 saved; first-year income $38,000, expenses $28,000, surplus $10,000; qualifies for Form 1023-EZ.</li>
+      <li><strong>James Okafor and the mentoring program (exercises)</strong> — a fictional program in Fort Wayne, Indiana; first-year income $62,000, expenses $42,000, surplus $20,000. Total assets about $25,000 at the end of year one. Does not qualify for Form 1023-EZ and files the full Form 1023. You build his startup yourself, in the exercises.</li>
+    </ul>
+
+    <h3>How to use this course</h3>
+    <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice. At the end of each lesson that has one, do the “your state” step for your own state before moving on.</p>
+  </section>
+
+  <!-- ============ LESSON 1 ============ -->
+  <section id="lesson-1">
+    <p class="lesson-meta">Lesson 1 · 25 minutes</p>
+    <h2 class="lesson-title">Is a nonprofit the right vehicle?</h2>
+    <p class="lede">The most expensive nonprofit is the one that should never have been a nonprofit. Before you file anything, test the idea against the four real options — and count the cost of each.</p>
+
+    <h3>1.1 The four real options</h3>
+    <p>There are five ways to do the work, and only one of them is starting a nonprofit corporation. The first is the nonprofit corporation itself: you incorporate under state law, seat a board, and apply to the IRS for 501(c)(3) status. The second is fiscal sponsorship: an existing exempt organization accepts donations for your project, so you can raise tax-deductible money without forming anything. The third is a for-profit with a mission: a regular business that does the work and pays tax on the profit. The fourth is an unincorporated association: a group of people doing the work together with no legal entity at all. And there is a fifth option nobody likes to name: waiting — doing the work as a volunteer project for a year and deciding later, when you know whether the idea holds.</p>
+
+    <h3>1.2 Fiscal sponsorship, properly</h3>
+    <p>Fiscal sponsorship has two models, and they are not the same. In the comprehensive model, your project lives inside the sponsor: the sponsor employs the staff, holds the money, and is legally responsible. In the pre-approved grant model, you stay a separate project and the sponsor re-grants the donations to you. Either way the sponsor takes a fee — typically about 5% to 10% of the donations it handles. On $38,000 of receipts that is $1,900 to $3,800 a year, every year; on $62,000 it is $3,100 to $6,200 a year. Compare that with forming: about $305 in government fees in Indiana if you qualify for the short IRS form, or $630 if you need the full one — once. Sponsorship avoids the setup work while you test an idea, and it is cheaper in year one only while receipts are small; at Denise's $38,000 it costs $1,900 to $3,800 a year against $305 once to form, so forming is cheaper from year one at that size. To find a sponsor, ask the state association of nonprofits in your state, or search the National Network of Fiscal Sponsors' directory.</p>
+
+    <h3>1.3 What “nonprofit” does and does not mean</h3>
+    <p>A nonprofit has no owners. Nobody owns the organization, nobody takes the profit home, and when it ends, whatever is left goes to another exempt purpose or to the government — never to a founder. The board controls it, not the founder: the founder can be an employee and can sit on the board, but the board can also fire the founder. And the public can see it: the annual return is a public document. If you want to own the work, keep the profit, or answer to nobody, a nonprofit is the wrong vehicle — and a for-profit with a mission is the honest choice.</p>
+
+    <h3>1.4 The honest costs</h3>
+    <p>Time: about one to three months from the idea to a determination letter if you qualify for Form 1023-EZ, or three to eight months on the full Form 1023 — the state filing is the fast part, the IRS application is the slow part. Money: in the Indiana worked example, about $305 in government fees if you qualify for Form 1023-EZ ($30 to the state, $275 to the IRS), or about $630 if you need the full Form 1023 ($30 to the state, $600 to the IRS). Your state's filing fee is the part that varies. And the ongoing load: a board that meets, minutes that are kept, a return filed every year, and registrations kept current in every state where you actively solicit donations. That load is the part free guides skip, and it is the part that decides whether the organization survives year two.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's test</span>
+      <p>Denise wants a weekend meal program in Elkhart. She has $4,000 saved, two friends and a retired school principal willing to serve on a board, and no legal background. She scores the idea: the program will run for years, it needs donations from the public, it needs a bank account in the organization's name, and the church that lends the kitchen wants to give to an exempt organization. Fiscal sponsorship would cost her $1,900 to $3,800 a year on $38,000 of receipts — more than the $305 it costs to form. A for-profit cannot offer donors a tax deduction, which defeats the purpose. An unincorporated association has no separate legal personality and no liability shield, and it cannot offer donors a tax deduction unless the IRS has recognized it as exempt. It can, however, get an EIN and open a bank account in its own name with its governing document and a board resolution — and it can itself apply for 501(c)(3) status on Form 1023 or 1023-EZ. The nonprofit passes the test.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 1 — James's test</span>
+      <p>James wants a mentoring program in Fort Wayne. A church will lend space, and his cousin Daniel is a CPA. His first-year income is $62,000: individual gifts $24,000, grants $30,000, church support $5,000, events $3,000. In writing: (a) score his idea against the five options, (b) work out what fiscal sponsorship would cost him a year at 5% and at 10%, and (c) say which vehicle he should choose, in one sentence.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) The program will run for years, it needs grants — and grants go to exempt organizations — and it needs a bank account in the organization's name and a liability shield, so it needs a legal entity; an unincorporated association can open an account and can apply for exemption, but it gives the founders no separate legal personality and no protection if something goes wrong. (b) 5% of $62,000 is $3,100 a year; 10% is $6,200 a year. (c) “James should form a nonprofit corporation: sponsorship would cost him $3,100 to $6,200 every year, and forming costs $630 once.”</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: The vehicle test</caption>
+      <tr><th style="width:55%">Question</th><th>Your answer</th></tr>
+      <tr><td>Will this run for years, or is it one project?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Does it need tax-deductible donations?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Does it need grants?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Does it need a bank account in its own name?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Who controls it — you, or a board?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Cost of fiscal sponsorship a year (5% and 10% of receipts)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Cost of forming (state fee + IRS fee)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Your choice, in one sentence</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+
+    <div class="complete-row" data-lesson="1">
+      <label><input type="checkbox" class="lesson-check" data-lesson="1" /> Mark Lesson 1 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 2 ============ -->
+  <section id="lesson-2">
+    <p class="lesson-meta">Lesson 2 · 20 minutes</p>
+    <h2 class="lesson-title">Name, mission, and the problem</h2>
+    <p class="lede">The IRS reads your mission statement before it reads anything else about you. Write it like a sentence that has to survive a stranger's reading — because it does.</p>
+
+    <h3>2.1 Mission, vision, and programs</h3>
+    <p>A mission says who you serve and what changes. A vision says what the world looks like when you succeed. Programs are what you do this year. Founders mix them up, and the mix shows up in the application: a mission that lists programs reads like a to-do list, and a mission that describes a vision reads like a wish. One sentence, twenty-five words or fewer: who, and what changes. “Second Table serves a hot weekend meal to families in Elkhart who would otherwise go without — every Saturday, no questions asked.” Twenty-one words. Who: families in Elkhart. What changes: they eat on the weekend.</p>
+
+    <h3>2.2 The purpose clause</h3>
+    <p>Your Articles of Incorporation must state a purpose, and the IRS reads that purpose for 501(c)(3) fit. A purpose that says “to do good in the community” fits nothing, because it fits everything. A purpose that says “to relieve hunger among low-income families in Elkhart County by serving free weekend meals” fits charitable purposes, and the IRS can see it. Write the purpose broadly enough to grow — “in Elkhart County” rather than “on Saturday mornings at one church” — and narrowly enough to mean something. The full clause work comes in Lesson 3; here, get the sentence right.</p>
+
+    <h3>2.3 Clearing the name</h3>
+    <p>Search the name three ways. First, your Secretary of State: the worked example uses Indiana's <a href="https://inbiz.in.gov/">INBiz</a> portal, where the search is free. Second, the trademark register and the web: a name another organization owns will cost you the name, the domain, and the printed materials, in that order. Third, the domain: if someone else holds it, pick another name now, while it is free. Many states let you reserve a name — Indiana lets you reserve one for 120 days for $10. A reservation is not required, and it is not incorporation. It buys you four months to file.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's mission and name</span>
+      <p>Denise's first draft was “Second Table helps people in Elkhart.” Six words, and it says nothing: which people, what help, what changes. Her second draft: “Second Table serves a hot weekend meal to families in Elkhart who would otherwise go without — every Saturday, no questions asked.” Twenty-one words, and the IRS can read it: charitable purpose, a defined group, a defined service. She searched “Second Table” on INBiz — in this fictional case, no Indiana nonprofit holds it — checked the web and the trademark register, and reserved the name for 120 days for $10 while she filed.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 2 — James's mission and name</span>
+      <p>James's first draft is “Mentoring for boys in Fort Wayne.” In writing: (a) say what is wrong with it, in one sentence, (b) rewrite it in 25 words or fewer, and (c) list the three name checks, in order.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) It names no change: it says who and where, but not what the mentoring does or what changes for the boys. (b) “James's program pairs teenage boys in Fort Wayne with trained mentors who meet weekly, stay through graduation, and open the door to work.” Twenty-three words. (c) Secretary of State (Indiana: INBiz), then the trademark register and the web, then the domain — and reserve the name for 120 days for $10 if he wants the time.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: Mission and name</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Your mission, in 25 words or fewer</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Who you serve</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>What changes</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Your purpose clause, in one sentence</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Secretary of State name search (done? result)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Trademark and web check (done? result)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Domain (available?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Name reserved (yes/no, fee, expiry)</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+
+    <div class="state-step"><strong>Find your state's version:</strong> Find your Secretary of State's business name search, run your name through it, and note whether your state offers a name reservation — and for how long, and what it costs — before you move on.</div>
+
+    <div class="complete-row" data-lesson="2">
+      <label><input type="checkbox" class="lesson-check" data-lesson="2" /> Mark Lesson 2 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 3 ============ -->
+  <section id="lesson-3">
+    <p class="lesson-meta">Lesson 3 · 30 minutes</p>
+    <h2 class="lesson-title">Incorporate in your state</h2>
+    <p class="lede">The day you file your Articles of Incorporation, your nonprofit exists. The day you file them wrong, you have bought yourself a second filing. Get them right the first time.</p>
+
+    <h3>3.1 File the Articles</h3>
+    <p>File Articles of Incorporation with your Secretary of State. The fee varies by state. Worked example (Indiana): State Form 4162, filed through the INBiz portal. Online, the total is about $30 — the $20 filing fee under IC 23-0.5-9-14, plus INBiz's $10 online access fee. A card payment can add about $1 at checkout, so some filers report $31 in total. By mail, $50. INBiz shows your final total before you pay, so check it there before you file. Your state: find your Secretary of State's filing portal and your equivalent form — the “find your state's version” step at the end of this lesson.</p>
+
+    <h3>3.2 Registered agent</h3>
+    <p>Most states require a registered agent: a person or company with a physical address in the state who receives legal papers for the organization. It cannot be a post office box. It can be a founder, a board member, or a paid service. If the agent moves or stops, you file a change — the organization must always have one.</p>
+
+    <h3>3.3 What the Articles must contain</h3>
+    <p>Name, registered agent, the incorporator or incorporators who sign, and whether the corporation will have members. That is what the state form asks for. The directors are not listed on Form 4162 — the incorporators elect the first board after filing — and a purpose statement is optional in the Articles under IC 23-17-3-3, though the IRS purpose clause in §3.4 still has to be added. It is not what the IRS asks for.</p>
+
+    <h3>3.4 The four clauses the state form does not supply</h3>
+    <p>The IRS requires four things in your Articles, and the state's fill-in-the-blank form does not supply them. This is the gap that kills applications. One, a purpose clause limiting your purposes to exempt purposes — the sentence you wrote in Lesson 2, made formal. Two, a limitation on activities: no substantial lobbying, and no political campaign intervention. Three, a prohibition on private inurement: no part of the net earnings may benefit a private person, except reasonable compensation for services. Four, a dissolution clause: on dissolution, the assets go to exempt purposes or to the government for a public purpose. The dissolution clause is one founders often leave out, and without it the IRS can reject the application. Use the IRS's sample language from the Form 1023 instructions — it is written to pass, and it is free. Add the four clauses to your Articles before you file, not after: amending means filing again and paying again.</p>
+
+    <h3>3.5 Turnaround</h3>
+    <p>Turnaround varies by state. Online filing is usually fast — in Indiana, about a day; by mail, about a week. Do not promise a donor, a grantmaker, or a landlord a date until the state has returned your filed Articles. Your state's portal will tell you its current turnaround.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's Articles</span>
+      <p>Denise files Form 4162 on INBiz: name Second Table, purpose “to relieve hunger among low-income families in Elkhart County by serving free weekend meals,” registered agent Denise herself at her Indiana address, incorporator Denise. After filing, Denise as incorporator elects the first board: Denise, Ruth, Marcus, and Evelyn. Before she files, she adds the four clauses in the IRS's sample language: purpose limited to exempt purposes, no substantial lobbying and no political campaign intervention, no private inurement except reasonable compensation, and dissolution to exempt purposes or the government. Total cost: $30 online. The state returns the filed Articles in about a day, and the organization exists.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 3 — James's Articles</span>
+      <p>James is ready to file for his mentoring program in Fort Wayne. In writing: (a) the four clauses he must add to the Articles, in one line each, (b) the total government cost of forming if he files online and then files the full Form 1023, and (c) the “find your state's version” step he does before filing.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) Purpose limited to exempt purposes; no substantial lobbying and no political campaign intervention; no private inurement except reasonable compensation; on dissolution, assets to exempt purposes or the government for a public purpose. (b) $30 online filing + $600 Form 1023 = $630. (c) He finds his Secretary of State's filing portal and his state's equivalent of Form 4162, and confirms the current fee there before filing.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: Articles of Incorporation checklist</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Legal name (as searched)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Purpose clause (your Lesson 2 sentence, made formal)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Registered agent (name and physical address in the state)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Incorporator(s)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Directors (names)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Clause 1 — purpose limited to exempt purposes</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Clause 2 — activity limitation</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Clause 3 — inurement prohibition</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Clause 4 — dissolution</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Filing method (online or mail)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Fee (confirmed where)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Filed date</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Filed Articles received</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+    <p class="check-note">Checklist note: do not file until all four clauses are in.</p>
+
+    <div class="state-step"><strong>Find your state's version:</strong> Find your Secretary of State's filing portal and your state's equivalent of Indiana's Form 4162, and confirm the current fee there before you file.</div>
+
+    <div class="complete-row" data-lesson="3">
+      <label><input type="checkbox" class="lesson-check" data-lesson="3" /> Mark Lesson 3 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 4 ============ -->
+  <section id="lesson-4">
+    <p class="lesson-meta">Lesson 4 · 25 minutes</p>
+    <h2 class="lesson-title">Your first board</h2>
+    <p class="lede">The board is not a list of names for a form. It is the group that can hire you, fire you, and is legally responsible for the organization. Choose it like that matters — because it does.</p>
+
+    <h3>4.1 How many directors</h3>
+    <p>Most states require a minimum of three directors. Indiana requires at least three under IC 23-17-12-3. Some states allow one — check your state. Your bylaws set the exact number, and you can change it later, but never below your state's minimum. Three is the legal floor, not a good board: three people who all agree with you is not governance, it is an audience.</p>
+
+    <h3>4.2 Independence</h3>
+    <p>The board should be majority independent — best practice, not an IRS legal requirement: not compensated by the organization (including more than $10,000 a year as an independent contractor), and not related to each other or to the founder by family or business relationship. A board made up entirely of family members is a red flag for the IRS — it looks like a family business wearing a nonprofit's name. The test is simple: count the directors who are paid, related by family or business, or in a reportable transaction with the organization, and count the ones who are none of those. The second number must be the bigger one. If your cousin is the treasurer, say so in the application; hiding a relationship the IRS will find anyway is worse than the relationship.</p>
+
+    <h3>4.3 Who to ask</h3>
+    <p>Ask for three things: time, judgment, and a name you can put on the letterhead without explaining it. A retired teacher who knows the families you serve is worth more than a prominent name who never comes. Tell each person what the job is before they say yes: the meetings, the reading, the liability, and the fact that the board — not the founder — is in charge. A person who says yes to the real job stays. A person who says yes to the honorary version leaves at the first hard meeting.</p>
+
+    <h3>4.4 Liability and D&amp;O insurance</h3>
+    <p>Directors can be sued for what the organization does, and the fear of that keeps good people off boards. Say it plainly when you ask: directors of a nonprofit are protected by the organization's insurance and by state law in most cases, and they are not personally liable for the organization's debts simply by serving. Directors' and officers' (D&amp;O) insurance is the policy that covers the board's decisions; a small nonprofit buys it when it can afford it, and tells the board when it has it. Denise's quote is $600 a year — the figure used in this fictional case — and a concrete answer to the question every recruit asks.</p>
+
+    <h3>4.5 Officers</h3>
+    <p>Every board needs a president, a secretary, and a treasurer, unless your articles or bylaws say otherwise. Indiana law lets one person hold more than one office, and it does not ban one person holding all three — but as good practice, do not let one person hold all three: if one person does all three, the board has no check on anyone, including itself. The treasurer reads the money; the secretary keeps the record; the president runs the meeting. If one person does all three, the board has no check on anyone, including itself.</p>
+
+    <h3>4.6 The conflict-of-interest policy</h3>
+    <p>Adopt a conflict-of-interest policy now, not later: the IRS asks about it on Form 1023, and a board without one raises a flag. The policy is short: directors disclose any interest that could conflict with the organization's, step out of the decision, and the minutes record it. The IRS publishes a sample policy in the Form 1023 instructions.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's board</span>
+      <p>Denise's board is four people: Denise, Ruth the retired teacher, Marcus the grocery store manager, and Evelyn the retired school principal. None of the four is related to another, and none is paid — 4 of 4 independent. Officers: Denise president, Ruth secretary, Marcus treasurer, Evelyn at large. Denise tells each of them the job before they say yes — monthly meetings, the D&amp;O quote of $600 a year, and the fact that the board can fire her. They adopt the conflict-of-interest policy at the first meeting, using the IRS's sample.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 4 — James's board</span>
+      <p>James's board is five people: James, Daniel (his cousin, the CPA), Pastor Greene, Tasha, and Andre. In writing: (a) count the independent directors and say whether the board is majority independent, (b) name the three officers and say who holds two offices, and (c) write the recruitment ask for one seat, in three sentences.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) Daniel is related to James, and James is related to Daniel; the other three are not related to anyone and none is paid — 3 of 5 independent, so yes, majority independent. James discloses the relationship in the application. (b) James president, Daniel secretary-treasurer — Daniel holds two offices, secretary and treasurer; no one holds all three. (c) “We meet monthly in Fort Wayne to run a mentoring program for teenage boys. The board hires and oversees the staff, reads the money, and is legally responsible for the organization. The work is about four hours a month, and we carry directors' and officers' insurance.”</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: Board recruitment and independence check</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Director 1 (name, role, related to anyone? paid?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Director 2</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Director 3</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Director 4</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Director 5</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Total directors</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Independent directors (not related, not paid)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Majority independent (yes/no)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>President</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Secretary</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Treasurer</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>One person holding two offices (name and which two)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>D&amp;O insurance (quote, bought?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Conflict-of-interest policy adopted (date)</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+
+    <div class="state-step"><strong>Find your state's version:</strong> Confirm your state's minimum number of directors — Indiana requires at least three under IC 23-17-12-3 — before you seat your board.</div>
+
+    <div class="complete-row" data-lesson="4">
+      <label><input type="checkbox" class="lesson-check" data-lesson="4" /> Mark Lesson 4 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 5 ============ -->
+  <section id="lesson-5">
+    <p class="lesson-meta">Lesson 5 · 20 minutes</p>
+    <h2 class="lesson-title">Bylaws and the first meeting</h2>
+    <p class="lede">Bylaws nobody follows are worse than no bylaws: they are a promise the organization breaks every time it meets. Write bylaws your actual board can keep.</p>
+
+    <h3>5.1 What bylaws must cover</h3>
+    <p>Board size and terms, officers, meetings, quorum, committees, and amendment. Quorum is the number that must be present to do business — and it is the clause founders get wrong most often. A quorum of four out of five sounds responsible until two directors are on vacation and the board cannot meet. Set a quorum your real board can reach on a bad month: a majority of the directors in office is the usual choice.</p>
+
+    <h3>5.2 Draft them to be followed</h3>
+    <p>The most common defect in a new nonprofit's bylaws is a quorum or meeting requirement the actual board cannot meet. Write the bylaws for the board you have, not the board you wish you had: if you meet monthly, say monthly; if three directors is your board, do not require five to decide anything. You can amend bylaws later, when the board grows. The IRS does not grade your bylaws for ambition; it reads them for whether the organization is governed.</p>
+
+    <h3>5.3 The first meeting</h3>
+    <p>The first board meeting does five things: it adopts the bylaws, elects the officers, adopts the conflict-of-interest policy, authorizes the EIN application, and authorizes the bank account. That is the whole agenda. Do it in that order, and record it in minutes — because the minutes are the record that the organization did what it says it did.</p>
+
+    <h3>5.4 Minutes</h3>
+    <p>Minutes record what was decided, not what was said. Who was present, what was moved and seconded, what was voted, and what was decided. Keep them in one place, in order, from the first meeting onward. The IRS, a grantmaker, and a future board member will all ask for them eventually.</p>
+
+    <h3>5.5 The EIN</h3>
+    <p>The Employer Identification Number is the organization's federal tax ID. Apply online with the IRS — it is free, and you get the number immediately. The online tool is open only during set hours, listed on the IRS EIN page. You need the filed Articles first, and the bank will ask for the EIN when you open the account. Never pay a website for an EIN: the IRS application is the only one you need.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's first meeting</span>
+      <p>Denise's first meeting: four directors present, quorum met. The board adopts the bylaws (board of four, terms of two years, quorum a majority — three of four), elects Denise president, Ruth secretary, Marcus treasurer, adopts the conflict-of-interest policy, authorizes the EIN application, and authorizes Marcus to open the bank account. Ruth takes the minutes: present, motions, votes, decisions — one page. Denise applies for the EIN online the same day, free, and has the number in minutes.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 5 — James's first meeting</span>
+      <p>James's first meeting is next week: five directors, including his cousin Daniel. In writing: (a) the five agenda items, in order, (b) the quorum for a five-person board, and (c) the first line of the minutes.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) Adopt the bylaws; elect the officers; adopt the conflict-of-interest policy; authorize the EIN application; authorize the bank account. (b) A majority of the directors in office — three of five. (c) “The first meeting of the board of directors was held on [date] in Fort Wayne, Indiana. Present: James Okafor, Daniel, Pastor Greene, Tasha, and Andre. A quorum was present.”</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: First meeting agenda and minutes</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Date and place</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Directors present</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Quorum (number needed / number present)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Item 1 — adopt bylaws (moved by, seconded by, vote)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Item 2 — elect officers (president, secretary, treasurer)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Item 3 — adopt conflict-of-interest policy</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Item 4 — authorize EIN application</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Item 5 — authorize bank account (who opens it)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Minutes taken by</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Minutes filed where</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+
+    <div class="complete-row" data-lesson="5">
+      <label><input type="checkbox" class="lesson-check" data-lesson="5" /> Mark Lesson 5 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 6 ============ -->
+  <section id="lesson-6">
+    <p class="lesson-meta">Lesson 6 · 25 minutes</p>
+    <h2 class="lesson-title">Money from day one</h2>
+    <p class="lede">The first 990 is not written in the month it is due. It is written in the twelve months before it, one receipt at a time. Set the money up right on day one, or rebuild it later.</p>
+
+    <h3>6.1 The bank account</h3>
+    <p>Open the account before the first donation. The bank asks for the filed Articles, the EIN, and the board resolution authorizing the account — the three things the first meeting produced. The account is in the organization's name, with two signers, and the founder is not the only one who can move money. A nonprofit that takes donations into a founder's personal account has already created the problem the IRS application asks about.</p>
+
+    <h3>6.2 Keep the money separate</h3>
+    <p>Keep the organization's money separate from your own from day one. The IRS application asks about it, and the answer is either clean or it is not. Donations go into the organization's account. Expenses come out of it. The founder is reimbursed with a receipt, like everyone else. There is no “I will sort it out later” — later is the audit.</p>
+
+    <h3>6.3 Basic books from day one</h3>
+    <p>Track four things from the first dollar: donations (who gave, how much, when, and whether it was restricted to a purpose), expenses (what, how much, and which program it served), restricted gifts (money given for a purpose is not yours to spend on another), and the bank balance. That is the whole system at this size, and it is the on-ramp to Clean Books for Nonprofits, which teaches the reports and the board packet. If you track these four things, the first 990 is a summary. If you do not, it is a reconstruction.</p>
+
+    <h3>6.4 The first budget sketch</h3>
+    <p>A first-year budget is income and expenses, in two columns, that add up. Denise's: income $38,000 (individual $18,000, grant $10,000, church $6,000, events $4,000); expenses $28,000 (food $20,000, D&O insurance $600, supplies $3,000, admin and printing $1,400, reserve $3,000); surplus $10,000 to reserves. The reserve is not spare money — it is the month the grant is late. Budget the reserve first, not last. The $3,000 reserve line sits inside the $28,000 of expenses as a planned transfer; the $10,000 surplus is separate money left over after all expenses, which also goes to reserves — so $13,000 in total goes to reserves in year one. The $5,000 reserve line sits inside the $42,000 of expenses as a planned transfer; the $20,000 surplus is separate money left over after all expenses, which also goes to reserves — so $25,000 in total goes to reserves in year one. A meal program may also need general liability coverage, priced by quote — get a quote and add it to your budget.</p>
+
+    <h3>6.5 Unrelated business income</h3>
+    <p>A program can become an unrelated trade or business: regular income from an activity that is not substantially related to your exempt purpose. A meal program that starts selling catering to the public, every week, for profit, is the classic example. Unrelated income is taxed, and too much of it can cost you the exemption. The rule of thumb: if an activity looks like a business, ask a CPA before you grow it. This is the issue nobody analyzes until it is a problem — analyze it before it is one.</p>
+
+    <p>An activity counts as an unrelated trade or business when it meets three tests: it is a trade or business; it is regularly carried on; and it is not substantially related to your exempt purpose. Needing the money does not make an activity related. If gross unrelated income is $1,000 or more in a year, file Form 990-T. The tax is the flat 21% corporate rate on net unrelated business taxable income.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's money</span>
+      <p>Denise opens the account the week the Articles come back: filed Articles, EIN, and the board resolution, two signers (Denise and Marcus). The first donation — $100 from Ruth — goes into the organization's account, not Denise's. She tracks donations, expenses, restricted gifts, and the balance in one spreadsheet. Her budget: income $38,000, expenses $28,000, surplus $10,000 to reserves. The church's $6,000 is restricted to food — she tracks it separately, so the first 990 does not have to guess.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 6 — James's money</span>
+      <p>James's first-year income is $62,000 and his expenses are $42,000. In writing: (a) the surplus, (b) the three things the bank will ask for when he opens the account, and (c) the four things he tracks from day one.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) $62,000 − $42,000 = $20,000 surplus, to reserves. (b) The filed Articles, the EIN, and the board resolution authorizing the account. (c) Donations (who, how much, when, restricted or not), expenses (what, how much, which program), restricted gifts, and the bank balance.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: First-year budget sketch</caption>
+      <tr><th style="width:55%">Item</th><th>Your amount</th></tr>
+      <tr><td>Individual gifts</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Grants</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Church or community support</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Events</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Other income</td><td class="fill">&nbsp;</td></tr>
+      <tr><td><strong>Total income</strong></td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Food or program costs</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Program costs / stipends</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Insurance</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Supplies and materials</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Admin and printing</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Reserve</td><td class="fill">&nbsp;</td></tr>
+      <tr><td><strong>Total expenses</strong></td><td class="fill">&nbsp;</td></tr>
+      <tr><td><strong>Surplus (income minus expenses)</strong></td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+    <p>Add rows as you need.</p>
+    <div class="tscroll"><table class="template">
+      <caption>What I track from day one</caption>
+      <tr><th style="width:55%">Item</th><th>How you track it</th></tr>
+      <tr><td>Donations</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Expenses</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Restricted gifts</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Bank balance</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+
+    <div class="complete-row" data-lesson="6">
+      <label><input type="checkbox" class="lesson-check" data-lesson="6" /> Mark Lesson 6 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 7 ============ -->
+  <section id="lesson-7">
+    <p class="lesson-meta">Lesson 7 · 30 minutes</p>
+    <h2 class="lesson-title">501(c)(3): Form 1023 vs Form 1023-EZ</h2>
+    <p class="lede">Being a corporation does not make you tax-exempt. You apply to the IRS, on one of two forms, and the form you choose decides the fee, the wait, and the questions you answer.</p>
+
+    <h3>7.1 The two forms</h3>
+    <p>Form 1023 is the full application: a narrative application with attachments, a $600 user fee. Form 1023-EZ is the streamlined version: three pages, a $275 user fee. Both are filed electronically, both fees are paid on <a href="https://pay.gov/">Pay.gov</a> when you file, and both fees are non-refundable — you do not get the money back if the answer is no.</p>
+
+    <h3>7.2 Who can use the EZ</h3>
+    <p>You can use Form 1023-EZ only if every answer on the IRS Eligibility Worksheet is “No.” The three money tests: projected gross receipts of $50,000 or less in each of the next three years, actual gross receipts of $50,000 or less in each of the past three years, and total assets of $250,000 or less at fair market value. The worksheet also screens out others: churches, schools, and hospitals cannot use it; an LLC cannot use it; an organization formed abroad cannot use it. Do the worksheet before you choose the form — choosing the EZ without completing it is one of the mistakes that delays approval.</p>
+
+    <h3>7.3 The wait</h3>
+    <p>The IRS decides most EZ applications fast: about 22 days for 80% of them, on the IRS's October 2026 figures. If the IRS needs a closer look at an EZ application, it issues 80% of those determinations within 120 days. The full Form 1023 takes longer: about 191 days for 80% of applications. The fee is not the only difference — the EZ asks far less, which means the IRS has far less information about your organization when it approves you, and may look more closely later. A small organization that qualifies for the EZ usually takes it. A small organization that does not qualify has no choice.</p>
+
+    <h3>7.4 The 27-month window</h3>
+    <p>File within 27 months of formation — 27 months after the end of the month in which you incorporated — and recognition is retroactive to formation. That is the window that lets you fundraise while you wait: a donor's gift becomes deductible once approval lands, back to the day the organization was formed. Miss the window and the exemption normally starts on the date you applied, and the donations before that were not deductible — unless the IRS grants an earlier effective date on Form 1023, Schedule E, where you can show you acted reasonably and in good faith and the relief will not prejudice the government. Tell donors the truth while you wait: “We have applied for 501(c)(3) status. If the IRS approves us, your gift is deductible from the date we were formed. We will send you the determination letter when it arrives.” That sentence is the donor letter in the toolkit.</p>
+
+    <h3>7.5 Mistakes that delay approval</h3>
+    <p>Four, and all four are avoidable. Skipping the fee: the IRS will not process an application until the user fee is paid. Filing on paper: Form 1023 must be filed electronically through Pay.gov. Choosing Form 1023-EZ without completing the Eligibility Worksheet. Filing after the 27-month window. Each one costs months. Check all four before you submit.</p>
+
+    <h3>7.6 What happens after you file</h3>
+    <p>The IRS may ask for more information. The letter will say what it needs and by when. Read it twice, answer exactly what it asks, and answer by the date it gives. Do not rewrite your application in reply — answer the question. If the answer is no, the letter says why, and you can fix the reason and apply again.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise qualifies for the EZ</span>
+      <p>Denise's projected receipts are $38,000 a year for the next three years — under $50,000. Her past receipts are $0. Her total assets at filing are about $4,000 — under $250,000. She answers “No” to every question on the Eligibility Worksheet. She files Form 1023-EZ on Pay.gov and pays $275. Expected wait: about three weeks. Her total government cost to form: $30 to the state plus $275 to the IRS — $305.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 7 — James's form</span>
+      <p>James's projected receipts are $62,000 a year. In writing: (a) does he qualify for Form 1023-EZ, and why, in one sentence, (b) which form he files and what it costs, and (c) his total government cost to form, state plus IRS.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) No — his projected receipts of $62,000 a year are over the $50,000 limit, so he fails the Eligibility Worksheet. (b) He files the full Form 1023 and pays $600. (c) $30 to the state plus $600 to the IRS — $630. Expected wait: about six months for most applications.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: 1023 vs 1023-EZ — your worksheet</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Projected gross receipts, each of the next 3 years (under $50,000?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Actual gross receipts, each of the past 3 years (under $50,000?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Total assets at fair market value (under $250,000?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Church, school, or hospital?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>LLC?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Formed abroad?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Any other “Yes” on the Eligibility Worksheet?</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Form you file</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Fee</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Expected wait</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+    <p class="check-note">Checklist note: if any money test fails, or any worksheet answer is “Yes,” file the full Form 1023.</p>
+
+    <div class="complete-row" data-lesson="7">
+      <label><input type="checkbox" class="lesson-check" data-lesson="7" /> Mark Lesson 7 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 8 ============ -->
+  <section id="lesson-8">
+    <p class="lesson-meta">Lesson 8 · 20 minutes</p>
+    <h2 class="lesson-title">State filings after incorporation</h2>
+    <p class="lede">Federal exemption does not replace state registration. The state filings are the ones founders forget — and the ones that cost fines later.</p>
+
+    <h3>8.1 Sales tax exemption</h3>
+    <p>Every state handles sales tax exemption differently, and some states have no sales tax at all. Worked example (Indiana): Form NP-20A, the sales tax exemption application, filed within 120 days of incorporation through <a href="https://intime.dor.in.gov/">INTIME</a>, the Department of Revenue's portal. No fee. The Department's guide says a copy of the federal determination letter should accompany the NP-20A — so file the NP-20A inside the 120 days and attach the determination letter when it arrives; check INTIME / the Department before the deadline if the letter has not arrived yet. Your state: find your equivalent — the “find your state's version” step at the end of this lesson. File it on time: the 120-day window is the part people miss.</p>
+
+    <h3>8.2 Charitable solicitation registration</h3>
+    <p>About 40 states plus the District of Columbia require you to register before you ask the public for donations. About 10 states do not — and Indiana is one of the exceptions: no general registration for charities that raise money with their own staff and volunteers. Find your state's regulator through NASCO, the National Association of State Charity Officials, at <a href="https://www.nasconet.org/">nasconet.org</a> — usually the Attorney General's office. Register before you fundraise, not after: the states that require it treat unregistered solicitation as a violation, and the penalties are real, including fines and cease-and-desist orders.</p>
+
+    <h3>8.3 Online fundraising reaches every state</h3>
+    <p>If you fundraise online, a donor anywhere can find you — but that alone does not make you a solicitor in every state. Under the Charleston Principles (NASCO guidance, not law), a state generally treats you as soliciting there only if your site specifically targets its residents, or you receive contributions from that state on a repeated, ongoing or substantial basis. A passive donate button alone does not trigger registration everywhere. Start with your home state and expand: register where you actively solicit, keep a list of the states where you are registered, and add states as your fundraising grows. Enforcement varies, but the rule does not: register before you ask.</p>
+
+    <h3>8.4 The corporate report</h3>
+    <p>Most states want a periodic corporate report: fee and frequency vary. Worked example (Indiana): the Business Entity Report, every two years, $22 online or $20 on paper through INBiz. Put it on the calendar the day you incorporate, because the state will administratively dissolve an organization that stops filing — and dissolution for non-filing is a quiet way to lose everything you built.</p>
+    <p>Indiana also requires Form NP-20R, the Nonprofit Organization's Report, filed through INTIME by May 15 every five years (for a new nonprofit, May 15 of the fifth year after formation) to keep the sales-tax exemption. Put it on the compliance calendar in Lesson 9.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's Indiana filings</span>
+      <p>Denise files Form NP-20A within 120 days of incorporation through INTIME — no fee. Indiana has no general solicitation registration, so there is nothing to file there, but she writes the reason down so a future board member does not assume it was forgotten. She puts the Business Entity Report on the calendar: every two years, $22 online. And she notes the rule for the future: if Second Table ever fundraises online in another state, she registers there first.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 8 — James's state filings</span>
+      <p>James is incorporating in Indiana, and he plans to fundraise online. In writing: (a) the Indiana sales tax form, the deadline, and the fee, (b) whether Indiana requires solicitation registration, and where he checks for any other state, and (c) the corporate report: how often, and what it costs online.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) Form NP-20A, within 120 days of incorporation, through INTIME, no fee. (b) Indiana has no general solicitation registration for charities raising money with their own staff and volunteers; for any other state, he checks the regulator through NASCO at nasconet.org — usually the Attorney General's office. (c) The Business Entity Report, every two years, $22 online.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: State filings — your calendar</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Sales tax exemption (form, deadline, fee)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Solicitation registration (required in your state? regulator, fee)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Other states where you fundraise (state, registered?)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Corporate report (how often, fee, due date)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Next due date</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+    <p class="check-note">Checklist note: register before you fundraise, and put every due date on the calendar the day you file.</p>
+
+    <div class="state-step"><strong>Find your state's version:</strong> Find your state's sales tax exemption form and deadline, and your charity regulator through NASCO at nasconet.org, before you raise your first dollar.</div>
+
+    <div class="complete-row" data-lesson="8">
+      <label><input type="checkbox" class="lesson-check" data-lesson="8" /> Mark Lesson 8 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 9 ============ -->
+  <section id="lesson-9">
+    <p class="lesson-meta">Lesson 9 · 25 minutes</p>
+    <h2 class="lesson-title">Staying compliant: the annual cycle</h2>
+    <p class="lede">The determination letter is not the finish line. It is the start of the annual cycle — and the cycle is what keeps the status.</p>
+
+    <h3>9.1 The annual return</h3>
+    <p>Most exempt organizations file a return every year. Small organizations may file Form 990-N, the e-Postcard — eight questions, filed online, no fee — if annual gross receipts are normally $50,000 or less. “Normally” has an IRS meaning that depends on how old the organization is: in the first tax year, receipts of $75,000 or less — received, or pledged by donors to give — count as normally $50,000 or less; between one and three years old, the average over the first two tax years must be $60,000 or less; three years or older, the average over three tax years, counting the current year and the two before it, must be $50,000 or less. Larger organizations file Form 990-EZ (gross receipts under $200,000 and total assets under $500,000) or the full Form 990 (receipts of $200,000 or more, or assets of $500,000 or more). You can always file up — a longer form than you need — but never down.</p>
+
+    <h3>9.2 The due date</h3>
+    <p>The return is due on the 15th day of the fifth month after the tax year ends. For a calendar year ending December 31, that is May 15 — or the next business day if May 15 falls on a weekend or legal holiday. Put it on the calendar the day you incorporate, and put a reminder a month before it. The e-Postcard takes minutes; there is no mechanism to extend it.</p>
+
+    <h3>9.3 Auto-revocation</h3>
+    <p>The IRS automatically revokes 501(c)(3) status if you fail to file Form 990 for three consecutive years. There is no grace period, and no reminder letter stops the revocation: revocation is automatic, and reinstatement means applying again and paying the fee again — and paying any taxes owed for the period you operated without exemption. Small organizations can often get retroactive reinstatement if they reapply within 15 months under Revenue Procedure 2014-11 — ask a CPA promptly, because the 15-month clock matters. Three missed filings is how small nonprofits die quietly. One calendar reminder prevents it.</p>
+
+    <h3>9.4 Recordkeeping</h3>
+    <p>Keep what the IRS expects you to keep, from day one: donation records (who gave, how much, when), minutes, financial records, and conflict disclosures. Keep them in one place, in order, and keep them for years, not months. Keep all records of employment taxes for at least four years after filing the 4th quarter for the year. Keep a copy of the completed Form 1023 for your permanent records — the Form 1023 instructions say so. For anything else, ask your CPA. A record you cannot find is a record you do not have. The treasurer keeps the money's records; the secretary keeps the meeting's records; both keep them where the next treasurer and the next secretary can find them.</p>
+
+    <h3>9.5 Lobbying and political activity</h3>
+    <p>Limited lobbying is allowed: a 501(c)(3) may lobby, within limits, on issues related to its purpose. Political campaign intervention is not allowed at all: no endorsing candidates, no campaign contributions, no campaign activity. The line is real and the penalty is the exemption itself. If your board wants to do advocacy, learn the lobbying limits first — and keep campaign activity out of the organization entirely.</p>
+
+    <h3>9.6 Conflicts and minutes as a habit</h3>
+    <p>Disclose, record, repeat. A director with a conflict discloses it, steps out of the decision, and the minutes record it. That is the whole habit, and it is the habit that protects the board when anyone asks. A conflict nobody records is a conflict nobody can prove was handled.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's first 990</span>
+      <p>Denise's first-year receipts are $38,000 — normally $50,000 or less — so Second Table files Form 990-N, the e-Postcard, due May 15 for the calendar year. She puts May 15 on the calendar the day she incorporates, with a reminder in April. Her records: every donation logged, every expense receipted, the minutes in one folder, the conflict disclosures recorded. If receipts stay past the line on the averaging test — for example, a two-year average over $60,000 — she moves up to Form 990-EZ — and she knows the line before she crosses it.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 9 — James's compliance calendar</span>
+      <p>James's first-year receipts are $62,000. In writing: (a) which return he files and why, (b) the due date for a calendar year, and (c) the four records he keeps from day one, and who keeps each.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) Form 990-N, the e-Postcard — in his first tax year his receipts of $62,000 are $75,000 or less, which counts as normally $50,000 or less. From year two, if receipts stay at $62,000, the two-year average of $62,000 is over $60,000, so he moves up to Form 990-EZ. (b) May 15 — the 15th day of the fifth month after the December 31 year-end. (c) Donation records and financial records — the treasurer; minutes — the secretary; conflict disclosures — recorded in the minutes. All kept in one place, in order, where the next treasurer and secretary can find them.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: First-year compliance calendar</caption>
+      <tr><th style="width:55%">Item</th><th>Your date</th></tr>
+      <tr><td>Annual return (form, due date, reminder date)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Sales tax exemption renewal (if any)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Solicitation registration renewal (states, due dates)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Corporate report (due date)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Board meetings (dates)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Conflict disclosures (reviewed when)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Records review (who, when)</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+    <p class="check-note">Checklist note: three consecutive missed 990s means automatic revocation — one calendar reminder prevents it.</p>
+
+    <div class="complete-row" data-lesson="9">
+      <label><input type="checkbox" class="lesson-check" data-lesson="9" /> Mark Lesson 9 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ LESSON 10 ============ -->
+  <section id="lesson-10">
+    <p class="lesson-meta">Lesson 10 · 25 minutes</p>
+    <h2 class="lesson-title">Your first year</h2>
+    <p class="lede">The first year is not about being impressive. It is about being real: real donors, real money, real records, and a plan you can keep.</p>
+
+    <h3>10.1 First donors and first grant</h3>
+    <p>Ask for the first gifts from the people who already know the work: the board, the volunteers, the families you serve, the church that lends the kitchen. The ask is a number and a reason: “$150 pays for one family's meals for a month.” Do not promise what you cannot deliver — a program you have not run, a result you have not measured. The first grant is the same ask, written longer: who you serve, what it costs, what changes, and what the money buys. A grantmaker who funds a first-year organization funds the plan, not the track record — so the plan has to be honest.</p>
+
+    <h3>10.2 The donor letter while you wait</h3>
+    <p>While the 501(c)(3) application is pending, every gift comes with a letter: “We have applied for 501(c)(3) status. If the IRS approves us, your gift is deductible from the date we were formed. We will send you the determination letter when it arrives.” The letter does two jobs: it tells the donor the truth, and it creates the record you need when the determination letter comes and you write to them again.</p>
+
+    <h3>10.3 First volunteers and first hires</h3>
+    <p>Volunteers are the first team, and the first hire changes everything: payroll taxes, withholding, workers' compensation, and a personnel file. Do not hire until the budget carries the full cost — salary plus taxes plus insurance — for a full year. A hire you cannot keep is worse than a hire you never made.</p>
+
+    <h3>10.4 When to get help</h3>
+    <p>A CPA is for the money: the books, the 990, the unrelated business question. An attorney is for the law: the Articles, the bylaws, a dispute, a contract. A founder who asks the CPA a legal question and the attorney a money question pays twice and learns nothing. Ask each one what they are for, and use them for that.</p>
+
+    <h3>10.5 The capstone: four documents</h3>
+    <p>You leave this course with four documents: the completed startup checklist, the 501(c)(3) readiness assessment (1023 or 1023-EZ, with the worksheet done), the first-year budget, and the first-year compliance calendar. If you have those four, you have a nonprofit. If you do not, you have an idea — and an idea is where this course started.</p>
+
+    <div class="example">
+      <span class="tag">Worked example — Denise's first year</span>
+      <p>Denise's first year: the board gives first ($100 each from Ruth, Marcus, and Evelyn — $300, and the ask was honest), the church gives $6,000 restricted to food, and a small grant of $10,000 arrives in October. She sends every donor the pending-status letter while the EZ application is in. The determination letter arrives in about three weeks; she writes to every donor again with a copy. No hires in year one — volunteers only — because the budget does not carry a salary. She asks a CPA one question (the 990-N) and an attorney none, because the Articles were right the first time.</p>
+    </div>
+
+    <div class="exercise">
+      <span class="tag">Exercise 10 — James's first-year plan (capstone)</span>
+      <p>This is the capstone. In writing, for James's mentoring program: (a) the startup checklist, completed <a href="#startup-checklist">(Toolkit, item 1)</a>, (b) the readiness assessment — which form, and the worksheet result, (c) the first-year budget, and (d) the one-page first-year plan: who gives first, what the first grant asks for, and when the first return is due.</p>
+      <button type="button" class="reveal-btn" aria-expanded="false">Show model answer</button>
+      <div class="model-answer">
+        <span class="ma-t">Model answer</span>
+        <p>(a) Name cleared and reserved (he chose to reserve it for 120 days for $10); Articles filed online for $30 with all four clauses; board of five seated, 3 of 5 independent, officers elected, conflict-of-interest policy adopted; EIN obtained; bank account opened with two signers; NP-20A filed within 120 days. (b) Full Form 1023 — projected receipts of $62,000 a year fail the $50,000 EZ test; fee $600; total government cost $630; expected wait about six months. (c) Income $62,000 (individual $24,000, grants $30,000, church $5,000, events $3,000); expenses $42,000 (stipends $20,000, materials $6,000, food and transport $8,000, insurance $800, admin $2,200, reserve $5,000); surplus $20,000 to reserves. (d) The board gives first; the first grant asks for $30,000 toward mentor stipends, materials, and food and transport, with the plan as the evidence; the first return is Form 990-N, the e-Postcard, due May 15 (moving to Form 990-EZ from year two if receipts stay at $62,000). Volunteers in year one; no hires until the budget carries a full year of salary, taxes, and insurance.</p>
+      </div>
+    </div>
+
+    <div class="tscroll"><table class="template">
+      <caption>Template: One-page first-year plan</caption>
+      <tr><th style="width:55%">Item</th><th>Your answer</th></tr>
+      <tr><td>Our mission, in one sentence</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Who gives first</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>First grant (funder, amount, what it buys)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>First-year income</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>First-year expenses</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Surplus to reserves</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Form filed (1023 or 1023-EZ, fee, date filed)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Determination letter (expected, received)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>First return (form, due date)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>First hire (when, if ever)</td><td class="fill">&nbsp;</td></tr>
+      <tr><td>Help I need (CPA question, attorney question)</td><td class="fill">&nbsp;</td></tr>
+    </table></div>
+
+    <div class="finish-box">
+      <h3>Finishing the course</h3>
+      <p>When you have worked all ten lessons, the exercises, and the capstone — and your four documents are done — you have completed the course. From here, the path continues into Clean Books for Nonprofits, Board Member Essentials, and Fundraising Beyond Grants.</p>
+    </div>
+
+    <div class="complete-row" data-lesson="10">
+      <label><input type="checkbox" class="lesson-check" data-lesson="10" /> Mark Lesson 10 complete</label>
+      <span class="done-msg">Completed ✓</span>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT ============ -->
+  <section id="toolkit">
+    <p class="lesson-meta">Toolkit</p>
+    <h2 class="lesson-title">Templates to keep</h2>
+    <p class="lede">Copy the templates into your own files and fill them in with your own numbers.</p>
+    <ol>
+      <li id="startup-checklist">Startup checklist — work the steps in order:
+        <div class="tscroll"><table class="template">
+          <tr><th style="width:75%">Step</th><th>Done / date</th></tr>
+          <tr><td>File the Articles of Incorporation (Form 4162) on INBiz — $30 online</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Add the four IRS clauses to the Articles before filing (purpose, activity limitation, inurement prohibition, dissolution)</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Name a registered agent with a physical street address in Indiana</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Complete the Form 1023-EZ Eligibility Worksheet</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>File Form 1023 ($600) or Form 1023-EZ ($275) electronically on Pay.gov and pay the fee</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>File within 27 months of formation, so the exemption is retroactive to formation</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Send the donor letter for gifts received while the 501(c)(3) application is pending</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>File Form NP-20A (sales tax exemption) within 120 days of incorporation through INTIME</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Put the Business Entity Report on the calendar — every two years</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>File Form NP-20R every five years (May 15 of the fifth year after formation)</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Register to solicit in any state where you actively solicit (check the regulator through NASCO)</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>File the annual return by May 15 (Form 990-N, 990-EZ, or 990)</td><td class="fill">&nbsp;</td></tr>
+          <tr><td>Keep the four records from day one (donation records, minutes, financial records, conflict disclosures)</td><td class="fill">&nbsp;</td></tr>
+        </table></div>
+      </li>
+      <li>“Find your state's version” steps (Lessons 3 and 8): Secretary of State filing, charity regulator via NASCO at nasconet.org, sales tax exemption form.</li>
+      <li>Articles clause checklist: purpose, activity limitation, inurement prohibition, dissolution (Lesson 3).</li>
+      <li>Form 1023-EZ Eligibility Worksheet walkthrough (Lesson 7).</li>
+      <li>Board independence check and first-meeting agenda and minutes template (Lessons 4 and 5).</li>
+      <li>Donor-letter wording for gifts received while 501(c)(3) is pending (Lessons 7 and 10).</li>
+      <li>First-year compliance calendar (Lesson 9).</li>
+      <li>First-year budget sketch template (Lesson 6).</li>
+    </ol>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section id="sources">
+    <p class="lesson-meta">Sources</p>
+    <h2 class="lesson-title">Sources — checked Dec 5, 2026</h2>
+    <p>Fees, forms, and timelines change. Check the current fee and form with the agency before you file, and check the figures in this course again every year.</p>
+    <ul class="sources-list">
+      <li>IRS, Form 1023 and Form 1023-EZ — amount of user fee: $600 for Form 1023, $275 for Form 1023-EZ, paid on Pay.gov. IRS user fee page updated October 9, 2026.</li>
+      <li>IRS, Instructions for Form 1023-EZ (January 2025): Eligibility Worksheet — gross receipts of $50,000 or less in each of the past three and next three years, total assets of $250,000 or less at fair market value; churches, schools, hospitals, and LLCs cannot use it.</li>
+      <li>IRS, Form 990-N (e-Postcard): gross receipts normally $50,000 or less — $75,000 or less in the first tax year (received, or pledged by donors to give); an average of $60,000 or less over the first two tax years for an organization between one and three years old; and, from three years on, an average of $50,000 or less over three tax years, counting the current year and the two before it. Due the 15th day of the fifth month after the tax year ends.</li>
+      <li>IRS, Form 990-EZ and Form 990: 990-EZ for gross receipts under $200,000 and total assets under $500,000; full Form 990 at $200,000 or more in receipts or $500,000 or more in assets.</li>
+      <li>IRS, automatic revocation: three consecutive years without a required Form 990 filing revokes exemption automatically; reinstatement requires a new application and the user fee.</li>
+      <li>Indiana Secretary of State / INBiz: Articles of Incorporation, State Form 4162 — $20 filing fee under IC 23-0.5-9-14, $10 online access fee on INBiz, about $30 online in total; $50 by mail. Name reservation 120 days, $10. Business Entity Report every two years, $22 online or $20 on paper. Online fee checked against INBiz (the final total shown before you pay); paper fee from the Secretary of State's fee schedule, October–November 2026.</li>
+      <li>Indiana Code 23-17-12-3: a nonprofit corporation must have at least three directors.</li>
+      <li>Indiana Department of Revenue: Form NP-20A, sales tax exemption application, within 120 days of incorporation, through INTIME, no fee.</li>
+      <li>NASCO, National Association of State Charity Officials (nasconet.org): regulator links for every state. About 40 states plus the District of Columbia require charitable solicitation registration before soliciting donations; about 10 states do not, including Indiana.</li>
+      <li>IRS, Stay Exempt: free interactive courses on applying for 501(c)(3) status and maintaining it.</li>
+      <li>National Council of Nonprofits: “How to Start a Nonprofit.”</li>
+      <li>Candid: free one-hour course, “Is Starting a Nonprofit Right for You?”</li>
+      <li>NonprofitReady: free courses and free certificates, including Starting a Nonprofit.</li>
+    </ul>
+    <p class="smallprint">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or tax advice.</p>
+  </section>
+
+  <footer>Ledger Wren Online Academy · So You Want to Start a Nonprofit · Planned price: $147</footer>
+  </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var KEY = 'lw-start-nonprofit-progress';
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.lesson-check'));
+  var fills = document.querySelectorAll('.progress-fill');
+  var pcts = document.querySelectorAll('.pct');
+  var total = checks.length;
+
+  function load(){
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; }
+  }
+  function save(state){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function render(state){
+    var done = 0;
+    checks.forEach(function(cb){
+      var on = !!state['lesson-' + cb.getAttribute('data-lesson')];
+      cb.checked = on;
+      var row = cb.closest('.complete-row');
+      if (row) row.classList.toggle('is-done', on);
+      if (on) done++;
+    });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    fills.forEach(function(f){ f.style.width = pct + '%'; });
+    pcts.forEach(function(p){ p.textContent = pct + '%'; });
+  }
+  var state = load();
+  render(state);
+  checks.forEach(function(cb){
+    cb.addEventListener('change', function(){
+      state['lesson-' + cb.getAttribute('data-lesson')] = cb.checked;
+      save(state);
+      render(state);
+    });
+  });
+  var reset = document.getElementById('resetProgress');
+  if (reset) reset.addEventListener('click', function(){
+    state = {};
+    save(state);
+    render(state);
+  });
+
+  // Model answer reveal toggles
+  document.querySelectorAll('.reveal-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.parentElement.querySelector('.model-answer');
+      if (!box) return;
+      var open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide model answer' : 'Show model answer';
+    });
+  });
+
+  // Active nav highlighting
+  var links = document.querySelectorAll('.side-nav a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[en.target.id];
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('main section').forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
