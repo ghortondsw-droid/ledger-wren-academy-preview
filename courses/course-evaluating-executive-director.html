@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Evaluating and Supporting Your Executive Director — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Evaluating and Supporting Your Executive Director</div>
+  <p class="brand-sub">The board&rsquo;s complete toolkit for the executive director.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $147</strong> for individual enrollment.<br><br>
+    Certificate of completion. No CEU credit.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$147</span><span class="badge occ">Preview course</span></div>
+    <h2>Evaluating and Supporting Your Executive Director</h2>
+    <p class="subtitle">The board&rsquo;s complete toolkit for evaluating, paying, supporting, and — when it comes to it — replacing the executive director.</p>
+    <p class="lede">The board&rsquo;s most important decision is who runs the organization. Its second most important is how that person is treated — fairly judged once a year, paid on the market, supported between evaluations, and replaced with a plan when the time comes. This course is the toolkit for all of it: the evaluation cycle, the goals, the input, the form, the conversation, the pay decision, the support, and the succession plan.</p>
+  </div>
+  <div class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>Most boards evaluate the executive director the way they evaluate the weather — by talking about it once a year and writing nothing down. This course is the other way. You will follow one fictional board chair — Ruth Calloway of Harborlight Family Services — through a full evaluation year with her ED, Grace Ellison, from the goals set in February to the pay decision in December. The exercises use a different fictional nonprofit, Juniper House, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page. The companion course, Board Member Essentials, gives the brief overview of evaluation and succession for new board members; this course is the full toolkit it points to.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general information about nonprofit governance and tax rules, not legal advice and not tax advice. The Indiana law in it was verified against the Indiana Code (IC 23-17, the Indiana Nonprofit Corporation Act of 1991) in December 2026, and the federal tax rules against the Internal Revenue Code, the Treasury regulations, and IRS guidance — and the course cites the sections it relies on — but the law changes, your articles and bylaws may say something different, and a lawyer or a tax adviser is the person to ask when a decision carries real risk. Check the citations yearly. The figures in both fictional cases are invented for teaching; they are not any real organization&rsquo;s numbers. Certificate of completion. No CEU credit. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Run the annual evaluation cycle on a calendar, from February goals to the December pay decision.</li>
+      <li>Set goals with the executive director at the start of the year — five areas, in writing, with a measure for each.</li>
+      <li>Gather input from the board, the staff, and the executive director&rsquo;s self-assessment — without turning it into a popularity vote.</li>
+      <li>Build and use an evaluation form with a rating scale, and work out the scores.</li>
+      <li>Hold the evaluation conversation, including difficult news, and write the record.</li>
+      <li>Decide pay on the market, with comparability data and the board&rsquo;s documentation duty — and hold the pay conversation.</li>
+      <li>Support the executive director between evaluations, not just judge once a year.</li>
+      <li>Plan succession — emergency, planned, and the search — and handle the hard case, when the executive director has to go.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Harborlight Family Services (worked example)</strong> — a fictional small nonprofit, ED Grace Ellison, 6 years in the role, board chair Ruth Calloway, board of 11, income $320,000, expenses $312,000, ED salary $78,000.</li>
+    <li><strong>Juniper House (exercises)</strong> — a fictional small nonprofit, ED Samuel Ortiz, 4 years in the role, board chair Helen Marsh, board of 9, income $260,000, expenses $254,000, ED salary $68,000. You build its evaluation year yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan.</p>
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; not tax advice; follow your organization&rsquo;s articles and bylaws, and check the Indiana and federal citations yearly.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>&larr; Previous</button><button data-next>Next: Lesson 1 &rarr;</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — The evaluation cycle and the calendar">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>The evaluation cycle and the calendar</h2>
+    <p class="lede">An evaluation that happens once a year is not once-a-year work. It is a year of work with one conversation at the end of it — and the calendar is what makes it happen.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>Why the cycle matters</h3>
+  <p>The board hires the executive director, and the board is the only body that can judge the executive director. If the board does not evaluate, nobody does — and a person who is never evaluated is a person who is never told the truth about their work. The evaluation is also the board&rsquo;s own protection: the written record is what the board points to when a funder, a donor, or a lawyer asks how the board decided what it decided. A board that evaluates on paper, once a year, against goals it set, is a board doing its job. A board that evaluates by hallway talk is not.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>The year, month by month</h3>
+  <p>Harborlight&rsquo;s year runs on a calendar the board approved in January. Goals are set with the ED in February. The chair checks in with the ED every month. The mid-year check is in July: the goals, the numbers, and the one thing that has changed since February. Input is gathered in October. The evaluation conversation is in November. The pay decision is in December, in time for the new budget year. New goals are set in February, and the cycle starts again. The dates are on the board calendar before the year begins, so the evaluation never depends on someone remembering it.</p>
+  <h3 class="lesson"><span class="lno">1.3</span>Who does what</h3>
+  <p>The board chair owns the process: the chair sets the calendar, gathers the input, writes the draft, and holds the conversation. A governance committee can do the gathering and the drafting — but the full board approves the evaluation, and the full board approves the pay. The executive director does not evaluate themselves, and the executive director does not set their own pay. The chair is the one person in the room for every step, and the chair is the one person who tells the ED the result face to face.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s calendar</h4>
+    <p>Harborlight&rsquo;s board approved the evaluation calendar in January. Goals with Grace in February. Mid-year check in July. Input gathered in October: 10 of the 11 board members responded, and 12 of the 14 staff — about 86%. Evaluation conversation in November. Pay decision in December. New goals in February. The whole year is 5 meetings, and the evaluation never depended on anyone remembering it — the dates were on the calendar in January.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Juniper House&rsquo;s calendar</h4>
+    <p>Juniper House has 9 board members and meets 6 times a year. In writing: (a) the six dates of Juniper House&rsquo;s evaluation year, in order, (b) who owns the process, and (c) who approves the evaluation and the pay.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Goals set in February; mid-year check in July; input gathered in October; evaluation conversation in November; pay decision in December; new goals in February. (b) The board chair, Helen Marsh, owns the process — she sets the calendar, gathers the input, writes the draft, and holds the conversation. (c) The full board approves the evaluation, and the full board approves the pay — the ED does not evaluate themselves and does not set their own pay.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The evaluation calendar</h4>
+    <table><thead><tr><th>Step</th><th>Your date or name</th></tr></thead><tbody>
+      <tr><td>Goals set with the ED (February)</td><td></td></tr>
+      <tr><td>Mid-year check (July)</td><td></td></tr>
+      <tr><td>Input gathered (October)</td><td></td></tr>
+      <tr><td>Evaluation conversation (November)</td><td></td></tr>
+      <tr><td>Pay decision (December)</td><td></td></tr>
+      <tr><td>New goals (February)</td><td></td></tr>
+      <tr><td>Who owns the process (the chair)</td><td></td></tr>
+      <tr><td>Who approves the evaluation and the pay (the full board)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Overview</button><button data-next>Next: Lesson 2 &rarr;</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Setting goals with the ED">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>Setting goals with the ED</h2>
+    <p class="lede">You cannot evaluate a year against goals that were never set. The goals are the evaluation — everything after February is measuring against them.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>Five areas, five goals</h3>
+  <p>Harborlight sets five goals, one for each area the evaluation will ask about: the mission, the money, the staff, the board, and the community. One goal per area, no more — five goals a board can remember, and five goals an ED can work on. A goal that covers everything covers nothing. The five areas are the same five the evaluation form will use in Lesson 4, so the year and the evaluation speak the same language.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>A goal you can measure</h3>
+  <p>A goal is not a wish. Each goal has a number in it and a date on it: &ldquo;Hold the reserve at 3 months through December&rdquo; — the number is 3 months, the date is December. &ldquo;Fill the two open case-aide posts by June&rdquo; — the number is two posts, the date is June. &ldquo;Bring the board a succession plan by October&rdquo; — the date is October. If the goal has no number and no date, the board will argue in November about what it meant in February. Write the goal, the number, and the date down, and both sides sign it.</p>
+  <h3 class="lesson"><span class="lno">2.3</span>Goals the ED owns</h3>
+  <p>The goals are set with the ED, not for the ED. Grace sits in the room when Harborlight&rsquo;s five goals are written, and she says which ones she can do and which ones need something she does not have — a hire, a budget line, a board decision. A goal the ED did not agree to is a goal the board will use against her in November. A goal the ED agreed to is a goal she can be held to. The chair writes the goals down, the ED and the chair both sign, and the signed page goes in the file.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s five goals</h4>
+    <p>Harborlight&rsquo;s five goals for Grace, set in February: the mission — keep the family program serving 120 families through the year; the money — hold the reserve at 3 months through December (bank $78,000 against monthly expenses of $26,000); the staff — fill the two open case-aide posts by June; the board — bring the board a succession plan by October; the community — hold two neighborhood meetings by September. At the November evaluation, 4 were met and 1 was partly met: the succession plan came in October, the reserve held at 3 months, the posts were filled by June, the neighborhood meetings were held — and the program served 118 families, not 120. Four met, one partly met, and the board knew exactly which one and why.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Juniper House&rsquo;s five goals</h4>
+    <p>Juniper House sets five goals with Samuel in February. In writing: (a) the five goal areas, (b) one goal with a number and a date for the money area, using Juniper House&rsquo;s figures, and (c) the result at the November evaluation — how many of the five were met, and how many partly met.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The mission, the money, the staff, the board, and the community — one goal per area. (b) &ldquo;Hold the reserve at about 3 months through December&rdquo; — bank $63,500 against monthly expenses of about $21,167. (c) 3 of the 5 goals were met, and 2 were partly met.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The five goals</h4>
+    <table><thead><tr><th>Area</th><th>Your goal</th></tr></thead><tbody>
+      <tr><td>The mission (goal, number, date)</td><td></td></tr>
+      <tr><td>The money (goal, number, date)</td><td></td></tr>
+      <tr><td>The staff (goal, number, date)</td><td></td></tr>
+      <tr><td>The board (goal, number, date)</td><td></td></tr>
+      <tr><td>The community (goal, number, date)</td><td></td></tr>
+      <tr><td>Signed by the ED and the chair (yes/no)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 1</button><button data-next>Next: Lesson 3 &rarr;</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Gathering input without a popularity vote">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">25 minutes</span></div>
+    <h2>Gathering input without a popularity vote</h2>
+    <p class="lede">The evaluation needs more than one person&rsquo;s view — and less than everyone&rsquo;s opinion. The input is gathered on purpose, from named sources, on the goals. Anything else is a vote, and a vote is not an evaluation.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>Three sources, and only three</h3>
+  <p>Harborlight gathers input from three sources: the board, the staff, and Grace&rsquo;s own self-assessment. The board answers the same five questions as the evaluation form, about the goals. The staff answers three questions, in writing, anonymously: what is working, what is not, and what would help. Grace writes her own self-assessment against the five goals: what she did, what she did not, and what she needs. Three sources, each answering the questions it is qualified to answer. Nobody else is asked, and nobody is asked for a general opinion.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>Why it is not a vote</h3>
+  <p>An evaluation is not a popularity contest, and the board must say so out loud. The staff are not asked whether they like the ED — they are asked what is working and what is not, about the work. The board members are not asked to rank the ED — they are asked to answer the five questions, with evidence. One board member&rsquo;s grudge is not input, and one staff member&rsquo;s complaint is not a finding. The chair reads every response, looks for what more than one source says, and throws out what no one else says and nothing supports. A pattern across sources is evidence. A single voice is a note.</p>
+  <h3 class="lesson"><span class="lno">3.3</span>What the chair does with it</h3>
+  <p>The chair gathers the input, reads it, and writes the draft evaluation from it — the goals, the scores, and the evidence. The chair does not circulate the raw responses: the staff answered anonymously, and the board members answered in confidence. The draft goes to the full board for discussion and approval, and the approved evaluation goes to the ED. The input is the material. The evaluation is the board&rsquo;s judgment, in the board&rsquo;s words, on the board&rsquo;s paper.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s input</h4>
+    <p>Harborlight gathered input in October. The board: 10 of the 11 members responded, answering the five questions with evidence. The staff: 12 of the 14 staff responded — about 86% — answering the three questions anonymously. Grace wrote her self-assessment against the five goals. The chair read all three sources, found the same two points in all three — the reserve held at 3 months, and the two case-aide posts were filled by June — and wrote the draft from the pattern, not from any single voice.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Juniper House&rsquo;s input</h4>
+    <p>Juniper House gathers input in October. In writing: (a) the three sources, (b) the response counts — board and staff — and the staff response rate, and (c) the one thing the chair does not do with the raw responses.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The board, the staff, and Samuel&rsquo;s own self-assessment. (b) Board: 8 of the 9 members responded. Staff: 8 of the 10 staff responded — 80%. (c) The chair does not circulate the raw responses — the staff answered anonymously, and the board members answered in confidence. The draft goes to the full board, and the approved evaluation goes to the ED.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Gathering input</h4>
+    <table><thead><tr><th>Source</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Board input (the five questions, with evidence)</td><td></td></tr>
+      <tr><td>Staff input (three questions, anonymous, in writing)</td><td></td></tr>
+      <tr><td>ED self-assessment (against the five goals)</td><td></td></tr>
+      <tr><td>What counts as evidence (a pattern across sources)</td><td></td></tr>
+      <tr><td>What does not circulate (the raw responses)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 2</button><button data-next>Next: Lesson 4 &rarr;</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The evaluation form and the rating scale">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">20 minutes</span></div>
+    <h2>The evaluation form and the rating scale</h2>
+    <p class="lede">A form that asks &ldquo;how is the ED doing?&rdquo; is not a form. A form that asks five questions, on a scale, with evidence, is an evaluation.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The five questions, on a scale</h3>
+  <p>Harborlight&rsquo;s form asks the same five questions as the goals: the mission, the money, the staff, the board, and the community. Each question is rated 1 to 4: 1 — not meeting the goal; 2 — partly meeting the goal; 3 — meeting the goal; 4 — exceeding the goal. A 1–4 scale has no middle to hide in — a rater must say whether the goal was met or not. Each rating needs one line of evidence: the number, the date, the thing that happened. A rating without evidence is an opinion, and an opinion is not a rating.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>Working out the scores</h3>
+  <p>The scores are added up and averaged. Grace&rsquo;s year: mission 4, money 3, staff 4, board 3, community 4. The total is 18 of 20, and the average is 18 &divide; 5 = 3.6. The average is the headline, not the judgment — the judgment is in the five ratings and the evidence behind them. A 3.6 with a 3 on the money is a different year from a 3.6 with a 3 on the staff, and the conversation in Lesson 5 is about which one it is.</p>
+  <h3 class="lesson"><span class="lno">4.3</span>What the form is not</h3>
+  <p>The form is not a secret, and it is not a surprise. Grace sees the blank form in February, when the goals are set — she knows in February what she will be rated on in November. The form is not a ranking against other EDs, and it is not a score the board publishes. It is a record: the goals, the ratings, the evidence, and the board&rsquo;s words, signed and filed. A form filed is a board that can show its work.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s form</h4>
+    <p>Grace&rsquo;s form, November: mission 4 — the program served 118 families against a goal of 120, and the board judged the shortfall small against a year that held the program together; money 3 — the reserve held at 3 months, bank $78,000 against monthly expenses of $26,000; staff 4 — the two case-aide posts were filled by June; board 3 — the succession plan came in October, on time; community 4 — two neighborhood meetings held by September. Total 18 of 20, average 3.6. Every rating has its line of evidence, and the form is signed and filed.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Juniper House&rsquo;s form</h4>
+    <p>Samuel&rsquo;s form, November: mission 3, money 4, staff 3, board 4, community 3. In writing: (a) the total out of 20, (b) the average, and (c) the one line of evidence for the money rating, using Juniper House&rsquo;s figures.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 3 + 4 + 3 + 4 + 3 = 17 of 20. (b) 17 &divide; 5 = 3.4. (c) The reserve held at about 3 months — bank $63,500 against monthly expenses of about $21,167.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The evaluation form</h4>
+    <table><thead><tr><th>Area</th><th>Your rating and evidence</th></tr></thead><tbody>
+      <tr><td>The mission (rating 1–4, evidence)</td><td></td></tr>
+      <tr><td>The money (rating 1–4, evidence)</td><td></td></tr>
+      <tr><td>The staff (rating 1–4, evidence)</td><td></td></tr>
+      <tr><td>The board (rating 1–4, evidence)</td><td></td></tr>
+      <tr><td>The community (rating 1–4, evidence)</td><td></td></tr>
+      <tr><td>Total (out of 20)</td><td></td></tr>
+      <tr><td>Average (total &divide; 5)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 3</button><button data-next>Next: Lesson 5 &rarr;</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The evaluation conversation">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">25 minutes</span></div>
+    <h2>The evaluation conversation</h2>
+    <p class="lede">The evaluation is a conversation, in the room, with the person in it. A letter is not a conversation, and an email is not a room.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>How the conversation runs</h3>
+  <p>The chair and the ED sit down together, in November, with the approved evaluation on the table. The chair starts with what went well — the goals met, the numbers that held — then the goals partly met, then the one thing to work on next year. The ED answers each part, in the room, and the ED&rsquo;s answers go into the record. The conversation takes an hour. It is not a performance review delivered in ten minutes, and it is not a meeting the ED learns about afterwards. The ED is present for the conversation — that is the rule, and it is not negotiable.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>Difficult news</h3>
+  <p>Sometimes the news is hard: a goal missed, a pattern the board has seen twice, a decision the board disagrees with. Difficult news is given in the room, in plain words, with the evidence on the table — the number, the date, the thing that happened. It is not given by email, and it is not given as a surprise in the meeting. The chair tells the ED before the conversation what the hard part is, so the ED is not blindsided. And difficult news is always paired with what happens next: the support, the timeline, and the date the board will look again. News without a next step is a verdict, and a verdict is not an evaluation.</p>
+  <h3 class="lesson"><span class="lno">5.3</span>The written record</h3>
+  <p>After the conversation, the chair writes the record: the evaluation, the ED&rsquo;s response, and the one thing to work on next year, with a date. The ED signs the record — signing means &ldquo;I have read this and I have had my say,&rdquo; not &ldquo;I agree with every word.&rdquo; The signed record goes in the file, with the goals from February and the form from November. The file is the board&rsquo;s memory. A board with no file has no memory, and a board with no memory will argue about the same year twice.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s conversation</h4>
+    <p>Ruth and Grace sat down in November, with the approved evaluation on the table. The headline was 18 of 20, an average of 3.6 — 4 goals met, 1 partly met. The hard part was the mission: 118 families served against a goal of 120. Ruth gave it in plain words, with the number on the table, and paired it with the next step: Grace would bring the board a plan for the two unfilled family slots by February, and the board would look again at the mid-year check in July. Grace signed the record — &ldquo;I have read this and I have had my say&rdquo; — and it went in the file with the February goals and the November form.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Juniper House&rsquo;s conversation</h4>
+    <p>Helen and Samuel sit down in November. The headline is 17 of 20, an average of 3.4 — 3 goals met, 2 partly met. In writing: (a) the one thing the chair does before the conversation, (b) what Samuel&rsquo;s signature on the record means, and (c) the next step and its date, for the two goals partly met.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Helen tells Samuel before the conversation what the hard part is — the two goals partly met — so he is not blindsided. (b) Signing means &ldquo;I have read this and I have had my say,&rdquo; not &ldquo;I agree with every word.&rdquo; (c) Samuel brings the board a plan for the two goals partly met by February, and the board looks again at the mid-year check in July.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The conversation</h4>
+    <table><thead><tr><th>Part</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>What went well (goals met, numbers that held)</td><td></td></tr>
+      <tr><td>What was partly met (with the evidence)</td><td></td></tr>
+      <tr><td>The one thing to work on next year (with a date)</td><td></td></tr>
+      <tr><td>What the ED said (in the room, in the record)</td><td></td></tr>
+      <tr><td>ED&rsquo;s signature (read it, had my say)</td><td></td></tr>
+      <tr><td>Date the board looks again</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 4</button><button data-next>Next: Lesson 6 &rarr;</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Compensation decisions and the pay conversation">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Compensation decisions and the pay conversation</h2>
+    <p class="lede">The board sets the executive director&rsquo;s pay, and it sets it on the market, not on the budget. The market is the number. The budget is where the number goes.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>What &ldquo;reasonable&rdquo; means, and why the board must prove it</h3>
+  <p>A nonprofit may not pay its executive director more than reasonable compensation. Reasonable compensation is the fair market value of the services — the amount that would ordinarily be paid for like services by like enterprises under like circumstances. The executive director is a disqualified person under the federal tax rules, because the ED is in a position to exercise substantial influence over the organization — and an excess benefit transaction, paying a disqualified person more than the value of the services, carries intermediate sanctions under IRC &sect; 4958: an initial excise tax of 25% of the excess benefit on the disqualified person, and an additional tax of 200% of the excess benefit if it is not corrected. Board members who knowingly participate in an excess benefit transaction can also be taxed — 10% of the excess benefit, capped at $20,000 per transaction (IRC &sect; 4958(a)(2), (d)(2)). The rule is not &ldquo;pay less.&rdquo; The rule is &ldquo;pay on the market, and prove it.&rdquo;</p>
+  <h3 class="lesson"><span class="lno">6.2</span>The three comparables, and the board&rsquo;s paper</h3>
+  <p>The way the board proves it is the rebuttable presumption of reasonableness (Treasury Regulation &sect; 53.4958-6), and it has three steps: first, the pay is approved in advance by an authorized body — the board, or a committee of it — composed entirely of people with no conflict of interest in the decision; second, that body obtained and relied upon appropriate data as to comparability before it decided; third, it adequately documented the basis for its determination at the same time it made it. For a small organization — annual revenue under $1 million — the regulation treats data on compensation paid by three comparable organizations in the same or similar communities for similar services as appropriate comparability data. Harborlight&rsquo;s three comparables are $74,000, $79,000, and $82,000 — a sum of $235,000 and an average of about $78,333 — and the board&rsquo;s minutes record the three numbers, the average, and the vote. If the board follows the three steps, the pay is presumed reasonable, and the IRS must develop sufficient contrary evidence to rebut the presumption. If the board does not follow them, reasonableness is decided on the facts and circumstances — and the board has no presumption to stand on.</p>
+  <h3 class="lesson"><span class="lno">6.3</span>The pay conversation, and the public number</h3>
+  <p>The pay decision is made in December, in the same meeting as the budget, and the ED is not in the room for the vote. The chair tells the ED the decision face to face, before the ED reads it in the minutes. The conversation is short and plain: the number, the market it was set against, and the date it takes effect. And the board remembers that the ED&rsquo;s pay is public: the ED is listed as an officer on Form 990 Part VII, and the pay is reported there — with Schedule J, the compensation schedule, when a listed person&rsquo;s total compensation exceeds $150,000. A board that sets pay in the dark will explain it in the open, on the 990, whether it wants to or not.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s pay decision</h4>
+    <p>Grace&rsquo;s salary is $78,000. The three comparables are $74,000, $79,000, and $82,000 — an average of about $78,333 — so her salary is about $333 below the average. The board approved a 3% raise: $2,340 a year, $195 a month, taking the salary to $80,340. The minutes record the three comparables, the average, the raise, and the vote, with no conflict of interest in the room. Her pay is 25% of Harborlight&rsquo;s $312,000 of expenses. Ruth told Grace the number face to face before the minutes went out. Grace&rsquo;s pay is below the $150,000 Schedule J threshold, so it is reported on Form 990 Part VII without Schedule J.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Juniper House&rsquo;s pay decision</h4>
+    <p>Samuel&rsquo;s salary is $68,000. In writing: (a) the three comparables, their average, and how Samuel&rsquo;s salary compares to it, (b) a 4% raise — the amount a year, the amount a month, and the new salary — and (c) the three steps the board must follow for the pay to be presumed reasonable, and what the board records.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $64,000, $69,000, and $71,000 — a sum of $204,000 and an average of $68,000 exactly. Samuel&rsquo;s salary equals the average. (b) 4% of $68,000 = $2,720 a year, about $227 a month, taking the salary to $70,720. (c) The pay is approved in advance by the board or a committee of it, composed entirely of people with no conflict of interest; the board obtained and relied upon appropriate comparability data before deciding; and it adequately documented the basis for its determination at the same time it made it (Treasury Regulation &sect; 53.4958-6). The minutes record the three comparables, the average, the raise, and the vote.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The pay decision</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Current salary</td><td></td></tr>
+      <tr><td>Comparable 1</td><td></td></tr>
+      <tr><td>Comparable 2</td><td></td></tr>
+      <tr><td>Comparable 3</td><td></td></tr>
+      <tr><td>Average of the comparables</td><td></td></tr>
+      <tr><td>Salary against the average</td><td></td></tr>
+      <tr><td>Raise (percent, amount a year, amount a month)</td><td></td></tr>
+      <tr><td>New salary</td><td></td></tr>
+      <tr><td>Approved by (board or committee, no conflicts)</td><td></td></tr>
+      <tr><td>Documented in the minutes (yes/no)</td><td></td></tr>
+      <tr><td>Reported on Form 990 Part VII (yes)</td><td></td></tr>
+      <tr><td>Schedule J needed (total over $150,000)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 5</button><button data-next>Next: Lesson 7 &rarr;</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Supporting the ED between evaluations">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">20 minutes</span></div>
+    <h2>Supporting the ED between evaluations</h2>
+    <p class="lede">A board that judges once a year and ignores the ED for the other eleven months is not a board. It is an audience with a verdict.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>The chair&rsquo;s monthly check-in</h3>
+  <p>Ruth meets Grace for thirty minutes on the first Tuesday of every month, with a written agenda: the packet, the meeting, and the one hard thing. The check-in is not a second evaluation — it is the board&rsquo;s ear, once a month, so nothing waits until November to be said. A problem raised in March is a problem the board can help with. A problem raised in November is a problem the board judges. The chair&rsquo;s job between evaluations is to make sure November holds no surprises.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>What support actually is</h3>
+  <p>Support is the board doing its own job: reading the packet, showing up, deciding, and paying on the market. Support is also the board saying yes to what the ED needs to do the job well: a training budget, a conference, a coach, a week of leave that is actually taken. And support is the board standing behind the ED in public — with staff, with funders, with the community — when the ED has carried out a decision the board made. A board that votes for a decision in the meeting and abandons the ED over it outside the meeting is not supporting anyone.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>The line that support does not cross</h3>
+  <p>Support is not management, and it is not friendship. The chair does not become the ED&rsquo;s supervisor in the daily sense, and the chair does not become the ED&rsquo;s confidant about staff the board will later judge. When the ED is struggling — the money is tight, a key staff member has left, the work is too much for one person — the board&rsquo;s answer is a decision: a hire, a budget change, a pause on a program. The answer is never &ldquo;work harder.&rdquo; A board that asks one person to carry a job built for two is a board that will be hiring again soon.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s support</h4>
+    <p>Ruth meets Grace for thirty minutes on the first Tuesday of every month, with a written agenda. In March, Grace said the two case-aide posts were still open and the team was stretched; the board approved a hiring bonus, and the posts were filled by June. In September, Grace said she had not taken leave in a year; the board insisted she take two weeks, and Ruth covered the board contact while she was away. Grace&rsquo;s salary is $78,000 — set on the market, reviewed every December — and the board stands behind her in public when she carries out its decisions. November held no surprises, because March and September had already been said out loud.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Juniper House&rsquo;s support</h4>
+    <p>Helen meets Samuel for thirty minutes on the first Tuesday of every month. In writing: (a) what the monthly check-in is for, and what it is not, (b) the one thing Samuel needs that only the board can decide, and (c) what the board does when Samuel carries out a decision it made.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The check-in is the board&rsquo;s ear, once a month, so nothing waits until November to be said — it is not a second evaluation. (b) Samuel needs the board to decide on the plan he brings by February for the two goals partly met, and to fund the training he needs to meet them — a decision only the board can make. (c) The board stands behind him in public — with staff, with funders, with the community — when he carries out a decision the board made.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Support between evaluations</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Monthly chair check-in (day, length, agenda)</td><td></td></tr>
+      <tr><td>The one hard thing this month</td><td></td></tr>
+      <tr><td>Training or leave the ED needs</td><td></td></tr>
+      <tr><td>Board decision the ED is waiting on</td><td></td></tr>
+      <tr><td>What the board decided (and when)</td><td></td></tr>
+      <tr><td>The ED&rsquo;s pay, reviewed in December</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 6</button><button data-next>Next: Lesson 8 &rarr;</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — Succession, and the hard case: when the ED has to go">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>Succession, and the hard case: when the ED has to go</h2>
+    <p class="lede">A board with no succession plan is a board one resignation away from a crisis. And a board that cannot remove an executive director it has already judged is a board that has stopped governing.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>The emergency plan: the name, the authority, the first thirty days</h3>
+  <p>The emergency plan answers three questions before anyone needs the answers: who steps in, what authority they have, and what happens in the first thirty days. Harborlight&rsquo;s plan names Marta Delgado, the program director, as interim ED. Her authority is written down: she may spend up to $5,000 without board approval, she may not hire or fire, and she reports to the chair weekly. The first thirty days are written down too: notify the funders, pay the staff, hold the programs steady, and bring the board a plan for the search. The plan is reviewed every year, in February, with the goals — because the person named last year may not be the right person this year. A plan with no name on it is not a plan. It is a hope.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>The planned departure, and the search</h3>
+  <p>A planned departure is a gift the board should not waste: the ED tells the board early, the board and the ED agree the last day, and the board runs the search while the ED is still there to hand the work over. The search costs money, and the board budgets for it: Harborlight&rsquo;s transition cost is $32,000 — an interim at $5,000 a month for 4 months ($20,000) and a search at $12,000. The board writes the job down before it advertises it: the salary, the goals, and the five areas the next ED will be judged on — because the next ED&rsquo;s first evaluation will use the same form this course built. The board that hires on the same five questions it evaluates on is a board that knows what it is hiring for.</p>
+  <h3 class="lesson"><span class="lno">8.3</span>The hard case: when the ED has to go</h3>
+  <p>Sometimes the evaluation says the ED is not the right person, and the board has to act. The board&rsquo;s duty is the same duty it carries in every decision: good faith, the care an ordinarily prudent person would exercise, and the best interests of the corporation (IC 23-17-13-1(a)) — and a director is not liable for an action taken as a director unless the breach constitutes willful misconduct or recklessness (IC 23-17-13-1(d)). The process is the protection: the evaluation in writing, the conversation in the room, the chance to answer, the board&rsquo;s vote in a meeting with a quorum, and the minutes recording the decision. In Indiana, employment is at-will unless a written contract says otherwise — the ED&rsquo;s contract, if there is one, is the first document the board reads, and a lawyer is the second call. Final pay is due by the next regular payday for the pay period in which the separation occurred (IC 22-2-9-2(a)). What the board says about the departure afterwards matters too: a truthful reference is protected — an employer that discloses information about a current or former employee is immune from civil liability unless it is proven that the information was known to be false when disclosed (IC 22-5-3-1(b)). The board decides, in the meeting, what it will say and who will say it — one voice, afterwards, about a hard decision made properly.</p>
+  <div class="example">
+    <h4>Worked example: Harborlight&rsquo;s emergency plan</h4>
+    <p>Harborlight&rsquo;s emergency plan names Marta Delgado as interim ED, with authority to spend up to $5,000 without board approval, reporting to the chair weekly. The first thirty days: notify the funders, pay the staff, hold the programs steady, bring the board a search plan. If a search is needed, the transition cost is $32,000 — $20,000 for the interim over 4 months and $12,000 for the search. The plan is reviewed every February with the goals, and the name on it is checked every year.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Juniper House&rsquo;s hard case</h4>
+    <p>Juniper House&rsquo;s board has evaluated Samuel — 17 of 20, an average of 3.4, with 2 of the 5 goals partly met two years running — and the board has decided, by vote in a meeting with a quorum, that Samuel is not the right person to lead the organization forward. In writing: (a) the transition cost if a search is needed, (b) the first document the board reads and the second call it makes, and (c) when Samuel&rsquo;s final pay is due.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $21,000 — an interim at $4,000 a month for 3 months ($12,000) and a search at $9,000. (b) The first document is Samuel&rsquo;s contract, if there is one — employment is at-will in Indiana unless a written contract says otherwise — and the second call is to a lawyer. (c) Final pay is due by the next regular payday for the pay period in which the separation occurred (IC 22-2-9-2(a)).</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Succession and the hard case</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Interim ED (name)</td><td></td></tr>
+      <tr><td>Interim authority (spending limit, hiring, reporting)</td><td></td></tr>
+      <tr><td>First 30 days (notify funders, pay staff, hold programs, search plan)</td><td></td></tr>
+      <tr><td>Transition cost (interim + search)</td><td></td></tr>
+      <tr><td>Planned departure (last day agreed, handover)</td><td></td></tr>
+      <tr><td>The search (job written on the five evaluation areas)</td><td></td></tr>
+      <tr><td>If the ED has to go (evaluation in writing, conversation, vote with a quorum, minutes)</td><td></td></tr>
+      <tr><td>Final pay (next regular payday, IC 22-2-9-2(a))</td><td></td></tr>
+      <tr><td>What we say afterwards (one voice)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 7</button><button data-next>Next: Glossary + About &rarr;</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Annual evaluation</dt><dd>the board&rsquo;s once-a-year written judgment of the executive director, against the goals the board set, with the executive director present for the conversation.</dd>
+    <dt>Authorized body</dt><dd>the board, or a committee of it, that approves the executive director&rsquo;s pay; for the pay to be presumed reasonable, it must be composed entirely of people with no conflict of interest in the decision (Treasury Regulation &sect; 53.4958-6).</dd>
+    <dt>Comparability data</dt><dd>information on what similar organizations pay for similar work, which the board obtains and relies on before it sets the executive director&rsquo;s pay; for a small organization (annual revenue under $1 million), data from three comparable organizations in the same or similar communities is treated as appropriate (Treasury Regulation &sect; 53.4958-6(c)(2)).</dd>
+    <dt>Disqualified person</dt><dd>a person in a position to exercise substantial influence over a nonprofit, including its officers; the executive director is one. Pay above reasonable compensation to a disqualified person is an excess benefit transaction (IRC &sect; 4958).</dd>
+    <dt>Duty of care</dt><dd>a director&rsquo;s duty to act with the care an ordinarily prudent person would exercise (IC 23-17-13-1(a)).</dd>
+    <dt>Duty of loyalty</dt><dd>a director&rsquo;s duty to put the nonprofit&rsquo;s interests ahead of their own, and to disclose a conflict.</dd>
+    <dt>Duty of obedience</dt><dd>a director&rsquo;s duty to follow the mission, the articles of incorporation, and the bylaws.</dd>
+    <dt>Emergency succession plan</dt><dd>the board&rsquo;s written plan for who steps in if the executive director leaves suddenly: the name, the authority, and the first thirty days.</dd>
+    <dt>Excess benefit transaction</dt><dd>an economic benefit provided to a disqualified person in excess of the value of the services provided, taxed under IRC &sect; 4958 at 25% of the excess benefit, and 200% if not corrected.</dd>
+    <dt>Interim executive director</dt><dd>the person named in the emergency plan to run the organization while the board searches for the next executive director.</dd>
+    <dt>Quorum</dt><dd>the number of directors who must be present for the board to vote; under Indiana law, a majority of the directors in office unless the articles or bylaws say otherwise (IC 23-17-15-5).</dd>
+    <dt>Reasonable compensation</dt><dd>the fair market value of the services: the amount that would ordinarily be paid for like services by like enterprises under like circumstances.</dd>
+    <dt>Rebuttable presumption of reasonableness</dt><dd>the presumption that the executive director&rsquo;s pay is reasonable, earned when the board approves the pay in advance through an authorized body with no conflicts, relies on appropriate comparability data, and documents its basis at the same time (Treasury Regulation &sect; 53.4958-6).</dd>
+    <dt>Schedule J</dt><dd>the Form 990 schedule that reports compensation in detail when a listed person&rsquo;s total compensation exceeds $150,000.</dd>
+    <dt>Succession plan</dt><dd>the board&rsquo;s plan for who runs the organization if the executive director leaves, suddenly or over time.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Evaluating and Supporting Your Executive Director is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own board.</p>
+  <h3 class="lesson">Sources for the legal and tax rules</h3>
+  <p>Indiana Nonprofit Corporation Act of 1991 (IC 23-17), verified Dec 4, 2026 against the Indiana Code (Justia, 2025 Indiana Code): IC 23-17-13-1(a) and (d) — the standard of conduct and conditions for liability; IC 23-17-13-2.5 — contracts and transactions in which a director has an interest (the former IC 23-17-13-2 was repealed by P.L.110-2008, SEC.13, and is not cited); IC 23-17-15-5 — quorum and the act of the board; IC 22-2-9-2(a) — final pay by the next regular payday; IC 22-5-3-1(b) — immunity for truthful disclosure about a current or former employee. Federal tax: Internal Revenue Code &sect; 4958 — intermediate sanctions on excess benefit transactions (25% initial tax on the disqualified person, 200% additional if not corrected, 10% tax on organization managers who knowingly participate, capped at $20,000 per transaction, &sect; 4958(a)(2) and (d)(2)); Treasury Regulation &sect; 53.4958-6 — the rebuttable presumption of reasonableness, including the three-comparable-organizations rule for organizations with annual revenue under $1 million; Form 990 Part VII and Schedule J — the executive director is listed as an officer, and Schedule J applies when a listed person&rsquo;s total compensation exceeds $150,000 (IRS guidance). Check these citations yearly — the law changes, and your articles and bylaws may say something different.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Evaluating and Supporting Your Executive Director &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147 &middot; Certificate of completion only. All cases are fictional. Not legal advice; not tax advice; follow your organization&rsquo;s articles and bylaws, and check the Indiana and federal citations yearly.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-evaluating-executive-director-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — The evaluation cycle and the calendar', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — Setting goals with the ED', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — Gathering input without a popularity vote', sub:'25 minutes'},
+  {id:'u4', label:'Lesson 4 — The evaluation form and the rating scale', sub:'20 minutes'},
+  {id:'u5', label:'Lesson 5 — The evaluation conversation', sub:'25 minutes'},
+  {id:'u6', label:'Lesson 6 — Compensation decisions and the pay conversation', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — Supporting the ED between evaluations', sub:'20 minutes'},
+  {id:'u8', label:'Lesson 8 — Succession, and the hard case: when the ED has to go', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Fundraising Beyond Grants — Ledger Wren Online Academy</title>
+<style>
+:root{
+  --navy:#1f3a5f; --navy2:#162c47; --gold:#c9a227; --gold-light:#f3e6b8;
+  --cream:#f7f4ee; --paper:#fffdf8; --ink:#1e2328; --muted:#5a6573; --line:#e2ddd0;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia, "Times New Roman", serif;background:var(--cream);color:var(--ink);line-height:1.65}
+a{color:var(--navy)}
+button,[role="button"],summary{min-height:44px}
+/* Layout */
+.layout{display:flex;min-height:100vh}
+/* Sidebar */
+.sidebar{width:300px;flex:0 0 300px;background:var(--navy);color:#fff;position:sticky;top:0;height:100vh;overflow:auto;padding:28px 22px 32px;display:flex;flex-direction:column}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.course-title{font-size:26px;line-height:1.15;margin:18px 0 6px;font-weight:700}
+.course-pillar{font-size:13px;color:#dbe4f0;line-height:1.5}
+.progress-wrap{margin:22px 0 8px;background:rgba(255,255,255,.12);border-radius:999px;height:10px;overflow:hidden}
+.progress-bar{height:100%;background:var(--gold);width:0%;transition:width .3s}
+.progress-label{font-family:Helvetica,Arial,sans-serif;font-size:12px;color:#e6ecf5;display:flex;justify-content:space-between}
+.nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+.nav a{color:#e8eef7;text-decoration:none;font-family:Helvetica,Arial,sans-serif;font-size:14px;padding:10px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
+.nav a:hover,.nav a.active{background:rgba(255,255,255,.12);color:#fff}
+.nav a .num{font-size:11px;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:999px}
+.nav a.done .num{background:var(--gold);color:#111}
+.side-note{margin-top:auto;padding-top:24px}
+.side-note-box{background:var(--navy2);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:16px}
+.side-note-box strong{color:var(--gold);font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.side-note-box p{font-size:13.5px;line-height:1.6;color:#dbe4f0;margin:8px 0 0}
+/* Main */
+.main{flex:1;min-width:0}
+.wrap{max-width:920px;margin:0 auto;padding:36px 28px 80px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:32px 32px 28px;margin-bottom:28px;scroll-margin-top:20px}
+section h2{font-size:30px;line-height:1.15;margin:6px 0 10px;color:var(--navy)}
+section h3{font-size:20px;margin:26px 0 8px;color:var(--navy)}
+section p{font-size:17px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.badge{font-family:Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.badge.gold{background:var(--navy);color:#fff;border-color:var(--navy)}
+.badge.price{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.lede{font-size:20px;line-height:1.55;color:#2c3540;border-left:3px solid var(--gold);padding-left:16px;margin:18px 0}
+.subtitle{font-size:19px;line-height:1.5;color:var(--muted)}
+.price-line{font-family:Helvetica,Arial,sans-serif;background:#fff8d6;border:1px solid #e8d98a;padding:12px 14px;border-radius:10px;font-size:14.5px}
+.warnbox{background:#fff7e0;border:1px solid #e6cf7a;border-left:5px solid var(--gold);border-radius:10px;padding:18px 18px 14px;margin:20px 0}
+.warnbox strong{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.outcome{display:flex;gap:12px;background:#f7f4ee;border:1px solid var(--line);border-radius:12px;padding:14px}
+.outcome b{width:28px;height:28px;flex:0 0 28px;background:var(--navy);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:Helvetica,Arial,sans-serif;font-size:13px}
+.outcome span{font-size:15.5px;line-height:1.5}
+.example{background:#eef2f7;border:1px solid #cbd6e6;border-radius:12px;padding:20px;margin:22px 0}
+.example h4,.exercise h4{margin:0 0 8px;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.exercise{background:#fff;border:1.5px dashed #b8c2d1;border-radius:12px;padding:20px;margin:22px 0}
+.model{display:none;margin-top:14px;background:#f7f4ee;border:1px solid var(--line);border-radius:10px;padding:16px}
+.model.open{display:block}
+.reveal-btn{margin-top:12px;background:var(--navy);color:#fff;border:0;padding:11px 16px;border-radius:999px;font-family:Helvetica,Arial,sans-serif;font-weight:700;cursor:pointer;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.03em}
+tr:nth-child(even) td{background:#fbf9f3}
+.complete-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:26px;padding-top:18px;flex-wrap:wrap}
+.complete-label{font-family:Helvetica,Arial,sans-serif;font-size:14px;display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 0}
+.complete-label input{width:20px;height:20px;accent-color:var(--navy)}
+.btn{font-family:Helvetica,Arial,sans-serif;font-weight:700;font-size:14px;border-radius:999px;padding:11px 18px;border:1px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;display:inline-block}
+.btn.secondary{background:#fff;color:var(--navy)}
+.small{font-size:13.5px;color:var(--muted);line-height:1.6}
+.glossary dt{font-weight:700;color:var(--navy);margin-top:14px}
+.glossary dd{margin:4px 0 0 0}
+.footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 20px 30px;line-height:1.6}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat strong{display:block;font-size:22px;color:var(--navy);line-height:1.1}
+.stat span{font-size:13.5px;color:var(--muted);font-family:Helvetica,Arial,sans-serif}
+@media(max-width:860px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:relative;padding:20px 18px}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav a{font-size:13px;padding:8px 10px}
+  .wrap{padding:18px 14px 50px}
+  section{padding:22px 18px}
+  .outcomes,.hero-stats{grid-template-columns:1fr}
+  section h2{font-size:26px}
+}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Fundraising Beyond Grants</div>
+  <h1 class="course-title">Fundraising Beyond Grants</h1>
+  <p class="course-pillar">Financial &amp; Operational Readiness • For nonprofit executive directors</p>
+  <div class="progress-label"><span>Your progress</span><span id="pct">0%</span></div>
+  <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+  <nav class="nav" id="nav">
+    <a href="#overview">Overview <span class="num">Start</span></a>
+    <a href="#lesson1">1. The whole pie <span class="num">20m</span></a>
+    <a href="#lesson2">2. The annual appeal <span class="num">25m</span></a>
+    <a href="#lesson3">3. The event <span class="num">25m</span></a>
+    <a href="#lesson4">4. Monthly giving <span class="num">30m</span></a>
+    <a href="#lesson5">5. Business support <span class="num">30m</span></a>
+    <a href="#lesson6">6. The board's job <span class="num">25m</span></a>
+    <a href="#lesson7">7. The plan <span class="num">20m</span></a>
+    <a href="#lesson8">8. The numbers <span class="num">20m</span></a>
+    <a href="#glossary">Glossary + About <span class="num">Ref</span></a>
+  </nav>
+  <div class="side-note"><div class="side-note-box"><strong>How to use this course</strong><p>Read in order. Work each exercise in writing before you open the model answer. Copy the templates and fill them with your own numbers — a blank template is not practice.</p></div></div>
+</aside>
+
+<main class="main"><div class="wrap">
+
+<!-- OVERVIEW -->
+<section id="overview" data-section>
+  <div class="kicker">Overview — Start here</div>
+  <h2>How this course works</h2>
+  <div class="badges"><span class="badge gold">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge price">$147</span><span class="badge">Text-first • No video</span><span class="badge occ">Preview course</span></div>
+  <p class="subtitle">How a small nonprofit raises money beyond grants — individual gifts, events, monthly giving, and business support, with the numbers that tell you what is working.</p>
+  <p class="lede">Grants pay for programs. They do not pay for the organization — not the rent between grants, not the staff time no grant covers, not the month the payment is late. The money that does that comes from people, and this course teaches you to raise it: the appeal, the event, the monthly gift, and the ask.</p>
+  <p class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+  <p>A small nonprofit that lives on grants alone lives on a delay: the grant is approved in June, the money arrives in October, and the rent is due every month in between. The organizations that survive are the ones with a second leg — individual giving, events, monthly donors — and a third: a board that gives and asks. This course builds all three. You will follow one fictional nonprofit — Willow Creek Community Center — through a year of fundraising beyond grants, from the annual appeal to the plan for next year. The exercises use a different fictional nonprofit, Prairie View Family Center, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+
+  <div class="warnbox"><strong>What this course is not</strong><p>This course teaches fundraising practice, not fundraising law, and it names no real organization, platform, or event — every name in it is fictional. It is not legal advice. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p></div>
+
+  <h3>What you will be able to do</h3>
+  <div class="outcomes">
+    <div class="outcome"><b>1</b><span>Read your whole income pie — and see how much of it is grants, and how much is not.</span></div>
+    <div class="outcome"><b>2</b><span>Run an annual appeal: the list, the letter, the ask, and the thank-you.</span></div>
+    <div class="outcome"><b>3</b><span>Run an event that actually raises money — and know what it really netted.</span></div>
+    <div class="outcome"><b>4</b><span>Build monthly giving, the small gift that repeats.</span></div>
+    <div class="outcome"><b>5</b><span>Ask a business for support: the sponsor, the match, and the in-kind gift.</span></div>
+    <div class="outcome"><b>6</b><span>Put the board to work in fundraising: giving, asking, and opening doors.</span></div>
+    <div class="outcome"><b>7</b><span>Write a year of fundraising, month by month, on one page.</span></div>
+    <div class="outcome"><b>8</b><span>Judge what is working by the numbers: cost per dollar raised, retention, and what to stop doing.</span></div>
+  </div>
+
+  <h3>Your two cases</h3>
+  <div class="hero-stats">
+    <div class="stat"><strong>Willow Creek Community Center</strong><span>Worked example — fictional small nonprofit, total income $300,000, grants 60%, non-grant income $120,000, donor retention 65%.</span></div>
+    <div class="stat"><strong>Prairie View Family Center</strong><span>Exercises — fictional small nonprofit, total income $240,000, grants 60%, non-grant income $96,000, donor retention 60%. You build its fundraising year yourself, in the exercises.</span></div>
+  </div>
+  <p><strong>How to use this course:</strong> Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="overview"> Mark Overview complete</label><a class="btn" href="#lesson1">Start Lesson 1 →</a></div>
+</section>
+
+<!-- LESSON 1 -->
+<section id="lesson1" data-section>
+  <div class="kicker">Lesson 1 • 20 minutes</div><h2>The whole pie</h2>
+  <p class="lede">Before you raise a dollar, look at the pie. If grants are the whole pie, the pie is one delay away from a crisis.</p>
+  <h3>1.1 Where the money comes from</h3>
+  <p>A small nonprofit's income comes in five slices: grants, individual giving, events, corporate and business support, and earned income — fees, rentals, and anything else the organization earns itself. Willow Creek's pie is $300,000: grants $180,000 (60%), individual giving $60,000 (20%), events $36,000 (12%), corporate $15,000 (5%), and earned and other $9,000 (3%). The slices add to $300,000, and the percentages add to 100. If yours do not, the pie is wrong — re-add it.</p>
+  <p>Check: $180,000 + $60,000 + $36,000 + $15,000 + $9,000 = $300,000. Percentages: 60 + 20 + 12 + 5 + 3 = 100.</p>
+  <h3>1.2 The grant share</h3>
+  <p>The grant share is the number that matters most: grants divided by total income. At Willow Creek it is 60% — $180,000 of $300,000. At 60%, a late grant payment is a problem, but it is not a crisis. At 90%, it is a crisis waiting for a date. The goal is not to get grants to zero — grants pay for programs, and programs are the work. The goal is a second leg strong enough to carry the organization between grants.</p>
+  <h3>1.3 The non-grant number</h3>
+  <p>The non-grant number is everything that is not a grant: $120,000 at Willow Creek — individual $60,000, events $36,000, corporate $15,000, earned $9,000. It is the money that pays the rent between grants, the staff time no grant covers, and the month the payment is late. Watch it every quarter, and watch it grow: a non-grant number that grows by $15,000 a year is an organization getting steadier, one year at a time.</p>
+  <p>Non-grant income: $60,000 + $36,000 + $15,000 + $9,000 = $120,000.</p>
+  <div class="example"><h4>Worked example: Willow Creek's pie</h4><p>Willow Creek's income is $300,000. Grants are $180,000, which is 60%. Individual giving is $60,000 (20%), events $36,000 (12%), corporate $15,000 (5%), earned and other $9,000 (3%). The non-grant income is $120,000 — 40% of the pie. The board's rule is simple: the non-grant number must grow every year, and the grant share must not grow past 60%.</p></div>
+  <div class="exercise"><h4>Exercise 1 — Prairie View's pie</h4><p>Prairie View's income is $240,000: grants $144,000, individual $48,000, events $24,000, corporate $14,400, earned $9,600. In writing: (a) the grant share, (b) the non-grant income, and (c) the one sentence Prairie View's board writes about the pie.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) $144,000 ÷ $240,000 = 60%. (b) $48,000 + $24,000 + $14,400 + $9,600 = $96,000 — 40% of the pie. (c) "Grants are 60% of our income, and our non-grant income is $96,000. The non-grant number must grow every year, and the grant share must not grow past 60%."</div></div>
+  <h3>Template: The whole pie</h3>
+  <table><thead><tr><th>Item</th><th>Your amount</th><th>Your percent</th></tr></thead><tbody>
+  <tr><td>Grants</td><td></td><td></td></tr><tr><td>Individual giving</td><td></td><td></td></tr><tr><td>Events</td><td></td><td></td></tr><tr><td>Corporate and business</td><td></td><td></td></tr><tr><td>Earned and other</td><td></td><td></td></tr><tr><td><strong>Total income</strong></td><td></td><td>100%</td></tr><tr><td>Grant share (grants ÷ total)</td><td colspan="2"></td></tr><tr><td>Non-grant income</td><td colspan="2"></td></tr></tbody></table>
+  <p class="small">Prairie View check: $144,000 + $48,000 + $24,000 + $14,400 + $9,600 = $240,000. Percentages: 60 + 20 + 10 + 6 + 4 = 100. Non-grant income: $48,000 + $24,000 + $14,400 + $9,600 = $96,000.</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson1"> Mark Lesson 1 complete</label><a class="btn secondary" href="#lesson2">Next: Annual appeal →</a></div>
+</section>
+
+<!-- LESSON 2 -->
+<section id="lesson2" data-section>
+  <div class="kicker">Lesson 2 • 25 minutes</div><h2>Individual giving: the annual appeal</h2>
+  <p class="lede">The annual appeal is the cheapest money a small nonprofit raises — a letter, a list, and a thank-you. It is also the money that comes back next year, if you treat the donor right.</p>
+  <h3>2.1 The list</h3><p>The appeal starts with the list: everyone who gave last year, everyone who came to an event, everyone who asked to be kept in touch — and no one who did not. A list of 400 names that know you is worth more than a list of 4,000 that do not. Clean the list before you mail it: remove the people who moved, the people who asked to be removed, and the duplicates. A letter sent to a wrong address is a dollar spent on nothing.</p>
+  <h3>2.2 The letter</h3><p>One page, four paragraphs: what you did this year, who it reached, what it costs, and what you are asking for. "This year we tutored 30 children, two afternoons a week. It cost $36,000. We are asking you for $150 — the cost of one child's tutoring for a month and a half." The ask is a number, not a feeling. A letter without a number is a letter that raises nothing.</p>
+  <h3>2.3 The thank-you</h3><p>The thank-you goes out within a week, and it says what the gift did — not "thank you for your support," but "your $150 paid for a month and a half of tutoring for one child." A donor who hears what their gift did gives again. A donor who hears nothing gives once.</p>
+  <div class="example"><h4>Worked example: Willow Creek's appeal</h4><p>Willow Creek sent 400 letters. Eighty people gave — a 20% response. The average gift was $150, so the appeal raised 80 × $150 = $12,000. It cost $2,000 to send, so it netted $10,000. The cost per dollar raised was $2,000 ÷ $12,000 = $0.17 — seventeen cents to raise a dollar. Every donor got a thank-you within a week, saying what the gift did. Of the 80 donors, 52 gave again the next year.</p><p>Annual appeal: 400 letters sent, 80 gifts (20% response), average gift $150. Raised: 80 × $150 = $12,000. Cost $2,000. Net: $12,000 − $2,000 = $10,000. Cost per dollar raised: $2,000 ÷ $12,000 = $0.17.</p></div>
+  <div class="exercise"><h4>Exercise 2 — Prairie View's appeal</h4><p>Prairie View sent 300 letters. Sixty people gave — a 20% response. The average gift was $125. In writing: (a) the amount raised, (b) the net, and the cost per dollar raised, and (c) the thank-you, in one sentence.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) 60 × $125 = $7,500. (b) The appeal cost $1,500, so it netted $7,500 − $1,500 = $6,000. The cost per dollar raised was $1,500 ÷ $7,500 = $0.20 — twenty cents to raise a dollar. (c) "Your $125 paid for a month of art supplies for one child." What the gift did, in one sentence, within a week.</div></div>
+  <h3>Template: The annual appeal</h3>
+  <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody><tr><td>Letters sent</td><td></td></tr><tr><td>Gifts (and response rate)</td><td></td></tr><tr><td>Average gift</td><td></td></tr><tr><td>Raised</td><td></td></tr><tr><td>Cost</td><td></td></tr><tr><td>Net</td><td></td></tr><tr><td>Cost per dollar raised</td><td></td></tr><tr><td>Thank-yous sent within a week (yes/no)</td><td></td></tr></tbody></table>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson2"> Mark Lesson 2 complete</label><a class="btn secondary" href="#lesson3">Next: The event →</a></div>
+</section>
+
+<!-- LESSON 3 -->
+<section id="lesson3" data-section>
+  <div class="kicker">Lesson 3 • 25 minutes</div><h2>The event: what it really raises</h2>
+  <p class="lede">An event that raises $10,000 and costs $3,000 raised $7,000. An event that raises $10,000 and costs $9,000 raised $1,000 and a month of your life. Know which one you ran.</p>
+  <h3>3.1 The revenue, in three lines</h3><p>An event's revenue comes in three lines: tickets, the auction (or the raffle), and sponsorships. Willow Creek's trivia night: 120 tickets at $25 = $3,000; the silent auction $4,500; sponsorships $2,500. Total revenue $10,000. If you cannot name the three lines, you do not know what the event raised — you know what the night felt like.</p>
+  <h3>3.2 The costs, all of them</h3><p>The costs are the venue, the food, the printing, the staff time, and the volunteer's time valued honestly — not just the invoice. Willow Creek's trivia night cost $3,000, all in. The net was $10,000 − $3,000 = $7,000, and the cost per dollar raised was $3,000 ÷ $10,000 = $0.30. An event that costs thirty cents to raise a dollar is a good event. An event that costs seventy cents is a party you paid for.</p>
+  <h3>3.3 The point of the event</h3><p>An event has two jobs: raise money, and bring new people in. The trivia night brought 120 people, and 30 of them had never given to Willow Creek before. Thirty new names on the list is worth as much as the $7,000 — because next year's appeal goes to 30 more people who know the organization. Count the new names, not just the net.</p>
+  <div class="example"><h4>Worked example: Willow Creek's trivia night</h4><p>Willow Creek's trivia night: 120 tickets × $25 = $3,000, silent auction $4,500, sponsorships $2,500 — revenue $10,000. Costs $3,000. Net $7,000. Cost per dollar raised $0.30. And 30 new names on the list — people who had never given before, and who will get next year's appeal.</p><p>Trivia night: 120 tickets × $25 = $3,000; silent auction $4,500; sponsorships $2,500. Revenue: $3,000 + $4,500 + $2,500 = $10,000. Costs $3,000. Net: $10,000 − $3,000 = $7,000. Cost per dollar raised: $3,000 ÷ $10,000 = $0.30.</p></div>
+  <div class="exercise"><h4>Exercise 3 — Prairie View's gala</h4><p>Prairie View's spring gala: 100 tickets at $40, auction $3,000, sponsorships $1,000. Costs $2,400. In writing: (a) the revenue, in three lines, and the total, (b) the net, and the cost per dollar raised, and (c) the one number Prairie View counts besides the net.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) Tickets 100 × $40 = $4,000; auction $3,000; sponsorships $1,000. Total revenue $8,000. (b) Net: $8,000 − $2,400 = $5,600. Cost per dollar raised: $2,400 ÷ $8,000 = $0.30. (c) The new names — how many people at the gala had never given to Prairie View before, because they are next year's appeal list.</div></div>
+  <h3>Template: The event</h3>
+  <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody><tr><td>Tickets (number × price)</td><td></td></tr><tr><td>Auction or raffle</td><td></td></tr><tr><td>Sponsorships</td><td></td></tr><tr><td>Total revenue</td><td></td></tr><tr><td>Costs (all of them)</td><td></td></tr><tr><td>Net</td><td></td></tr><tr><td>Cost per dollar raised</td><td></td></tr><tr><td>New names on the list</td><td></td></tr></tbody></table>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson3"> Mark Lesson 3 complete</label><a class="btn secondary" href="#lesson4">Next: Monthly giving →</a></div>
+</section>
+
+<!-- LESSON 4 -->
+<section id="lesson4" data-section>
+  <div class="kicker">Lesson 4 • 30 minutes</div><h2>Monthly giving: the small gift that repeats</h2>
+  <p class="lede">A $25 gift once is $25. A $25 gift every month is $300 a year, and it arrives whether or not you send a letter. Monthly giving is the steadiest money a small nonprofit has.</p>
+  <h3>4.1 The ask</h3><p>Ask for monthly giving where people already give: at the event, in the appeal letter, and on the giving page. The ask is small and specific: "$25 a month pays for a child's tutoring for a week, every week." A monthly ask that is too big fails; a monthly ask that is too vague fails too. Twenty-five dollars a month is a number a donor can say yes to without thinking twice.</p>
+  <h3>4.2 The math</h3><p>Forty donors at $25 a month is $1,000 a month, and $12,000 a year. That is the math, and it is the whole case for monthly giving: forty people, twenty-five dollars, twelve thousand dollars, arriving every month without a letter, an event, or a grant application. The cost of keeping them is a thank-you a year and a report twice a year — almost nothing against $12,000.</p><p>Monthly giving: 40 donors × $25 a month = $1,000 a month = $12,000 a year.</p>
+  <h3>4.3 The keeping</h3><p>Monthly donors leave quietly, when a card expires or a bank account changes. Watch for it: every month, check who did not give, and call them — once, kindly — to ask if the card needs updating. A monthly donor kept for three years is worth $900 at $25 a month. A monthly donor lost in month four is worth $100. The keeping is the work.</p>
+  <div class="example"><h4>Worked example: Willow Creek's monthly donors</h4><p>Willow Creek has 40 monthly donors at $25 a month: $1,000 a month, $12,000 a year. The donors get a thank-you once a year and a short report twice a year — what the year brought, in one page. In the first year, 6 of the 40 left, mostly expired cards; 4 came back after one call. The 40 donors are the steadiest $12,000 Willow Creek has.</p></div>
+  <div class="exercise"><h4>Exercise 4 — Prairie View's monthly donors</h4><p>Prairie View has 25 monthly donors at $20 a month. In writing: (a) the monthly total and the yearly total, (b) the cost of keeping them, in one sentence, and (c) what Prairie View does when a donor's gift does not arrive one month.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) 25 × $20 = $500 a month, $6,000 a year. (b) A thank-you once a year and a short report twice a year — almost nothing against $6,000. (c) It calls once, kindly, to ask if the card needs updating — because a donor kept for three years is worth $720 at $20 a month, and a donor lost in month four is worth $80.</div></div>
+  <h3>Template: Monthly giving</h3>
+  <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody><tr><td>Monthly donors</td><td></td></tr><tr><td>Amount per month</td><td></td></tr><tr><td>Monthly total</td><td></td></tr><tr><td>Yearly total</td><td></td></tr><tr><td>Thank-you (once a year)</td><td></td></tr><tr><td>Report (twice a year)</td><td></td></tr><tr><td>Donors who left this month</td><td></td></tr><tr><td>Donors called back</td><td></td></tr></tbody></table>
+  <p class="small">Prairie View: 25 donors × $20 a month = $500 a month = $6,000 a year.</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson4"> Mark Lesson 4 complete</label><a class="btn secondary" href="#lesson5">Next: Business support →</a></div>
+</section>
+
+<!-- LESSON 5 -->
+<section id="lesson5" data-section>
+  <div class="kicker">Lesson 5 • 30 minutes</div><h2>Corporate and business support</h2>
+  <p class="lede">A business does not give to a nonprofit out of charity. It gives because the nonprofit is visible, the ask is clear, and the business can see its name next to something good.</p>
+  <h3>5.1 The sponsor</h3><p>A sponsorship is a trade: the business gives money, and the nonprofit gives visibility — a logo on the event, a name on the program, a table at the dinner. Willow Creek's trivia night had $2,500 in sponsorships: five businesses at $500 each, each with a logo on the program and a table at the event. The sponsorship is priced by the visibility, not by the need: $500 buys a table and a logo, and the business knows what it bought.</p>
+  <h3>5.2 The match</h3><p>A matching gift is a business promising to match what its employees give, or what the community gives, up to a number. "The bank will match the first $5,000 given in December." A match turns one gift into two, and it gives every donor a reason to give now, not later. The match is the cheapest fundraising a small nonprofit can run — because the business pays for the urgency, and the donors pay for the rest.</p>
+  <h3>5.3 The in-kind gift</h3><p>An in-kind gift is not money: the printing, the venue, the food, the prizes for the auction. Willow Creek's trivia night prizes were donated — $1,200 of prizes that cost the organization nothing. In-kind must be valued at what it would actually cost, and recorded: a donated venue is not free, it is a gift of the rent it would have cost, and the books must show it.</p>
+  <div class="example"><h4>Worked example: Willow Creek's businesses</h4><p>Willow Creek's corporate income is $15,000: $2,500 in trivia night sponsorships (five businesses at $500), a $5,000 December match from the local bank, and $7,500 in in-kind gifts — the venue, the printing, and the auction prizes, valued at what they would have cost. The businesses are thanked in the program, on the wall, and in the annual report — by name, because a business that is thanked by name gives again.</p></div>
+  <div class="exercise"><h4>Exercise 5 — Prairie View's businesses</h4><p>Prairie View's corporate income is $14,400: $1,000 in gala sponsorships, a $4,000 spring match, and $9,400 in in-kind gifts. In writing: (a) the three parts, and what each one is, (b) the in-kind rule, in one sentence, and (c) how Prairie View thanks a business.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) Sponsorships $1,000 — a trade, money for visibility. A match $4,000 — the business matches what the community gives, up to $4,000. In-kind $9,400 — the venue, the printing, and the auction prizes, not money. (b) In-kind is valued at what it would actually cost, and recorded — a donated venue is a gift of the rent it would have cost. (c) By name, in the program, on the wall, and in the annual report — because a business that is thanked by name gives again.</div></div>
+  <h3>Template: Business support</h3>
+  <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody><tr><td>Sponsorships (business × amount)</td><td></td></tr><tr><td>Match (business, up to what amount)</td><td></td></tr><tr><td>In-kind (what, valued at what it would cost)</td><td></td></tr><tr><td>Total corporate</td><td></td></tr><tr><td>Thanked by name (program, wall, annual report)</td><td></td></tr></tbody></table>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson5"> Mark Lesson 5 complete</label><a class="btn secondary" href="#lesson6">Next: The board's job →</a></div>
+</section>
+
+<!-- LESSON 6 -->
+<section id="lesson6" data-section>
+  <div class="kicker">Lesson 6 • 25 minutes</div><h2>The board's job in fundraising</h2>
+  <p class="lede">A board that does not give and does not ask is a board that has outsourced the organization's survival to the executive director. It does not work.</p>
+  <h3>6.1 Every board member gives</h3><p>Every board member gives — that is the rule, and it is not negotiable. The amount is the member's own, and it is private, but the giving is public: the board gives 100%. Willow Creek's board is 8 members at $500 each — $4,000 a year. A funder who asks "does your board give?" and hears "yes, all of them" trusts the organization. A funder who hears "most of them" does not.</p><p>Board giving: 8 members × $500 = $4,000 a year (inside individual giving).</p>
+  <h3>6.2 Every board member asks</h3><p>Every board member asks, too — not for money from strangers, but for one introduction a year: a friend, a business, a neighbor who might care. One introduction a year from 8 members is 8 introductions, and 8 introductions is a year's worth of new donors. The ask is not "give us money" — it is "come and see what we do." The executive director does the asking for money. The board opens the door.</p>
+  <h3>6.3 The board's own event</h3><p>The board owns one event a year — not the staff, the board. The board finds the sponsors, sells the tables, and stands at the door. Willow Creek's board owns the trivia night: the board found the five $500 sponsors, sold the 120 tickets, and stood at the door. The event raised $7,000 net, and the board raised it — which is why the board will do it again next year.</p>
+  <div class="example"><h4>Worked example: Willow Creek's board</h4><p>Willow Creek's board gives $4,000 a year — 8 members at $500 each, 100% of the board. Each member makes one introduction a year, and the board owns the trivia night: the sponsors, the tickets, the door. The board's fundraising is $4,000 in gifts, 8 introductions, and a $7,000 event — and the board does it because the board decided to, not because the executive director asked.</p></div>
+  <div class="exercise"><h4>Exercise 6 — Prairie View's board</h4><p>Prairie View's board is 7 members at $400 each. In writing: (a) the board's giving, (b) the introductions, and (c) the event the board owns, and what the board does for it.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) 7 × $400 = $2,800 a year, 100% of the board. (b) One introduction a year from each member — 7 introductions, a year's worth of new donors. (c) The spring gala: the board finds the sponsors, sells the 100 tickets, and stands at the door — because the board owns the event, the board will do it again next year.</div></div>
+  <h3>Template: The board in fundraising</h3>
+  <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody><tr><td>Board members</td><td></td></tr><tr><td>Gift per member</td><td></td></tr><tr><td>Board giving total</td><td></td></tr><tr><td>Giving rate (100%?)</td><td></td></tr><tr><td>Introductions per member per year</td><td></td></tr><tr><td>Introductions total</td><td></td></tr><tr><td>Event the board owns</td><td></td></tr><tr><td>What the board does for it</td><td></td></tr></tbody></table>
+  <p class="small">Prairie View board giving: 7 members × $400 = $2,800 a year (inside individual giving).</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson6"> Mark Lesson 6 complete</label><a class="btn secondary" href="#lesson7">Next: The plan →</a></div>
+</section>
+
+<!-- LESSON 7 -->
+<section id="lesson7" data-section>
+  <div class="kicker">Lesson 7 • 20 minutes</div><h2>The plan: a year of fundraising on one page</h2>
+  <p class="lede">Fundraising without a plan is a series of panics. Fundraising with a plan is a calendar, and the calendar is one page.</p>
+  <h3>7.1 The year, month by month</h3><p>A fundraising year has a shape: the appeal in November, the event in the spring, the monthly donors all year, the board's introductions all year, and the report in June. Write it on one page, month by month, with the amount each month is meant to raise. Willow Creek's year: November, the appeal ($12,000); March, the trivia night ($7,000 net); every month, the monthly donors ($1,000); all year, the board's introductions and the business support. The plan is one page, and it is on the wall.</p>
+  <h3>7.2 The target</h3><p>The target is the non-grant number, next year: $135,000 at Willow Creek, up from $120,000 — individual $72,000, events $40,000, corporate $15,000, earned $8,000. The target is not a wish. It is the appeal ($12,000, growing to $15,000), the event ($7,000 net, growing to $10,000), the monthly donors ($12,000, growing to $15,000), and the rest, added up in the open. A target that does not add up is a target no one believes.</p><p>Next year's non-grant target: $135,000 — individual $72,000 + events $40,000 + corporate $15,000 + earned $8,000. Check: $72,000 + $40,000 + $15,000 + $8,000 = $135,000.</p>
+  <h3>7.3 The owner</h3><p>Every line of the plan has an owner: a name, not a committee. The appeal is the executive director's. The event is the board's. The monthly donors are the development volunteer's. The business support is the board chair's. A plan with no owner is a plan no one does. A plan with an owner gets done, or the owner says why it did not.</p>
+  <div class="example"><h4>Worked example: Willow Creek's year</h4><p>Willow Creek's plan, on one page: November, the annual appeal, $12,000, owner the executive director. March, the trivia night, $7,000 net, owner the board. Every month, the monthly donors, $1,000, owner the development volunteer. All year, business support and the board's introductions, owner the board chair. The target is $135,000 of non-grant income — individual $72,000, events $40,000, corporate $15,000, earned $8,000 — and every line has a name on it.</p></div>
+  <div class="exercise"><h4>Exercise 7 — Prairie View's year</h4><p>Prairie View's non-grant target next year is $108,000: individual $56,000, events $28,000, corporate $16,000, earned $8,000. In writing: (a) the year, month by month, on one page, and (b) the owner of each line.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) November, the annual appeal, $7,500, owner the executive director. April, the spring gala, $5,600 net, owner the board. Every month, the monthly donors, $500, owner the development volunteer. All year, business support and the board's introductions, owner the board chair. (b) Every line has a name on it — a plan with no owner is a plan no one does.</div></div>
+  <h3>Template: The year, on one page</h3>
+  <table><thead><tr><th>Month</th><th>What happens</th><th>How much it is meant to raise</th><th>Who owns it</th></tr></thead><tbody>
+  <tr><td>January</td><td></td><td></td><td></td></tr><tr><td>February</td><td></td><td></td><td></td></tr><tr><td>March</td><td></td><td></td><td></td></tr><tr><td>April</td><td></td><td></td><td></td></tr><tr><td>May</td><td></td><td></td><td></td></tr><tr><td>June</td><td></td><td></td><td></td></tr><tr><td>July</td><td></td><td></td><td></td></tr><tr><td>August</td><td></td><td></td><td></td></tr><tr><td>September</td><td></td><td></td><td></td></tr><tr><td>October</td><td></td><td></td><td></td></tr><tr><td>November</td><td></td><td></td><td></td></tr><tr><td>December</td><td></td><td></td><td></td></tr></tbody></table>
+  <p>Below the table: the target (non-grant income next year), broken into individual, events, corporate, and earned — and the addition, shown.</p>
+  <p class="small">Prairie View target check: $56,000 + $28,000 + $16,000 + $8,000 = $108,000. Next year's non-grant target: $108,000 — individual $56,000 + events $28,000 + corporate $16,000 + earned $8,000.</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson7"> Mark Lesson 7 complete</label><a class="btn secondary" href="#lesson8">Next: The numbers →</a></div>
+</section>
+
+<!-- LESSON 8 -->
+<section id="lesson8" data-section>
+  <div class="kicker">Lesson 8 • 20 minutes</div><h2>The numbers: what is working, and what to stop</h2>
+  <p class="lede">Every fundraising method has a number, and the number says whether to do more of it or to stop. The organization that knows its numbers stops doing the work that loses money.</p>
+  <h3>8.1 Cost per dollar raised</h3><p>The cost per dollar raised is the cost divided by the amount raised. Willow Creek's appeal costs $0.17 to raise a dollar; the trivia night costs $0.30. Both are good — the appeal is cheaper, the event brings new people. A method that costs $0.70 to raise a dollar is a method to stop, unless it brings in people no other method reaches. Work the number for every method, every year, and stop the one that costs the most for the least.</p>
+  <h3>8.2 Retention</h3><p>Retention is the share of last year's donors who gave again: 130 of 200 at Willow Creek, which is 65%. Retention is the cheapest growth there is — a donor who gives again costs nothing to find, and gives more the second year than the first. A retention rate below 50% means the thank-you is not working, or the donor never heard what their gift did. Fix the thank-you before you buy a new list.</p><p>Donor retention: 200 donors last year, 130 gave again = 65%.</p>
+  <h3>8.3 The stop list</h3><p>Every year, stop one thing: the method that costs the most, raises the least, and brings no new people. Willow Creek stopped the summer bake sale: it raised $800, cost $600, and brought no new donors — $200 net for a month of work. The month went to the monthly donors instead, and the monthly donors brought $12,000. Stopping is not failure. Stopping is the plan.</p>
+  <div class="example"><h4>Worked example: Willow Creek's numbers</h4><p>Willow Creek's numbers, at the end of the year: the appeal, $0.17 a dollar; the trivia night, $0.30 a dollar; retention 65% (130 of 200); the monthly donors, $12,000 a year for almost no cost. The stop list has one item: the summer bake sale — $800 raised, $600 spent, no new donors, $200 net. The board stopped it, and the month went to the monthly donors.</p></div>
+  <div class="exercise"><h4>Exercise 8 — Prairie View's numbers</h4><p>Prairie View's numbers: the appeal, $0.20 a dollar; the gala, $0.30 a dollar; retention 60% (90 of 150); the monthly donors, $6,000 a year for almost no cost. In writing: (a) the cheapest method, and why, (b) the retention number, and what it means, and (c) the one thing Prairie View stops, and what the month goes to instead.</p><button class="reveal-btn" data-reveal>Reveal model answer</button><div class="model"><strong>Model answer:</strong> (a) The appeal, at $0.20 a dollar — the cheapest money Prairie View raises, because a letter costs little and the list already knows the organization. (b) Retention is 60% — 90 of 150 donors gave again. It is the cheapest growth there is, and 60% means the thank-you is working, but there is room to do better. (c) Prairie View stops the method that costs the most, raises the least, and brings no new people — and the month goes to the monthly donors, because $6,000 a year for almost no cost is the steadiest money Prairie View has.</div></div>
+  <h3>Template: The numbers, at the end of the year</h3>
+  <table><thead><tr><th>Method</th><th>Raised</th><th>Cost</th><th>Net</th><th>Cost per dollar raised</th><th>New donors</th><th>Keep, grow, or stop</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <p>Below the table: Retention (donors who gave again ÷ donors last year); The stop list (one item); What the freed month goes to.</p>
+  <p class="small">Prairie View retention: 150 donors last year, 90 gave again = 60%. Prairie View appeal: 300 letters sent, 60 gifts (20% response), average gift $125. Raised: 60 × $125 = $7,500. Cost $1,500. Net: $7,500 − $1,500 = $6,000. Cost per dollar raised: $1,500 ÷ $7,500 = $0.20. Spring gala: 100 tickets × $40 = $4,000; auction $3,000; sponsorships $1,000. Revenue: $4,000 + $3,000 + $1,000 = $8,000. Costs $2,400. Net: $8,000 − $2,400 = $5,600. Cost per dollar raised: $2,400 ÷ $8,000 = $0.30. Monthly giving: 25 donors × $20 a month = $500 a month = $6,000 a year. Board giving: 7 members × $400 = $2,800 a year (inside individual giving).</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="lesson8"> Mark Lesson 8 complete</label><a class="btn secondary" href="#glossary">Glossary + About →</a></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section id="glossary" data-section>
+  <div class="kicker">Reference</div><h2>Glossary + About</h2>
+  <dl class="glossary">
+    <dt>Annual appeal</dt><dd>the once-a-year letter asking donors to give, usually in November or December.</dd>
+    <dt>Cost per dollar raised</dt><dd>the cost of a fundraising method divided by the amount it raised.</dd>
+    <dt>Grant share</dt><dd>grants divided by total income, as a percent.</dd>
+    <dt>In-kind gift</dt><dd>a gift that is not money: a venue, printing, prizes, valued at what it would actually cost.</dd>
+    <dt>Matching gift</dt><dd>a business promising to match what others give, up to a number.</dd>
+    <dt>Monthly giving</dt><dd>a donor giving the same amount every month, by card or bank transfer.</dd>
+    <dt>Non-grant income</dt><dd>everything that is not a grant: individual giving, events, corporate, and earned income.</dd>
+    <dt>Retention</dt><dd>the share of last year's donors who gave again this year.</dd>
+  </dl>
+  <h3>About this course</h3>
+  <p>Fundraising Beyond Grants is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own fundraising.</p>
+  <h3>Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <div class="complete-row"><label class="complete-label"><input type="checkbox" data-complete="glossary"> Mark Glossary + About complete</label><button class="btn" id="resetBtn" type="button">Reset progress</button></div>
+  <p class="small" style="margin-top:20px">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice.</p>
+  <p class="small">Fundraising Beyond Grants · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice.</p>
+</section>
+
+<div class="footer">Fundraising Beyond Grants · Ledger Wren Online Academy · Self-paced, text-first, no video, no cohort dates.<br>All names and figures in Willow Creek Community Center and Prairie View Family Center are fictional and invented for teaching.</div>
+</div></main>
+</div>
+
+<script>
+(function(){
+  var KEY='lw-fundraising-beyond-grants-progress';
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('[data-complete]'));
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; }
+  }
+  function save(arr){ try{ localStorage.setItem(KEY, JSON.stringify(arr)); }catch(e){} }
+  function update(){
+    var done=boxes.filter(function(b){return b.checked}).map(function(b){return b.getAttribute('data-complete')});
+    save(done);
+    var pct=boxes.length? Math.round(done.length/boxes.length*100):0;
+    document.getElementById('bar').style.width=pct+'%';
+    document.getElementById('pct').textContent=pct+'% • '+done.length+' / '+boxes.length;
+    navLinks.forEach(function(a){
+      var href=a.getAttribute('href').slice(1);
+      if(done.indexOf(href)!==-1) a.classList.add('done'); else a.classList.remove('done');
+    });
+  }
+  var saved=load();
+  boxes.forEach(function(b){
+    if(saved.indexOf(b.getAttribute('data-complete'))!==-1) b.checked=true;
+    b.addEventListener('change', update);
+  });
+  update();
+  // Reveal toggles
+  document.querySelectorAll('[data-reveal]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var model=btn.nextElementSibling;
+      var open=model.classList.toggle('open');
+      btn.textContent=open?'Hide model answer':'Reveal model answer';
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    boxes.forEach(function(b){b.checked=false}); update();
+    document.querySelectorAll('.model.open').forEach(function(m){m.classList.remove('open')});
+    document.querySelectorAll('[data-reveal]').forEach(function(b){b.textContent='Reveal model answer'});
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  // Active nav on scroll
+  var sections=document.querySelectorAll('[data-section]');
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id)});
+        }
+      });
+    },{rootMargin:'-20% 0px -60% 0px'});
+    sections.forEach(function(s){obs.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

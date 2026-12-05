@@ -1,0 +1,479 @@
+<!doctype html>
+<!-- Staff Retention, Change Fatigue & Internal Talent Pipelines — Ledger Wren Online Academy, First edition (built 2026-12-04). Learner copy. DRAFT for review. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Staff Retention, Change Fatigue &amp; Internal Talent Pipelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Change Fatigue &amp; Talent</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 5 sections (overview + 4 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About two hours.<br><br>
+    <strong>Planned price: $97.</strong>
+  </div>
+</aside>
+
+<main id="mainCol">
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Staff Retention, Change Fatigue &amp; Internal Talent Pipelines</h2>
+    <p class="subtitle">An advanced course for executive directors, program managers and HR leads in small teams — best taken after Trauma-Informed Supervision</p>
+    <p class="lede">Small teams lose good people less often to one big change than to a steady pile-up of small ones. This course shows you how to see and sequence change, keep people on a tight budget, and grow your next leaders from inside.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Four modules with worked examples and exercises.<br>
+    Two fictional organizations: Hawthorn Family Services for the worked examples, and Briar Creek Community Clinic for the exercises.<br>
+    A change load inventory, a change calendar, a stay-interview guide and a role ladder template.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Hawthorn Family Services and Briar Creek Community Clinic are invented. Every person and figure describing them was made up for teaching.</em></p>
+
+  <p>This course is part of the Workplace &amp; Organizational Compliance pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or HR advice. Pay, classification and leave decisions are subject to employment law; check them with an HR professional or attorney. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> of teams of 5 to 50 who have had a year of constant change.</li>
+    <li><strong>Program managers and supervisors</strong> who see the strain first.</li>
+    <li><strong>HR leads</strong> asked to fix retention with no budget.</li>
+  </ul>
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Build a change load inventory and see how much change each team is carrying.</li>
+    <li>Sequence change with a calendar and a change budget.</li>
+    <li>Run stay interviews and use low-cost retention levers that matter.</li>
+    <li>Build role ladders, stretch assignments and acting roles that grow internal leaders.</li>
+  </ol>
+  <h4>How it is built</h4>
+  <p>Four modules. This is an advanced course: it does not repeat the material on secondary trauma, boundaries and reflective supervision in <strong>Secondary Trauma &amp; Burnout</strong> and <strong>Trauma-Informed Supervision</strong>. It focuses on organizational change and career paths.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about one hour. Modules 1 and 3.<br>
+    <strong>THE FULL PATH</strong>, about two hours. All four modules, with exercises.</p>
+  </div>
+
+  <h4>Why this course exists</h4>
+  <p>In the National Council of Nonprofits&rsquo; 2023 workforce survey, three-quarters of nonprofits reported vacancies, and about half named stress and burnout as a factor in recruiting and keeping staff. The Center for Effective Philanthropy&rsquo;s 2026 survey found that one in four nonprofit CEOs said burnout was significantly affecting their staff, up from 17% the year before.</p>
+  <p>Pay matters, and small organizations often cannot match larger employers. But many people leave because of things that cost little to fix: constant unplanned change, no say in it, and no visible next step.</p>
+  <h4>How it fits with other Academy courses</h4>
+  <p>Prerequisites: <strong>Trauma-Informed Supervision</strong>; related: <strong>Secondary Trauma &amp; Burnout</strong>. Directors may also want <strong>Surviving &amp; Preventing Executive Burnout</strong>.</p>
+  <h4>Sources</h4>
+  <ul>
+    <li>National Council of Nonprofits, <em>2023 Nonprofit Workforce Survey Results</em>.</li>
+    <li>Center for Effective Philanthropy, <em>State of Nonprofits 2026</em> (May 2026), as reported by Fortune, May 14, 2026.</li>
+  </ul>
+
+</section>
+<section class="unit" id="u1" data-title="Module 1: Seeing the change load">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Seeing the change load</h2>
+    <p class="lede">Leaders see changes one at a time; staff carry them all at once. An inventory makes the pile visible.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Change piles up</h3>
+  <p>Leaders see changes one at a time: a new funder report, a new software system, a new service, a new supervisor. Staff experience them all at once, on top of the work. Change fatigue is what happens when the pile grows faster than people can absorb it. The first step is to see the pile.</p>
+
+  <div class="example">
+    <h4>Worked example — Hawthorn Family Services, change load inventory for the next six months</h4>
+        <table>
+      <tr><th>Change</th><th>Who it affects</th><th>Load</th><th>When</th></tr>
+      <tr><td>New case management system</td><td>All 14 direct-service staff</td><td>High</td><td>Month 1&ndash;3</td></tr>
+      <tr><td>New funder outcome report</td><td>Program managers, 4 staff</td><td>Medium</td><td>Month 2</td></tr>
+      <tr><td>New service: resource family support</td><td>6 staff</td><td>High</td><td>Month 3</td></tr>
+      <tr><td>Office move to second floor</td><td>Everyone</td><td>Medium</td><td>Month 3</td></tr>
+      <tr><td>New supervisor for evening team</td><td>5 staff</td><td>Medium</td><td>Month 1</td></tr>
+      <tr><td>Revised timesheet codes</td><td>Everyone</td><td>Low</td><td>Month 2</td></tr>
+    </table>
+    <p>Hawthorn has 22 staff. Laid out like this, it was obvious that direct-service staff faced three high- or medium-load changes in month 3 alone.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>Score the load, roughly</h4>
+    <p>High: changes how people do their core work every day. Medium: changes a regular task or relationship. Low: a one-time adjustment. More than one high-load change per team per quarter is a warning sign.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Briar Creek Community Clinic</h4>
+    <p>Briar Creek is a community clinic with 30 staff.<br>
+    <strong>1.1</strong>&nbsp; Briar Creek&rsquo;s next six months include: a new electronic health record (all clinical staff), a new front-desk scheduling process (front desk), a merger of two programs under one manager (8 staff), new grant reporting (managers), and a parking change (everyone). Build the inventory and mark the load for each.</p>
+  </div>
+
+</section>
+<section class="unit" id="u2" data-title="Module 2: Sequencing change on a lean team">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Sequencing change on a lean team</h2>
+    <p class="lede">A change calendar and a simple change budget spread the load, so people can absorb each change before the next.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>A change calendar and a change budget</h3>
+  <p>Once the pile is visible, sequence it. A change calendar spreads high-load changes so no team carries more than one at a time where you can control it. A change budget sets a limit — for example, one high-load change per team per quarter — and anything new must wait or replace something.</p>
+
+  <div class="example">
+    <h4>Worked example — Hawthorn&rsquo;s revised calendar</h4>
+        <table>
+      <tr><th>When</th><th>Change</th><th>What moved</th></tr>
+      <tr><td>Month 1&ndash;3</td><td>New case management system</td><td>Moved from overlapping with the new service</td></tr>
+      <tr><td>Month 1</td><td>New evening supervisor</td><td>Unchanged</td></tr>
+      <tr><td>Month 2</td><td>Funder report; timesheet codes</td><td>Low and medium; managers only for the report</td></tr>
+      <tr><td>Month 4</td><td>Office move</td><td>Delayed one month, by agreement with the landlord</td></tr>
+      <tr><td>Month 5&ndash;6</td><td>Resource family support launch</td><td>Delayed two months; funder agreed to a later start</td></tr>
+    </table>
+    <p>The new service started two months later than planned. In exchange, staff learned the new system before they had to use it for a new service, and the first resource families were served by staff who were confident with their tools.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2</span>Give people a say</h3>
+  <ul>
+    <li>Tell staff what is changing, why, and what will not change.</li>
+    <li>Ask the people who do the work to help design the change — pick two or three staff as testers for any new system.</li>
+    <li>Say what will stop to make room.</li>
+    <li>Check in at 30 and 90 days, and fix what is not working.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Briar Creek Community Clinic</h4>
+    <p><strong>2.1</strong>&nbsp; Using your Exercise 1 inventory, build a six-month calendar that respects a change budget of one high-load change per team per quarter. Say what you moved.</p>
+  </div>
+
+</section>
+<section class="unit" id="u3" data-title="Module 3: Retention on a tight budget">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Retention on a tight budget</h2>
+    <p class="lede">Stay interviews show why people stay and what would make them leave. Many of the fixes cost little.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Stay interviews</h3>
+  <p>An exit interview tells you why someone left. A stay interview asks people who are staying what keeps them, what might make them leave, and what would help. It takes 20 to 30 minutes, once a year, with each person&rsquo;s supervisor.</p>
+  <ol>
+    <li>What do you look forward to when you come to work?</li>
+    <li>What frustrates you most about your job?</li>
+    <li>What would make you think about leaving?</li>
+    <li>What would you like to learn or do next here?</li>
+    <li>What is one thing I could do differently that would help?</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>Low-cost levers that matter</h3>
+    <table>
+      <tr><th>Lever</th><th>What it looks like</th></tr>
+      <tr><td>Predictable schedules</td><td>Publish schedules two weeks ahead; protect agreed days off.</td></tr>
+      <tr><td>A say in change</td><td>Testers and 30-day check-ins (Module 2).</td></tr>
+      <tr><td>Visible next steps</td><td>Role ladders and stretch assignments (Module 4).</td></tr>
+      <tr><td>Pay transparency</td><td>Publish pay ranges internally and explain how pay is set.</td></tr>
+      <tr><td>Recognition</td><td>Specific thanks from leaders for specific work, regularly.</td></tr>
+      <tr><td>Fair workload</td><td>Caseload limits written down and reviewed.</td></tr>
+    </table>
+  <div class="example">
+    <h4>Worked example — what Hawthorn learned</h4>
+    <p>Hawthorn ran stay interviews with all 22 staff. The three most common answers to &ldquo;what would make you leave?&rdquo; were unpredictable evening schedules (9 people), not knowing how pay was decided (7), and no path to a senior role (6). Hawthorn published schedules two weeks ahead, posted its pay ranges, and created a Senior Family Specialist role. In the following year, voluntary turnover fell from 6 of 22 staff to 3.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Briar Creek Community Clinic</h4>
+    <p><strong>3.1</strong>&nbsp; Briar Creek lost 9 of 30 staff last year. Calculate the turnover rate. If replacing each person costs about $6,000 in recruitment, overtime and training, what did turnover cost?<br>
+    <strong>3.2</strong>&nbsp; Pick two low-cost levers for Briar Creek and say how you would test whether they worked.</p>
+  </div>
+
+</section>
+<section class="unit" id="u4" data-title="Module 4: Internal talent pipelines">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>Internal talent pipelines</h2>
+    <p class="lede">Role ladders, stretch assignments and paid acting roles give people a visible next step and give the organization backup.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Grow leaders from inside</h3>
+  <p>Small organizations often cannot offer promotions in the usual sense, and so they lose their best people to employers that can. An internal talent pipeline creates visible steps — a role ladder, stretch assignments and acting roles — that build skills and keep people, and it gives the organization backup for critical work.</p>
+
+  <div class="example">
+    <h4>Worked example — Hawthorn&rsquo;s role ladder for family specialists</h4>
+        <table>
+      <tr><th>Role</th><th>What it adds</th><th>How you get there</th></tr>
+      <tr><td>Family Specialist</td><td>Delivers services; documents; attends supervision.</td><td>Entry</td></tr>
+      <tr><td>Senior Family Specialist</td><td>Carries complex cases; mentors new staff; backs up the program manager.</td><td>18 months in role, good supervision reviews, completed mentoring training</td></tr>
+      <tr><td>Program Lead</td><td>Runs a service line day to day; schedules; reports.</td><td>Senior role, one stretch assignment completed</td></tr>
+      <tr><td>Program Manager</td><td>Supervises staff; manages a budget; works with funders.</td><td>Vacancy; open to internal and external candidates</td></tr>
+    </table>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2</span>Stretch assignments and acting roles</h3>
+  <ul>
+    <li><strong>Stretch assignments</strong> are time-limited projects beyond the person&rsquo;s role — leading a training, testing a new system — with a supervisor&rsquo;s support.</li>
+    <li><strong>Acting roles</strong> cover a manager&rsquo;s leave or vacancy, with a stipend and a clear end date. They double as succession practice.</li>
+    <li><strong>Two-deep</strong>: each critical task has a trained backup. Building the backup is a development opportunity for someone.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>Don&rsquo;t make &ldquo;development&rdquo; unpaid extra work</h4>
+    <p>A stretch assignment that adds hours without removing anything is just more work. Take something off the person&rsquo;s plate, and pay a stipend for acting roles.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Briar Creek Community Clinic</h4>
+    <p><strong>4.1</strong>&nbsp; Briar Creek&rsquo;s front desk has 6 staff and one supervisor, and three of the six have been there more than three years. Draft a three-step role ladder for front-desk staff.<br>
+    <strong>4.2</strong>&nbsp; Name one stretch assignment and one acting role Briar Creek could offer next quarter, and what would come off the person&rsquo;s plate.</p>
+  </div>
+
+</section>
+<section class="unit" id="u5" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>New electronic health record — all clinical staff — high. Front-desk scheduling — front desk — medium (high for that team&rsquo;s daily work if it changes every appointment). Program merger — 8 staff — high for those staff. New grant reporting — managers — medium. Parking change — everyone — low.</p>
+  </details>
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>Example: months 1&ndash;3, the electronic health record (clinical staff) and parking change (low). Months 2&ndash;3, new grant reporting (managers only). Months 4&ndash;6, the program merger, moved out of the health record quarter because merged staff are also clinical. Front-desk scheduling in months 4&ndash;5, after the front desk has learned the new record&rsquo;s scheduling screens.</p>
+  </details>
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>9 &divide; 30 = 30% turnover. Cost: 9 &times; $6,000 = $54,000.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>Example: publish schedules two weeks ahead, tested by tracking schedule-change requests and asking in stay interviews; publish pay ranges, tested by stay-interview answers about pay and by turnover after 12 months. Compare turnover with the 30% baseline.</p>
+  </details>
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>Front Desk Associate (schedules, check-in, phones); Senior Front Desk Associate (trains new staff, handles complex scheduling and billing questions, backs up the supervisor) after 18 months and good reviews; Front Desk Lead (daily scheduling of the desk, reports, acting supervisor when needed).</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Stretch assignment: a senior associate leads testing of the new scheduling process; a quarter of their phone shifts move to another associate. Acting role: a senior associate acts as front-desk supervisor during the supervisor&rsquo;s leave, with a stipend and an end date; their own scheduling tasks are shared across the team.</p>
+  </details>
+</section>
+<section class="unit" id="u6" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">Plain-language definitions of the terms used in this course.</p>
+  </div>
+  <p><strong>Acting role</strong> — A temporary, paid step into a more senior role during a leave or vacancy.</p>
+  <p><strong>Change budget</strong> — A limit on how much high-load change a team takes on in a period.</p>
+  <p><strong>Change calendar</strong> — A schedule that sequences changes so they do not pile up on one team.</p>
+  <p><strong>Change fatigue</strong> — Exhaustion and disengagement caused by too much change, too fast, with too little say.</p>
+  <p><strong>Role ladder</strong> — A set of steps within a job family, each with clear expectations and a route to reach it.</p>
+  <p><strong>Stay interview</strong> — A short, regular conversation with current staff about what keeps them and what might make them leave.</p>
+  <p><strong>Stretch assignment</strong> — A time-limited project beyond a person&rsquo;s usual role, with support, that builds skills.</p>
+  <p><strong>Turnover rate</strong> — The number of people who left in a year divided by the average number of staff.</p>
+</section>
+<section class="unit" id="u7" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This advanced course sits in the Workplace &amp; Organizational Compliance pillar, after <strong>Trauma-Informed Supervision</strong> and <strong>Secondary Trauma &amp; Burnout</strong>.</p>
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Purchase includes permission to teach this course inside the purchasing organization. A practical format: the leadership team builds the change inventory and calendar together in one meeting, and supervisors run stay interviews over the following month.</p>
+  <p class="small">Staff Retention, Change Fatigue &amp; Internal Talent Pipelines &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $97</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0', n:'Start', t:"Start here: how this course works", h:'Overview'},
+    {id:'u1', n:'1', t:"Seeing the change load", h:'Module 1'},
+    {id:'u2', n:'2', t:"Sequencing change on a lean team", h:'Module 2'},
+    {id:'u3', n:'3', t:"Retention on a tight budget", h:'Module 3'},
+    {id:'u4', n:'4', t:"Internal talent pipelines", h:'Module 4'},
+    {id:'u5', n:'§', t:"Answers", h:'Reference'},
+    {id:'u6', n:'G', t:"Glossary", h:'Reference'},
+    {id:'u7', n:'A', t:"About", h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenChangeFatigueProgress';
+  var REF = ["u5", "u6", "u7"];
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {} }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t + '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && REF.indexOf(m.id) < 0) {
+      var actions = document.createElement('div'); actions.className = 'unit-actions';
+      var mark = document.createElement('button'); mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read'; mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark); sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div'); pager.className = 'pager';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : ''; prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button'); next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : ''; next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id; saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id); if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function refresh(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - REF.length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 4 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
+    saveProgress(); refresh();
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id); if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  saveProgress(); refresh();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

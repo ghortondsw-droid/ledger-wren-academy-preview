@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Starting Small — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Starting Small</div>
+  <p class="brand-sub">Freelance and side income, done legally — the LLC, the EIN, and the taxes.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 75 minutes in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 75 minutes</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Starting Small</h2>
+    <p class="subtitle">Freelance and side income, done legally — the LLC, the EIN, and the taxes, in plain language.</p>
+    <p class="lede">This course is for a woman coming back to paid work after a life change who wants to earn from what she can already do — a few hours a week, from home — and who wants to do it properly, with the paperwork in place and the tax money set aside before it is spent.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>Starting small does not mean starting carelessly. A few paid hours a week is still a business: money comes in, money goes out, and the tax office expects its share. This course walks the whole short road in order: whether your idea counts as a business, sole proprietor or LLC, forming the LLC in Indiana, the EIN and a separate bank account, the taxes — self-employment tax and quarterly estimates — pricing a first offer, the records to keep, and a 90-day launch plan that ends with more hours than you started with.</p>
+  <p>You will learn by following one woman through her first year. The worked example follows Willa Sanders, a fictional composite woman who was out of paid work for six years caring for her children and her mother, and who starts freelance virtual-assistant work at $30 an hour. The exercises use a different fictional composite woman, Carmen Reyes, who was out for five years, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general business information, not legal advice and not tax advice. It does not promise income, clients, or a particular tax result. The legal and tax rules in it were checked against the Indiana Secretary of State, the IRS, and the Social Security Administration in December 2026 and are stated as they stood then — fees, rates, and deadlines change, so check the current figure on INBiz or irs.gov before you file or pay anything. If your situation is complicated — an existing debt, a benefit that depends on your income, a business partner — talk to a lawyer or a tax professional before you choose a structure. Pay, pricing and budget figures in both fictional cases are invented for teaching. This course is facilitated support and planning, not therapy and not counselling, and it does not diagnose or treat anything. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Tell whether your idea counts as a business — and why it matters that it does.</li>
+      <li>Choose between sole proprietor and LLC, and know what each one costs.</li>
+      <li>Form an LLC in Indiana, step by step, through INBiz.</li>
+      <li>Get an EIN from the IRS for free, and open a separate business bank account.</li>
+      <li>Work out self-employment tax on your own numbers.</li>
+      <li>Set money aside and pay quarterly estimated taxes on time.</li>
+      <li>Price a first offer so it covers your costs and your time.</li>
+      <li>Keep the records that keep you out of trouble — and launch in 90 days.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Willa Sanders (worked example)</strong> — a fictional composite woman who was out of paid work for six years caring for her children and her mother. She starts freelance virtual-assistant work at $30 an hour, 8 hours a week: $240 a week, $12,480 a year. Her startup costs are $145.</li>
+    <li><strong>Carmen Reyes (exercises)</strong> — a fictional composite woman who was out of paid work for five years caring for her children and volunteering at a food pantry. She starts freelance tutoring at $25 an hour, 10 hours a week: $250 a week, $13,000 a year. You build her business yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or tax advice; check the current fees, rates, and deadlines on INBiz and irs.gov before you file or pay.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — Is it a business?">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">10 minutes</span></div>
+    <h2>Is it a business?</h2>
+    <p class="lede">If money comes in regularly for work you do, it is a business — even if it is only a few hours a week, even if it started as a favor.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>The test, in plain words</h3>
+  <p>The tax office does not ask whether your work feels like a business. It asks whether you do it regularly, for pay, with the aim of making a profit. A neighbor who pays you every week to sort her inbox is a client. A one-off favor for a friend is not. Willa sorted a neighbor&rsquo;s inbox for $30 an hour, once. Then the neighbor asked her to come every week. Then the neighbor told a friend. Three regular clients, every week, for pay — that is a business, and it is better to treat it as one from the start than to tidy it up later. If you are not sure, assume it is a business: the paperwork for starting properly is small, and the paperwork for untangling a year of mixed money is not.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>Why it matters that it counts</h3>
+  <p>Once it is a business, three things change. First, the money is taxable income — you report it, and you set the tax aside as it comes in. Second, the costs are business costs — the phone, the software, the supplies — and you keep the receipts, because costs reduce the profit the tax is charged on. Third, you are the one responsible: there is no employer withholding tax for you, no employer paying half your Social Security, and no one else keeping the records. That is the whole subject of this course, and it is all manageable — one step at a time, starting with the choice in Lesson 2.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s idea</h4>
+    <p>Willa was out for six years: four years at home with two young children, then two years caring for her mother. Her idea is freelance virtual-assistant work — inbox, diary, and records for small businesses — from home, part-time. Her first offer is $30 an hour, 8 hours a week: $240 a week, $12,480 a year, $1,040 a month. It started as a favor for a neighbor, once. Then it became every week, then three clients. Regular work, for pay, with the aim of making a profit — that is a business, and Willa treats it as one from the start.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Carmen&rsquo;s idea</h4>
+    <p>Carmen was out for five years: five years at home with two young children, plus volunteering at a food pantry. Her idea is freelance tutoring — reading and homework help for primary-school children — from home and at the library, part-time. Her first offer is $25 an hour, 10 hours a week. In writing: (a) Carmen&rsquo;s weekly, annual, and monthly figures at her first offer, (b) whether her tutoring counts as a business, and why, and (c) the three things that change once it counts.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $25 × 10 = $250 a week; $250 × 52 = $13,000 a year; $13,000 ÷ 12 = about $1,083 a month. (b) Yes — regular work, for pay, with the aim of making a profit. It started as help for a neighbor&rsquo;s child and became weekly sessions for three pupils. (c) The money is taxable income, so she reports it and sets the tax aside; the costs are business costs, so she keeps the receipts; and she is the one responsible — no employer withholds tax for her, and no one else keeps the records.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My idea, tested</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>What I will do</td><td></td></tr>
+      <tr><td>Who pays me</td><td></td></tr>
+      <tr><td>How often</td><td></td></tr>
+      <tr><td>What I charge (rate and hours)</td><td></td></tr>
+      <tr><td>Weekly, annual, and monthly figures</td><td></td></tr>
+      <tr><td>Is it a business — and why</td><td></td></tr>
+      <tr><td>The three things that change</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Sole proprietor or LLC?">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">10 minutes</span></div>
+    <h2>Sole proprietor or LLC?</h2>
+    <p class="lede">You do not need an LLC to start. You need to know what each choice costs you — and what it protects.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>Sole proprietor: the simplest start</h3>
+  <p>A sole proprietor is you, trading under your own name. There is no state filing to form it — you simply start, and you report the income on Schedule C of your own tax return. It costs $0 to form. The catch is that there is no legal wall between you and the business: if the business owes money, or is sued, your own money and property are on the line. For a small service business with no employees and no debt, many women start here — and many move to an LLC once the work grows. If you trade under a name other than your own, check with your county recorder about filing an assumed business name.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>LLC: a wall, for $95</h3>
+  <p>A limited liability company is a separate legal person, created by the state. The wall it builds is the point: the LLC&rsquo;s debts are the LLC&rsquo;s, not yours — as long as you keep the money separate and the paperwork current. It costs $95 to file online in Indiana ($100 by mail), and $32 every two years for the Business Entity Report ($50 by mail). The LLC does not change your tax by itself: a one-owner LLC is taxed exactly like a sole proprietor unless you elect otherwise — Lesson 5 explains that. So the choice is not about tax. It is about the wall, and whether $95 is worth it to you. For Willa, who handles other people&rsquo;s records and money, it is.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s choice</h4>
+    <p>Willa chose the LLC. Her filing cost $95 online, her EIN cost $0, and her bank account cost $0 to open, so her startup costs were $95 + $50 of supplies = $145. Over the first two years her state fees are $95 + $32 = $127 — the filing, plus one Business Entity Report. A sole proprietor would have cost her $0 to form. She paid the $95 for the wall: she handles other people&rsquo;s inboxes, diaries, and records, and she wants the business&rsquo;s debts to be the business&rsquo;s.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Carmen&rsquo;s choice</h4>
+    <p>Carmen is choosing too. She works with children, in her home and at the library, and she wants the wall. In writing: (a) the cost of forming as a sole proprietor, (b) the cost of forming an LLC online in Indiana, and the state fees over the first two years, (c) her total startup costs if she chooses the LLC, and (d) the one reason the LLC does not change her tax.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $0 — a sole proprietor simply starts, and reports the income on Schedule C. (b) $95 to file online; $95 + $32 = $127 over the first two years — the filing, plus one Business Entity Report. (c) $95 + $40 of supplies = $135. Her EIN costs $0 and her bank account costs $0 to open. (d) A one-owner LLC is taxed exactly like a sole proprietor unless she elects otherwise — the LLC is a legal wall, not a tax change. Lesson 5 explains the election.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My choice</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Sole proprietor — cost to form</td><td></td></tr>
+      <tr><td>LLC — cost to file online</td><td></td></tr>
+      <tr><td>LLC — cost by mail</td><td></td></tr>
+      <tr><td>Business Entity Report — cost and how often</td><td></td></tr>
+      <tr><td>My startup costs</td><td></td></tr>
+      <tr><td>The wall — what it protects</td><td></td></tr>
+      <tr><td>My choice, and why</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Forming the LLC in Indiana">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">10 minutes</span></div>
+    <h2>Forming the LLC in Indiana</h2>
+    <p class="lede">The filing is one form, one fee, and one afternoon. The part people miss is the registered agent — so do that first.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The steps, in order</h3>
+  <p>First, choose a name and check it on INBiz, the Indiana Secretary of State&rsquo;s online business portal: the name must be distinguishable from every business already on the record, and it must include &ldquo;LLC&rdquo; or &ldquo;Limited Liability Company.&rdquo; Second, name a registered agent — a person or a business with a physical Indiana street address (not a post office box) who is available during business hours to receive legal papers for the LLC. You can serve as your own agent if you have an Indiana street address and are available in business hours; your name and address then become public record. The LLC cannot be its own agent. Third, file the Articles of Organization — State Form 49459 — with the Indiana Secretary of State, online through INBiz. The filing fee is $95 online or $100 by mail. Online filings are usually processed within a business day. Fourth, write a short operating agreement — the one-page note that says who owns the LLC and how it is run. Indiana does not require you to file it, but a bank will often ask to see it.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>Staying in good standing</h3>
+  <p>Forming the LLC is the start, not the end. Every two years, in the anniversary month of the month you formed the LLC, you file a Business Entity Report with the Secretary of State — $32 online through INBiz, or $50 by mail. Miss it and the state can administratively dissolve the LLC, which takes the wall down with it. Put the month in your calendar the day you file, and set a reminder for the month before. Fees change: check the current fee on INBiz before you file, every time — this course states the fees as they stood in December 2026.</p>
+  <div class="example">
+    <h4>Worked example: Willa files</h4>
+    <p>Willa checked her name on INBiz, named herself as registered agent at her own Indiana street address, and filed the Articles of Organization (Form 49459) online for $95. The filing was processed the next business day. She wrote a one-page operating agreement and put it in the folder with the filing. She put the Business Entity Report in her calendar: due in the anniversary month, two years on, $32 online. Her first two years of state fees are $95 + $32 = $127.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Carmen files</h4>
+    <p>Carmen files the same way. Her name is checked on INBiz, she names herself as registered agent, and she files the Articles of Organization online. In writing: (a) the four steps, in order, (b) the fee she pays to file online, and the fee if she filed by mail, (c) when her Business Entity Report is due and what it costs online, and (d) her state fees over the first two years.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Check the name on INBiz; name a registered agent with an Indiana street address; file the Articles of Organization (Form 49459) online through INBiz; write a short operating agreement. (b) $95 online; $100 by mail. (c) Every two years, in the anniversary month of the month she formed the LLC; $32 online ($50 by mail). (d) $95 + $32 = $127.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My filing checklist</h4>
+    <ul class="checklist">
+      <li>Name checked on INBiz (includes &ldquo;LLC&rdquo;)</li>
+      <li>Registered agent named (Indiana street address)</li>
+      <li>Articles of Organization filed (Form 49459, online)</li>
+      <li>Fee paid: $___</li>
+      <li>Operating agreement written</li>
+      <li>Business Entity Report date in the calendar (month: ___)</li>
+    </ul>
+    <p>Check the current fee on INBiz before you file.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The EIN and a separate bank account">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">10 minutes</span></div>
+    <h2>The EIN and a separate bank account</h2>
+    <p class="lede">The EIN is free, takes minutes, and is the number that keeps your business money out of your personal money.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The EIN, from the IRS, for free</h3>
+  <p>An EIN — an Employer Identification Number — is the business&rsquo;s federal tax number. You apply for it online at irs.gov, straight from the IRS, in minutes, for free: the IRS says plainly that you never have to pay a fee for an EIN, so any website that charges for one is selling you something the IRS gives away. Apply only after you have formed the LLC, and have the responsible person&rsquo;s Social Security number ready — the online application cannot be saved part-way through, and it times out after 15 minutes of inactivity. If the application is approved, the EIN is issued immediately online. You can apply for only one EIN per responsible party per day. If you cannot apply online, the same form — Form SS-4 — can be faxed or mailed. A one-owner LLC with no employees does not strictly need a separate EIN — it can use the owner&rsquo;s Social Security number — but a bank will usually want the EIN before it opens a business account, and an LLC that hires anyone, or elects to be taxed as a corporation, will need one.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>The separate account</h3>
+  <p>Open a business bank account in the LLC&rsquo;s name, using the EIN, and run every business payment through it: money in from clients, money out for costs. Never pay a personal bill from it, and never take a client payment into your personal account. The separate account is what makes the LLC&rsquo;s wall real — mix the money and a court can treat the LLC as if it were just you. Pay yourself by moving money from the business account to your personal account, and write down every move. The account costs $0 to open at Willa&rsquo;s bank; ask your own bank what it charges, and do not pay a monthly fee you do not need.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s EIN and account</h4>
+    <p>Willa formed the LLC first, then applied for her EIN online at irs.gov: free, issued immediately, in one sitting. She took the EIN and her operating agreement to the bank and opened a business account in the LLC&rsquo;s name — $0 to open. Every client pays into that account. Her phone ($40 a month) and her software ($25 a month) come out of it. When she pays herself, she moves money from the business account to her personal account and writes it down. Her business costs are $65 a month, $780 a year.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Carmen&rsquo;s EIN and account</h4>
+    <p>Carmen does the same. She formed the LLC first, and now she applies for the EIN and opens the account. In writing: (a) where she applies for the EIN, what it costs, and how long it takes, (b) the two things she must have ready before she starts the online application, (c) what she does with every client payment and every business cost, and (d) her monthly business costs, and the yearly total.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Online at irs.gov, straight from the IRS — free, and issued immediately online if approved. (b) The LLC already formed, and the responsible person&rsquo;s Social Security number — the application cannot be saved part-way through. (c) Every client payment goes into the business account, and every business cost comes out of it — never a personal bill from the business account, and never a client payment into the personal account. (d) Phone $30 + software $25 = $55 a month; $55 × 12 = $660 a year.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My EIN and account</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>LLC formed (date)</td><td></td></tr>
+      <tr><td>EIN applied for (where, cost, issued when)</td><td></td></tr>
+      <tr><td>Bank account opened (bank, in the LLC&rsquo;s name)</td><td></td></tr>
+      <tr><td>What goes in</td><td></td></tr>
+      <tr><td>What comes out</td><td></td></tr>
+      <tr><td>How I pay myself</td><td></td></tr>
+      <tr><td>Monthly business costs</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The taxes: self-employment tax">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">10 minutes</span></div>
+    <h2>The taxes: self-employment tax</h2>
+    <p class="lede">No employer withholds tax for you now. You are both the employee and the employer — and the tax bill shows it.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>The 15.3%, and the 92.35%</h3>
+  <p>Self-employment tax is the Social Security and Medicare tax that an employer and an employee normally split between them. When you work for yourself, you pay both halves: 12.4% for Social Security and 2.9% for Medicare — 15.3% together. But the 15.3% does not apply to the whole profit. The law first reduces your net earnings to 92.35% of your net profit, and the tax is charged on that smaller figure — the 7.65% reduction is the self-employed person&rsquo;s version of the employer&rsquo;s half. You owe self-employment tax when your net earnings from self-employment are $400 or more in the year, and you work it out on Schedule SE, which attaches to your own tax return. You can also deduct half of the self-employment tax you pay when you work out your income tax. The Social Security part — the 12.4% — only applies up to the Social Security wage base, which is $184,500 for 2026; the Medicare part — the 2.9% — applies to all of it, with no cap. On top of that, an extra 0.9% Medicare tax applies to earnings over $200,000 for a single filer ($250,000 for a married couple filing jointly). These figures are from the Social Security Administration and the IRS, as they stood in December 2026 — check them yearly; the wage base rises most years.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>The LLC, taxed as if it were not there</h3>
+  <p>By default, the IRS treats a one-owner LLC as a &ldquo;disregarded entity&rdquo; — for federal income tax, it is as if the LLC were not there, and the profit is reported on Schedule C of the owner&rsquo;s own return, exactly like a sole proprietor. That is the default, and it is the right default for most women starting small. There is another option, and it is worth knowing about, not doing yet: the LLC can elect to be taxed as an S corporation, by filing Form 2553 with the IRS (for a calendar-year business, by March 15 of the year the election is to take effect). As an S corporation the owner pays herself a reasonable salary through payroll — payroll taxes apply to the salary — and takes the rest of the profit as distributions, which are not charged self-employment tax. The trade is real: payroll, paperwork, and a salary the IRS can challenge as unreasonable. Do not elect it in year one. Learn the default first, and talk to a tax professional before you elect anything. Indiana adds its own layer: the state income tax is a flat 2.95% for 2026 (scheduled to fall to 2.90% in 2027), plus your county&rsquo;s income tax, which varies by county — check yours. If you sell taxable goods, you must also register with the Indiana Department of Revenue for a Registered Retail Merchant Certificate ($25 per location) and collect Indiana&rsquo;s 7% sales tax; a pure service business, like Willa&rsquo;s or Carmen&rsquo;s, does not.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s self-employment tax</h4>
+    <p>Willa&rsquo;s year: $12,480 in, $780 of costs out, net profit $11,700. Net profit a month: $1,040 − $65 = $975. Her net earnings are 92.35% of $11,700 = $10,804.95. Her self-employment tax is 15.3% of that = about $1,653. She is well below the $184,500 wage base, so the full 12.4% applies. She can deduct half of the $1,653 — about $827 — when she works out her income tax. Her Indiana state income tax is 2.95% of $11,700 = about $345, before any county income tax. A round-number check: on a net profit of $10,000, net earnings would be $9,235, and self-employment tax would be about $1,413 — which is why the tax is not 15.3% of the profit, but 15.3% of 92.35% of it.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Carmen&rsquo;s self-employment tax</h4>
+    <p>Carmen&rsquo;s year: $13,000 in, $660 of costs out, net profit $12,340. In writing: (a) her net earnings — 92.35% of her net profit, (b) her self-employment tax — 15.3% of her net earnings, (c) her Indiana state income tax at 2.95%, before county tax, and (d) the round-number check: the self-employment tax on a net profit of $8,000.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 92.35% of $12,340 = $11,395.99. Net profit a month: about $1,083 − $55 = about $1,028. (b) 15.3% of $11,395.99 = about $1,744. (c) 2.95% of $12,340 = about $364, before any county income tax, which varies by county. (d) Net earnings would be 92.35% of $8,000 = $7,388, and self-employment tax would be 15.3% of that = about $1,130.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My self-employment tax</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Gross income for the year</td><td></td><td></td></tr>
+      <tr><td>Business costs for the year</td><td></td><td></td></tr>
+      <tr><td>Net profit</td><td></td><td></td></tr>
+      <tr><td>Net earnings (92.35% of net profit)</td><td></td><td></td></tr>
+      <tr><td>Self-employment tax (15.3% of net earnings)</td><td></td><td></td></tr>
+      <tr><td>Half of it, deductible</td><td></td><td></td></tr>
+      <tr><td>Indiana state income tax (2.95% of net profit)</td><td></td><td></td></tr>
+      <tr><td>County income tax (check yours)</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Quarterly estimated taxes">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">10 minutes</span></div>
+    <h2>Quarterly estimated taxes</h2>
+    <p class="lede">The tax is not due once a year. It is due four times a year — and the first year is the one that catches people out.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>Four dates, one form</h3>
+  <p>Because no employer withholds tax for you, the IRS collects it in four instalments through the year: April 15, June 15, September 15, and January 15 of the following year. The form is Form 1040-ES, which is both the worksheet that helps you work out each payment and the voucher you send with it — or you can pay online. You generally have to pay estimated tax if you expect to owe $1,000 or more in tax for the year. If a due date falls on a weekend or a federal holiday, the payment is due the next business day — so check the IRS dates each year rather than trusting this page&rsquo;s calendar. Each payment covers the income tax and the self-employment tax together. Miss a payment and the IRS can charge an underpayment penalty, even if you pay in full at the end of the year — the penalty is for paying late, not for paying too little in total.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>The set-aside habit</h3>
+  <p>The simplest way to never miss a payment is the set-aside: the day a client pays you, move a fixed share into a separate savings account — or a separate pocket of the business account — and do not touch it. Willa sets aside 25% of every payment: on a $240 week, that is $60, and over a 13-week quarter it is $780. The 25% is a rule of thumb, not a tax rate — her real bill is the income tax plus the self-employment tax, worked out on Form 1040-ES, and the set-aside is there so the money is waiting when the date comes. If your set-aside is bigger than the bill, the extra is yours. If it is smaller, you top it up — which is why you work out the real figure on the form, at least once a year, and adjust the percentage.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s quarters</h4>
+    <p>Willa sets aside 25% of every payment: $60 on a $240 week, $780 over a 13-week quarter. Her four payments fall on April 15, June 15, September 15, and January 15 of the following year, worked out on Form 1040-ES. Her self-employment tax for the year is about $1,653 and her Indiana state income tax is about $345 — and her set-aside over the year is 25% of $12,480, which is $3,120, so the money is waiting. She pays online, and she keeps the confirmation for every payment with her records.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Carmen&rsquo;s quarters</h4>
+    <p>Carmen sets aside 25% of every payment too. In writing: (a) her set-aside on a $250 week, and over a 13-week quarter, (b) her four federal payment dates, and the form she uses, (c) her set-aside over the whole year, and (d) what she does if her set-aside turns out to be bigger — or smaller — than the real bill.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 25% of $250 = $62.50 a week; $62.50 × 13 = $812.50 a quarter. (b) April 15, June 15, September 15, and January 15 of the following year, on Form 1040-ES — or paid online. (c) 25% of $13,000 = $3,250 for the year. (d) If it is bigger, the extra is hers. If it is smaller, she tops it up — which is why she works out the real figure on Form 1040-ES at least once a year and adjusts the percentage.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My quarters</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>My set-aside percentage</td><td></td></tr>
+      <tr><td>Set-aside on one week&rsquo;s pay</td><td></td></tr>
+      <tr><td>Set-aside over a 13-week quarter</td><td></td></tr>
+      <tr><td>Payment 1 (April 15)</td><td></td></tr>
+      <tr><td>Payment 2 (June 15)</td><td></td></tr>
+      <tr><td>Payment 3 (September 15)</td><td></td></tr>
+      <tr><td>Payment 4 (January 15, following year)</td><td></td></tr>
+      <tr><td>Where I keep the set-aside</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Pricing a first offer">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">10 minutes</span></div>
+    <h2>Pricing a first offer</h2>
+    <p class="lede">The price is not what feels fair. It is what covers your costs, pays for your time, and leaves the tax money waiting.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>Three numbers in every price</h3>
+  <p>Every price has three numbers in it. The first is your costs: Willa&rsquo;s are $65 a month, $780 a year. The second is your time: the hours, at the rate. The third is the tax set-aside: 25% of every payment, waiting in the separate account. Willa&rsquo;s $30 an hour for 8 hours a week is $240 a week, $1,040 a month. Take out the $65 of monthly costs and the $260 of monthly set-aside (25% of $1,040), and she keeps $715 a month before income tax — which is the number to look at, not the $1,040. If the price does not leave enough after costs and set-aside, the price is too low, however kind the client is. Raise the rate, or raise the hours — and say which one you are doing.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>Raising the rate, and saying so</h3>
+  <p>A first offer is a starting price, not a life sentence. When the diary fills, raise the rate for new clients first: the clients you already have keep the old rate until the next review, and the new ones pay the new one. Say it plainly — &ldquo;My rate from next month is $35 an hour&rdquo; — and say it once. Do not apologize for the rise, and do not explain it with your costs: the client is buying the work, not funding your phone bill. If a client leaves over $5 an hour, the diary has room for a client who pays it — and the hours you free are the hours you sell to someone else.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s price</h4>
+    <p>Willa charges $30 an hour, 8 hours a week: $240 a week, $12,480 a year, $1,040 a month. Her costs are $65 a month. Her set-aside is 25% of $1,040 = $260 a month. What she keeps, before income tax, is $1,040 − $65 − $260 = $715 a month. When her diary fills at day 90, she raises new clients to $35 an hour and keeps her first clients at $30 until the next review.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Carmen&rsquo;s price</h4>
+    <p>Carmen charges $25 an hour, 10 hours a week: $250 a week, $13,000 a year, about $1,083 a month. Her costs are $55 a month. In writing: (a) her set-aside for the month — 25% of her monthly income, (b) what she keeps each month, before income tax, after costs and set-aside, and (c) what she does when her diary fills, and what she says.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 25% of about $1,083 = about $271 a month. (b) About $1,083 − $55 − about $271 = about $757 a month. (c) She raises the rate for new pupils first, and keeps her first pupils at $25 until the next review. She says it plainly — &ldquo;My rate from next month is $30 an hour&rdquo; — once, without apologising.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My price</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>My rate</td><td></td></tr>
+      <tr><td>My hours a week</td><td></td></tr>
+      <tr><td>Weekly, monthly, and annual income</td><td></td></tr>
+      <tr><td>Monthly business costs</td><td></td></tr>
+      <tr><td>Monthly set-aside (25%)</td><td></td></tr>
+      <tr><td>What I keep, before income tax</td><td></td></tr>
+      <tr><td>My next rate, and when it starts</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — The records, and a 90-day launch plan">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">5 minutes</span></div>
+    <h2>The records, and a 90-day launch plan</h2>
+    <p class="lede">The records are not paperwork for its own sake. They are the proof — of what you earned, what you spent, and what you are owed.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>What to track, every week</h3>
+  <p>Keep four things, every week, in one place — a notebook, a spreadsheet, or an app, it does not matter which. The money in: every client payment, with the date, the client, and the amount. The money out: every business cost, with the receipt kept. The hours: what you did, for whom, and for how long. And the tax: the set-aside moved, and every quarterly payment, with its confirmation kept. Keep the receipts for the year and the return they belong to. A receipt you cannot find is a cost you cannot prove, and a cost you cannot prove is a cost you pay tax on anyway. Do the week&rsquo;s records on the same day every week — Friday afternoon, for Willa — so they never pile up into a year-end panic.</p>
+  <div class="example">
+    <h4>Worked example: Willa&rsquo;s 90-day plan</h4>
+    <p>Willa started with 2 clients, 8 hours a week, $240 a week. Day 30: she knew the routine, the clients, and the files, and her records were up to date every Friday. Day 60: 3 clients, 12 hours a week, $360 a week, $18,720 a year, $1,560 a month — and her first quarterly payment, on Form 1040-ES, was paid on time. Day 90: 4 clients, 16 hours a week, $480 a week, $24,960 a year, $2,080 a month. That is $240 a week more, $12,480 a year more, $1,040 a month more than where she started — and her new clients pay $35 an hour.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Carmen&rsquo;s 90-day plan</h4>
+    <p>Carmen starts with 3 pupils, 10 hours a week, $250 a week. In writing: (a) the four things Carmen tracks every week, (b) her 90-day plan in four dated lines — the start, day 30, day 60, and day 90 — and (c) what Carmen asks for at day 90, worked out: the hours, the weekly, annual, and monthly figures, and the gain over her starting pay.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The money in (every payment, with date, pupil, and amount); the money out (every cost, receipt kept); the hours (what she did, for whom, how long); and the tax (the set-aside moved, and every quarterly payment with its confirmation). (b) Start: 3 pupils, 10 hours a week, $250 a week. Day 30: she knows the routine, the pupils, and the materials, and her records are up to date every Friday. Day 60: 5 pupils, 15 hours a week, $375 a week, $19,500 a year, $1,625 a month — and her first quarterly payment, on Form 1040-ES, is paid on time. Day 90: 7 pupils, 20 hours a week, $500 a week, $26,000 a year, about $2,167 a month. (c) That is $250 a week more, $13,000 a year more, about $1,083 a month more than her starting pay of $250 a week.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My 90-day plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting clients</td><td></td></tr>
+      <tr><td>Date I start</td><td></td></tr>
+      <tr><td>Day 30 (what I will know)</td><td></td></tr>
+      <tr><td>Day 60 (hours, weekly, monthly)</td><td></td></tr>
+      <tr><td>Day 90 review date</td><td></td></tr>
+      <tr><td>What I ask for at day 90</td><td></td></tr>
+      <tr><td>My records day (every week)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Articles of Organization</dt><dd>the form (State Form 49459) filed with the Indiana Secretary of State to create an LLC. $95 online through INBiz, $100 by mail.</dd>
+    <dt>Business Entity Report</dt><dd>the report every Indiana LLC files every two years, in its anniversary month: $32 online, $50 by mail.</dd>
+    <dt>Disregarded entity</dt><dd>how the IRS treats a one-owner LLC by default: for federal income tax it is as if the LLC were not there, and the profit is reported on Schedule C.</dd>
+    <dt>EIN</dt><dd>Employer Identification Number: the business&rsquo;s federal tax number, free from the IRS at irs.gov.</dd>
+    <dt>Estimated tax</dt><dd>income tax and self-employment tax paid in four instalments through the year on Form 1040-ES: April 15, June 15, September 15, and January 15 of the following year.</dd>
+    <dt>Form 2553</dt><dd>the IRS form an LLC files to elect to be taxed as an S corporation.</dd>
+    <dt>INBiz</dt><dd>the Indiana Secretary of State&rsquo;s online business portal, for name searches, filings, and reports.</dd>
+    <dt>Registered agent</dt><dd>the person or business with an Indiana street address who receives legal papers for the LLC.</dd>
+    <dt>Schedule C</dt><dd>the part of the owner&rsquo;s own tax return where a sole proprietor&rsquo;s or a one-owner LLC&rsquo;s profit is reported.</dd>
+    <dt>Schedule SE</dt><dd>the form that works out self-employment tax on net earnings of $400 or more.</dd>
+    <dt>Self-employment tax</dt><dd>Social Security and Medicare tax paid by a self-employed person: 15.3% (12.4% Social Security + 2.9% Medicare) on 92.35% of net profit.</dd>
+    <dt>Set-aside</dt><dd>the share of every payment moved aside for tax as soon as it arrives: 25% in this course, as a rule of thumb.</dd>
+    <dt>Sole proprietor</dt><dd>a person trading under her own name, with no state filing to form the business and no legal wall between her and it.</dd>
+  </dl>
+  <h3 class="lesson">Sources for the legal and tax rules</h3>
+  <p>Indiana LLC formation and fees — Indiana Secretary of State, via INBiz (Articles of Organization, Form 49459, $95 online / $100 by mail; registered agent with an Indiana street address; Business Entity Report every two years, $32 online / $50 by mail). EIN — Internal Revenue Service, irs.gov (free, online, issued immediately; one per responsible party per day; Form SS-4 by fax or mail). Self-employment tax — Social Security Administration (If You Are Self-Employed, 2026: 12.4% Social Security on up to the $184,500 wage base, 2.9% Medicare on all earnings, 0.9% additional Medicare tax over $200,000 single / $250,000 joint; net earnings of $400 or more) and IRS Schedule SE (net earnings are 92.35% of net profit). Estimated tax — IRS Form 1040-ES (April 15, June 15, September 15, January 15 of the following year; generally required if you expect to owe $1,000 or more). LLC taxation — IRS (single-member LLC treated as a disregarded entity by default, Schedule C; S corporation election by Form 2553). Indiana state tax — Indiana Department of Revenue (individual income tax flat 2.95% for 2026, scheduled 2.90% for 2027, plus county income tax; Registered Retail Merchant Certificate $25 per location; sales tax 7%). All figures as they stood in December 2026. Check them yearly — fees, rates, and deadlines change.</p>
+  <h3 class="lesson">About this course</h3>
+  <p>Starting Small is a course of Ledger Wren Online Academy, under the Women Returning to Work pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own business. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Starting Small · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal or tax advice; check the current fees, rates, and deadlines on INBiz and irs.gov before you file or pay.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-starting-small-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — Is it a business?', sub:'10 minutes'},
+  {id:'u2', label:'Lesson 2 — Sole proprietor or LLC?', sub:'10 minutes'},
+  {id:'u3', label:'Lesson 3 — Forming the LLC in Indiana', sub:'10 minutes'},
+  {id:'u4', label:'Lesson 4 — The EIN and a separate bank account', sub:'10 minutes'},
+  {id:'u5', label:'Lesson 5 — The taxes: self-employment tax', sub:'10 minutes'},
+  {id:'u6', label:'Lesson 6 — Quarterly estimated taxes', sub:'10 minutes'},
+  {id:'u7', label:'Lesson 7 — Pricing a first offer', sub:'10 minutes'},
+  {id:'u8', label:'Lesson 8 — The records, and a 90-day launch plan', sub:'5 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

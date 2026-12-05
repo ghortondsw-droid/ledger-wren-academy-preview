@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Your First Paycheck Back — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Your First Paycheck Back</div>
+  <p class="brand-sub">Benefits, taxes, and deductions — reading your first pay stub line by line.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Your First Paycheck Back</h2>
+    <p class="subtitle">Benefits, taxes, and deductions — reading your first pay stub line by line, and budgeting on the money you actually take home.</p>
+    <p class="lede">The first paycheck after years away is a shock, and the shock is not the size of it. It is the gap between the pay you were offered and the money that lands in your account. This course closes that gap line by line: the pay stub, the federal withholding, Social Security and Medicare, the state and county tax, the deductions that come out before tax and the ones that come out after, and the budget built on take-home pay, not gross pay.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>Most women coming back to paid work do the budget on the gross pay — the hourly rate times the hours — and then wonder why the month does not add up. The gross pay is not your money. The net pay is your money, and the distance between the two is seven or eight lines on a pay stub, each one with its own rule. This course works the whole road in order: the stub, the federal tax, the FICA taxes, the Indiana taxes, the pre-tax deductions, the post-tax deductions, the budget on take-home pay, and a 90-day plan.</p>
+  <p>You will learn by following one woman through her first year. The worked example follows Marisol Vega, a fictional composite woman who was out of paid work for six years caring for her two children, aged 5 and 8, and who starts as a part-time office assistant at $19 an hour. The exercises use a different fictional composite woman, Tessa Aldridge, who was out for five years caring for her two children, aged 4 and 7, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general information, not tax advice, not legal advice, and not a job placement service. It does not promise a job, a wage, a refund, or any benefit. Pay, tax, deduction and budget figures in both fictional cases are invented for teaching; real pay, premiums and deductions vary by employer, county, and plan, and you should confirm the actual figures on your own pay stub and with your employer before you decide. The federal withholding figures on the two pay stubs are the stubs&rsquo; own figures, invented for teaching — federal withholding has no fixed rate, and this course does not compute it. Tax rates and thresholds change every year: the figures in this course are the 2026 figures, checked against the agency sources named in Glossary + About, and you should check the current year&rsquo;s figures before you rely on them. This course is facilitated support and planning, not therapy and not counselling, and it does not diagnose or treat anything. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Read your first pay stub line by line — gross, deductions, net, and year-to-date.</li>
+      <li>Explain how federal income tax withholding works, and what your W-4 controls.</li>
+      <li>Work out Social Security and Medicare from your pay, and know the wage base.</li>
+      <li>Work out Indiana state and county tax from your pay, and know which county rate is yours.</li>
+      <li>Tell a pre-tax deduction from a post-tax one, and say what each one lowers.</li>
+      <li>Work out what a health insurance premium and a 401(k) contribution really cost you.</li>
+      <li>Budget on take-home pay, not gross pay — and spot the shortfall before it arrives.</li>
+      <li>Build a 90-day plan from the first paycheck to a full-time role, with the net pay known at each step.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Marisol Vega (worked example)</strong> — a fictional composite woman who was out of paid work for six years caring for her two children, aged 5 and 8. She starts as a part-time office assistant at $19 an hour, 26 hours a week: $494 a week, $25,688 a year. Her first year totals $34,580 gross and $24,421.80 net.</li>
+    <li><strong>Tessa Aldridge (exercises)</strong> — a fictional composite woman who was out of paid work for five years caring for her two children, aged 4 and 7. She starts as a part-time receptionist at $18 an hour, 24 hours a week: $432 a week, $22,464 a year. You build her first year yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not tax advice; confirm the figures on your own pay stub and the current year&rsquo;s rates.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — Reading your first pay stub, line by line">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>Reading your first pay stub, line by line</h2>
+    <p class="lede">The pay stub is the whole course on one page. Learn to read it, and every lesson after this one is just one line of it, explained.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>The three numbers that matter</h3>
+  <p>A pay stub has three numbers that matter, and everything else is the road between them. Gross pay is what you earned in the period: the hours times the rate. Deductions are everything taken out: taxes and the rest. Net pay is what lands in your account: gross minus deductions. Marisol&rsquo;s step-1 stub, one biweekly pay period, reads: gross pay $988, total deductions $284.76, net pay $703.24. The gap between $988 and $703.24 is $284.76 — nearly three dollars in ten of her pay — and the rest of this course is the name and the rule of every dollar in that gap.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>The lines, in order</h3>
+  <p>Marisol&rsquo;s stub lists the lines in the order the money comes out. First the pre-tax deductions: health insurance premium $85, and a traditional 401(k) contribution of $29.64. Then the taxes: federal income tax withheld $48, Social Security $55.99, Medicare $13.09, Indiana state tax $25.76, county tax $15.28. Then the post-tax deduction: union dues $12. Add them up — $85 + $29.64 + $55.99 + $13.09 + $48 + $25.76 + $15.28 + $12 — and you get $284.76, the total deductions. Take that from the $988 gross and you get the $703.24 net. If the lines on your own stub do not add up to the total printed on it, ask payroll — a stub that does not add up is a stub with a mistake on it.</p>
+  <h3 class="lesson"><span class="lno">1.3</span>Year-to-date, and the pay period</h3>
+  <p>Two more things on every stub. The pay period tells you how often you are paid: Marisol is paid biweekly, 26 pay periods a year, so a week is $494 and a pay period is two weeks, $988. And year-to-date tells you the running total: this is Marisol&rsquo;s fourth paycheck of step 1, so her year-to-date gross is $3,952 and her year-to-date net is $2,812.96. Year-to-date is the number that matters at tax time — it is the total the year has given you so far, and the total the tax will be worked out on.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s stub</h4>
+    <p>Marisol&rsquo;s step-1 stub, one biweekly pay period: gross pay $988. Pre-tax: health insurance premium $85, 401(k) $29.64. Taxes: federal income tax withheld $48, Social Security $55.99, Medicare $13.09, Indiana state tax $25.76, county tax $15.28. Post-tax: union dues $12. Total deductions $284.76. Net pay $703.24. Monthly net about $1,524. Annual net $18,284.24. Year-to-date on her fourth paycheck: gross $3,952, net $2,812.96.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Tessa&rsquo;s stub</h4>
+    <p>Tessa&rsquo;s step-1 stub is one biweekly pay period: gross pay $864. The lines are: health insurance premium $72, 401(k) $17.28, federal income tax withheld $38, Social Security $49.10, Medicare $11.48, Indiana state tax $22.85, county tax $13.56, union dues $10. This is her third paycheck of step 1. In writing: (a) the total deductions, worked out line by line, (b) the net pay a period, the monthly net, and the annual net, and (c) the year-to-date gross and the year-to-date net.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $72 + $17.28 + $49.10 + $11.48 + $38 + $22.85 + $13.56 + $10 = $234.27. (b) Net pay: $864 − $234.27 = $629.73 a pay period; monthly net $629.73 × 26 ÷ 12 = about $1,364; annual net $629.73 × 26 = $16,372.98. (c) Third paycheck: year-to-date gross 3 × $864 = $2,592; year-to-date net 3 × $629.73 = $1,889.19.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My pay stub</h4>
+    <table><thead><tr><th>Line</th><th>Amount</th><th>What it is</th></tr></thead><tbody>
+      <tr><td>Gross pay (this period)</td><td></td><td></td></tr>
+      <tr><td>Health insurance premium (pre-tax)</td><td></td><td></td></tr>
+      <tr><td>401(k) contribution (pre-tax)</td><td></td><td></td></tr>
+      <tr><td>Federal income tax withheld</td><td></td><td></td></tr>
+      <tr><td>Social Security</td><td></td><td></td></tr>
+      <tr><td>Medicare</td><td></td><td></td></tr>
+      <tr><td>Indiana state tax</td><td></td><td></td></tr>
+      <tr><td>County tax</td><td></td><td></td></tr>
+      <tr><td>Post-tax deductions (each one named)</td><td></td><td></td></tr>
+      <tr class="total"><td>Total deductions</td><td></td><td></td></tr>
+      <tr><td>Net pay (this period)</td><td></td><td></td></tr>
+      <tr><td>Net pay (a month)</td><td></td><td></td></tr>
+      <tr><td>Year-to-date gross</td><td></td><td></td></tr>
+      <tr><td>Year-to-date net</td><td></td><td></td></tr>
+      <tr><td>The line I do not understand yet, and who I will ask about it</td><td colspan="2"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Federal income tax withholding">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>Federal income tax withholding</h2>
+    <p class="lede">Federal income tax is the one line on the stub with no rate on it. There is no percentage to memorize, because the amount comes from a form you fill in — your W-4 — and a table your employer uses.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>Your W-4 controls it</h3>
+  <p>Federal income tax is withheld from every paycheck under a pay-as-you-go system, and the amount is worked out from your Form W-4, the Employee&rsquo;s Withholding Certificate you give your employer when you start. The form has five steps. Step 1 — your name, address, Social Security number, and filing status — and Step 5 — your signature and date — are required for everyone. Step 2 covers multiple jobs or a working spouse. Step 3 covers dependent credits: for 2026, $2,200 per qualifying child under age 17 and $500 per other dependent. Step 4 covers other adjustments: other income, extra deductions, and any extra withholding you want taken out. If you are single, with one job, no dependents, and you take the standard deduction, Steps 1 and 5 are all you need. If you never submit a W-4, your employer must withhold as if you are single with no other adjustments — which usually means more tax comes out than necessary. A W-4 stays in effect until you replace it, so a new job needs a new W-4, and a changed life — a marriage, a divorce, a child — is a reason to file a new one.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>How the employer works it out</h3>
+  <p>Your employer does not guess. The employer uses the method in IRS Publication 15-T (Federal Income Tax Withholding Methods): take the pay for the period, take off the pre-tax deductions, annualise it by the number of pay periods in the year, subtract the standard deduction built into the tables, work out the tax on the result using the year&rsquo;s progressive brackets, divide it back to the period, subtract the Step 3 credits spread across the periods, and add any extra withholding from Step 4(c). For 2026 the standard deduction built into that calculation is $16,100 for single filers and married filing separately, $32,200 for married filing jointly, and $24,150 for heads of household (IRS Revenue Procedure 2025-32; IRS news release IR-2025-103). That is why the federal line on your stub is a dollar figure, not a percentage: it is the output of that calculation, and it changes when your W-4 changes, when your pay changes, and every January when the tables change. If the amount looks wrong, check your W-4 first — the filing status and the Step 3 credits are the two lines most often wrong — and use the IRS Tax Withholding Estimator at irs.gov/W4App before you file a new one.</p>
+  <h3 class="lesson"><span class="lno">2.3</span>What this course does not do</h3>
+  <p>This course does not compute federal withholding, and neither should you from a percentage — there is no percentage to use. Marisol&rsquo;s stub shows $48 withheld in step 1 and $118 in step 2; Tessa&rsquo;s shows $38 and $96. Those are the stubs&rsquo; own figures, invented for teaching. They are what the employer&rsquo;s payroll calculation produced from each woman&rsquo;s W-4 — and the step-2 figures are bigger because the pay is bigger, not because the rate changed. The federal line is the one line you check by reading your W-4, not by re-adding a rate.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s federal line</h4>
+    <p>Marisol is single, with one job, no dependents, and she takes the standard deduction — so her W-4 is Steps 1 and 5 only. Her step-1 stub shows $48 of federal income tax withheld on $873.36 of federal taxable wages ($988 gross, less the $85 health premium and the $29.64 401(k) contribution). Her step-2 stub shows $118 withheld on $1,495.12 of federal taxable wages ($1,672 gross, less the $110 health premium and the $66.88 401(k) contribution). The withholding rose because the taxable pay rose. If Marisol married, had a child, or took a second job, she would file a new W-4 and the figure would change.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Tessa&rsquo;s federal line</h4>
+    <p>Tessa is single, with one job, no dependents, and she takes the standard deduction. Her step-1 stub shows $38 of federal income tax withheld; her step-2 stub shows $96. In writing: (a) which steps of the W-4 Tessa completes, and why, (b) her federal taxable wages in step 1 and in step 2, worked out, and (c) why her step-2 withholding is bigger than her step-1 withholding.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Steps 1 and 5 only — she is single, with one job, no dependents, and she takes the standard deduction, so Steps 2, 3 and 4 do not apply to her. (b) Step 1: $864 − $72 − $17.28 = $774.72. Step 2: $1,512 − $95 − $45.36 = $1,371.64. (c) Because her federal taxable wages rose — from $774.72 to $1,371.64 — the employer&rsquo;s Publication 15-T calculation produces a bigger withholding. The rate did not change; the pay did.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My W-4</h4>
+    <table><thead><tr><th>Step</th><th>My answer</th><th>Date I filed it</th></tr></thead><tbody>
+      <tr><td>Step 1 (filing status)</td><td></td><td></td></tr>
+      <tr><td>Step 2 (multiple jobs or working spouse — applies?)</td><td></td><td></td></tr>
+      <tr><td>Step 3 (dependents — how many, and the credit)</td><td></td><td></td></tr>
+      <tr><td>Step 4(a) (other income)</td><td></td><td></td></tr>
+      <tr><td>Step 4(b) (extra deductions)</td><td></td><td></td></tr>
+      <tr><td>Step 4(c) (extra withholding I want)</td><td></td><td></td></tr>
+      <tr><td>Step 5 (signed and dated)</td><td></td><td></td></tr>
+      <tr><td>The date I will next review my W-4</td><td colspan="2"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Social Security and Medicare">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">25 minutes</span></div>
+    <h2>Social Security and Medicare</h2>
+    <p class="lede">Social Security and Medicare are the two lines you can always check yourself, because they do have rates — and the same rates for everyone.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The rates, for 2026</h3>
+  <p>Social Security and Medicare tax together are called FICA, for the Federal Insurance Contributions Act. For 2026 the rates are: Social Security 6.2% for the employee, on wages up to the $184,500 wage base — a maximum of $11,439 for the year — and the employer pays the same 6.2% again on the same wages. Medicare 1.45% for the employee, on all wages with no wage cap, and the employer pays the same 1.45% again. Together that is 7.65% from you and 7.65% from your employer on every dollar up to the wage base. An extra 0.9% Additional Medicare Tax is withheld from the employee only, on wages over $200,000 in the year — that line will not appear on the stubs in this course, because neither woman earns anywhere near it. These figures are the 2026 figures from the Social Security Administration, and they change most years — check the current year&rsquo;s wage base before you rely on them.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>What the tax is charged on</h3>
+  <p>FICA is charged on your FICA wages, and FICA wages are not the same as gross pay. The health insurance premium comes out first: Marisol&rsquo;s step-1 FICA wages are $988 − $85 = $903, not $988. Her traditional 401(k) contribution does not come out first for FICA — the $29.64 stays in the FICA wages. So her Social Security is 6.2% of $903 = $55.99, and her Medicare is 1.45% of $903 = $13.09. The same rule in step 2: FICA wages $1,672 − $110 = $1,562, Social Security 6.2% of $1,562 = $96.84, Medicare 1.45% of $1,562 = $22.65. Once your year-to-date wages pass $184,500, the Social Security line stops for the rest of the year — the Medicare line never stops.</p>
+  <h3 class="lesson"><span class="lno">3.3</span>The employer&rsquo;s half, and why it matters</h3>
+  <p>Your employer pays the same FICA again — 6.2% for Social Security and 1.45% for Medicare on the same wages — but that half never appears on your stub, because it is not taken from your pay. It matters when you compare a job with self-employment: a self-employed person pays both halves, 12.4% for Social Security and 2.9% for Medicare, on their net earnings. As an employee you pay one half, and the employer pays the other. It is also why the FICA lines are the easiest to check: take your FICA wages, multiply by 6.2% and by 1.45%, and the stub should match to the cent.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s FICA</h4>
+    <p>Marisol&rsquo;s step-1 FICA wages are $903 ($988 gross, less the $85 health premium; the $29.64 401(k) contribution stays in). Social Security: 6.2% of $903 = $55.99. Medicare: 1.45% of $903 = $13.09. Together that is $69.08 a pay period. In step 2 her FICA wages are $1,562 ($1,672 less the $110 health premium), Social Security 6.2% of $1,562 = $96.84, Medicare 1.45% of $1,562 = $22.65, together $119.49 a pay period. Her employer pays the same again on the same wages, off the stub.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Tessa&rsquo;s FICA</h4>
+    <p>Tessa&rsquo;s step-1 stub shows gross pay $864 and a health insurance premium of $72; her step-2 stub shows gross pay $1,512 and a health insurance premium of $95. Her 401(k) contributions are $17.28 in step 1 and $45.36 in step 2. In writing: (a) her FICA wages in step 1 and in step 2, (b) her Social Security and Medicare in step 1 and in step 2, worked out, and (c) why the 401(k) contribution does not lower the FICA wages.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Step 1: $864 − $72 = $792. Step 2: $1,512 − $95 = $1,417. (b) Step 1: Social Security 6.2% of $792 = $49.10; Medicare 1.45% of $792 = $11.48; together $60.58 a pay period. Step 2: Social Security 6.2% of $1,417 = $87.85; Medicare 1.45% of $1,417 = $20.55; together $108.40 a pay period. (c) Because the law charges FICA on pay minus the health premium only — a traditional 401(k) contribution lowers federal income tax and Indiana tax, but it does not lower Social Security or Medicare tax.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My FICA check</h4>
+    <table><thead><tr><th>Line</th><th>My figure</th><th>Stub figure</th><th>Match?</th></tr></thead><tbody>
+      <tr><td>Gross pay (this period)</td><td></td><td></td><td></td></tr>
+      <tr><td>Less health insurance premium</td><td></td><td></td><td></td></tr>
+      <tr><td>FICA wages</td><td></td><td></td><td></td></tr>
+      <tr><td>Social Security (6.2% of FICA wages)</td><td></td><td></td><td></td></tr>
+      <tr><td>Medicare (1.45% of FICA wages)</td><td></td><td></td><td></td></tr>
+      <tr><td>FICA total</td><td></td><td></td><td></td></tr>
+      <tr><td>Year-to-date wages</td><td></td><td></td><td></td></tr>
+      <tr><td>Wage base left ($184,500 less year-to-date wages)</td><td></td><td></td><td></td></tr>
+      <tr><td>The date I will check the current year&rsquo;s wage base</td><td colspan="3"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — State and county tax">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">20 minutes</span></div>
+    <h2>State and county tax</h2>
+    <p class="lede">Indiana has two income taxes on your stub, not one — a flat state rate, and a county rate that depends on where you lived on January 1.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The state rate: one flat figure</h3>
+  <p>Indiana charges a single flat rate of income tax on everyone: 2.95% of Indiana taxable income for 2026, scheduled to fall to 2.90% in 2027 (Indiana Department of Revenue). There are no brackets — the same percentage applies whether you earn $25,688 a year or $43,472 a year. Marisol&rsquo;s step-1 Indiana tax is 2.95% of her $873.36 of Indiana taxable wages = $25.76, and her step-2 Indiana tax is 2.95% of $1,495.12 = $44.11. The figure is worked out on the same taxable wages as the federal figure — Indiana starts from your federal adjusted gross income, so the health premium and the 401(k) contribution lower the Indiana figure too. Check the rate every year: it has fallen in steps, and the figure on a stub from last year may not be the figure this year.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>The county rate: yours depends on where you lived on January 1</h3>
+  <p>On top of the state tax, every one of Indiana&rsquo;s 92 counties charges its own county income tax, from 0.5% to 3% for 2026. The rate that applies to you is the rate of the county where you lived on January 1 of the year — not where you work, and not where you live now if you moved after January 1. The rates are published by the Indiana Department of Revenue in Departmental Notice #1, twice a year. St. Joseph County is 1.75% for 2026. Marisol&rsquo;s step-1 county tax is 1.75% of $873.36 = $15.28, and her step-2 county tax is 1.75% of $1,495.12 = $26.16. You tell your employer your county on Form WH-4 when you start — and if you move counties, you tell the employer, because the rate follows your January 1 address until the next January 1.</p>
+  <h3 class="lesson"><span class="lno">4.3</span>The two together</h3>
+  <p>State and county together are the Indiana cost of the paycheck. Marisol&rsquo;s step-1 Indiana total is $25.76 + $15.28 = $41.04 a pay period, which is 4.70% of her $873.36 of taxable wages (2.95% + 1.75%). In step 2 it is $44.11 + $26.16 = $70.27 a pay period. The county line is the one most often wrong on a first stub — an employer who has the wrong county has the wrong rate — so check the county name on your stub, not only the amount.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s Indiana taxes</h4>
+    <p>Marisol lives in St. Joseph County, at 1.75% for 2026, and the state rate is 2.95%. Step 1: Indiana taxable wages $873.36, state tax 2.95% of $873.36 = $25.76, county tax 1.75% of $873.36 = $15.28, Indiana total $41.04 a pay period. Step 2: Indiana taxable wages $1,495.12, state tax 2.95% of $1,495.12 = $44.11, county tax 1.75% of $1,495.12 = $26.16, Indiana total $70.27 a pay period.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Tessa&rsquo;s Indiana taxes</h4>
+    <p>Tessa lives in St. Joseph County, at 1.75% for 2026, and the state rate is 2.95%. Her step-1 Indiana taxable wages are $774.72; her step-2 Indiana taxable wages are $1,371.64. In writing: (a) her state tax and county tax in step 1, (b) the same in step 2, (c) her Indiana total in each step, and (d) the one thing Tessa checks on her stub besides the amounts.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Step 1: state tax 2.95% of $774.72 = $22.85; county tax 1.75% of $774.72 = $13.56. (b) Step 2: state tax 2.95% of $1,371.64 = $40.46; county tax 1.75% of $1,371.64 = $24.00. (c) Step 1 Indiana total: $22.85 + $13.56 = $36.41 a pay period. Step 2 Indiana total: $40.46 + $24.00 = $64.46 a pay period. (d) The county name on the stub — that the employer has St. Joseph County, her county of residence on January 1, and not the county where she works.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My Indiana taxes</h4>
+    <table><thead><tr><th>Line</th><th>My figure</th><th>Source (stub, WH-4, Departmental Notice #1)</th></tr></thead><tbody>
+      <tr><td>Indiana taxable wages (this period)</td><td></td><td></td></tr>
+      <tr><td>State rate (this year)</td><td></td><td></td></tr>
+      <tr><td>State tax</td><td></td><td></td></tr>
+      <tr><td>My county</td><td></td><td></td></tr>
+      <tr><td>County rate (this year)</td><td></td><td></td></tr>
+      <tr><td>County tax</td><td></td><td></td></tr>
+      <tr><td>Indiana total (state + county)</td><td></td><td></td></tr>
+      <tr><td>County of residence on January 1</td><td></td><td></td></tr>
+      <tr><td>The date I will check the current Departmental Notice #1</td><td colspan="2"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — Pre-tax deductions: health insurance and retirement">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">20 minutes</span></div>
+    <h2>Pre-tax deductions: health insurance and retirement</h2>
+    <p class="lede">A pre-tax deduction is money that leaves your pay before the tax is worked out — so the tax is worked out on a smaller number, and the deduction costs you less than its face value.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>Health insurance: the premium that lowers the tax</h3>
+  <p>Marisol&rsquo;s health insurance premium is $85 a pay period in step 1 and $110 in step 2 — $2,210 a year at the step-1 rate, and $2,535 across her first year (13 pay periods at $85 and 13 at $110). The premium is taken through a Section 125 cafeteria plan, which makes it pre-tax: it comes out before federal income tax, before Social Security and Medicare, and before Indiana tax. That is why her FICA wages are $903, not $988, and her federal taxable wages are $873.36, not $988. Part-time roles rarely carry health insurance; full-time roles usually do — and the premium, the cover, and the date it starts are three things to ask about before you accept a full-time role, and to get in writing. A plan that starts in 90 days is three months of premiums you do not pay — and three months of cover you do not have.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>Retirement: the 401(k) that lowers some tax and not other tax</h3>
+  <p>Marisol puts 3% of her gross pay into a traditional 401(k) in step 1 — $29.64 a pay period — and 4% in step 2 — $66.88 a pay period. Across her first year her 401(k) contributions total $1,254.76. A traditional 401(k) contribution is pre-tax for federal income tax and for Indiana tax: it comes out before both are worked out. It is not pre-tax for Social Security and Medicare: her FICA wages are $903, which is $988 less the $85 health premium only — the $29.64 stays in. The 2026 limit on 401(k) elective deferrals is $24,500 a year, which neither woman comes near. A Roth 401(k) is the opposite: it comes out after tax, so it lowers nothing — it belongs in Lesson 6, not here. An HSA — a health savings account, for people on a high-deductible health plan — is pre-tax like the premium: the 2026 limit is $4,400 for self-only coverage and $8,750 for family coverage.</p>
+  <h3 class="lesson"><span class="lno">5.3</span>What the pre-tax deductions are worth</h3>
+  <p>Work out what the pre-tax deductions save, line by line, and the saving is real money. Marisol&rsquo;s step-1 pre-tax deductions are $85 + $29.64 = $114.64 a pay period. Without them, her Social Security would be $61.26 instead of $55.99, her Medicare $14.33 instead of $13.09, her Indiana tax $29.15 instead of $25.76, and her county tax $17.29 instead of $15.28 — a saving of $11.91 a pay period on those four lines alone, $309.66 a year, and the federal withholding would be lower too. The lesson is not &ldquo;always take every pre-tax deduction&rdquo; — a premium you cannot afford is still a bill — it is &ldquo;price the deduction after the tax it saves, not before it.&rdquo;</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s pre-tax deductions</h4>
+    <p>Marisol&rsquo;s step-1 pre-tax deductions are $85 of health insurance premium and $29.64 of 401(k) contribution — $114.64 a pay period. They lower her FICA wages to $903 and her federal and Indiana taxable wages to $873.36. They save her $11.91 a pay period on Social Security, Medicare, Indiana tax and county tax — $309.66 a year — and her federal withholding is lower too. In step 2 her pre-tax deductions are $110 of health insurance premium and $66.88 of 401(k) contribution — $176.88 a pay period.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Tessa&rsquo;s pre-tax deductions</h4>
+    <p>Tessa&rsquo;s step-1 pre-tax deductions are a $72 health insurance premium and a $17.28 401(k) contribution. Without them, her Social Security would be $53.57, her Medicare $12.53, her Indiana tax $25.49, and her county tax $15.12. Her actual step-1 figures are Social Security $49.10, Medicare $11.48, Indiana tax $22.85, and county tax $13.56. In writing: (a) her pre-tax deductions total a pay period, (b) what they save her on those four lines a pay period and a year, and (c) her step-2 pre-tax deductions total, and her 401(k) contributions across her first year.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $72 + $17.28 = $89.28 a pay period. (b) Social Security $53.57 − $49.10 = $4.47; Medicare $12.53 − $11.48 = $1.05; Indiana tax $25.49 − $22.85 = $2.64; county tax $15.12 − $13.56 = $1.56; total $9.72 a pay period, $252.72 a year — and the federal withholding would be lower too. (c) Step 2: $95 + $45.36 = $140.36 a pay period. Her 401(k) contributions across her first year total $814.32 (13 pay periods at $17.28 and 13 at $45.36), and her health insurance premiums total $2,171 (13 pay periods at $72 and 13 at $95).</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My pre-tax deductions</h4>
+    <table><thead><tr><th>Line</th><th>My figure</th><th>What it lowers</th></tr></thead><tbody>
+      <tr><td>Health insurance premium (a period, a year)</td><td></td><td></td></tr>
+      <tr><td>401(k) contribution (percent, a period, a year)</td><td></td><td></td></tr>
+      <tr><td>HSA contribution (a period, a year)</td><td></td><td></td></tr>
+      <tr><td>Pre-tax total (a period)</td><td></td><td></td></tr>
+      <tr><td>FICA wages (gross less health premium and HSA)</td><td></td><td></td></tr>
+      <tr><td>Federal and Indiana taxable wages (gross less all pre-tax)</td><td></td><td></td></tr>
+      <tr><td>Tax saved a period</td><td></td><td></td></tr>
+      <tr><td>Tax saved a year</td><td></td><td></td></tr>
+      <tr><td>The benefit I will ask about before I accept the full-time role, and the date its cover starts</td><td colspan="2"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Post-tax deductions: what comes out after the tax">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Post-tax deductions: what comes out after the tax</h2>
+    <p class="lede">A post-tax deduction costs you its full face value, because the tax has already been worked out. Know which of your deductions are post-tax, and the net pay will stop surprising you.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>The ones that do not lower any tax</h3>
+  <p>Marisol&rsquo;s union dues are $12 a pay period, and Tessa&rsquo;s are $10 — small lines, and the clearest example of a post-tax deduction. Union dues come out after tax is worked out, so they lower no tax line at all: not federal, not Social Security, not Medicare, not Indiana. The same is true of the other common post-tax deductions: a Roth 401(k) contribution, which is taxed now and tax-free later; a wage garnishment, ordered by a court; an after-tax life insurance premium; a charitable gift through payroll giving; and a loan repayment to the employer. The test is simple: if the deduction comes out before the tax lines, it is pre-tax; if it comes out after them, it is post-tax — and the stub lists them in that order, which is why Lesson 1 reads the stub top to bottom.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>The full subtraction, in order</h3>
+  <p>The net pay is one subtraction done in order: gross, less pre-tax deductions, less the taxes worked out on what is left, less post-tax deductions. Marisol&rsquo;s step-1 stub in order: $988 gross, less $85 health premium and $29.64 401(k) contribution, less $48 federal, $55.99 Social Security, $13.09 Medicare, $25.76 Indiana state, $15.28 county — and then less $12 union dues, post-tax. Total deductions $284.76. Net pay $703.24. In step 2: $1,672 gross, less $110 health premium and $66.88 401(k) contribution, less $118 federal, $96.84 Social Security, $22.65 Medicare, $44.11 Indiana state, $26.16 county — and then less $12 union dues. Total deductions $496.64. Net pay $1,175.36. If a line appears on your stub that you do not recognize, ask payroll what it is and whether it is pre-tax or post-tax — a deduction you do not recognize is a deduction you cannot budget for.</p>
+  <h3 class="lesson"><span class="lno">6.3</span>Benefits are worth more than the premium line</h3>
+  <p>The premium is the cost of the benefit, not the value of it. Marisol&rsquo;s step-1 health insurance costs her $85 a pay period, $2,210 a year at that rate — and it buys the cover itself, which she would pay far more for on her own. Full-time roles usually carry more than health insurance: paid time off, and sometimes dental and vision cover, life insurance, and a retirement match. Part-time roles rarely carry any of them. That is a real difference in the money, and it is part of why the step to full-time matters more than a dollar on the hourly rate. Ask what the benefits are, when each one starts, and what the employer&rsquo;s share is — and count them when you compare two offers. Get the answer in writing before you start.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s post-tax line</h4>
+    <p>Marisol&rsquo;s only post-tax deduction is union dues of $12 a pay period, in step 1 and in step 2. It lowers no tax line: her step-1 taxes are worked out on $873.36 of federal and Indiana taxable wages and $903 of FICA wages, and the $12 comes out after all of them. Her step-1 total deductions are $284.76 and her net pay is $703.24 a pay period. Her step-2 total deductions are $496.64 and her net pay is $1,175.36 a pay period. Her step-2 annual net is $30,559.36.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Tessa&rsquo;s post-tax line</h4>
+    <p>Tessa&rsquo;s only post-tax deduction is union dues of $10 a pay period, in step 1 and in step 2. In writing: (a) her step-1 total deductions and net pay, worked out in order, (b) her step-2 total deductions and net pay, worked out in order, and (c) the two post-tax deductions, besides union dues, that a colleague might have on a stub — and the test for whether a deduction is pre-tax or post-tax.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Step 1: $864 gross, less $72 health premium and $17.28 401(k) contribution, less $38 federal, $49.10 Social Security, $11.48 Medicare, $22.85 Indiana state, $13.56 county — and then less $10 union dues. Total deductions $234.27. Net pay $629.73 a pay period. (b) Step 2: $1,512 gross, less $95 health premium and $45.36 401(k) contribution, less $96 federal, $87.85 Social Security, $20.55 Medicare, $40.46 Indiana state, $24.00 county — and then less $10 union dues. Total deductions $419.22. Net pay $1,092.78 a pay period. Annual net in step 2: $1,092.78 × 26 = $28,412.28. (c) A Roth 401(k) contribution and a wage garnishment — or an after-tax life insurance premium, a charitable gift through payroll giving, or a loan repayment to the employer. The test: if the deduction comes out before the tax lines on the stub, it is pre-tax; if it comes out after them, it is post-tax.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My deductions, in order</h4>
+    <table><thead><tr><th>Line</th><th>Amount</th><th>Pre-tax or post-tax</th></tr></thead><tbody>
+      <tr><td>Gross pay (this period)</td><td></td><td></td></tr>
+      <tr><td>Pre-tax deductions (each one named, with amount)</td><td></td><td></td></tr>
+      <tr><td>Taxable wages (federal and Indiana)</td><td></td><td></td></tr>
+      <tr><td>FICA wages</td><td></td><td></td></tr>
+      <tr><td>Federal income tax withheld</td><td></td><td></td></tr>
+      <tr><td>Social Security</td><td></td><td></td></tr>
+      <tr><td>Medicare</td><td></td><td></td></tr>
+      <tr><td>Indiana state tax</td><td></td><td></td></tr>
+      <tr><td>County tax</td><td></td><td></td></tr>
+      <tr><td>Post-tax deductions (each one named, with amount)</td><td></td><td></td></tr>
+      <tr class="total"><td>Total deductions</td><td></td><td></td></tr>
+      <tr><td>Net pay (this period)</td><td></td><td></td></tr>
+      <tr><td>The deduction I do not recognize, and who I will ask about it</td><td colspan="2"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — The net: budgeting on take-home pay, not gross">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">25 minutes</span></div>
+    <h2>The net: budgeting on take-home pay, not gross</h2>
+    <p class="lede">The gross pay is the number on the job posting. The net pay is the number that pays the rent. Budget on the net, and the month will add up.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>The gap between gross and net</h3>
+  <p>Marisol&rsquo;s step-1 gross pay is about $2,141 a month, and her household budget is $1,900 a month — on gross pay she looks about $241 a month over. Her net pay is about $1,524 a month — and on net pay she is about $376 a month short, about $2,258 over the six months. The gap between the two views is $617 a month: the deductions take $284.76 a pay period, which is $616.98 a month (26 pay periods divided by 12). The budget that looked comfortable on gross pay is a budget that does not add up on net pay — and the six months of step 1 are the bridge: savings, a smaller bill, or a second small income, decided before she starts, not after the first short month.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>The budget, rebuilt on the net</h3>
+  <p>Rebuild the budget on the net, and the decisions change. Marisol&rsquo;s step-1 net is about $1,524 a month against a $1,900 budget: she is about $376 a month short. Her step-2 net is about $2,547 a month against the same budget: she is about $647 a month over. Her year-1 net total is $24,421.80, against a year-1 gross total of $34,580 — the deductions take $10,158.20 of her first year&rsquo;s pay, and that is the figure the budget must be built on. The rule for every month after this course: take the net pay from the stub, multiply the pay periods by 26 and divide by 12 for the monthly figure, and hold that against the budget. A month has 26 pay periods divided by 12 — about 2.17 pay periods — which is why a monthly budget built on &ldquo;two paychecks a month&rdquo; is always short: two months a year have three paychecks, and the other ten have two, and the monthly average is what the budget needs.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>The three numbers to check every month</h3>
+  <p>Three numbers, checked every month, keep the budget honest. The net pay on the stub — did it change, and why? The year-to-date net — is the year adding up to the plan? And the budget against the net — is the month over or short, and by how much? Marisol&rsquo;s step-2 net is about $2,547 a month, $647 over her budget — that surplus is the safety net being built, the 401(k) growing, and the step-1 shortfall being repaid. A surplus that is not named gets spent; name it — safety net, debt, or the next step — and it stays.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s budget</h4>
+    <p>Marisol&rsquo;s step-1 gross pay is about $2,141 a month and her net pay is about $1,524 a month. Against her $1,900 budget, gross pay leaves about $241 a month over and net pay leaves about $376 a month short — about $2,258 over the six months. Her step-2 gross pay is about $3,623 a month and her net pay is about $2,547 a month, about $647 a month over her budget. Her year-1 gross total is $34,580 and her year-1 net total is $24,421.80. Her first six months totaled $12,844 gross and her second six months $21,736 gross.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Tessa&rsquo;s budget</h4>
+    <p>Tessa&rsquo;s step-1 gross pay is $1,872 a month and her net pay is about $1,364 a month. Her step-2 gross pay is $3,276 a month and her net pay is about $2,368 a month. Her household budget is $1,750 a month. Her year-1 gross total is $30,888 and her year-1 net total is $22,392.63. In writing: (a) the gross-pay view of step 1 against her budget, and the net-pay view, (b) the same two views for step 2, and (c) the deductions total for her first year, and the one rule she uses every month after this course.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Step 1 on gross pay: $1,872 − $1,750 = $122 a month over — it looks fine. On net pay: $1,750 − about $1,364 = about $386 a month short, about $2,313 over the six months — it does not add up. (b) Step 2 on gross pay: $3,276 − $1,750 = $1,526 a month over. On net pay: about $2,368 − $1,750 = about $618 a month over. (c) Her first-year deductions total $30,888 − $22,392.63 = $8,495.37. Her first six months totaled $11,232 gross and her second six months $19,656 gross. The rule: take the net pay from the stub, multiply the pay periods by 26 and divide by 12 for the monthly figure, and hold that against the budget — never the gross.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My budget on take-home pay</h4>
+    <table><thead><tr><th>Line</th><th>My figure</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Gross pay (a month)</td><td></td><td></td></tr>
+      <tr><td>Total deductions (a month)</td><td></td><td></td></tr>
+      <tr><td>Net pay (a month)</td><td></td><td></td></tr>
+      <tr><td>Household budget (a month)</td><td></td><td></td></tr>
+      <tr><td>Surplus or shortfall (a month)</td><td></td><td></td></tr>
+      <tr><td>Shortfall over six months (if short)</td><td></td><td></td></tr>
+      <tr><td>Year-1 gross total</td><td></td><td></td></tr>
+      <tr><td>Year-1 net total</td><td></td><td></td></tr>
+      <tr><td>Year-1 deductions total</td><td></td><td></td></tr>
+      <tr><td>What covers the shortfall in the bridge months, decided before I start</td><td colspan="2"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — The 90-day plan">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>The 90-day plan</h2>
+    <p class="lede">The first 90 days are not about being good at the job. They are about knowing what the job pays you — after every line on the stub — and asking for the next step with the numbers in hand.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>The three dates</h3>
+  <p>Day 30 is the stub: you have read your first pay stub line by line, you have checked your W-4, and you know your net pay — and the budget is built on it, not on the gross. Day 60 is the hours: you ask for more, and you can say how many and why — because the routine is learned and the stub is understood. Day 90 is the ask: the full-time role, the rate, and the hours, worked out in numbers before you walk in — gross and net, at each step. Each date has a number attached to it, because a plan without numbers is a wish.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>The ask, worked out before you walk in</h3>
+  <p>Do not walk in and ask for &ldquo;more hours.&rdquo; Walk in with the figures: the hours you work now, the hours you want, the rate, and the weekly, annual, and monthly figures for both — gross and net. Marisol walks in at day 90 with this: &ldquo;I work 26 hours a week at $19 an hour, which is $494 a week and about $1,524 a month take-home. I am asking for the full-time office coordinator role, 38 hours a week at $22 an hour, which is $836 a week, $43,472 a year, and about $3,623 a month gross — about $2,547 a month take-home.&rdquo; The supervisor can say yes or no to a number. She cannot say yes or no to a feeling. And at day 90, the deductions must be known at the new hours too — the step-2 stub is $496.64 of deductions a pay period, and the net is $1,175.36 — so the ask is made on the money she will actually take home.</p>
+  <div class="example">
+    <h4>Worked example: Marisol&rsquo;s 90-day plan</h4>
+    <p>Marisol started as an office assistant, 26 hours a week, $494 a week. Day 30: she had read her stub, checked her W-4, and knew her net pay was $703.24 a pay period, about $1,524 a month. Day 60: 30 hours a week at $20 an hour = $600 a week, $31,200 a year, $2,600 a month. Day 90: full-time office coordinator, 38 hours a week at $22 an hour = $836 a week, $43,472 a year, about $3,623 a month gross — about $2,547 a month take-home. That is $342 a week more, $17,784 a year more, about $1,482 a month more than where she started — and she knew the net at every step, so the ask was easy to make.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Tessa&rsquo;s 90-day plan</h4>
+    <p>Tessa starts as a receptionist, 24 hours a week, $432 a week. In writing: (a) the three dates and what each one means, (b) her 90-day plan in four dated lines — the start, day 30, day 60, and day 90 — and (c) what Tessa asks for at day 90, worked out: the hours, the weekly, annual, and monthly figures, and the gain over her starting pay.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Day 30 is the stub — read it line by line, check the W-4, know the net pay. Day 60 is the hours — ask for more, with the numbers. Day 90 is the ask — the full-time role, the rate, and the hours, worked out before she walks in, gross and net. (b) Start: receptionist, 24 hours a week, $432 a week. Day 30: she has read her stub, checked her W-4, and knows her net pay is $629.73 a pay period, about $1,364 a month. Day 60: 28 hours a week at $19 an hour = $532 a week, $27,664 a year, about $2,305 a month. Day 90: full-time office manager, 36 hours a week at $21 an hour = $756 a week, $39,312 a year, $3,276 a month. (c) That is $324 a week more, $16,848 a year more, $1,404 a month more than her starting pay of $432 a week.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My 90-day plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting role and hours</td><td></td></tr>
+      <tr><td>Date I start</td><td></td></tr>
+      <tr><td>Day 30 (stub read, W-4 checked, net pay known)</td><td></td></tr>
+      <tr><td>Day 60 (hours, weekly, monthly — gross and net)</td><td></td></tr>
+      <tr><td>Day 90 review date</td><td></td></tr>
+      <tr><td>What I ask for at day 90 (role, rate, hours, weekly, annual, monthly — gross and net)</td><td></td></tr>
+      <tr><td>The gain over my starting pay</td><td></td></tr>
+      <tr><td>The deductions at day 90 (a period, a month)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Biweekly</dt><dd>paid every two weeks, 26 pay periods a year. A week is the hours times the rate; a pay period is two weeks; a month is the year divided by 12.</dd>
+    <dt>County income tax</dt><dd>Indiana&rsquo;s local income tax, charged on top of the state tax at a rate set by each county — 0.5% to 3% for 2026 — based on the county where the employee lived on January 1. St. Joseph County is 1.75% for 2026.</dd>
+    <dt>FICA</dt><dd>the Federal Insurance Contributions Act: the law behind Social Security and Medicare tax. For 2026, Social Security is 6.2% on wages up to the $184,500 wage base and Medicare is 1.45% on all wages, each side — employee and employer — paying the same.</dd>
+    <dt>Form W-4</dt><dd>the Employee&rsquo;s Withholding Certificate: the form you give your employer so it can withhold the correct federal income tax from your pay. Five steps; Steps 1 and 5 are required for everyone.</dd>
+    <dt>Gross pay</dt><dd>what you earned in the period, before anything is taken out: the hours times the rate.</dd>
+    <dt>Health savings account (HSA)</dt><dd>a pre-tax account for people on a high-deductible health plan. The 2026 limit is $4,400 for self-only coverage and $8,750 for family coverage.</dd>
+    <dt>Indiana taxable wages</dt><dd>the wages Indiana tax is worked out on. Indiana starts from federal adjusted gross income, so pre-tax deductions lower it too.</dd>
+    <dt>IRS Publication 15-T</dt><dd>Federal Income Tax Withholding Methods: the IRS publication employers use to work out federal withholding from the W-4.</dd>
+    <dt>Net pay</dt><dd>take-home pay: gross pay minus all deductions. The number that pays the rent.</dd>
+    <dt>Post-tax deduction</dt><dd>a deduction that comes out after tax is worked out, so it lowers no tax line: union dues, Roth 401(k) contributions, wage garnishments, after-tax insurance.</dd>
+    <dt>Pre-tax deduction</dt><dd>a deduction that comes out before tax is worked out, so the tax is worked out on a smaller number: health insurance premiums, traditional 401(k) contributions, HSA contributions.</dd>
+    <dt>Standard deduction</dt><dd>the fixed amount that reduces taxable income. For 2026 it is $16,100 for single filers and married filing separately, $32,200 for married filing jointly, and $24,150 for heads of household (IRS Revenue Procedure 2025-32).</dd>
+    <dt>Wage base</dt><dd>the most wages Social Security tax is charged on in a year: $184,500 for 2026. Once year-to-date wages pass it, the Social Security line stops for the rest of the year.</dd>
+    <dt>Year-to-date</dt><dd>the running total on a pay stub: everything earned, deducted, or paid so far this calendar year.</dd>
+    <dt>401(k)</dt><dd>an employer retirement plan. A traditional 401(k) contribution is pre-tax for federal and Indiana income tax but not for Social Security and Medicare. The 2026 limit on elective deferrals is $24,500.</dd>
+  </dl>
+  <h3 class="lesson">Sources for the tax rules</h3>
+  <p>Federal withholding and Form W-4 — IRS Form W-4 (2026) and IRS Publication 15-T (Federal Income Tax Withholding Methods); standard deduction — IRS Revenue Procedure 2025-32 and IRS news release IR-2025-103; Social Security and Medicare — Social Security Administration, 2026 figures (Publication No. 05-10003); Indiana state and county tax — Indiana Department of Revenue, Departmental Notice #1 (county rates) and the 2026 flat rate of 2.95%; 401(k) and HSA limits — IRS 2026 limits. All figures are the 2026 figures, checked before this course was built. Tax rates and thresholds change every year — check the current year&rsquo;s figures on the agency&rsquo;s own site before you rely on them. This course is general information, not tax advice.</p>
+  <h3 class="lesson">About this course</h3>
+  <p>Your First Paycheck Back is a course of Ledger Wren Online Academy, under the Women Returning to Work pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own career.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Your First Paycheck Back · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not tax advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-first-paycheck-back-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — Reading your first pay stub, line by line', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — Federal income tax withholding', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — Social Security and Medicare', sub:'25 minutes'},
+  {id:'u4', label:'Lesson 4 — State and county tax', sub:'20 minutes'},
+  {id:'u5', label:'Lesson 5 — Pre-tax deductions: health insurance and retirement', sub:'20 minutes'},
+  {id:'u6', label:'Lesson 6 — Post-tax deductions: what comes out after the tax', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — The net: budgeting on take-home pay, not gross', sub:'25 minutes'},
+  {id:'u8', label:'Lesson 8 — The 90-day plan', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

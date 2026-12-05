@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Money After a Life Change — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Money After a Life Change</div>
+  <p class="brand-sub">Divorce, widowhood, caregiving — rebuilding the money one decision at a time.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Money After a Life Change</h2>
+    <p class="subtitle">Divorce, widowhood, caregiving — taking stock of what changed, and rebuilding the money one decision at a time.</p>
+    <p class="lede">This course is for a woman whose money changed because her life changed — a divorce, a death, a move into full-time caregiving — and who needs to know, in plain numbers, where she stands and what to do first.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>A life change does not only change how you feel. It changes the money: the income drops, the bills stay, and the decisions you used to make together are suddenly yours alone. This course starts with the honest arithmetic — what the income was, what it is now, and how big the gap is — and then works through the budget, the debts, the house, and the safety net, one decision at a time. It ends with a 90-day money plan with dates on it.</p>
+  <p>You will learn by following one woman through the rebuild. The worked example follows Ruth Alvarez, a fictional composite woman of 58 whose husband has died, and who rebuilds her money from part-time work to full-time. The exercises use a different fictional composite woman, Lena Ortiz, who is rebuilding after a divorce, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general money information, not legal advice, not financial advice, and not a debt counselling service. It does not promise a wage, a benefit, or a court outcome. Pay, budget, debt and house figures in both fictional cases are invented for teaching; real pay varies by employer, place, and role, and real benefit and support amounts change with the rules — check the current rules with the agency or person that pays them before you rely on a figure. This course is facilitated support and planning, not therapy and not counselling, and it does not diagnose or treat anything. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Take stock of what changed — the income before, the income now, and the size of the gap.</li>
+      <li>Build a household budget for one income, and find the shortfall before it finds you.</li>
+      <li>Count the income you actually have — work, benefits, and support — without guessing at amounts.</li>
+      <li>List every debt, what it costs a month, and which one to clear first.</li>
+      <li>Decide about the house — stay, sell, or move — with the numbers in front of you.</li>
+      <li>Rebuild a safety net, one month at a time, and know when it is done.</li>
+      <li>Have the money conversations with family — and say no when you need to.</li>
+      <li>Build a 90-day money plan, with dates, for the rebuild.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Ruth Alvarez (worked example)</strong> — a fictional composite woman of 58 whose husband has died. Her household income fell from $5,000 a month to $1,872 a month, and she rebuilds from part-time work at $18 an hour to full-time at $20 an hour. Her first year totals $32,032.</li>
+    <li><strong>Lena Ortiz (exercises)</strong> — a fictional composite woman of 41 rebuilding after a divorce, with two children. You build her rebuild yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or financial advice; confirm benefit and support amounts with the agency or person that pays them.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — Taking stock of what changed">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>Taking stock of what changed</h2>
+    <p class="lede">Before you fix the money, measure the change. The gap has a size, and the size decides everything that follows.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>The income before</h3>
+  <p>Write down the household income before the change, in one line, with its parts. Ruth&rsquo;s was $5,000 a month: her part-time work $1,600 a month and her husband&rsquo;s pay $3,400 a month. Two incomes, one household. The parts matter, because the part that is gone is the part you have to replace.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>The income now</h3>
+  <p>Write down the income now, in the same way. Ruth&rsquo;s is her part-time work alone: $18 an hour, 24 hours a week, $432 a week, $1,872 a month. Nothing else is counted yet — not a benefit she has not applied for, not support that has not been agreed, not help a relative has mentioned. Count what is coming in, not what might come in.</p>
+  <h3 class="lesson"><span class="lno">1.3</span>The gap, in one number</h3>
+  <p>Subtract. $5,000 before, $1,872 now: the income fell by $3,128 a month. That is the gap, and it is the number the rest of the course works on. A gap you have measured is a problem you can plan for. A gap you have only felt is a worry, and worries do not have sizes.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s stock-take</h4>
+    <p>Ruth&rsquo;s household income before was $5,000 a month — her $1,600 and her husband&rsquo;s $3,400. Her income now is $1,872 a month from part-time work. The gap is $5,000 − $1,872 = $3,128 a month. She wrote the three numbers on one page and kept the page on the kitchen table, because every decision after this one is measured against it.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Lena&rsquo;s stock-take</h4>
+    <p>Lena&rsquo;s household income before the divorce was $4,800 a month: her part-time work $1,400 a month and her former partner&rsquo;s pay $3,400 a month. Her income now is her part-time reception work: $17 an hour, 22 hours a week. In writing: (a) Lena&rsquo;s weekly, monthly, and six-month figures for her part-time work, (b) the gap — the income before minus the income now, and (c) the one thing Lena does not count in her income now, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $17 × 22 = $374 a week; $374 × 52 = $19,448 a year; $19,448 ÷ 12 = about $1,621 a month; 26 weeks × $374 = $9,724 for the six months. (b) $4,800 − about $1,621 = about $3,179 a month. (c) She does not count support from her former partner that has not been agreed yet, or a benefit she has not applied for — count what is coming in, not what might come in.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My stock-take</h4>
+    <table><thead><tr><th>Item</th><th>Your figure</th></tr></thead><tbody>
+      <tr><td>Household income before (each part, then the total)</td><td></td></tr>
+      <tr><td>My income now (each part, then the total)</td><td></td></tr>
+      <tr><td>The gap (before minus now)</td><td></td></tr>
+      <tr><td>What I am not counting yet, and why</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — The household budget after the change">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>The household budget after the change</h2>
+    <p class="lede">The bills did not change when the life changed. The budget has to — and it has to be written down, line by line, before you decide anything.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>The budget, line by line</h3>
+  <p>List every regular cost, one line each, and add them. Ruth&rsquo;s budget after the change is $1,930 a month: mortgage $850, utilities $170, groceries $380, transport $150, insurance $210, phone $60, miscellaneous $110. Nothing is guessed at: each line is a bill she has, or a cost she can name. A budget with a line missing is a budget that will surprise you.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>The budget against the pay</h3>
+  <p>Put the budget next to the income, month by month. Ruth&rsquo;s part-time months cost $1,930 a month against income of $1,872 a month — $58 a month short, $348 over the six part-time months, covered from savings. Her full-time months cost the same $1,930 against income of about $3,467 a month — a surplus of $1,537 a month. The same budget, two different months: the part-time months are a bridge, and the bridge has a price. Know the price before you start crossing it.</p>
+  <h3 class="lesson"><span class="lno">2.3</span>What to cut, and what not to cut</h3>
+  <p>Cut what does not keep you safe or working: the subscriptions, the takeaways, the spending that was for two and is now for one. Do not cut the insurance, the transport to work, or the food. A cut that stops you getting to work is not a saving. It is a cost, paid later.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s budget</h4>
+    <p>Ruth&rsquo;s budget is $1,930 a month — mortgage $850, utilities $170, groceries $380, transport $150, insurance $210, phone $60, miscellaneous $110. Against part-time income of $1,872, she is $58 a month short, $348 over six months, covered from her $1,200 of savings. Against full-time income of about $3,467, she has $1,537 a month spare. She cut two subscriptions and the weekly takeaway, and she did not touch the insurance or the transport.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Lena&rsquo;s budget</h4>
+    <p>Lena&rsquo;s monthly budget after the divorce is $2,080: rent $900, utilities $160, groceries $420, transport $140, childcare $300, phone $55, miscellaneous $105. Her part-time income is about $1,621 a month; her full-time income is $2,964 a month. In writing: (a) the shortfall in the part-time months, and over the six part-time months, (b) the surplus in the full-time months, and (c) the one cost Lena must not cut, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $2,080 − about $1,621 = about $459 a month short, about $2,754 over the six part-time months. (b) $2,964 − $2,080 = $884 a month surplus. (c) The childcare — it is what lets her get to work, and a cut that stops her working is a cost, paid later. The transport is the same.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My budget after the change</h4>
+    <table><thead><tr><th>Item</th><th>Your monthly figure</th></tr></thead><tbody>
+      <tr><td>Rent or mortgage</td><td></td></tr>
+      <tr><td>Utilities</td><td></td></tr>
+      <tr><td>Groceries</td><td></td></tr>
+      <tr><td>Transport</td><td></td></tr>
+      <tr><td>Childcare</td><td></td></tr>
+      <tr><td>Insurance</td><td></td></tr>
+      <tr><td>Phone</td><td></td></tr>
+      <tr><td>Miscellaneous</td><td></td></tr>
+      <tr class="total"><td>Total</td><td></td></tr>
+    </tbody></table>
+    <p>My income now: ___. Shortfall or surplus: ___.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Income now: work, benefits, support">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">25 minutes</span></div>
+    <h2>Income now: work, benefits, support</h2>
+    <p class="lede">Income after a life change comes from three places — work, benefits, and support. Count each one separately, and do not guess at any of them.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>Work: the rate times the hours</h3>
+  <p>Work is the part you control most. Pay is quoted by the hour, so work it out by the week, the month, and the year — and always by the same method. A week is the hours times the rate. A year is the week times 52. A month is the year divided by 12. Ruth&rsquo;s part-time work is $18 an hour for 24 hours a week: $432 a week, $22,464 a year, $1,872 a month. Her full-time work is $20 an hour for 40 hours a week: $800 a week, $41,600 a year, about $3,467 a month. The rate rose by $2 an hour. The hours rose from 24 to 40 — and the hours were the bigger raise.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>Benefits: check the current rules</h3>
+  <p>After a death or a divorce, there may be benefits you are entitled to — but this course does not state any benefit amount, because benefit amounts and rules change, and a wrong figure is worse than no figure. The rule is: list the benefits you might be entitled to, find the agency that pays each one, and ask that agency what the current amount and the current rules are. Write down the answer with the date you asked. A benefit you have not applied for is not income yet. Count it only when the letter arrives.</p>
+  <h3 class="lesson"><span class="lno">3.3</span>Support: what was agreed, in writing</h3>
+  <p>Support from a former partner — or help from family — counts only when it is agreed and written down: how much, how often, and for how long. An amount that was mentioned once in a conversation is not income. An amount in a written agreement is. Until it is written, plan as if it is not coming, and treat it as a bonus when it does.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s income</h4>
+    <p>Ruth&rsquo;s first six months are part-time: $18 an hour, 24 hours a week, $432 a week, $1,872 a month, $11,232 for the six months. Her second six months are full-time: $20 an hour, 40 hours a week, $800 a week, about $3,467 a month, $20,800 for the six months. Her first year totals $32,032. The rate rose by $2 an hour, worth $80 a week at 40 hours; the hours rose from 24 to 40 — 16 more hours a week — worth $288 a week at $18 an hour. The hours were the bigger raise. She listed the benefits she might be entitled to and asked the agencies that pay them, and she counted none of them until the letters arrived.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Lena&rsquo;s income</h4>
+    <p>Lena&rsquo;s first six months are part-time reception work: $17 an hour, 22 hours a week. Her second six months are full-time: $19 an hour, 36 hours a week. In writing: (a) Lena&rsquo;s weekly, monthly, and six-month figures for step 1, (b) the same for step 2, (c) her year-1 total, (d) the bigger raise — the rate or the hours — and by how much a week, and (e) the one thing Lena does before she counts any support from her former partner as income.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $17 × 22 = $374 a week; $374 × 52 = $19,448 a year; $19,448 ÷ 12 = about $1,621 a month; 26 weeks × $374 = $9,724 for the six months. (b) $19 × 36 = $684 a week; $684 × 52 = $35,568 a year; $35,568 ÷ 12 = $2,964 a month; 26 weeks × $684 = $17,784 for the six months. (c) $9,724 + $17,784 = $27,508. (d) The hours: the rate rose $2 an hour, which is $72 a week at 36 hours, but the hours rose from 22 to 36 — 14 more hours a week — which at $17 an hour is $238 a week. The hours were worth more than three times the rate rise. (e) She gets it agreed and written down — how much, how often, and for how long — and until then she plans as if it is not coming.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My income now</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Work step 1 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Work step 2 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Year-1 total</td><td></td><td></td></tr>
+      <tr><td>Benefits I might be entitled to (agency, amount asked, date asked, letter arrived?)</td><td></td><td></td></tr>
+      <tr><td>Support agreed in writing (how much, how often, for how long)</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — Debts and obligations">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">20 minutes</span></div>
+    <h2>Debts and obligations</h2>
+    <p class="lede">Debts do not pause when life changes. List them all, in one place, with what each one costs a month — and then choose the order.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The list</h3>
+  <p>Write down every debt: who it is owed to, how much is left, and what it costs a month. Ruth&rsquo;s list has two lines. A credit card balance of $2,400, paid at $200 a month. A car loan of $180 a month, with 14 months left — $2,520 still owed. Total debts: $4,920. Total monthly debt payments: $380. A debt you have not written down is a debt you are not managing. It is still costing you money.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>Which one first</h3>
+  <p>Pay the smallest balance first when the monthly payments are the same kind of burden — because clearing one debt entirely frees its monthly payment, and a freed payment is money you can aim at the next debt. Ruth&rsquo;s card clears in 12 months at $200 a month. When it clears, the $200 a month is free, and she aims it at the car loan. The order is not about which debt is biggest. It is about which one you can finish.</p>
+  <h3 class="lesson"><span class="lno">4.3</span>What not to do</h3>
+  <p>Do not take on a new debt to pay an old one, and do not stop paying the smallest debt to throw everything at the biggest one — a missed payment is a cost of its own. If a payment cannot be made, call the lender before the due date, not after it. A lender who hears from you early can sometimes change the terms. A lender who hears nothing will charge you for the silence.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s debts</h4>
+    <p>Ruth owes $4,920 in total: $2,400 on the card and $2,520 on the car loan. She pays $380 a month between them — $200 on the card, $180 on the car. The card clears in 12 months. When it does, the $200 a month goes to the car loan, and the car clears sooner. She called the card company before the first payment, not after she missed one.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Lena&rsquo;s debts</h4>
+    <p>Lena owes $3,000 in total: a credit card balance of $1,800, paid at $150 a month, and a personal loan of $120 a month with 10 months left. In writing: (a) how much is still owed on the personal loan, (b) Lena&rsquo;s total monthly debt payments, (c) how long the card takes to clear, and (d) which debt Lena clears first, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $120 × 10 = $1,200 still owed. (b) $150 + $120 = $270 a month. (c) $1,800 ÷ $150 = 12 months. (d) The card first — it clears in 12 months, and when it does the $150 a month is free to aim at the loan. The order is about which one she can finish.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My debts</h4>
+    <table><thead><tr><th>Owed to</th><th>Amount left</th><th>Monthly payment</th><th>Months left</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr class="total"><td>Total</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <p>The debt I clear first: ___. When it clears: ___. What the freed payment goes to: ___.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The house and the big decisions">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">20 minutes</span></div>
+    <h2>The house and the big decisions</h2>
+    <p class="lede">The house is the biggest number in the rebuild, and the most emotional one. Decide it with arithmetic, not with grief — and do not decide it in the first month.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>What the house is worth to you</h3>
+  <p>Three numbers: what you still owe, what the house is worth, and what is left after the costs of selling. Ruth still owes $96,000 on the mortgage. The house is worth about $145,000. Her equity is $145,000 − $96,000 = $49,000. Selling would cost about $8,700 — about 6% of $145,000 — so selling would leave about $40,300. The equity is not money in your pocket. It is money after a sale, after the costs, and after the move.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>Stay, sell, or move</h3>
+  <p>Compare the monthly cost of staying with the monthly cost of the alternative. Ruth&rsquo;s mortgage is $850 a month. Renting a place nearby would cost about $950 a month. Staying is cheaper month to month, so she stays for now — and she writes down the date she will revisit the decision, instead of revisiting it every night. A decision with a date on it is a decision. A decision you remake every night is a worry.</p>
+  <h3 class="lesson"><span class="lno">5.3</span>The decision you do not make yet</h3>
+  <p>Do not sell the house in the first month. The first month is the worst month to decide anything big: the grief is fresh, the numbers are not yet written down, and a buyer knows it. Wait until the budget is written, the debts are listed, and the income is counted. Then decide — with the numbers in front of you, and with the date written down.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s house</h4>
+    <p>Ruth owes $96,000 and the house is worth about $145,000, so her equity is $49,000. Selling would cost about $8,700, leaving about $40,300 — but selling would also mean moving, and renting nearby would cost about $950 a month against her $850 mortgage. Staying is cheaper month to month, so she stays, and she writes down day 90 as the date she revisits the decision.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Lena&rsquo;s house</h4>
+    <p>Lena rents. Her flat costs $900 a month. A smaller flat nearby rents for $700 a month. In writing: (a) how much Lena saves a month by moving, and in a year, (b) the one cost of moving she must count before she decides, and (c) whether Lena should move in the first month, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $900 − $700 = $200 a month, $2,400 a year. (b) The cost of the move itself — the deposit, the moving help, the first month in the new place — counted before she decides, not discovered after. (c) No — not in the first month. Wait until the budget is written, the debts are listed, and the income is counted, then decide with the numbers in front of her.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My house decision</h4>
+    <table><thead><tr><th>Item</th><th>Your figure or answer</th></tr></thead><tbody>
+      <tr><td>What I still owe (or my rent now)</td><td></td></tr>
+      <tr><td>What the house is worth (or the rent of the alternative)</td><td></td></tr>
+      <tr><td>Equity (or the monthly saving)</td><td></td></tr>
+      <tr><td>Selling or moving costs</td><td></td></tr>
+      <tr><td>What is left after the costs</td><td></td></tr>
+      <tr><td>Monthly cost of staying</td><td></td></tr>
+      <tr><td>Monthly cost of the alternative</td><td></td></tr>
+      <tr><td>My decision, and the date I revisit it</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Rebuilding a safety net">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Rebuilding a safety net</h2>
+    <p class="lede">A safety net is not a luxury. It is the money that stops the next bad month from becoming a bad year — and you build it one month at a time.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>How big it needs to be</h3>
+  <p>Three months of your budget is the target. Ruth&rsquo;s budget is $1,930 a month, so her target is 3 × $1,930 = $5,790. Three months is not a magic number. It is enough time to find the next job, or to survive the next bill, without borrowing. One month is better than none. Start with one month, and build from there.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>Where it stands now</h3>
+  <p>Count what you have, honestly, and subtract what the bridge months will cost you. Ruth has $1,200 saved. The six part-time months cost her $348 from savings — $58 a month short — leaving $852. The gap to her target is $5,790 − $852 = $4,938. A gap you have measured is a plan. A gap you have only worried about is a weight.</p>
+  <h3 class="lesson"><span class="lno">6.3</span>The monthly build</h3>
+  <p>The safety net is built from the surplus, one month at a time. Ruth&rsquo;s full-time surplus is $1,537 a month. At that rate she closes the $4,938 gap in a little over three months. The rule is simple: the surplus goes to the safety net first, before anything else, until the target is met. A surplus with no destination is spending waiting to happen.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s safety net</h4>
+    <p>Ruth&rsquo;s target is $5,790 — three months of her $1,930 budget. She has $1,200, and the part-time months take $348 of it, leaving $852. The gap is $4,938. Her full-time surplus is $1,537 a month, so she closes the gap in a little over three months, and the surplus goes to the safety net first until the target is met.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Lena&rsquo;s safety net</h4>
+    <p>Lena&rsquo;s budget is $2,080 a month and she has $600 saved. Her full-time surplus is $884 a month. In writing: (a) Lena&rsquo;s safety-net target, (b) the gap to her target, (c) how long it takes to close the gap at her full-time surplus, and (d) how long it takes if she moves to the smaller flat and her surplus becomes $1,084 a month.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 3 × $2,080 = $6,240. (b) $6,240 − $600 = $5,640. (c) $5,640 ÷ $884 = about six and a half months. (d) $5,640 ÷ $1,084 = about five months — the move is worth about a month and a half of safety net.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My safety net</h4>
+    <table><thead><tr><th>Item</th><th>Your figure</th></tr></thead><tbody>
+      <tr><td>My monthly budget</td><td></td></tr>
+      <tr><td>Target (three months of budget)</td><td></td></tr>
+      <tr><td>Saved now</td><td></td></tr>
+      <tr><td>Bridge months will cost me</td><td></td></tr>
+      <tr><td>Left after the bridge</td><td></td></tr>
+      <tr><td>Gap to target</td><td></td></tr>
+      <tr><td>My monthly surplus</td><td></td></tr>
+      <tr><td>Months to close the gap</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Money conversations with family">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">25 minutes</span></div>
+    <h2>Money conversations with family</h2>
+    <p class="lede">The hardest part of the rebuild is not the arithmetic. It is the conversation — with the children, with the family, with the person who used to share the decisions.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>What to say to the children</h3>
+  <p>Tell the children the truth, in their size: the money is tighter now, some things will change, and the things that keep them safe will not. Do not tell them the numbers. Do not tell them to worry. A child who knows the plan is a child who can cope. A child who only feels the worry cannot.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>What to say to family who offer help</h3>
+  <p>Help is welcome when it comes with no strings and no say in your decisions. Say thank you, say what it is for, and say what it is not for. &ldquo;Thank you — this covers the shortfall for the next two months, and it does not change the plan&rdquo; is a complete sentence. Help that buys a vote in your decisions is not help. It is a purchase.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>Saying no</h3>
+  <p>Saying no is part of the rebuild. No to the loan for a relative when your own safety net is not built. No to the family holiday you cannot afford. No to the guilt that says you owe everyone the life you had before. The sentence is short: &ldquo;I can&rsquo;t do that right now.&rdquo; It needs no reason after it. A reason invites an argument. A no, said plainly, is a boundary.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s conversations</h4>
+    <p>Ruth told her adult son the truth in his size: the money is tighter now, the house stays for now, and the safety net comes first. When her sister offered help, Ruth said thank you, said it would cover the $58-a-month shortfall for the part-time months, and said it did not change the plan. When a relative asked her to lend money, she said: &ldquo;I can&rsquo;t do that right now.&rdquo; No reason after it.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Lena&rsquo;s conversations</h4>
+    <p>Lena&rsquo;s sister offers to cover Lena&rsquo;s shortfall for the six part-time months. Lena&rsquo;s children ask why they cannot have the holiday they had last year. In writing: (a) the amount Lena&rsquo;s sister is offering to cover, and what Lena says it is for, (b) what Lena tells her children, in their size, and (c) the sentence Lena uses when her sister asks for a say in Lena&rsquo;s money plan in return.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) About $459 a month, about $2,754 over the six part-time months — and Lena says thank you, says it covers the shortfall, and says it does not change the plan. (b) The money is tighter now, the holiday will be smaller this year, and the things that keep them safe — the flat, the food, the school — will not change. No numbers, and no worry handed to them. (c) &ldquo;Thank you — and the plan stays mine.&rdquo; Help that buys a vote in her decisions is not help.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My conversations</h4>
+    <table><thead><tr><th>Item</th><th>Your words</th></tr></thead><tbody>
+      <tr><td>What I tell the children (in their size)</td><td></td></tr>
+      <tr><td>What I tell family who offer help (what it is for, what it is not for)</td><td></td></tr>
+      <tr><td>The no I need to say, and to whom</td><td></td></tr>
+      <tr><td>My sentence for it</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — A 90-day money plan">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>A 90-day money plan</h2>
+    <p class="lede">The rebuild is not one decision. It is a plan with dates on it — day 30, day 60, day 90 — and a review at the end.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>Day 30, day 60, day 90</h3>
+  <p>Day 30: the stock-take is written, the budget is written, and every debt is listed. Day 60: the card is being paid, the benefits have been asked about, and the house decision has a date. Day 90: the plan is reviewed — the income, the budget, the debts, and the safety net — and the next 90 days are written down. Write each date on the calendar before the first day, not after.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>The review at day 90</h3>
+  <p>The day-90 review is your meeting, not only your bank&rsquo;s. Bring four things: what the income was, what the budget cost, what the debts are now, and what the safety net holds. Ruth&rsquo;s review brings this: after three months she has paid $600 off the card and $1,800 is left on it; her budget held at $1,930 a month; her safety net stands at $852 after the bridge months; and the house decision is revisited on day 90.</p>
+  <h3 class="lesson"><span class="lno">8.3</span>The decision, in writing</h3>
+  <p>Write the plan down: the income you are working toward, the date the full-time work starts, the date the card clears, and the date the safety net is full. A plan that lives in your head is a wish. A plan with dates is a rebuild.</p>
+  <div class="example">
+    <h4>Worked example: Ruth&rsquo;s 90-day plan</h4>
+    <p>Ruth started part-time at $18 an hour, 24 hours a week. Day 30: her stock-take, her budget, and her debts were all written down. Day 60: she had asked about the benefits she might be entitled to, and the house decision had its date — day 90. Day 90: she reviewed the plan — $600 paid off the card, $1,800 left; the budget held at $1,930 a month; the safety net at $852 after the bridge months; the house decision revisited, and she stayed. Her first year totaled $32,032, and her plan had the dates on it before the first day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Lena&rsquo;s 90-day plan</h4>
+    <p>Lena starts part-time reception work at $17 an hour, 22 hours a week. In writing: (a) Lena&rsquo;s year-1 total, (b) her 90-day plan in four dated lines — the start, day 30, day 60, and day 90 — and (c) the four things Lena brings to her day-90 review, with the figures.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $9,724 + $17,784 = $27,508. (b) Start: part-time reception work, $17 an hour, 22 hours a week. Day 30: her stock-take, her budget of $2,080 a month, and her debts of $3,000 are all written down. Day 60: she has asked about the benefits she might be entitled to, and the decision about the smaller flat has its date — day 90. Day 90: she reviews the plan — $450 paid off the card, $1,350 left; the budget held at $2,080 a month; the safety net at $600; and the move decision, worth $200 a month, $2,400 a year. (c) The income ($27,508 for year 1), the budget ($2,080 a month), the debts ($1,350 left on the card, $1,200 on the loan), and the safety net ($600, target $6,240).</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My 90-day plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting income</td><td></td></tr>
+      <tr><td>Date I start</td><td></td></tr>
+      <tr><td>Day 30 (what will be written down)</td><td></td></tr>
+      <tr><td>Day 60 (what will be asked or decided)</td><td></td></tr>
+      <tr><td>Day 90 review date</td><td></td></tr>
+      <tr><td>What I bring to the review (income, budget, debts, safety net)</td><td></td></tr>
+      <tr><td>What I ask for next</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Budget</dt><dd>the list of what a household costs each month, line by line, added up. A budget with a line missing is a budget that will surprise you.</dd>
+    <dt>Debt</dt><dd>money owed, with a monthly payment and a number of months left. List every one, in one place.</dd>
+    <dt>Equity</dt><dd>what is left of a house&rsquo;s value after what is still owed on it: the value minus the mortgage.</dd>
+    <dt>Mortgage</dt><dd>the loan on a house, paid monthly, usually over many years.</dd>
+    <dt>Safety net</dt><dd>money set aside for the next bad month: three months of the household budget is the target in this course.</dd>
+    <dt>Support</dt><dd>money from a former partner, or help from family, that is agreed and written down: how much, how often, and for how long.</dd>
+    <dt>Surplus</dt><dd>what is left when the budget is paid: income minus budget, for the month.</dd>
+    <dt>Shortfall</dt><dd>what is missing when the budget costs more than the income: budget minus income, for the month.</dd>
+    <dt>90-day money plan</dt><dd>the plan for the first three months of the rebuild: day 30, day 60, and the day-90 review, with dates.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Money After a Life Change is a course of Ledger Wren Online Academy, under the Women Returning to Work pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own money. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Money After a Life Change · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal or financial advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-money-after-life-change-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — Taking stock of what changed', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — The household budget after the change', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — Income now: work, benefits, support', sub:'25 minutes'},
+  {id:'u4', label:'Lesson 4 — Debts and obligations', sub:'20 minutes'},
+  {id:'u5', label:'Lesson 5 — The house and the big decisions', sub:'20 minutes'},
+  {id:'u6', label:'Lesson 6 — Rebuilding a safety net', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — Money conversations with family', sub:'25 minutes'},
+  {id:'u8', label:'Lesson 8 — A 90-day money plan', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

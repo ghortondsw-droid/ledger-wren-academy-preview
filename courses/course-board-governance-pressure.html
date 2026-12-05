@@ -1,0 +1,477 @@
+<!doctype html>
+<!-- Board Governance in High-Pressure Times — Ledger Wren Online Academy, First edition (built 2026-12-04). Learner copy. DRAFT for review. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Board Governance in High-Pressure Times</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Board Governance Under Pressure</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 5 sections (overview + 4 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About two hours.<br><br>
+    <strong>Planned price: $97.</strong>
+  </div>
+</aside>
+
+<main id="mainCol">
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Board Governance in High-Pressure Times</h2>
+    <p class="subtitle">An advanced course for board chairs, officers and executive directors — best taken after Working With Your Board</p>
+    <p class="lede">When money is tight and the stakes are high, boards tend either to step into management or to step back from fundraising. This course tackles the friction points that matter most under pressure: where governance ends and management begins, real board fundraising, the skills a board is missing, a workload-aware evaluation of the director, and succession.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Four modules with worked examples and exercises.<br>
+    Two fictional organizations: Ashgrove Community Services for the worked examples, and Elmstead Recovery Housing for the exercises.<br>
+    A decision-rights table, a board fundraising commitment sheet, a skills and perspectives matrix, and a workload-aware evaluation outline.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Ashgrove Community Services and Elmstead Recovery Housing are invented. Every person and figure describing them was made up for teaching.</em></p>
+
+  <p>This course is part of the Financial &amp; Operational Readiness pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice. Your bylaws and state law govern your board; check them before changing how decisions are made. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Board chairs and officers</strong> leading a board through a hard year.</li>
+    <li><strong>Executive directors</strong> who want a clearer working relationship with their board.</li>
+    <li><strong>Governance committees</strong> responsible for recruitment, evaluation and succession.</li>
+  </ul>
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Draw a decision-rights line between board and staff that holds under pressure.</li>
+    <li>Set board fundraising commitments members will actually keep, and track them.</li>
+    <li>Find the skills and perspectives missing from the board, including technology and data.</li>
+    <li>Run a workload-aware evaluation of the executive director.</li>
+    <li>Put an emergency and planned succession plan in place.</li>
+  </ol>
+  <h4>How it is built</h4>
+  <p>Four modules. This is an advanced course: it assumes the basics in <strong>Working With Your Board</strong> — what the board is for, the board packet, meetings, money, and hiring and evaluating the director — and does not repeat them.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about one hour. Modules 1 and 4.<br>
+    <strong>THE FULL PATH</strong>, about two hours. All four modules, with exercises.</p>
+  </div>
+
+  <h4>Why this course exists</h4>
+  <p>Pressure blurs roles. When cash is short, board members start approving purchase orders; when donors are anxious, they stop making introductions. Neither helps. BoardSource&rsquo;s <em>Leading with Intent</em> research has found for years that only about three in ten nonprofits have a written executive succession plan (27% in 2017, 29% in 2021).</p>
+  <p>This course is about the few governance habits that keep an organization steady when it is under strain.</p>
+  <h4>How it fits with other Academy courses</h4>
+  <p>Prerequisite: <strong>Working With Your Board</strong>. For executive directors, the companion course is <strong>Surviving &amp; Preventing Executive Burnout</strong>: the director takes that course and the board chair takes this one.</p>
+  <h4>Sources</h4>
+  <ul>
+    <li>BoardSource, <em>Leading with Intent</em> (2017 and 2021) — written succession plans; 2024 findings on strategy and board composition.</li>
+    <li>BoardSource, <em>Ten Basic Responsibilities of Nonprofit Boards</em> (general reference for board roles).</li>
+  </ul>
+
+</section>
+<section class="unit" id="u1" data-title="Module 1: Governance and management under pressure">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Governance and management under pressure</h2>
+    <p class="lede">Pressure pulls boards into management and pushes directors to over-consult. A written decision-rights table keeps both in their lane.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Why the line moves under pressure</h3>
+  <p>Boards govern: they set direction, approve the budget and key policies, hire and evaluate the director, and make sure money is used properly. Staff manage: they run programs, hire and supervise staff, and spend within the budget. In a crisis, anxious board members move into management, and anxious directors bring every decision to the board. Both are understandable. Both slow the organization down when it most needs speed.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Write the decision rights down</h3>
+
+  <div class="example">
+    <h4>Worked example — Ashgrove Community Services&rsquo; decision-rights table</h4>
+        <table>
+      <tr><th>Decision</th><th>Board</th><th>Executive director</th></tr>
+      <tr><td>Annual budget and three-scenario plan</td><td>Approves</td><td>Proposes</td></tr>
+      <tr><td>Activating an approved scenario plan</td><td>Is informed within 10 days</td><td>Decides</td></tr>
+      <tr><td>Spending outside the approved budget over $10,000</td><td>Approves</td><td>Proposes</td></tr>
+      <tr><td>Hiring and firing staff other than the director</td><td>Is informed of senior hires</td><td>Decides</td></tr>
+      <tr><td>Closing a program</td><td>Approves</td><td>Proposes</td></tr>
+      <tr><td>Responding to media about a crisis</td><td>Chair is consulted</td><td>Director speaks</td></tr>
+      <tr><td>Hiring, evaluating and setting pay for the director</td><td>Decides</td><td>Provides information</td></tr>
+    </table>
+    <p>Ashgrove is a $1.4 million organization. During a funding cut, two board members began calling program managers directly to ask about staffing. The table, adopted at the next meeting, ended the calls: questions about staff go to the director, and the board gets its answers in the monthly report.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>The board&rsquo;s best crisis question</h4>
+    <p>&ldquo;What do you need from us, and by when?&rdquo; It keeps the board in governance while offering real help.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Elmstead Recovery Housing</h4>
+    <p>Elmstead is a $690,000 recovery housing nonprofit with three houses, 11 staff and nine board members.<br>
+    <strong>1.1</strong>&nbsp; Elmstead&rsquo;s treasurer has started reviewing every invoice before it is paid because &ldquo;money is tight.&rdquo; Write two rows for Elmstead&rsquo;s decision-rights table that address this, and suggest what the treasurer should review instead.</p>
+  </div>
+
+</section>
+<section class="unit" id="u2" data-title="Module 2: Board fundraising that holds up">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Board fundraising that holds up</h2>
+    <p class="lede">Turn a vague expectation into a written, personal commitment — give, open doors, show up — and report it as numbers.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>From expectation to commitment</h3>
+  <p>Most boards &ldquo;expect&rdquo; members to help with fundraising. Few write down what that means, so each member decides privately, and the director is left guessing. A board fundraising commitment is short, personal and tracked.</p>
+  <ul>
+    <li><strong>Give:</strong> every member makes a personal gift that is meaningful to them. 100% participation matters more than the amount.</li>
+    <li><strong>Open doors:</strong> each member names three to five people or businesses to introduce each year.</li>
+    <li><strong>Show up:</strong> attend the main event, and make thank-you calls once a quarter.</li>
+    <li><strong>Track:</strong> the development chair reports participation at every meeting, as numbers, not names.</li>
+  </ul>
+
+  <div class="example">
+    <h4>Worked example — Ashgrove&rsquo;s board fundraising report, third quarter</h4>
+        <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Personal gifts made</td><td>10 of 12 members (83%)</td></tr>
+      <tr><td>Introductions made this year</td><td>31 (target 48)</td></tr>
+      <tr><td>Introductions that led to a meeting</td><td>14</td></tr>
+      <tr><td>Thank-you calls completed this quarter</td><td>42 of 60 assigned</td></tr>
+      <tr><td>New gifts from board introductions</td><td>$27,500</td></tr>
+    </table>
+  </div>
+
+  <div class="warnbox">
+    <h4>Don&rsquo;t shame; make it easy</h4>
+    <p>Members who do not fundraise usually do not know how, or fear asking. Give them a short script, pair them with the director for a first visit, and start with thank-you calls, which nearly everyone can do.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Elmstead Recovery Housing</h4>
+    <p><strong>2.1</strong>&nbsp; Elmstead has nine board members. Six have given this year. Calculate participation and write the one-line report for the next meeting.<br>
+    <strong>2.2</strong>&nbsp; Write Elmstead&rsquo;s board fundraising commitment in four lines.</p>
+  </div>
+
+</section>
+<section class="unit" id="u3" data-title="Module 3: Board composition blind spots">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Board composition blind spots</h2>
+    <p class="lede">A skills and perspectives matrix shows the gaps — often technology and lived experience — before the next recruitment cycle starts.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The skills matrix, updated for now</h3>
+  <p>Boards are usually recruited from the chair&rsquo;s network, which leaves predictable gaps. A skills and perspectives matrix makes the gaps visible before the governance committee starts recruiting. BoardSource&rsquo;s 2024 findings encourage composing boards around governance needs, including community perspective, rather than professional prestige alone.</p>
+
+  <div class="example">
+    <h4>Worked example — Ashgrove&rsquo;s matrix (12 members)</h4>
+        <table>
+      <tr><th>Skill or perspective</th><th>Members</th><th>Status</th></tr>
+      <tr><td>Finance and audit</td><td>3</td><td>Enough</td></tr>
+      <tr><td>Law</td><td>1</td><td>Enough</td></tr>
+      <tr><td>Fundraising and donor networks</td><td>2</td><td>Need one more</td></tr>
+      <tr><td>Technology, data and cybersecurity</td><td>0</td><td>Gap</td></tr>
+      <tr><td>Human resources</td><td>1</td><td>Enough</td></tr>
+      <tr><td>Experience of the services Ashgrove provides</td><td>0</td><td>Gap</td></tr>
+      <tr><td>Connections to the neighborhoods served</td><td>2</td><td>Need one more</td></tr>
+      <tr><td>Program and clinical expertise</td><td>2</td><td>Enough</td></tr>
+    </table>
+    <p>Ashgrove&rsquo;s two clear gaps were technology and data — just as it was adopting AI tools and a new case management system — and the perspective of people who have used services like Ashgrove&rsquo;s. It recruited for both in the next cycle, with support to make board service possible (meeting times, mentoring, and covering costs of attending).</p>
+  </div>
+
+  <div class="keybox">
+    <h4>Ask about blind spots directly</h4>
+    <p>Once a year, the chair asks: &ldquo;What decision did we make this year that someone missing from this room would have questioned?&rdquo; The answers point to the next recruit.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Elmstead Recovery Housing</h4>
+    <p><strong>3.1</strong>&nbsp; Elmstead&rsquo;s nine members include: three in finance, two in health care administration, one attorney, one realtor, one pastor and one retired teacher. Build a matrix with at least six rows and name the two most important gaps for a recovery housing organization.</p>
+  </div>
+
+</section>
+<section class="unit" id="u4" data-title="Module 4: Workload-aware evaluation and succession">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>Workload-aware evaluation and succession</h2>
+    <p class="lede">Evaluate the director in the conditions they worked in, include the board&rsquo;s own part, and make sure the organization could carry on tomorrow.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>A workload-aware evaluation</h3>
+  <p>An evaluation that only asks &ldquo;did the director hit the targets?&rdquo; misses the conditions the director worked in. A workload-aware evaluation also asks what the job demanded, what resources the board provided, and what the board itself delivered. It is fairer, and it surfaces problems — such as a single point of failure or an unsustainable week — while they can still be fixed.</p>
+  <ol>
+    <li><strong>Goals:</strong> results against the goals set at the start of the year, with context.</li>
+    <li><strong>Conditions:</strong> changes in funding, staffing and demand during the year.</li>
+    <li><strong>Load:</strong> the director&rsquo;s typical week and the critical tasks only they can do.</li>
+    <li><strong>Board&rsquo;s own part:</strong> did the board meet its fundraising commitments, decide on time and support the director?</li>
+    <li><strong>Pay:</strong> comparison with similar roles, using Form 990 data and a sector survey.</li>
+    <li><strong>Next year:</strong> goals, support, and changes to the job.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>Succession: emergency and planned</h3>
+    <table>
+      <tr><th>Plan</th><th>What it covers</th><th>Who owns it</th></tr>
+      <tr><td>Emergency plan</td><td>Who acts as director at once; what authority they have; who tells staff, funders and partners; where the passwords and key documents are.</td><td>Adopted by the board; reviewed every year.</td></tr>
+      <tr><td>Planned transition</td><td>How much notice the director will give; who leads the search; how the outgoing director hands over relationships; interim arrangements.</td><td>A written policy; the board, not the outgoing director, leads the hire.</td></tr>
+      <tr><td>Leadership development</td><td>Who on staff could grow into senior roles, and what experience they need.</td><td>Part of the director&rsquo;s annual goals.</td></tr>
+    </table>
+  <div class="example">
+    <h4>Worked example — Ashgrove&rsquo;s evaluation summary</h4>
+    <p>&ldquo;Results: four of five goals met; the fifth (a new site) was postponed when the state contract was cut, a decision the board approved. Conditions: 18% cut in state funding from July. Load: the director averaged 56 hours a week; three critical tasks depend on her alone. Board: 83% gave; introductions were below target. Pay: $8,000 below the midpoint of six comparable organizations. Next year: fund the two-deep plan for critical tasks, adopt an emergency succession plan by March, and move pay to the midpoint over two years.&rdquo;</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Elmstead Recovery Housing</h4>
+    <p><strong>4.1</strong>&nbsp; Elmstead&rsquo;s director met three of four goals; the fourth (opening a fourth house) stalled when the city delayed a permit. She works about 52 hours a week and is the only person who can access the house maintenance accounts and the state licensing portal. The board met its giving target but made no introductions. Write a five-line evaluation summary using the six headings.<br>
+    <strong>4.2</strong>&nbsp; List four items for Elmstead&rsquo;s emergency succession plan.</p>
+  </div>
+
+</section>
+<section class="unit" id="u5" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>&ldquo;Paying invoices within the approved budget — Director decides; treasurer reviews a monthly payment summary and bank reconciliation.&rdquo; &ldquo;Payments over $5,000 or outside the budget — Director proposes; treasurer or chair approves as second signer.&rdquo; The treasurer&rsquo;s job is oversight of the system — the monthly report, the reconciliation, and a sample of invoices each quarter — not approving every bill.</p>
+  </details>
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>6 &divide; 9 = 67%. &ldquo;Board giving: 6 of 9 members (67%) this year; target 100% by December.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>&ldquo;Each Elmstead board member will: make a personal gift each year that is meaningful to them; introduce at least three people or businesses to Elmstead; attend our annual event; and make thank-you calls to donors once a quarter. Participation is reported at every meeting.&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Rows: finance (3, enough); health care administration (2, enough); law (1, enough); real estate (1, enough for now); faith community (1); education (1); fundraising and donor networks (0, gap); lived experience of recovery (0, gap); technology and data (0, gap). The two most important for recovery housing: lived experience of recovery, and fundraising. Technology is a close third.</p>
+  </details>
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>&ldquo;Results: three of four goals met; the fourth house stalled on a city permit delay outside the director&rsquo;s control. Conditions: no funding change; permit delay. Load: about 52 hours a week; two critical tasks depend on her alone. Board: giving target met; no introductions made. Pay: [comparison]. Next year: make maintenance accounts and the licensing portal two-deep, adopt an emergency succession plan, and set a board introductions target.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Who serves as acting director and with what authority; who tells staff, residents, funders and the licensing agency; where passwords and key documents are kept (including the licensing portal and maintenance accounts); a backup signer at the bank.</p>
+  </details>
+</section>
+<section class="unit" id="u6" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">Plain-language definitions of the terms used in this course.</p>
+  </div>
+  <p><strong>Decision-rights table</strong> — A written list of decisions showing who proposes, who decides and who is informed.</p>
+  <p><strong>Emergency succession plan</strong> — A board-adopted plan for an unexpected absence or departure of the director.</p>
+  <p><strong>Skills and perspectives matrix</strong> — A table showing which skills, experiences and community connections the board has and lacks.</p>
+  <p><strong>Workload-aware evaluation</strong> — An evaluation of the director that considers conditions, load and the board&rsquo;s own contribution as well as results.</p>
+</section>
+<section class="unit" id="u7" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This advanced course sits in the Financial &amp; Operational Readiness pillar, after <strong>Working With Your Board</strong> and <strong>The Treasurer&rsquo;s Table</strong>.</p>
+  <h3 class="lesson">Using this course with a board</h3>
+  <p>Purchase includes permission to teach this course inside the purchasing organization. A practical format: a 90-minute board retreat session working Modules 1 and 4, with Modules 2 and 3 assigned to the development and governance committees.</p>
+  <p class="small">Board Governance in High-Pressure Times &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $97</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0', n:'Start', t:"Start here: how this course works", h:'Overview'},
+    {id:'u1', n:'1', t:"Governance and management under pressure", h:'Module 1'},
+    {id:'u2', n:'2', t:"Board fundraising that holds up", h:'Module 2'},
+    {id:'u3', n:'3', t:"Board composition blind spots", h:'Module 3'},
+    {id:'u4', n:'4', t:"Workload-aware evaluation and succession", h:'Module 4'},
+    {id:'u5', n:'§', t:"Answers", h:'Reference'},
+    {id:'u6', n:'G', t:"Glossary", h:'Reference'},
+    {id:'u7', n:'A', t:"About", h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenBoardPressureProgress';
+  var REF = ["u5", "u6", "u7"];
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {} }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t + '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && REF.indexOf(m.id) < 0) {
+      var actions = document.createElement('div'); actions.className = 'unit-actions';
+      var mark = document.createElement('button'); mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read'; mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark); sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div'); pager.className = 'pager';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : ''; prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button'); next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : ''; next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id; saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id); if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function refresh(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - REF.length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 4 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
+    saveProgress(); refresh();
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id); if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  saveProgress(); refresh();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

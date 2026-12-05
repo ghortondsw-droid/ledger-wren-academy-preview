@@ -1,0 +1,719 @@
+<!doctype html>
+<!-- The Weight of What's Unfinished — Ledger Wren Online Academy, First edition (built 2026-12-04) -->
+<!-- Learner copy. Self-study course. Certificate of completion only. No CE credit is not currently available. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — The Weight of What's Unfinished</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .warnbox.danger{background:var(--red-soft);border:1px solid var(--red)}
+  .warnbox.danger h4{color:var(--red)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}
+  .table-scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>The Weight of What's Unfinished</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 6 sections (overview + 5 lessons)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course with a Certificate of Completion. Work the exercises first, then check your thinking against the model answers hidden behind the reveal toggles.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course lessons"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first · about 3 hours</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace.<br>
+    Planned price: $59. This is a planned price, not a live price.<br>
+    <strong>If you need help now:</strong> call 911 in an emergency. If you need support for yourself, talk to your supervisor, your employee assistance program, or a trusted person outside work.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">5 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>The Weight of What&rsquo;s Unfinished</h2>
+    <p class="subtitle">A Gentle Framework for Reducing the Cognitive Weight of Unfinished Business in Overwhelmed Clients</p>
+    <p class="lede">Clinicians and helping professionals working with overwhelmed adults, especially in midlife and later life — clients who present not with a single acute stressor, but with a diffuse, persistent sense of overwhelm: years of unfinished projects, unmade decisions, and unresolved intentions.</p>
+  </div>
+
+  <p><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</p>
+
+  <div class="warnbox">
+    <h4>About CE credit</h4>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <h3 class="lesson">Who this course is for</h3>
+  <p>Clinicians and helping professionals working with overwhelmed adults, especially in midlife and later life — clients who present not with a single acute stressor, but with a diffuse, persistent sense of overwhelm: years of unfinished projects, unmade decisions, and unresolved intentions. They describe feeling &ldquo;behind,&rdquo; question their own cognitive abilities, and oscillate between avoidance and unsustainable bursts of effort. This pattern is especially common among clients navigating midlife transitions, aging, caregiving responsibilities, or retirement, though it is not limited to any single demographic.</p>
+
+  <div class="outcomes">
+    <h4>What you will learn</h4>
+    <p>By the end of this course, you will be able to:</p>
+    <ol>
+      <li>Identify the cognitive and emotional impact of accumulated unfinished tasks on client functioning, including decision fatigue, erosion of self-trust, and avoidance behaviors, with reference to Cognitive Load Theory and age-specific dual-task research in adults 50–77.</li>
+      <li>Explain the Zeigarnik Effect and its clinical implications — specifically, that making a plan for an unfinished item reduces intrusive thoughts about it even when the item remains incomplete — and apply this principle to case conceptualization.</li>
+      <li>Apply the Keep, Pause, Release framework as a clinical sorting tool to help clients categorize unresolved obligations and reduce the felt weight of overwhelm, drawing on its alignment with ACT&rsquo;s values-clarification processes.</li>
+      <li>Distinguish between &ldquo;finishing&rdquo; and &ldquo;settling&rdquo; as therapeutic endpoints, and articulate why settling — achieving cognitive quiet without full completion — is a clinically valid and evidence-supported goal.</li>
+      <li>Utilize the &ldquo;One Decision Is Enough&rdquo; principle to help clients move from global overwhelm to contained, low-risk action steps that rebuild decision-making confidence and interrupt the rumination cycle identified in midlife stressor research.</li>
+      <li>Facilitate a structured Settling Session using the complete five-phase facilitation protocol: Arrive, Name, Sort, Decide, and Close — including clinical judgment about appropriate use, contraindications, and population-specific adaptations.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">How this course works</h3>
+  <p>Read the five lessons in order. Each lesson has a worked example and an exercise with a model answer hidden until you choose to see it. The worked examples and the exercises use different fictional cases, so no example solves an exercise. All cases are fictional composites; they describe no real person.</p>
+  <p>After the lessons, take a 35-question post-test at the end, delivered through the course platform. You need 80% to pass (28 of 35). You get one retake. You must also complete the short evaluation survey before your certificate unlocks.</p>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+  <p>Planned price: $59 (planned price only — not a live price).</p>
+  <p><strong>Source text:</strong> <em>Unfinished Things, Settled: Relief from the Weight of What You Haven&rsquo;t Finished</em> (Horton, 2026).</p>
+  <div class="table-scroll"><table>
+    <tr><th>Lesson</th><th>Title</th><th class="num">Minutes</th></tr>
+    <tr><td>1</td><td>The Low Hum of Unfinished Things</td><td class="num">40</td></tr>
+    <tr><td>2</td><td>Sorting, Not Solving: Keep, Pause, Release</td><td class="num">35</td></tr>
+    <tr><td>3</td><td>One Decision Is Enough</td><td class="num">35</td></tr>
+    <tr><td>4</td><td>Working With Limits</td><td class="num">30</td></tr>
+    <tr><td>5</td><td>The Settling Session</td><td class="num">40</td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="num">180</td></tr>
+  </table></div>
+
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. All cases are fictional composites. No real organization or person is named.</p>
+</section>
+
+<!-- ================= LESSON 1 ================= -->
+<section class="unit" id="u1" data-title="Lesson 1: The Low Hum of Unfinished Things">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 1</span><span class="badge ready">40 minutes</span></div>
+    <h2>The Low Hum of Unfinished Things</h2>
+  </div>
+
+  <blockquote>&ldquo;Unfinished things don&rsquo;t disappear. They show up quietly, in small moments. A low hum of I should do something about that. A faint pressure of I meant to handle this.&rdquo; — <em>Unfinished Things, Settled</em>, Chapter 1</blockquote>
+
+  <h3 class="lesson"><span class="lno">1.1</span>The low hum: the Zeigarnik Effect</h3>
+  <p>In 1927, Bluma Zeigarnik demonstrated that incomplete tasks persist in memory and create ongoing cognitive activation. Participants recalled interrupted tasks at roughly twice the rate of completed ones. The mind maintains an &ldquo;open file&rdquo; for anything it perceives as unresolved.</p>
+  <p>The critical update came in 2011. Masicampo and Baumeister, in the <em>Journal of Personality and Social Psychology</em>, found that unfulfilled goals caused intrusive, distracting thoughts — but that making a specific plan for how to accomplish the goal eliminated those intrusions, even though the goal itself remained incomplete. Planning, not completing, was sufficient to quiet the cognitive noise.</p>
+  <p>This is the single most important research finding behind this course. It provides the empirical basis for the entire framework: relief comes from settling, not finishing. When a Settling Session helps a client categorize an unfinished item into Keep, Pause, or Release, that act of categorization functions as a plan. The open loop closes. The &ldquo;low hum&rdquo; quiets.</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>Thinking feels harder: Cognitive Load Theory</h3>
+  <blockquote>&ldquo;Thinking feels harder when the mind is carrying too much. Unfinished decisions. Unresolved questions. Open loops that never quite close. Each one takes a small amount of cognitive energy.&rdquo; — Chapter 2</blockquote>
+  <blockquote>&ldquo;Imagine trying to hold too many items in your hands at once. You don&rsquo;t lose strength. You lose coordination.&rdquo; — Chapter 2</blockquote>
+  <p>Cognitive Load Theory (Sweller, 1988) was developed in educational psychology to explain why poorly designed instruction overwhelms learners. Working memory has hard limits: it can process only a small number of novel elements at once. When those limits are exceeded, performance degrades across the board — problem-solving slows, errors increase, and the person often stops attempting new tasks entirely.</p>
+  <p>Sweller identified three types of cognitive load:</p>
+  <ul>
+    <li><strong>Intrinsic:</strong> the inherent complexity of the task.</li>
+    <li><strong>Extraneous:</strong> unnecessary demands from the environment or presentation.</li>
+    <li><strong>Germane:</strong> the effort of building new understanding.</li>
+  </ul>
+  <p>Accumulated unfinished tasks function as extraneous cognitive load — background noise that degrades everything. When clients say &ldquo;I can&rsquo;t think straight anymore,&rdquo; the first clinical question is not only about capacity. It is about demand. What presents as a capacity problem is often a demand problem. The intervention is subtraction, not skills training.</p>
+  <p><strong>Age-specific confirmation.</strong> A 2025 study published in <em>Scientific Reports</em> provides age-specific confirmation in a sample of 61 healthy adults aged 50–77. Contemori, Iorio, and Bonato administered a cognitive-cognitive dual-task paradigm: participants performed a primary visual memory task and a secondary verbal fluency task, both concurrently and separately. Performance on both tasks decreased significantly under concurrent demand, and it decreased with increasing age across the 50–77 range. The extra cost of dual-tasking itself was stable across the age range — age and cognitive load did not interact. The study controlled for cognitive efficiency using the Montreal Cognitive Assessment (MoCA) and confirmed that participants were cognitively healthy. The performance decrements were not explained by impairment. They were explained by load.</p>
+  <p>What this tells us: the &ldquo;I can&rsquo;t think straight anymore&rdquo; complaint a client brings in is not primarily a story about their brain getting worse. It is a story about their brain being asked to do too much at once. The intervention is subtraction.</p>
+  <p><strong>Load alongside screening — not instead of it.</strong> When a client reports that thinking feels harder than it used to, consider cognitive load from accumulated unfinished tasks ALONGSIDE cognitive screening, with referral for evaluation when indicated. Load and screening are not alternatives. A client can carry a heavy load and also need evaluation, and the load lens never replaces a cognitive screen. If screening indicates a need for further evaluation, refer.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>Decision fatigue</h3>
+  <blockquote>&ldquo;Decision-making takes effort. Sorting takes effort. Emotional reckoning takes effort. When you ask yourself to face everything at once, your system responds with resistance — not laziness, but self-protection.&rdquo; — Chapter 3</blockquote>
+  <p>Baumeister&rsquo;s ego depletion model (Baumeister et al., 1998) proposed that self-regulation draws on a limited resource that becomes depleted through use. Vohs et al. (2008) demonstrated that making repeated choices — even trivial ones — depleted participants&rsquo; self-regulatory resources, leading to poorer subsequent decisions, increased procrastination, and reduced persistence.</p>
+  <p>The practical implication: the sheer volume of unmade decisions is itself depleting. Clients carrying dozens of unresolved items are not avoiding decisions because they lack willpower. They are avoiding them because every open item represents a decision cost, and their regulatory budget is already spent.</p>
+  <p>&ldquo;One of the most effective ways to reduce that weight is not to make better decisions. It&rsquo;s to make smaller ones.&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">1.4</span>Midlife stressors and rumination</h3>
+  <p>A 2025 study of chronic stressors at midlife (Moilanen, Rospenda, Johnson &amp; Richman, 2025) identified five latent profiles of economic and non-economic chronic stressors in a national sample of 1,541 adults ages 40–61: Low Stressors (46.3% of the sample), Mixed Stressors (22.7%), High Sicktime Stressors (14.7%), High Unemployment Stressors (8.5%), and High Stressors (7.9%). The Low Stressors and High Stressors profiles were the most and least advantaged in terms of demographic risk factors, social support, and health-related quality of life.</p>
+  <p>The mechanism that turns accumulated stressors into symptoms is rumination. Michl, McLaughlin, Shepherd, and Nolen-Hoeksema (2013) showed, in longitudinal evidence, that rumination is the mechanism linking stressful life events to symptoms of depression and anxiety: when stressor exposure overwhelms coping capacity, adults shift toward rumination and brooding as regulatory strategies — and those strategies, rather than resolving the distress, directly produce depression and anxiety symptoms.</p>
+  <p>A 2024 study of the Swiss Household Panel (Gondek, Bernardi, McElroy &amp; Comolli, 2024) adds population context: using six waves (2013–2018) of data from 5,315 adults, it compared midlife adults (40–55 years) with younger adults (25–39 years). Middle-aged adults reported lower life satisfaction and joy, and higher anger, sadness, and worry, with effect sizes reaching d = 0.20. They also reported lower social support, relationship satisfaction, and health satisfaction, and higher job demands and job insecurity. Lower social support and more complex role demands explained much of this difference — not personality, not pathology, but circumstance.</p>
+  <p>The bridge to this course: midlife adults are not overwhelmed because they lack skills. They are overwhelmed because the cumulative weight of obligations, decisions, and unresolved items has exceeded the regulatory capacity available to them, and their response to that overload — rumination — compounds the problem without resolving it. The Settling Session directly addresses this cycle. By helping a client make one concrete decision about one item, the session reduces the rumination target. It does not teach new coping strategies. It removes the condition that produces maladaptive coping.</p>
+
+  <h3 class="lesson"><span class="lno">1.5</span>Laziness versus load</h3>
+  <p>Clients who carry too much are often misread — by themselves and by others — as lazy. The distinction matters clinically. Laziness, as clients use the word, implies a failure of will. Load describes a system asked to hold more than it can. The client who does nothing about a list of unfinished things is usually not refusing to act. Their system is protecting itself from a demand it cannot meet all at once. Name the load, and the shame loosens. Then the sorting can begin.</p>
+
+  <div class="example">
+    <h4>Worked example — Margaret, 68, retired librarian (fictional composite)</h4>
+    <p>Margaret retired three years ago from a 34-year career. She had a list: digitize family photos, finish a quilt, sort her late mother&rsquo;s papers, write a family history. She wakes up most mornings cycling through the list, feels overwhelmed, and does nothing. She told her therapist she thinks she is &ldquo;losing it&rdquo; — her word for cognitive decline.</p>
+    <p>The session: Margaret chose her mother&rsquo;s papers — the item that kept returning. When the facilitator described Pause, her shoulders dropped. &ldquo;I don&rsquo;t have to do this right now?&rdquo; Her decision: close the door to that room until after her granddaughter&rsquo;s graduation in June.</p>
+    <p>Teaching point: Margaret&rsquo;s intrusive thoughts about her mother&rsquo;s papers quieted not when she completed the task, but when she made a specific plan — Pause until after June. That is Masicampo and Baumeister (2011) in action. What happened after: Margaret slept better that night than she had in months. She also started the quilt again — not because she forced herself, but because with the papers no longer demanding mental attention, she had space for something she actually wanted to do.</p>
+    <p>Clinical takeaway: watch for clients who present with suspected cognitive decline that is actually cognitive load. Consider the load alongside cognitive screening, with referral for evaluation when indicated. The intervention for the load is subtraction.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Ruth, 61, retired teacher (fictional composite)</h4>
+    <p>Ruth retired from teaching two years ago. She has a box of her late husband&rsquo;s letters she has not opened, a garden that has gone to seed, and a memoir she started and stopped three times. She tells you she is &ldquo;losing her memory&rdquo; because she walks into rooms and forgets why. She has not had any cognitive screening.</p>
+    <p>(a) Using Cognitive Load Theory, explain what is most likely happening with Ruth&rsquo;s working memory.<br>
+    (b) What two things should happen next — one about the load, and one about screening?<br>
+    (c) Which one item would you help her name first, and why that one?</p>
+    <p class="small">Work this in writing first, then reveal the model answer.</p>
+    <details class="answer"><summary>Show the model answer for Exercise 1</summary>
+      <p>(a) Ruth&rsquo;s working memory capacity has most likely not changed. What has changed is the demand on it: three open loops (the letters, the garden, the memoir) plus grief are functioning as extraneous cognitive load — background noise that degrades everything, including the simple act of remembering why she walked into a room. She is not losing strength; she is losing coordination.</p>
+      <p>(b) Two things, together: help her consider the load — name the open loops and sort one of them — AND arrange cognitive screening, with referral for evaluation when indicated. The load lens never replaces screening.</p>
+      <p>(c) The letters. They are the item that keeps returning — the one with emotional charge and recurrence. Start with the item that is asking for attention, not the biggest or the most urgent.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section class="unit" id="u2" data-title="Lesson 2: Sorting, Not Solving — Keep, Pause, Release">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 2</span><span class="badge ready">35 minutes</span></div>
+    <h2>Sorting, Not Solving: Keep, Pause, Release</h2>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>The central reframe</h3>
+  <p>The question clients ask is: &ldquo;How do I finish all of this?&rdquo; That question assumes completion is the goal. It creates pressure, guilt, and paralysis.</p>
+  <p>The question we teach is: &ldquo;Does this still belong with me?&rdquo; That question invites discernment. It creates space, choice, and relief.</p>
+  <p>This shift — from finishing to sorting — is the paradigm change. Instead of helping clients finish more, we help them carry less.</p>
+
+  <h3 class="lesson"><span class="lno">2.2</span>Three categories for sorting</h3>
+  <p><strong>KEEP.</strong> This still feels alive. There is interest, care, or meaning here. It belongs with me for now. Diagnostic question: &ldquo;Does this feel like warmth or like weight?&rdquo; Keep does not mean commit to completing. Keep means welcome in your life at whatever pace you actually have.</p>
+  <p><strong>PAUSE.</strong> This matters, but not right now. It can rest. No timeline. No guilt. Diagnostic question: &ldquo;What shifts when you take the timeline away?&rdquo; Pause does not mean avoiding. Pause means looking at it and saying: not now. And meaning it.</p>
+  <p><strong>RELEASE.</strong> This no longer needs my energy. It served a purpose once. I can set it down. Diagnostic question: &ldquo;Is the feeling relief? Or resistance?&rdquo; Release does not mean failure. Release means acknowledging that it is done asking for your energy.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>Desire versus obligation</h3>
+  <p>Obligation masquerades as importance. A client can carry an item for a decade not because it matters, but because releasing it feels like admitting failure. The primary indicator that a client is keeping an item out of obligation rather than genuine meaning is language: &ldquo;I should&rdquo; dominates over expressions of interest or desire.</p>
+  <p>When a client says &ldquo;Keep&rdquo; but their body shows visible relief when the facilitator describes &ldquo;Pause,&rdquo; gently name the discrepancy and let the client interpret it. Do not override the client&rsquo;s choice and assign a category. The sorting belongs to the client.</p>
+
+  <h3 class="lesson"><span class="lno">2.4</span>Somatic awareness</h3>
+  <p>Ask about the body, not the argument. &ldquo;What happens in your chest when you imagine it being done — not finished, but done?&rdquo; When clients are trapped in should-logic, redirect to the body. Relief reads as an exhale, a loosening. Obligation reads as tension, qualifying language. The body knows which category an item belongs in before the mind finishes arguing about it.</p>
+
+  <h3 class="lesson"><span class="lno">2.5</span>Theoretical foundation: Acceptance and Commitment Therapy</h3>
+  <p>Keep, Pause, Release connects to Acceptance and Commitment Therapy (Hayes, Strosahl &amp; Wilson, 1999; Hayes, 2004) at several points:</p>
+  <ul>
+    <li><strong>Acceptance:</strong> willingness to hold discomfort without forcing action.</li>
+    <li><strong>Values clarification:</strong> Keep, Pause, Release as values-based sorting.</li>
+    <li><strong>Cognitive defusion:</strong> separating obligation narratives from present reality.</li>
+    <li><strong>Present-moment awareness:</strong> &ldquo;Notice what happens in your body&rdquo; prompts.</li>
+    <li><strong>Committed action:</strong> one contained decision aligned with current values.</li>
+  </ul>
+  <p>The framework is fundamentally about acceptance of incompleteness — not re-authoring a life narrative. ACT has been tested in more than 350 randomized controlled trials across populations.</p>
+
+  <h3 class="lesson"><span class="lno">2.6</span>Sorting is not solving</h3>
+  <p>Categorization reduces perceived complexity and restores a sense of control. Research on choice (Iyengar &amp; Lepper, 2000; Schwartz, 2004) shows that too many options paralyze; sorting narrows the field to one decision at a time. Psychological closure does not require task completion (Beike &amp; Wirth-Beaumont, 2005). The sorting itself is the intervention.</p>
+
+  <div class="example">
+    <h4>Worked example — David, 57, IT project manager (fictional composite)</h4>
+    <p>David was laid off after 14 years. His identity was built on competence and finishing what he started. He carries a half-completed MBA (abandoned 10 years ago), a business idea, a woodworking shop used twice, and growing shame about &ldquo;wasting&rdquo; six months post-layoff.</p>
+    <p>He chose the MBA — &ldquo;the one that makes me feel like a failure.&rdquo; Keep produced tension. Pause felt dishonest. At Release, the facilitator asked: &ldquo;What happens in your chest when you imagine it being done — not finished, but done?&rdquo; David said: &ldquo;Honestly? I can breathe.&rdquo;</p>
+    <p>Teaching point: David carried the MBA for a decade not because it mattered, but because releasing it felt like admitting failure. The key facilitator move was asking about the somatic response rather than engaging the cognitive argument about sunk costs. David chose to tell his wife as his containment action. Externalization — saying it to another person — is a valid and powerful form of closure. What happened after: in his next therapy session, David talked about his business idea with energy instead of obligation. Releasing the MBA freed up decision-making capacity for something he actually wanted.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Daniel, 52, laid-off warehouse supervisor (fictional composite)</h4>
+    <p>Daniel was laid off eight months ago. He carries three unfinished items: a logistics certification he started two years ago, a boat restoration in his garage, and a business plan for a moving company he has sketched three times. He says the certification is &ldquo;the one that proves I&rsquo;m still worth hiring,&rdquo; the boat &ldquo;was my father&rsquo;s,&rdquo; and the business plan &ldquo;is the only thing that&rsquo;s actually mine.&rdquo;</p>
+    <p>(a) Sort each of the three items into Keep, Pause, or Release, and give one reason for each sorting — using the diagnostic questions, not your own preference.<br>
+    (b) Daniel says &ldquo;Keep&rdquo; for the certification, but his shoulders drop when you describe Pause. What do you do?<br>
+    (c) What is the one contained decision you would help him make in this session?</p>
+    <p class="small">Work this in writing first, then reveal the model answer.</p>
+    <details class="answer"><summary>Show the model answer for Exercise 2</summary>
+      <p>(a) Certification — Pause. The diagnostic question &ldquo;Does this feel like warmth or like weight?&rdquo; returns weight: it is carried as proof of worth, not interest. It can rest while he sorts the rest. Boat — Keep. The warmth is in the connection to his father, not in finishing the restoration; keeping means tending it at whatever pace he actually has. Business plan — Keep. It is the one item described with desire (&ldquo;actually mine&rdquo;), which is the marker of genuine meaning rather than obligation.</p>
+      <p>(b) Gently name the discrepancy and let him interpret it: &ldquo;I notice your shoulders dropped when I described Pause. What do you make of that?&rdquo; Do not override his choice and do not assign Pause.</p>
+      <p>(c) One contained decision: &ldquo;I will put the certification materials in the closet until September, and I will spend 15 minutes on Saturday sketching one page of the business plan.&rdquo; A time, a place, and a single action.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section class="unit" id="u3" data-title="Lesson 3: One Decision Is Enough">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 3</span><span class="badge ready">35 minutes</span></div>
+    <h2>One Decision Is Enough</h2>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Why large decisions paralyze</h3>
+  <p>The overwhelm pattern runs like this: the client identifies everything that is unfinished; attempts to address it all simultaneously; the system responds with resistance; the client interprets resistance as laziness or failure; shame increases, avoidance increases, and load increases.</p>
+  <p>The containment alternative runs like this: the client identifies one item; sorts it into one category; makes one specific decision; the cognitive loop closes; relief creates capacity for the next thing.</p>
+
+  <h3 class="lesson"><span class="lno">3.2</span>Containment over completion</h3>
+  <p>&ldquo;One Decision Is Enough&rdquo; is supported by Masicampo and Baumeister (2011): making a specific plan for one unfinished task eliminates intrusive thoughts about it. Containment means closing one open loop to change how everything else feels. &ldquo;Good enough for now&rdquo; is a therapeutic stance, not a compromise.</p>
+  <p>A good decision has a time, a place, and a single action. &ldquo;I&rsquo;ll think about it&rdquo; does not close the loop. &ldquo;I&rsquo;ll spend 15 minutes with it Saturday&rdquo; does.</p>
+
+  <h3 class="lesson"><span class="lno">3.3</span>Micro-decisions rebuild self-trust</h3>
+  <p>Each contained decision is evidence the client can trust themselves to follow through — not on everything, but on one thing. That evidence interrupts the rumination cycle: fewer open loops means fewer targets for rumination, which means less distress, which means more capacity for the next decision. Self-trust is rebuilt one kept decision at a time.</p>
+
+  <h3 class="lesson"><span class="lno">3.4</span>The neurobiological case for witnessed sorting</h3>
+  <p>There is a particular kind of relief that comes from being witnessed. Not advised. Not corrected. Not motivated. Just seen. When someone listens without trying to fix, the weight shifts.</p>
+  <p>Social Baseline Theory (Coan, Schaefer &amp; Davidson, 2006) proposes that the human brain expects proximity to social resources as its baseline operating condition. When social resources are available, the brain distributes the regulatory load — it literally processes threats as less threatening. In their study, participants holding a partner&rsquo;s hand showed significantly reduced neural threat responses. Isolation does not just feel heavier. It is cognitively heavier. The Settling Session, by providing structured witnessing, functions as a social baseline intervention.</p>
+
+  <div class="example">
+    <h4>Worked example — Patricia, 72, retired nurse, full-time caregiver (fictional composite)</h4>
+    <p>Patricia retired at 65 to care for her husband with Alzheimer&rsquo;s. Before his diagnosis, she was writing a memoir — three notebooks of handwritten pages, hours of untranscribed recordings. She told her support group: &ldquo;Everything I am is about him now. The things that used to be mine are just sitting there.&rdquo;</p>
+    <p>The facilitator reframed Keep: &ldquo;What if keeping this doesn&rsquo;t mean finishing it? What if it means tending it — for fifteen minutes at a time? Not a book. Just a story. One story, recorded on your phone.&rdquo; Patricia said: &ldquo;I could do that. I could record one story while he&rsquo;s napping.&rdquo;</p>
+    <p>Teaching point: two critical principles. First, redefining Keep — from &ldquo;finish the memoir&rdquo; to &ldquo;record one story&rdquo; — is the One Decision Is Enough principle. Lower the bar to a level the client&rsquo;s actual energy and time constraints can meet. Second, identity intervention — Patricia&rsquo;s distress was not about the memoir. It was about losing connection to herself. The session gave her a way to tend that connection within her real constraints. For caregivers, the Settling Session often functions as an identity reclamation tool.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Angela, 47, night-shift nurse (fictional composite)</h4>
+    <p>Angela works nights and sleeps days. She has an unfinished degree application, a spare room full of her late mother&rsquo;s furniture she cannot decide about, and a running habit she abandoned two years ago. She says: &ldquo;If I could just get organized, I could do all of it.&rdquo; She has tried three planners and two apps. Nothing has stuck.</p>
+    <p>(a) Name the overwhelm pattern Angela is in, step by step.<br>
+    (b) Which single item would you help her name first, and what is the one contained decision you would help her make?<br>
+    (c) Angela says the degree application is the most urgent item. Why might you still start with a different one?</p>
+    <p class="small">Work this in writing first, then reveal the model answer.</p>
+    <details class="answer"><summary>Show the model answer for Exercise 3</summary>
+      <p>(a) She identifies everything at once, attempts to address it all simultaneously (planners, apps), meets resistance, interprets it as a failure of organization, and the shame and avoidance grow while the load stays the same.</p>
+      <p>(b) The running habit. It is the smallest, lowest-risk item, and it is the one that belongs to her alone. One contained decision: &ldquo;I will walk for 15 minutes after my shift on Thursday.&rdquo; A time, a place, a single action.</p>
+      <p>(c) Because urgency is not the same as aliveness. The item to start with is the one that keeps returning and the one where a small decision is possible — not the biggest or the most urgent. A kept decision on a small item rebuilds the self-trust she needs for the bigger ones.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<section class="unit" id="u4" data-title="Lesson 4: Working With Limits">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 4</span><span class="badge ready">30 minutes</span></div>
+    <h2>Working With Limits</h2>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>The false promise of catching up</h3>
+  <p>Clients believe that if they just try harder, work longer, or find the right system, they will finally get caught up. This belief is the source of their shame — because catching up requires resources they do not have.</p>
+  <p>The goal is not to help clients do more. It is to help them recognize that what they are carrying exceeds what they can reasonably hold — and that the intervention is subtraction.</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>Reframe: energy</h3>
+  <p>Help clients work within their actual energy capacity rather than against it. The question is not &ldquo;How do I have more energy?&rdquo; but &ldquo;How do I spend the energy I have more wisely?&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>Reframe: focus</h3>
+  <p>Inconsistent focus is not a deficit — it is a protective response. When the mind is carrying too much, pulling away from tasks is how it manages overload.</p>
+
+  <h3 class="lesson"><span class="lno">4.4</span>Externalization as containment</h3>
+  <p>Getting things out of your head is a clinical intervention, not a productivity hack.</p>
+  <p>Pennebaker&rsquo;s expressive writing research (1986, 1997) showed that writing about stressful experiences reduces intrusive thinking and frees working memory. Klein and Boals (2001) demonstrated that this reduction is mediated by decreased working memory load.</p>
+  <p>Simple tools:</p>
+  <ul>
+    <li><strong>Voice notes on a phone.</strong> Not to organize — just to get it out of your head.</li>
+    <li><strong>Minimal written notes.</strong> A line or two, enough that the brain knows it does not have to hold it.</li>
+    <li><strong>Telling one person.</strong> Getting it out of your head measurably frees cognitive resources.</li>
+  </ul>
+  <p>Getting it out of your head measurably frees cognitive resources. &ldquo;Not to organize — just to get it out of your head.&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">4.5</span>Permission to stop</h3>
+  <p>&ldquo;Stopping is not the same as quitting. Quitting comes from discouragement. Stopping comes from discernment.&rdquo;</p>
+  <p>Self-compassion (Neff, 2003) buffers against shame and rumination without reducing motivation (Breines &amp; Chen, 2012). Neff&rsquo;s framework identifies three components: self-kindness versus self-judgment, common humanity versus isolation, and mindfulness versus over-identification. Self-compassion does not reduce motivation — Breines and Chen (2012) found that self-compassion actually increased motivation to improve after failure. The course&rsquo;s entire tone — the repeated reframing of incompleteness as discernment rather than failure — is a sustained self-compassion intervention.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena, 63, retired teacher (fictional composite)</h4>
+    <p>Elena retired from teaching last year. She describes her focus as &ldquo;shot&rdquo; — she starts a task, drifts, starts another, and ends the day having finished nothing. She has bought a planner, a whiteboard, and a timer app. She uses none of them. She tells you she is &ldquo;just lazy now.&rdquo;</p>
+    <p>The facilitator reframed her focus first: inconsistent focus is not a deficit, it is a protective response to overload. Then externalization: Elena started leaving herself 60-second voice notes on her phone whenever a thought arrived — &ldquo;not to organize, just to get it out of my head.&rdquo; Within two weeks she reported that the notes had done something the planner never did: her mind trusted that the thought was held somewhere, so it stopped repeating it.</p>
+    <p>Teaching point: externalization is containment. The tool does not need to be elaborate. A voice note, a minimal note, telling one person — each one tells the brain it does not have to hold everything. And the self-compassion frame matters: Elena was not lazy. She was carrying more than she could hold, and her mind was protecting itself.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Tom, 66, widower, part-time caretaker (fictional composite)</h4>
+    <p>Tom&rsquo;s wife died 14 months ago. He cares for his sister three days a week, maintains a large house alone, and has a list of repairs he cannot face. He says: &ldquo;I used to be the one who got things done. Now I start something and my mind just wanders off. I think I&rsquo;m losing it.&rdquo; He has had a cognitive screening in the past year; no impairment was found.</p>
+    <p>(a) How do you reframe Tom&rsquo;s &ldquo;wandering mind&rdquo; for him?<br>
+    (b) Which externalization tool fits Tom best, and why that one rather than the others?<br>
+    (c) Tom says stopping work on the repairs means he has given up. How do you answer, using the stopping-versus-quitting distinction?</p>
+    <p class="small">Work this in writing first, then reveal the model answer.</p>
+    <details class="answer"><summary>Show the model answer for Exercise 4</summary>
+      <p>(a) His inconsistent focus is a protective response, not a deficit. His mind is carrying grief, caretaking, and a house — more than it can hold — so it pulls away from tasks to manage overload. The screening result supports this: the problem is demand, not capacity.</p>
+      <p>(b) Voice notes on his phone. Writing feels like another task to him, and he has no one he talks to daily; a 60-second voice note is the lowest-friction way to get a thought out of his head. The point is containment, not organization.</p>
+      <p>(c) Stopping comes from discernment; quitting comes from discouragement. Choosing to stop work on the repairs for now — because the load exceeds what he can reasonably hold — is discernment. It is a decision, not a surrender.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= LESSON 5 ================= -->
+<section class="unit" id="u5" data-title="Lesson 5: The Settling Session">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 5</span><span class="badge ready">40 minutes</span></div>
+    <h2>The Settling Session</h2>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>Session overview</h3>
+  <p>A Settling Session is a structured intervention you can use tomorrow. One unfinished item per session. One contained decision. One decision that reduces cognitive demand.</p>
+  <p><strong>Parameters</strong></p>
+  <ul>
+    <li><strong>Format:</strong> One-on-one, in person or virtual.</li>
+    <li><strong>Duration:</strong> 50–60 minutes (standard clinical hour).</li>
+    <li><strong>Frequency:</strong> Single session or a series of 2–4.</li>
+    <li><strong>Scope:</strong> One unfinished item per session.</li>
+    <li><strong>Role:</strong> Witness and guide — not advisor.</li>
+    <li><strong>Goal:</strong> One decision that reduces cognitive demand.</li>
+  </ul>
+  <p><strong>Five phases</strong></p>
+  <ul>
+    <li><strong>Arrive</strong> — 5–10 minutes. Lower activation, set scope.</li>
+    <li><strong>Name</strong> — 10–15 minutes. Identify the one item.</li>
+    <li><strong>Sort</strong> — 15–20 minutes. Keep, Pause, or Release.</li>
+    <li><strong>Decide</strong> — 10–15 minutes. One contained decision.</li>
+    <li><strong>Close</strong> — 5–10 minutes. Seal and prevent reopening.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">5.2</span>Phase 1: Arrive (5–10 minutes)</h3>
+  <p>Lower activation, establish safety and scope.</p>
+  <p><strong>Facilitator stance:</strong> Unhurried. Warm. Physically still. Model the pace the session will hold. If you move quickly, the client&rsquo;s nervous system will mirror that urgency. Arrive slowly.</p>
+  <p><strong>Opening prompt:</strong> &ldquo;Before we begin, I want you to know what this is — and what it isn&rsquo;t. This is a contained conversation. We&rsquo;re going to look at one thing. Not everything. Not even two things. Just one. And we&rsquo;re going to see if we can help it feel a little lighter by the time we&rsquo;re done.&rdquo;</p>
+  <p><strong>If the client begins listing everything:</strong> &ldquo;That&rsquo;s a lot. We&rsquo;re not going to sort all of that today. Let&rsquo;s find the one thing that&rsquo;s asking for attention right now.&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>Phase 2: Name (10–15 minutes)</h3>
+  <p>Identify the one unfinished item.</p>
+  <p><strong>Prompt:</strong> &ldquo;If you could describe one thing that&rsquo;s been quietly taking up space in you — not the biggest, not the most urgent, just the one that keeps returning — what would it be?&rdquo;</p>
+  <p><strong>Listen for:</strong> emotional charge (visible shifts in body or voice); obligation language (&ldquo;I should,&rdquo; &ldquo;I need to&rdquo;); recurrence (how often it comes back); time markers (&ldquo;I&rsquo;ve been meaning to for years&rdquo;).</p>
+  <p><strong>Alternative prompts:</strong> &ldquo;When your mind wanders — in the shower, in bed, driving — what does it go back to?&rdquo; / &ldquo;That has a lot of layers. For today, can we find just one layer? What piece feels most alive right now?&rdquo;</p>
+  <p>Once named, reflect it back in their exact words.</p>
+
+  <h3 class="lesson"><span class="lno">5.4</span>Phase 3: Sort (15–20 minutes)</h3>
+  <p>The heart of the session.</p>
+  <p><strong>Prompt:</strong> &ldquo;I&rsquo;m going to offer you three lenses. None is better than the others. As I describe each one, notice what happens in your body. Not what you think about it. What you feel.&rdquo;</p>
+  <p><strong>If torn between categories:</strong> &ldquo;Let&rsquo;s notice which direction your body is leaning, even slightly. Where does the relief seem to live?&rdquo;</p>
+  <p><strong>If guilt about releasing:</strong> &ldquo;Releasing something doesn&rsquo;t erase it. It means it has already given you what it needed to give. You&rsquo;re not abandoning it.&rdquo;</p>
+  <p><strong>If Keep but seems heavy:</strong> &ldquo;What about this still feels alive? Not obligated — alive? If the answer is mostly &lsquo;I should,&rsquo; we might be looking at Pause or Release dressed up as Keep.&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">5.5</span>Phase 4: Decide (10–15 minutes)</h3>
+  <p>One contained decision.</p>
+  <p><strong>If Keep:</strong> &ldquo;What&rsquo;s the smallest thing you could do in the next week that would let this feel tended to — not finished, just tended?&rdquo; Examples: &ldquo;I&rsquo;ll spend 15 minutes with it Saturday.&rdquo; / &ldquo;I&rsquo;ll put it where I can see it.&rdquo; / &ldquo;I&rsquo;ll tell someone about it.&rdquo;</p>
+  <p><strong>If Pause:</strong> &ldquo;Where does this go? What&rsquo;s the one thing you could do so it&rsquo;s not floating in your mind — it has a place to be while it waits?&rdquo; Examples: &ldquo;I&rsquo;ll write it down and put it in the folder.&rdquo; / &ldquo;I&rsquo;m not thinking about this until after the holidays.&rdquo;</p>
+  <p><strong>If Release:</strong> &ldquo;You&rsquo;re setting this down. Is there anything you want to say to it before you do? Any way you want to mark that it mattered?&rdquo; Examples: &ldquo;I&rsquo;m done carrying this.&rdquo; / &ldquo;I&rsquo;ll tell my daughter what this was about.&rdquo; / &ldquo;I&rsquo;m calling a contractor.&rdquo;</p>
+  <p>The decision must be specific. A good decision has a time, a place, and a single action. &ldquo;I&rsquo;ll think about it&rdquo; does not close the loop.</p>
+
+  <h3 class="lesson"><span class="lno">5.6</span>Phase 5: Close (5–10 minutes)</h3>
+  <p>Seal the session, prevent reopening.</p>
+  <p><strong>Reflection:</strong> &ldquo;What do you want to remember from today? Not what you decided — you already know that. What&rsquo;s the feeling you want to take with you?&rdquo;</p>
+  <p><strong>Containment:</strong> &ldquo;If this comes back to you this week, remind yourself: I already addressed this. It has a place now.&rdquo;</p>
+  <p><strong>Final statement:</strong> &ldquo;You did something real today. You looked at something you&rsquo;ve been carrying, and you made a decision about it. That&rsquo;s not a small thing. Most people never get here — not because they can&rsquo;t, but because no one ever told them they were allowed to. You are. You did.&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">5.7</span>Annotated walkthrough — one Settling Session with James (fictional composite)</h3>
+  <p>James is 44, a social worker and single father. He has 28 clients, a 9-year-old with ADHD, and a divorce finalized 18 months ago. He kept the house — along with a half-finished kitchen, an uninstalled dishwasher in its box, and materials for projects they had planned as a couple. James had experienced the framework himself as a participant in a professional workshop, where he volunteered for the group exercise. What follows is that session, annotated phase by phase.</p>
+  <p><strong>Arrive.</strong> The facilitator opened slowly: &ldquo;We&rsquo;re going to look at one thing. Not everything. Just one.&rdquo; James began listing — the kitchen, the dishwasher, the caseload, his son&rsquo;s school forms. The facilitator held the scope: &ldquo;That&rsquo;s a lot. Let&rsquo;s find the one thing that&rsquo;s asking for attention right now.&rdquo; <em>[Annotation: the Arrive phase does its work here. The listing is the load speaking. The facilitator does not sort the list — the facilitator narrows it to one item.]</em></p>
+  <p><strong>Name.</strong> &ldquo;When your mind wanders — driving home, in bed — what does it go back to?&rdquo; James: &ldquo;The kitchen. Every time.&rdquo; The facilitator reflected it back in his exact words: &ldquo;The kitchen.&rdquo; <em>[Annotation: naming in the client&rsquo;s own words matters. &ldquo;The kitchen&rdquo; is the item as James holds it — not &ldquo;the renovation project&rdquo; or &ldquo;the divorce.&rdquo; Reflect the words, not your translation of them.]</em></p>
+  <p><strong>Sort.</strong> The facilitator offered the three lenses and asked James to notice his body. Keep produced tension — the kitchen as a project to finish felt like obligation. Pause felt dishonest. At Release, the facilitator asked: &ldquo;What happens in your chest when you imagine it being done — not finished, but done?&rdquo; James: &ldquo;Honestly? I can breathe.&rdquo; <em>[Annotation: the somatic question bypasses the sunk-cost argument. James had been arguing with himself about the kitchen for 18 months. His chest answered in one sentence.]</em></p>
+  <p><strong>Decide.</strong> His partner asked: &ldquo;What would release look like for the kitchen?&rdquo; James: &ldquo;I&rsquo;d hire someone to just finish it. Not the way we planned it. Just done.&rdquo; His partner reflected: &ldquo;It sounds like the kitchen isn&rsquo;t really about the kitchen.&rdquo; James: &ldquo;It&rsquo;s the last piece of the marriage that&rsquo;s still in progress.&rdquo; Release — through completion by someone else. His contained decision: &ldquo;I will call a contractor on Tuesday morning.&rdquo; A time, a place, a single action. <em>[Annotation: release does not always mean letting go. Sometimes it means letting someone else finish. James found a fourth path: completed by proxy. And note what the kitchen was — an unresolved emotional artifact of a marriage. Listen for items that are symbolic containers for larger experiences.]</em></p>
+  <p><strong>Close.</strong> &ldquo;What do you want to remember from today?&rdquo; James: &ldquo;That I don&rsquo;t have to finish it the way we planned it.&rdquo; Containment: &ldquo;If it comes back this week, remind yourself: I already addressed this. It has a place now.&rdquo; <em>[Annotation: the Close seals the decision so the loop does not reopen on Monday. The feeling to take with him is relief — not a plan to finish, but a decision already made.]</em></p>
+  <p><strong>What happened after.</strong> Two months later, the kitchen was done. James emailed: &ldquo;It took one phone call and three weeks. My son had dinner at the new table the first night.&rdquo; And James started using the framework with his own clients — not because he was trained to, but because it worked on him. When clinicians experience the sorting themselves, they integrate it more naturally into practice.</p>
+
+  <h3 class="lesson"><span class="lno">5.8</span>Facilitation principles</h3>
+  <ul>
+    <li><strong>One item per session.</strong> Non-negotiable. The session&rsquo;s power comes from its constraint. Addressing one thing can change how everything else feels.</li>
+    <li><strong>Witnessing, not advising.</strong> Hold space, don&rsquo;t solve. You are helping the client hear their own answer. If you are forming opinions, notice that and set it aside.</li>
+    <li><strong>Somatic over cognitive.</strong> Prioritize what the body communicates over what the mind argues. Relief = exhale, loosening. Obligation = tension, qualifying language.</li>
+    <li><strong>Language matters.</strong> Not &ldquo;goal&rdquo; but &ldquo;direction.&rdquo; Not &ldquo;action plan&rdquo; but &ldquo;one small step.&rdquo; Not &ldquo;How will you follow through?&rdquo; but &ldquo;What would let this rest?&rdquo;</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">5.9</span>Adapting for different populations</h3>
+  <p><strong>Aging clients (65+).</strong> Allow more time in Arrive. Be alert for legacy and mortality items. Normalize that &ldquo;thinking feels harder&rdquo; may be load, not decline. Voice recording may be more comfortable than writing.</p>
+  <p><strong>Caregivers.</strong> Name the guilt about self-focus explicitly. Pause is often most resonant — caregivers rarely feel they can Keep or Release. Watch for items about the person they are caring for, not themselves.</p>
+  <p><strong>Midlife transition.</strong> Expect identity-related items: &ldquo;the career I was supposed to have.&rdquo; The Sort phase may take longer as the client negotiates between who they were and who they are. Release can feel like grieving — allow space.</p>
+  <p><strong>Group format (4–8 people).</strong> Name privately, Sort as a group, Decide in pairs, Close together. 75–90 minutes. Randomness of card draws can bypass habitual sorting patterns.</p>
+
+  <h3 class="lesson"><span class="lno">5.10</span>Appropriate use, contraindications, and when to refer</h3>
+  <p><strong>Contraindications:</strong> active crisis; recent grief (Release may trigger premature closure); hoarding disorder; significant cognitive impairment; clients seeking productivity coaching.</p>
+  <p>Use clinical judgment when unfinished business connects to deeper material (unresolved trauma, identity disturbance, complicated grief). Refer when the material exceeds the scope of a sorting session — including to a colleague, a supervisor, or a specialist service — and do not use a Settling Session as a substitute for treatment of trauma, depression, or cognitive impairment.</p>
+
+  <h3 class="lesson"><span class="lno">5.11</span>Documentation and integration</h3>
+  <p><strong>Sample clinical note language:</strong> &ldquo;Client participated in a structured Settling Session focused on [named item]. Client explored the item through the Keep/Pause/Release framework and elected to [Keep/Pause/Release]. Client identified one contained action step: [specific decision]. Client reported [subjective experience — e.g., relief, lightness, clarity]. No clinical concerns noted.&rdquo;</p>
+  <p><strong>When to integrate a Settling Session into ongoing treatment:</strong></p>
+  <ol>
+    <li>The client has stalled because they are overwhelmed by competing priorities.</li>
+    <li>Treatment is approaching termination and the client is anxious about &ldquo;unfinished&rdquo; work.</li>
+    <li>Generalized overwhelm that does not connect to a single diagnostic category.</li>
+    <li>Homework or between-session tasks are consistently uncompleted — this may signal decision fatigue, not resistance.</li>
+  </ol>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Mara, 59, recently retired administrator (fictional composite)</h4>
+    <p>Mara retired six months ago from 30 years in school administration. She has a garage full of files from her career, a trip to Italy she has planned three times, and a strained relationship with her sister she has not called in two years. She says: &ldquo;I have all this time now and I feel worse than when I was working.&rdquo;</p>
+    <p>Plan a Settling Session for Mara. For each of the five phases, write (a) what you would do, (b) the prompt you would use, and (c) what you are watching for.</p>
+    <p class="small">Work this in writing first, then reveal the model answer.</p>
+    <details class="answer"><summary>Show the model answer for Exercise 5</summary>
+      <ul>
+        <li><strong>Arrive:</strong> Slow the pace; set the scope to one item. Prompt: &ldquo;We&rsquo;re going to look at one thing. Not everything. Just one.&rdquo; Watch for: listing everything at once — the load speaking.</li>
+        <li><strong>Name:</strong> Help her find the item that keeps returning. Prompt: &ldquo;When your mind wanders — in the shower, in bed, driving — what does it go back to?&rdquo; Watch for: emotional charge, obligation language (&ldquo;I should&rdquo;), recurrence. Likely item: the sister — it carries the most charge.</li>
+        <li><strong>Sort:</strong> Offer the three lenses; ask her to notice her body. Prompt: &ldquo;As I describe each one, notice what happens in your body. Not what you think. What you feel.&rdquo; Watch for: relief on Release (the files) versus tension on Keep (the sister) — and do not override her choice.</li>
+        <li><strong>Decide:</strong> One contained decision with a time, a place, and a single action. If Release for the files: &ldquo;I will call the shredding service on Friday morning.&rdquo; If Keep for the sister: &ldquo;I will call her for 15 minutes on Sunday.&rdquo; Watch for: vagueness — &ldquo;I&rsquo;ll think about it&rdquo; does not close the loop.</li>
+        <li><strong>Close:</strong> Reflection and containment. Prompt: &ldquo;What do you want to remember from today?&rdquo; and &ldquo;If this comes back this week, remind yourself: I already addressed this. It has a place now.&rdquo; Watch for: the session reopening — seal it.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u6" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Cognitive load:</strong> The demand placed on working memory. Accumulated unfinished tasks function as extraneous cognitive load — background noise that degrades everything.</p>
+  <p><strong>Containment:</strong> Closing one open loop to change how everything else feels. One item, one category, one decision.</p>
+  <p><strong>Decision fatigue:</strong> The depletion of self-regulatory resources through repeated choices, leading to poorer subsequent decisions, procrastination, and reduced persistence.</p>
+  <p><strong>Extraneous load:</strong> Unnecessary demands from the environment or presentation, as distinct from the inherent complexity of a task.</p>
+  <p><strong>Gentle Sorting Exercise:</strong> The participant handout for this course — a 15-minute sorting session a practitioner can use with a client, or a client can use alone. Included as a separate downloadable template with this course.</p>
+  <p><strong>Keep:</strong> A sorting category. This still feels alive; there is interest, care, or meaning here. Diagnostic question: &ldquo;Does this feel like warmth or like weight?&rdquo;</p>
+  <p><strong>Open loop:</strong> An unfinished item the mind holds open, creating ongoing cognitive activation until it is resolved or a plan is made.</p>
+  <p><strong>Pause:</strong> A sorting category. This matters, but not right now. It can rest. No timeline. No guilt. Diagnostic question: &ldquo;What shifts when you take the timeline away?&rdquo;</p>
+  <p><strong>Release:</strong> A sorting category. This no longer needs my energy. It served a purpose once. Diagnostic question: &ldquo;Is the feeling relief? Or resistance?&rdquo;</p>
+  <p><strong>Rumination:</strong> Repetitive, passive focus on distress and its causes — a regulatory strategy that compounds distress rather than resolving it.</p>
+  <p><strong>Settling:</strong> Achieving cognitive quiet about an unfinished item without necessarily completing it.</p>
+  <p><strong>Settling Session:</strong> A structured, five-phase facilitated session (Arrive, Name, Sort, Decide, Close) for one unfinished item, lasting 50–60 minutes.</p>
+  <p><strong>Social Baseline Theory:</strong> The proposal that the human brain expects proximity to social resources as its baseline operating condition, so social resources reduce the neural threat response.</p>
+  <p><strong>Zeigarnik Effect:</strong> The finding that incomplete tasks persist in memory and create ongoing cognitive activation; making a plan for an unfinished item quiets intrusive thoughts about it even when the item remains incomplete.</p>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="unit" id="u7" data-title="Sources">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Sources</h2>
+    <p class="lede">Research changes. Check the current citations before you rely on any of them in your own teaching.</p>
+  </div>
+  <ul>
+    <li>Baumeister, R. F., Bratslavsky, E., Muraven, M., &amp; Tice, D. M. (1998). Ego depletion: Is the active self a limited resource? <em>Journal of Personality and Social Psychology, 74</em>(5), 1252–1265.</li>
+    <li>Beike, D. R., &amp; Wirth-Beaumont, E. T. (2005). Psychological closure as a memory phenomenon. <em>Memory, 13</em>(6), 574–593.</li>
+    <li>Breines, J. G., &amp; Chen, S. (2012). Self-compassion increases self-improvement motivation. <em>Personality and Social Psychology Bulletin, 38</em>(9), 1133–1143.</li>
+    <li>Coan, J. A., Schaefer, H. S., &amp; Davidson, R. J. (2006). Lending a hand: Social regulation of the neural response to threat. <em>Psychological Science, 17</em>(12), 1032–1039.</li>
+    <li>Contemori, G., Iorio, C., &amp; Bonato, M. (2025). The impact of dual-tasking on mnestic performance in normal ageing. <em>Scientific Reports, 15</em>, 36131. https://doi.org/10.1038/s41598-025-96784-z</li>
+    <li>Gilbert, P. (2009). <em>The Compassionate Mind</em>. Constable &amp; Robinson.</li>
+    <li>Gondek, D., Bernardi, L., McElroy, E., &amp; Comolli, C. L. (2024). Why do Middle-Aged Adults Report Worse Mental Health and Wellbeing than Younger Adults? An Exploratory Network Analysis of the Swiss Household Panel Data. <em>Applied Research in Quality of Life, 19</em>(4), 1459–1500. https://doi.org/10.1007/s11482-024-10274-4</li>
+    <li>Hayes, S. C. (2004). Acceptance and Commitment Therapy, Relational Frame Theory, and the third wave of behavioral and cognitive therapies. <em>Behavior Therapy, 35</em>(4), 639–665.</li>
+    <li>Hayes, S. C., Strosahl, K. D., &amp; Wilson, K. G. (1999). <em>Acceptance and Commitment Therapy: An Experiential Approach to Behavior Change</em>. Guilford Press.</li>
+    <li>Horton, G. (2026). <em>Unfinished Things, Settled: Relief from the Weight of What You Haven&rsquo;t Finished</em>. (Source text for this course.)</li>
+    <li>Iyengar, S. S., &amp; Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? <em>Journal of Personality and Social Psychology, 79</em>(6), 995–1006.</li>
+    <li>Klein, K., &amp; Boals, A. (2001). Expressive writing can increase working memory capacity. <em>Journal of Experimental Psychology: General, 130</em>(3), 520–533.</li>
+    <li>Masicampo, E. J., &amp; Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. <em>Journal of Personality and Social Psychology, 101</em>(4), 667–683.</li>
+    <li>Michl, L. C., McLaughlin, K. A., Shepherd, K., &amp; Nolen-Hoeksema, S. (2013). Rumination as a mechanism linking stressful life events to symptoms of depression and anxiety: Longitudinal evidence in early adolescents and adults. <em>Journal of Abnormal Psychology, 122</em>(2), 339–352.</li>
+    <li>Moilanen, K. L., Rospenda, K. M., Johnson, T. P., &amp; Richman, J. A. (2025). Profiles of economic and non-economic chronic stressors at midlife. <em>Journal of Applied Developmental Psychology</em>, 101887. https://pmc.ncbi.nlm.nih.gov/articles/PMC12629258/</li>
+    <li>Neff, K. D. (2003). The development and validation of a scale to measure self-compassion. <em>Self and Identity, 2</em>(3), 223–250.</li>
+    <li>Pennebaker, J. W. (1997). Writing about emotional experiences as a therapeutic process. <em>Psychological Science, 8</em>(3), 162–166.</li>
+    <li>Pennebaker, J. W., &amp; Beall, S. K. (1986). Confronting a traumatic event: Toward an understanding of inhibition and disease. <em>Journal of Abnormal Psychology, 95</em>(3), 274–281.</li>
+    <li>Schwartz, B. (2004). <em>The Paradox of Choice: Why More Is Less</em>. Ecco.</li>
+    <li>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. <em>Cognitive Science, 12</em>(2), 257–285.</li>
+    <li>Sweller, J., Ayres, P., &amp; Kalyuga, S. (2011). <em>Cognitive Load Theory</em>. Springer.</li>
+    <li>Vohs, K. D., Baumeister, R. F., Schmeichel, B. J., Twenge, J. M., Nelson, N. M., &amp; Tice, D. M. (2008). Making choices impairs subsequent self-control. <em>Journal of Personality and Social Psychology, 94</em>(5), 883–898.</li>
+    <li>Zeigarnik, B. (1927). Das Behalten erledigter und unerledigter Handlungen [The retention of completed and uncompleted activities]. <em>Psychologische Forschung, 9</em>, 1–85.</li>
+  </ul>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u8" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <h3 class="lesson">About this course</h3>
+  <p>The Weight of What&rsquo;s Unfinished sits in the Academy&rsquo;s Behavioral Health Continuing Education pillar. It is written for clinicians and helping professionals working with overwhelmed adults, especially in midlife and later life. Planned price: $59 — shown as a planned price, not a live price.</p>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing <em>The Vine and the Ledger</em>. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1. Georgina Horton holds a Doctor of Social Work. She does not hold a clinical license, and this course makes no claim to one.</p>
+  <p>This course teaches a clinical framework for practitioners. It does not replace your clinical judgment, your agency&rsquo;s own policies, or supervision. Where this course and your agency policy differ, follow the stricter standard, and raise the difference with your supervisor in writing.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">Post-test</h3>
+  <p>After the lessons, take a 35-question post-test at the end, delivered through the course platform. You need 80% to pass (28 of 35). You get one retake. You must also complete the short evaluation survey before your certificate unlocks.</p>
+
+  <h3 class="lesson">Materials</h3>
+  <p>This course includes the Gentle Sorting Exercise as a separate downloadable template: <a href="gentle-sorting-exercise.html">Gentle Sorting Exercise — downloadable template</a>.</p>
+
+  <p class="small">The Weight of What&rsquo;s Unfinished · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional composites. No real organization or person is named.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'The Low Hum of Unfinished Things', h:'Lesson 1 · 40 min'},
+    {id:'u2',  n:'2', t:'Sorting, Not Solving: Keep, Pause, Release', h:'Lesson 2 · 35 min'},
+    {id:'u3',  n:'3', t:'One Decision Is Enough', h:'Lesson 3 · 35 min'},
+    {id:'u4',  n:'4', t:'Working With Limits', h:'Lesson 4 · 30 min'},
+    {id:'u5',  n:'5', t:'The Settling Session', h:'Lesson 5 · 40 min'},
+    {id:'u6',  n:'G', t:'Glossary', h:'Reference'},
+    {id:'u7',  n:'S', t:'Sources', h:'Reference'},
+    {id:'u8',  n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-sorting-not-solving-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u6' && m.id !== 'u7' && m.id !== 'u8') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 5 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 5 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

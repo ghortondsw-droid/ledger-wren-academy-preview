@@ -1,0 +1,1209 @@
+<!doctype html>
+<!-- Job-Readiness Foundation — v1, 2026-11-27 -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Job-Readiness Foundation</title>
+<!-- System fonts only — no external font requests, so the page works offline and sends nothing to a font provider. -->
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:block;width:104px;height:104px;border-radius:22px;background:#f7f5f0;padding:10px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;position:relative;animation:logo-float 6s ease-in-out infinite}
+  .brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(154,107,31,.28) 50%,transparent 70%);transform:translateX(-120%);animation:logo-shine 6s ease-in-out infinite}
+  @keyframes logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes logo-shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+  @media (prefers-reduced-motion: reduce){ .brand-logo,.brand-logo::after{animation:none} }
+  .brand small{display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:Georgia,"Times New Roman",serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:28px;position:relative;margin-bottom:8px}
+  .checklist li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:2px solid var(--green);border-radius:4px}
+  .passbar{background:var(--navy);color:var(--navy-ink);border-radius:12px;padding:16px 20px;margin:22px 0}
+  .passbar h4{color:#fff;margin:0 0 6px}
+  .passbar p{margin:0;color:#d7dce8}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  .src{font-size:.85rem}
+  .src li{margin-bottom:7px;word-break:break-word}
+  .blankdoc{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0;background:var(--surface)}
+  .blankdoc label{display:block;font-weight:600;font-size:.92rem;margin:0 0 12px}
+  .blankdoc input[type="text"],.blankdoc textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:5px}
+  .blankdoc textarea{resize:vertical;min-height:2.6rem}
+  .submitbox{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0;background:var(--surface)}
+  .submitbox label{display:block;font-weight:600;font-size:.92rem;margin:0 0 12px}
+  .submitbox textarea{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:5px;resize:vertical;min-height:6rem}
+  .submitbox input[type="text"]{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:5px}
+  .submitbox .sub-status{margin:10px 0 0;font-weight:600}
+  .tracker{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0;background:var(--surface)}
+  .tracker ul{list-style:none;padding-left:0;margin:8px 0}
+  .tracker li{margin-bottom:4px}
+  .tracker .missing{color:var(--ink2)}
+  .aifeedback{border:1px dashed var(--gold);border-radius:12px;padding:14px 16px;margin:18px 0;background:var(--surface)}
+  .aifeedback textarea{display:block;width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;resize:vertical;min-height:4.5rem}
+  .cert{border:3px double var(--gold);border-radius:12px;padding:28px 24px;margin:20px 0;background:var(--surface);text-align:center}
+  .cert h3{margin:0 0 4px}
+  .cert .cert-name{font-size:1.4rem;font-weight:700;margin:12px 0}
+  #certSheet{display:none}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+    body.print-cert .layout{display:none}
+    body.print-cert #certSheet{display:block}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><img src="data:image/png;base64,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" alt="Ledger Wren Online Academy logo" /></span><small>Ledger Wren Online Academy</small>Job-Readiness Foundation</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 6 sections (overview + 4 units + capstone)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a unit as read records your reading only. It is not completion and it earns no certificate — completion is separate. See “How completion works” in the overview.</p>
+  </div>
+  <div class="tracker" id="trackerSide" aria-label="Completion tracker"></div>
+  <nav class="units" id="unitNav" aria-label="Course units"></nav>
+  <div class="side-note">
+    <strong>Free · self-paced · online, text-first</strong><br>
+    No charge, no checkout. No cohort dates — start when you are ready, and work at your own pace.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Ledger Wren Academy</span><span class="badge ready">Job seekers</span><span class="badge">Text-first · self-paced</span><span class="badge">Free</span><span class="badge occ">Free course preview</span></div>
+    <h2>Start here: how this course works</h2>
+    <p class="subtitle">Build the skills and the portfolio that get you hired.</p>
+    <p class="lede">This course is free, and it is for any job seeker — looking for a first job, changing careers, returning to work after time away, or moving up. No technical background. No experience needed. If you can write an email, you can do this course.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this course you will be able to</h4>
+    <ul>
+      <li>Set up a way to learn online that fits your week, and keep your work organized.</li>
+      <li>Use an AI chatbot to draft applications and prepare for interviews — and check everything it produces before you send it.</li>
+      <li>Write professional emails and take notes an employer can act on.</li>
+      <li>Write a resume that reads like evidence, not adjectives.</li>
+      <li>Put together a job-search portfolio: resume, tailored application, and interview prep.</li>
+      <li>Submit a finished portfolio and receive a certificate of completion.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">THE ONE RULE</span>Evidence over adjectives.</h3>
+  <p>That sentence runs through the whole course. An employer does not hire "hardworking," "detail-oriented," or "a team player" — those words appear on nearly every resume and prove nothing. An employer hires the person the evidence shows: a task done, a number reached, a problem handled. Every unit in this course practices the same move: replace a claim about yourself with something you can show.</p>
+
+  <h3 class="lesson"><span class="lno">WHO THIS IS FOR</span>Job seekers, generally</h3>
+  <p>This course is for anyone looking for work, whatever the role. You do not need a bookkeeping or technical background, and you do not need to have held a job like the one you want. Everything in this course uses a fictional candidate and a fictional job posting, so you practice every step on real-shaped material without putting your own personal data into a submission. Once you have built the fictional portfolio, you repeat the same steps with your own history for your own job search — that version is yours, and it is not submitted.</p>
+
+  <h3 class="lesson"><span class="lno">WHAT YOU NEED</span>One AI chatbot, and the fictional case</h3>
+  <p>You need access to an AI chatbot. A free version of one of the well-known chatbots is usually enough to do the exercises in this course — ChatGPT, Claude, Gemini, or Microsoft Copilot, for example. Free tiers change often, so check what the free version currently includes before you start, and never pay for a tool for this course unless you have another reason to. Pick one and use the same one through the course so you learn how it behaves.</p>
+  <p>You also need the fictional case: the Pantry Coordinator job posting and Jamie Alvarez's candidate history, in Sources &amp; notes. It holds everything the exercises and the capstone are built on. Your own real history is optional practice only: you may repeat any exercise with your own details for your own job search, but never submit your own personal data, a real job posting, or real work material. Unit 2 tells you exactly what never to paste into an AI tool.</p>
+  <p>You do not need to buy anything for this course, and you do not need to install anything. If a lesson ever asks you to try a paid feature, there is a free way to do the same exercise — the lesson says so.</p>
+
+  <h3 class="lesson"><span class="lno">HOW THE COURSE IS BUILT</span>Four units, a capstone, and a toolkit</h3>
+  <ul>
+    <li><strong>Unit 1 — Getting started: how to learn online, tools and expectations.</strong> The routine and the standards everything else depends on.</li>
+    <li><strong>Unit 2 — AI-assisted job search.</strong> Using AI to draft applications and prepare, checking its output, protecting your personal data.</li>
+    <li><strong>Unit 3 — Professional communication: email, phone, handling feedback.</strong> The craft of the moments employers actually judge you by.</li>
+    <li><strong>Unit 4 — Job search readiness: resume, portfolio, interviewing.</strong> Turning your history into a resume, a portfolio, and interview answers.</li>
+    <li><strong>Capstone — Your job-search portfolio.</strong> A resume, a tailored application, and interview prep for the fictional posting — built, checked, and submitted.</li>
+    <li><strong>Toolkit</strong> — a resume checklist, an application checklist, and an interview prep card, plus a blank, editable template for each capstone document, to keep by your desk.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">HOW COMPLETION WORKS</span>Reading is not completion</h3>
+  <p>Reading and completion are two different things in this course. <strong>Reading progress</strong> is what you mark yourself in the sidebar — "Mark as read" records that you have read a unit. It is not graded, and it earns no certificate. <strong>Completion</strong> is separate: it is earned by submitting your work.</p>
+  <ul>
+    <li><strong>Certificate of completion:</strong> the Ledger Wren certificate of completion is issued automatically, here in the course, when you submit the finished capstone portfolio plus the unit exercises, self-checked against the checklists in the Toolkit. There is no pass or fail grading, and there is no answer key. The certificate says you completed the course — it is not a credential and it is not a grade. It is self-reported — not verified by Ledger Wren: the course checks that your work is present, not whether the content is good; that judgment is yours, against the checklists. Once it is issued, it stays as issued — submitting an updated version of your work afterwards does not change it.</li>
+    <li><strong>Self-check, not a grade:</strong> each unit ends with exercises and a "Check before you submit" list. Use the checklist, fix anything it catches, and submit your first complete version. Nobody else will catch it for you, and that is the point. The habit of checking your own work is the skill employers pay for.</li>
+    <li><strong>Reviewer:</strong> the designated reviewer is the Ledger Wren Academy reviewer. The reviewer looks only at work a learner sends by email asking for a review — nothing is sent automatically, and no submission is reviewed unless the learner asks. See "Who does what" below.</li>
+    <li><strong>Exercises:</strong> each unit ends with exercises. Use the checklist, fix anything it catches, and submit your first complete version.</li>
+  </ul>
+  <div class="tracker" id="trackerOverview" aria-label="Completion tracker"></div>
+  <div id="certBox"></div>
+
+  <h3 class="lesson"><span class="lno">HOW TO SUBMIT</span>In this course</h3>
+  <p>Submit your work here, in the course. Each unit has a submission box, and the capstone has three — one for the résumé, one for the cover letter, and one for the interview prep sheet. Paste your work into them, tick the self-check box, and submit. Your work is saved on this device, and the completion tracker records it straight away — that is your receipt. Use the checklist, fix anything it catches, and submit your first complete version.</p>
+  <p class="small">Your submissions stay on this device. Nothing is sent to Ledger Wren when you submit — the course only records that you submitted, and what you submitted, here in your browser.</p>
+
+  <h3 class="lesson"><span class="lno">WHO DOES WHAT</span>Receipt, certificate, and review</h3>
+  <ul>
+    <li><strong>Receipt:</strong> confirmed automatically by the in-course tracker. When you submit a unit or the capstone here, the tracker records it straight away — that is your receipt. There is no email confirmation.</li>
+    <li><strong>Certificate:</strong> issued automatically by the course when all four units' exercises and the capstone portfolio have been submitted and self-checked. No one issues it by hand, and once it is issued it is not re-issued or re-dated — submitting an updated version afterwards leaves the original certificate untouched. The certificate is self-reported — not verified by Ledger Wren.</li>
+    <li><strong>Questions:</strong> if you get stuck, email <strong>hello@ledgerwren.com</strong> and ask — say what you tried and where you are stuck. That email address is for questions and review requests. It is not the submission route: work is submitted here, in the course, never by email.</li>
+    <li><strong>Review on request:</strong> the Ledger Wren Academy reviewer looks at your work only when you send it by email and ask for a review. Email <strong>hello@ledgerwren.com</strong> with the subject <span class="mono">Job-Readiness Foundation — [Your name] — Review request</span>, paste or attach the work you want reviewed, and say what you need. The reviewer never sees your submissions unless you send them yourself.</li>
+  </ul>
+  <p>There is no pass or fail grading and no answer key.</p>
+
+  <h3 class="lesson"><span class="lno">FREE</span>This course costs nothing</h3>
+  <p>This course is free. There is no charge, no checkout, and no payment of any kind. The certificate of completion is included — there is no fee for it.</p>
+
+  <h3 class="lesson"><span class="lno">WHAT NEXT</span>Where this course leads</h3>
+  <p>This is the Academy's front door. When you have finished it, these are the next steps:</p>
+  <ul>
+    <li><strong>Bookkeeping and Business Operations Certificate</strong> — learn bookkeeping and QuickBooks, and prepare for the QuickBooks Online Certified User exam. The credential is a separate step — the exam is taken after the course, and the credential is earned by passing it, not by completing the course. The occupational course this foundation was built from.</li>
+    <li><strong>AI at Work for Non-Technical Staff</strong> — use AI well at work: drafting, summarizing, organizing, and checking AI's output before you send it. Its job-seeker track uses the same fictional case as this course, for a different purpose: checking AI drafts against sources.</li>
+    <li><strong>Clean Books for Nonprofits</strong> — read a nonprofit's financial reports, spot what needs attention, and brief a board with confidence. For a new nonprofit treasurer or staff member.</li>
+  </ul>
+  <p class="small">No DWD, state, or CEU approval is claimed for this course. It is a free standalone foundation course, not a funded program.</p>
+</section>
+
+<!-- ================= UNIT 1 ================= -->
+<section class="unit" id="u1" data-title="Getting started: learning online">
+  <div class="unit-head">
+    <div class="badges"><span class="badge ready">Foundation</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 1 — Getting started: how to learn online, tools and expectations</h2>
+    <p class="lede">Looking for work is itself a job done alone at a screen — which is also a fair description of this course. This unit sets up the tools, the routine, and the standards everything else depends on.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Describe how this course runs: self-paced, no cohort dates, and what "complete" means here.</li>
+      <li>Set up and organize your working tools: an AI chatbot, a notes or documents app, file folders, and a way to track applications.</li>
+      <li>Build a weekly study routine that fits your actual week, and protect it.</li>
+      <li>State the rules that govern every exercise in this course: accuracy, confidentiality, and asking early.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.1</span>How this course runs</h3>
+  <p>This is a <strong>self-paced</strong> course: there are no cohort dates and no deadlines. Start when you are ready, and work at your own pace. That freedom is the point — and it is also the risk. A job search itself runs on dates — a posting closes, an interview is Tuesday, a reply is due — and this course trains the habit of keeping them.</p>
+  <p>The course is <strong>text-first</strong>. Lessons are written to be read, re-read, and searched. Worked examples show the full reasoning, not just the answer, because on the job nobody hands you an answer key — you have to be able to reconstruct <em>why</em> a sentence is right. Your work is checked by you, against the checklists in the Toolkit: read the list, apply it, and keep the corrected version. Several later units ask you to reuse earlier work.</p>
+  <p><strong>What "done" means.</strong> A unit is complete when its exercises are done and checked against the "Check before you submit" list at the end of the unit. "I read it" is not complete. "My resume follows the checklist and I can say why each bullet is there" is complete.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.2</span>Your toolkit</h3>
+  <p>You need five things, and you should set them up now, not in Unit 4 when you first need them:</p>
+  <ul>
+    <li><strong>An AI chatbot.</strong> A free version of one of the well-known chatbots is enough. Pick one and use the same one through the course so you learn how it behaves. Never learn on a tool you cannot afford to keep using.</li>
+    <li><strong>A notes or documents app</strong> for your resume drafts, cover letters, and interview notes — whatever you already have is fine.</li>
+    <li><strong>A file system you actually maintain.</strong> Create one folder for this course, with a subfolder per unit (<span class="mono">Unit-01</span>, <span class="mono">Unit-02</span>, …) and a <span class="mono">Portfolio</span> folder. Name files by content and date: <span class="mono">2027-05-resume-jamie-alvarez.docx</span> beats <span class="mono">resume-final-FINAL.docx</span> every time. Employers inherit your file names; make them boring and clear.</li>
+    <li><strong>An application tracker.</strong> A simple table — paper or spreadsheet — with one row per application: role, employer, date applied, closing date, what you sent, and what happened next. A job search without a tracker is a pile of sent emails you cannot follow up on.</li>
+    <li><strong>A notebook or notes file</strong> for your own error log. When you catch a mistake in your own work, write down the <em>rule</em> you missed, not just the fixed sentence.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.3</span>Making your study time real</h3>
+  <p>A wish fails when it stays a wish. Convert it into appointments: a few named blocks each week, at named times, in a place where you can spread out paper. Two working rules help more than motivation does:</p>
+  <ul>
+    <li><strong>Start with the exercise, not the reading.</strong> Skim the unit's exercises first, then read the lessons hunting for what the exercises need. Reading with a target is faster and sticks better.</li>
+    <li><strong>Never sit stuck for more than 30 minutes.</strong> Write down exactly where you are stuck — the sentence, the requirement, the step — and ask. A precise question ("the posting asks for food-handling experience and I only have volunteer kitchen work — does that count?") gets a useful answer in one round. "I don't get Unit 4" takes three.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.4</span>The rules, from day one</h3>
+  <ul>
+    <li><strong>Accuracy before speed.</strong> A fast application with the wrong closing date or the wrong employer's name costs you the interview. Speed comes from routine, not from skipping checks.</li>
+    <li><strong>Confidentiality is absolute.</strong> In this course you will work with a fictional candidate's history. Treat every figure as if it were a real person's: never share it outside the course, and never put real personal data — yours or anyone's — into exercises or AI tools. Unit 2 covers this in depth.</li>
+    <li><strong>Deadlines are real.</strong> A posting that closes Friday, May 7, 2027 does not wait because your draft was nearly done: a late application is a missed application, even when it is good, because that is how hiring works. This course has no deadlines of its own — but it trains the habit of keeping them, because a job search runs on dates.</li>
+    <li><strong>Document what you did.</strong> If you changed a sentence, there should be a note saying why. An undocumented fix is indistinguishable from a guess.</li>
+  </ul>
+
+  <div class="exercise"><h4>Exercises — Unit 1</h4>
+    <ol>
+      <li><strong>Set up your workspace.</strong> Create the course folder structure described in Lesson 1.2 (one subfolder per unit plus Portfolio). List the five tools from Lesson 1.2 and note, for each, what you are using (e.g. "notes app: Google Docs").</li>
+      <li><strong>Write your routine.</strong> Block a few named study sessions across your actual week. Name the days and times, and write one sentence on what you will do when a session gets disrupted — because one will.</li>
+      <li><strong>Write your help-seeking plan.</strong> In 3–4 sentences: where do you ask a question in this course, what will you include in the question, and how long will you work on a problem before asking?</li>
+      <li><strong>File-naming drill.</strong> Rename these three files properly using the pattern in Lesson 1.2: <span class="mono">stuff.docx</span> (a resume for the fictional candidate Jamie Alvarez, dated May 2027), <span class="mono">cover letter FINAL v2.pdf</span> (Jamie Alvarez's cover letter for the Pantry Coordinator posting), <span class="mono">Untitled document</span> (your Unit 1 routine).</li>
+    </ol>
+    <p class="small"><strong>Check before you submit:</strong> Use the checklist, fix anything it catches, and submit your first complete version. Submit it here in the course, in the submission box below.</p>
+  </div>
+
+  <div class="passbar"><h4>Check before you submit — Unit 1</h4>
+    <p>Use the checklist, fix anything it catches, and submit your first complete version.</p>
+    <p>Folder structure created and shown; a written weekly routine with named sessions and a disruption plan; a help-seeking plan that names where and how you will ask. File names in Exercise 4 follow the date–content–person pattern.</p>
+  </div>
+
+  <div class="aifeedback">
+    <p><strong>Optional — get AI feedback.</strong> You may paste the prompt below and your work into your own AI chatbot (ChatGPT, Claude, Gemini, or Copilot) and ask it to check your work against the checklist. This is optional, never required, and never a substitute for your own self-check. Your work is not sent anywhere by this course — you choose what to paste into your chatbot.</p>
+    <textarea readonly rows="3">Check my Unit 1 exercises (workspace setup, weekly routine, help-seeking plan, file-naming drill) against the Unit 1 checklist and tell me what is missing or unclear, with one suggestion for each gap. Do not rewrite them for me.</textarea>
+    <p><button type="button" class="btn ghost" data-copyprompt>Copy prompt</button></p>
+  </div>
+
+  <div class="submitbox" data-submit="u1"></div>
+</section>
+
+<!-- ================= UNIT 2 ================= -->
+<section class="unit" id="u2" data-title="AI-assisted job search">
+  <div class="unit-head">
+    <div class="badges"><span class="badge ready">Foundation</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 2 — AI-assisted job search: using AI to draft applications and prepare, checking its output, protecting your personal data</h2>
+    <p class="lede">AI tools can draft a cover letter, tailor a resume, and rehearse interview answers at remarkable speed — and can invent a job you never held, misread a posting, or write a letter that sounds like everyone else's. The employable skill is not using AI; it is checking AI. This unit teaches the check you will use for every application you send.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>State what AI tools are reliably good at in a job search, and where they characteristically fail.</li>
+      <li>Apply the check: the posting and your history win, every claim traced, nothing sent unchecked.</li>
+      <li>Protect your personal data: what must never be pasted into a consumer AI tool, and how to work safely instead.</li>
+      <li>Keep a short AI log that documents what the tool did, what it got wrong, and how it was fixed.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.1</span>What AI is good at — and where it fails</h3>
+  <p><strong>Reliably useful:</strong> drafting a first cover letter from your bullet points; tailoring a resume to a posting's wording; turning a job description into interview questions to rehearse; rewording your own writing for clarity; summarizing a long posting so you can see what it actually asks for.</p>
+  <p><strong>Characteristic failures — expect these:</strong></p>
+  <ul>
+    <li><strong>Invented experience:</strong> a job, a skill, or a qualification you never held, stated as fact. In a job search this is the most dangerous failure there is — it is a lie with your name on it, and an employer who checks will find it.</li>
+    <li><strong>Generic phrasing:</strong> a letter that could have been written by anyone, for any job. Employers read hundreds of these and set them aside. "I am a hardworking team player" is not a reason to interview you.</li>
+    <li><strong>Misreading the posting:</strong> the wrong hours, the wrong requirements, the wrong closing date — or a requirement quietly dropped because it was inconvenient to the draft.</li>
+    <li><strong>Stale specifics:</strong> pay rates, deadlines, and program rules from the wrong year, stated as current. A tool that answers from old data is not lying, it is out of date — and the application is still wrong.</li>
+    <li><strong>Confident arithmetic:</strong> a total, a date range, or an hourly figure that is wrong while looking exactly like a right one. Recompute every number yourself.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.2</span>The check</h3>
+  <ol>
+    <li><strong>The posting and your history win.</strong> The job posting and your own history are the sources. If AI output disagrees with either one, the source is right and the output is a finding for your log.</li>
+    <li><strong>Trace every claim.</strong> Each claim in an AI-drafted application must be findable in your history or the posting. A claim you cannot trace does not get sent; it gets cut or rewritten.</li>
+    <li><strong>Re-perform any numbers.</strong> Dates, hours, and pay rates are recomputed by you — never accepted from the tool.</li>
+    <li><strong>Check the fit, not just the words.</strong> Ask of every sentence: does this match what the posting actually asks for? A beautiful sentence about a skill the posting never mentions is wasted space.</li>
+    <li><strong>Nothing sends unchecked.</strong> AI output is a draft on your desk, exactly like a friend's first attempt. You are the sender of record, and your name is on it.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.3</span>Protecting your personal data</h3>
+  <ul>
+    <li><strong>Never enter</strong> into a consumer AI tool: Social Security numbers, bank account or card numbers, login credentials, your full home address, or anyone else's personal data. A resume pasted in full — name, address, phone, work history — is more than a chatbot needs, and you cannot un-paste it.</li>
+    <li><strong>Use the smallest excerpt that contains the problem.</strong> Most job-search questions ("how do I phrase lifting experience for a pantry role?") need no personal data at all. In this course you practice on the fictional candidate for exactly that reason.</li>
+    <li><strong>Know your tool's terms.</strong> Whether inputs may be retained or used for training differs by product and plan. If you cannot state the setting, you are not ready to use the tool on your own applications.</li>
+    <li><strong>Check the rules of each application before using AI help on it.</strong> Some employers screen applications with software, and some applications state that answers must be your own work. Read the application's own rules first — a tool that helps you draft is not the same as a tool that answers for you.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.4</span>The AI log</h3>
+  <p>Professional use is documented use. For any AI-assisted application, keep a short log: <strong>date · task · tool · what it produced · what you checked · errors found and how fixed · what you sent.</strong> The log does three jobs: it proves the check happened, it teaches you the tool's habits on your kind of work, and — in this course — it is part of the capstone. If you used AI to draft any part of your portfolio, the log goes in with it.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 2</h4>
+    <p><strong>Draft, then check.</strong> Using your chatbot and the fictional case in Sources &amp; notes, do the following for Jamie Alvarez and the Pantry Coordinator posting:</p>
+    <ol>
+      <li><strong>Draft a cover letter with AI.</strong> Give the chatbot the posting and Jamie's history, and ask it to draft a cover letter. Keep the draft exactly as the tool produced it — do not fix it yet.</li>
+      <li><strong>Check it.</strong> Run the Lesson 2.2 check on the draft, claim by claim. List every claim that is invented, generic, or wrong, and say what the posting or Jamie's history actually says. Then write the corrected version of the letter.</li>
+      <li><strong>Tailor the resume.</strong> Ask the chatbot to tailor Jamie's resume bullets to the posting. Check each bullet against Jamie's history, and rewrite any bullet the tool invented or overstated.</li>
+      <li><strong>Log it.</strong> Write the AI log entry for this task, in the Lesson 2.4 format.</li>
+      <li><strong>Data protection.</strong> A friend wants to paste their full resume — name, address, Social Security number, bank details for direct deposit — into a consumer AI tool "to make it stronger." Write your response: what you refuse, why, and the safe alternative you offer.</li>
+    </ol>
+    <p class="small"><strong>Check before you submit:</strong> Use the checklist, fix anything it catches, and submit your first complete version. Submit it here in the course, in the submission box below.</p>
+  </div>
+
+  <div class="passbar"><h4>Check before you submit — Unit 2</h4>
+    <p>Use the checklist, fix anything it catches, and submit your first complete version.</p>
+    <p>The original AI draft is kept and shown; every invented, generic, or wrong claim is listed with what the posting or Jamie's history actually says; the corrected letter is written; each resume bullet is traced to Jamie's history; the AI log entry is complete; and the data-protection response refuses the Social Security number paste and substitutes a redacted, details-free alternative. Sending AI output "as received" anywhere in the exercise fails the check.</p>
+  </div>
+
+  <div class="aifeedback">
+    <p><strong>Optional — get AI feedback.</strong> You may paste the prompt below and your work into your own AI chatbot (ChatGPT, Claude, Gemini, or Copilot) and ask it to check your work against the checklist. This is optional, never required, and never a substitute for your own self-check. Your work is not sent anywhere by this course — you choose what to paste into your chatbot.</p>
+    <textarea readonly rows="3">Check my Unit 2 exercises (AI-drafted cover letter, claim-by-claim check, tailored resume bullets, AI log, data-protection response) against the Unit 2 checklist and tell me what is missing or unclear, with one suggestion for each gap. Do not rewrite them for me.</textarea>
+    <p><button type="button" class="btn ghost" data-copyprompt>Copy prompt</button></p>
+  </div>
+
+  <div class="submitbox" data-submit="u2"></div>
+</section>
+
+<!-- ================= UNIT 3 ================= -->
+<section class="unit" id="u3" data-title="Professional communication">
+  <div class="unit-head">
+    <div class="badges"><span class="badge ready">Foundation</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 3 — Professional communication: email, phone, handling feedback</h2>
+    <p class="lede">Employers rarely judge you by a resume alone. They judge by the email that follows it up, the phone call that confirms the interview, and what happens on the day you make a mistake. This unit is the craft of those moments.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Write a business email that gets the right response the first time: clear subject, one ask, a deadline, an easy reply path.</li>
+      <li>Take phone and meeting notes that another person could act on without you.</li>
+      <li>Receive feedback and deliver a correction — including owning your own error — without defensiveness or groveling.</li>
+      <li>Keep personal information confidential in every channel, including the casual ones.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.1</span>Email that works</h3>
+  <p>A working email has five parts, in order:</p>
+  <ol>
+    <li><strong>A subject line that is a summary, not a label.</strong> "Application for Pantry Coordinator — Jamie Alvarez" beats "Hello." The reader should know the ask before opening it.</li>
+    <li><strong>The point in the first two lines.</strong> Busy hiring managers read the top. Background comes after the ask, not before.</li>
+    <li><strong>One ask per email</strong> (or a short numbered list if several are truly one topic). Buried second requests are unanswered second requests.</li>
+    <li><strong>A specific deadline with a reason.</strong> "I wanted to check in before the May 7 closing date" gets a response; "just checking in" gets a shrug.</li>
+    <li><strong>An easy reply path.</strong> "Reply to this email" — never make the reader hunt for how to help you.</li>
+  </ol>
+  <p>Tone rules: write like a competent colleague, not a form letter and not a friend texting. No ALL-CAPS, no exclamation stacks, no sarcasm — email is forwarded and re-read in moods you cannot see. Read every message once aloud before sending; anything you would not say to the person's face does not go in writing.</p>
+
+  <div class="example"><h4>Worked example — the same follow-up, twice</h4>
+    <p><strong>Before:</strong></p>
+    <blockquote>Subject: checking in<br>Hi, hope you're well!! I applied for the job a while ago and was just wondering if there's any news, let me know, thanks.</blockquote>
+    <p><strong>After:</strong></p>
+    <blockquote>Subject: Application for Pantry Coordinator — Jamie Alvarez<br>Hi Dana Lee, I applied for the Pantry Coordinator role on April 28, and I wanted to check in before the May 7 closing date. My background is grocery work since 2023, including lifting and food handling, and two years volunteering in a community kitchen. If there is anything further you need from me, just reply to this email. Thank you for your time — Jamie Alvarez</blockquote>
+    <p>The after version names the role, the date, the reason for writing now, and the reply path — and gives the reader a reason to remember the applicant, which is how you get the next thing.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.2</span>Phone calls and notes that outlive them</h3>
+  <p>Prepare before you dial: the question list, the posting, and your resume in front of you. During the call, confirm details by repeating them back ("That's Tuesday, Thursday, and Saturday, 24 hours a week — thank you"), and end by summarizing what each of you will do next. Immediately after, write the note: <strong>date, who, what was decided, who owes what by when.</strong> File it with your application tracker. A decision that exists only in your memory of a phone call does not exist — and in a hiring process, the person with the dated note is the person who follows up on time.</p>
+
+  <p><strong>The same note works for a meeting.</strong> A meeting note has the same four parts — date, who, what was decided, who owes what by when — and the same test: could someone who was not there act on it? Write it the same day, while the decisions are fresh, and send a copy to the people who were there, so everyone holds the same record.</p>
+
+  <div class="example"><h4>Worked example — a meeting note</h4>
+    <p>Meeting with Dana Lee, Programs Manager, Riverbend Community Alliance — Tuesday, April 27, 2027. Purpose: confirm the Pantry Coordinator schedule before the May 7 closing date. Decided: the role is Tuesday, Thursday, and Saturday, 24 hours a week, on-site only, reporting to Dana Lee. Jamie owes: the completed application, sent before May 7. Dana owes: confirmation that the application arrived. Next step: Jamie sends the application by May 5 and follows up by email if no confirmation arrives by May 6.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.3</span>Feedback, pushback, and your own mistakes</h3>
+  <ul>
+    <li><strong>Receiving feedback:</strong> listen fully, ask what "right" looks like, restate it, fix it, and report back when fixed. The report-back is the step most people skip and the one that rebuilds confidence.</li>
+    <li><strong>When an employer asks for something you cannot do</strong> (a shift you cannot work, a requirement you do not meet): say so plainly and early, and offer what you can do instead. A clear no now beats a missed shift later.</li>
+    <li><strong>When the mistake is yours:</strong> disclose it early, in plain words, with the fix and the prevention. "I sent my application with the wrong phone number. The correct number is below, and I have added a check to my application checklist so it is verified before sending." Employers forgive errors disclosed this way; they do not forgive errors they discover themselves.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.4</span>Confidentiality in communication</h3>
+  <p>Your information travels only through channels you choose. Never share another person's job-search details, never put personal data in an email subject line, and verify the recipient before attaching a resume — the autocomplete wrong-recipient email is a classic mistake. In group messages and social settings, the answer to "so who else applied?" is a smile and a change of subject, every time.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 3</h4>
+    <ol>
+      <li><strong>Rewrite.</strong> Rewrite this follow-up email to the Lesson 3.1 standard: "Subject: question — Hi, I applied for the pantry job, did you get it, also what are the hours, I guess let me know when you can." Name the role, the date applied, and a reason for writing now.</li>
+      <li><strong>Thank-you email.</strong> Write the thank-you email after an interview for the Pantry Coordinator role. Thank the interviewer by role, restate one strength from Jamie's history, and ask about next steps.</li>
+      <li><strong>The correction.</strong> You sent your application with the wrong phone number, and the employer cannot reach you. Write the correction email: what happened, the fix, and the prevention.</li>
+      <li><strong>Call note.</strong> From this call summary — "Called about the pantry job Tuesday, they said the manager has my application, someone will call back, also they want to know if I can do Saturdays" — write a proper file note with date, who, decisions, and who owes what by when. Flag what the summary fails to pin down.</li>
+    </ol>
+    <p class="small"><strong>Check before you submit:</strong> Use the checklist, fix anything it catches, and submit your first complete version. Submit it here in the course, in the submission box below.</p>
+  </div>
+
+  <div class="passbar"><h4>Check before you submit — Unit 3</h4>
+    <p>Use the checklist, fix anything it catches, and submit your first complete version.</p>
+    <p>Every email follows the five-part structure with a specific reason for writing now; the correction email discloses plainly and completely; the call note pins down date, who, decisions, and who owes what by when; no exercise asks for, or shares, a password or another person's information.</p>
+  </div>
+
+  <div class="aifeedback">
+    <p><strong>Optional — get AI feedback.</strong> You may paste the prompt below and your work into your own AI chatbot (ChatGPT, Claude, Gemini, or Copilot) and ask it to check your work against the checklist. This is optional, never required, and never a substitute for your own self-check. Your work is not sent anywhere by this course — you choose what to paste into your chatbot.</p>
+    <textarea readonly rows="3">Check my Unit 3 exercises (follow-up email rewrite, thank-you email, correction email, call note) against the Unit 3 checklist and tell me what is missing or unclear, with one suggestion for each gap. Do not rewrite them for me.</textarea>
+    <p><button type="button" class="btn ghost" data-copyprompt>Copy prompt</button></p>
+  </div>
+
+  <div class="submitbox" data-submit="u3"></div>
+</section>
+
+<!-- ================= UNIT 4 ================= -->
+<section class="unit" id="u4" data-title="Job search readiness">
+  <div class="unit-head">
+    <div class="badges"><span class="badge ready">Foundation</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 4 — Job search readiness: resume, portfolio, interviewing</h2>
+    <p class="lede">Employers rank evidence above adjectives. You may not have held the job yet — but a resume that shows what you did, a portfolio that proves it, and interview answers that state the reason behind them will carry you further than a list of qualities. This unit turns your history into all three.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Write a resume whose bullets state skills with evidence, not adjectives.</li>
+      <li>Assemble a portfolio from course work that proves competence without exposing anyone's data.</li>
+      <li>Answer the standard interview questions — including the practical test — using the rules from Units 2 and 3.</li>
+      <li>Read salary and job-market figures accurately before applying or negotiating.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.1</span>Read the numbers properly</h3>
+  <p>Before you apply or negotiate, you will see figures — a posted rate, a salary average, a "typical pay" line. Three cautions before you quote any of them:</p>
+  <ul>
+    <li><strong>Mean is not median.</strong> An average (mean) is pulled up by a few high earners. The median — the middle figure — is usually the better guide to what a new hire is offered. Use the median as a guide.</li>
+    <li><strong>Check the date.</strong> A figure from two years ago is not today's figure. Pay rates, like everything else, go stale — and a tool or a website that quotes an old number is not lying, it is out of date.</li>
+    <li><strong>A posted rate is not a market average.</strong> The Pantry Coordinator posting says $19.50 an hour. That is the rate for this fictional role, at this fictional organization — not a claim about what the role pays everywhere. Do not open a negotiation with a single posted rate, and do not read one posting as a market.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.2</span>A resume that reads like evidence</h3>
+  <p>Structure: contact line · a two-line summary naming the role you want and what you bring · skills section · experience/projects · education. Rules that matter:</p>
+  <ul>
+    <li><strong>Every bullet carries a number or an artifact.</strong> Not "helped at a grocery store," but "FreshMart grocery associate since 2023: lifts cases up to 40 lb." Not "good with people," but "Community kitchen volunteer, 2021–2023: food handling."</li>
+    <li><strong>Tailor to the posting.</strong> Read the posting's requirements first, then order your bullets so the ones that match come first. A bullet that answers a requirement the posting lists is worth three that do not.</li>
+    <li><strong>Name any credential exactly.</strong> If you hold a certificate or license, write its full name as it appears on the credential record — the name on your resume must match the name on the record.</li>
+    <li><strong>Include the AI-check skill explicitly.</strong> "Checked AI-drafted applications against the posting and my own history" is a differentiator most applicants cannot claim.</li>
+    <li>One page at this stage of a career. No photo, no full home address, no references list (offer them on request).</li>
+  </ul>
+
+  <div class="example"><h4>Example — caregiving counts as experience</h4>
+    <p>Returning to work after time spent caring for someone can make a resume feel empty. It is not empty — the work is real, and it has numbers you know. Compare:</p>
+    <p><strong>Vague:</strong> "Cared for a family member."</p>
+    <p><strong>Specific:</strong> "Coordinated daily care for a family member recovering from a stroke for two years: managed medication schedules, transport to three appointments a week, and household spending, with no missed appointments."</p>
+    <p>The specific version works because every fact in it is one the learner knows and can support: two years, three appointments a week, no missed appointments. The same move works for volunteering and informal work — name what you did, how often, for how long, and what it kept running. If you can state it and stand behind it, it belongs on the resume. The blank resume template in the Toolkit points back to this example.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.3</span>The portfolio</h3>
+  <p>Your portfolio is built from the capstone: the resume, the tailored cover letter, and the interview prep sheet, all for the fictional candidate. Because the candidate and the posting are fictional, you can show everything — that is the point of building the course this way. For your own real applications later: show only what is yours, and redact anything that is not yours to share. The portfolio's job in an interview is to give the employer something concrete to ask about — and every question they ask about it is a question you can answer from work you actually did.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.4</span>Interviewing: the questions and the practical test</h3>
+  <ul>
+    <li><strong>"Tell me about yourself."</strong> A 60-second summary tied to the posting: the role, your relevant history, and why this job. Not your life story — the three sentences that make you the right person for this role.</li>
+    <li><strong>"Why this role?"</strong> Connect your history to the posting's requirements, one by one. "I have done the lifting and the food handling this role needs, and I am available the days you list" beats "I need a job."</li>
+    <li><strong>"What is a weakness?"</strong> A real one, with what you are doing about it. "I am new to formal inventory records, so I have been practicing with a spreadsheet tracker" is an answer; "I work too hard" is not.</li>
+    <li><strong>"What hours can you work?"</strong> Answer from your actual availability, plainly. For Jamie: Tuesday, Thursday, and Saturday, up to 24 hours a week. Do not promise hours you cannot keep.</li>
+    <li><strong>The practical test</strong> is common: a short task related to the job — lifting, a food-handling check, a short written task. Work it the way the units taught — show the reasoning, state your checks, and if you use an AI tool anywhere in the process, say how you verified it.</li>
+    <li><strong>Your questions for them:</strong> Who would I report to? What does a typical week look like? What does training look like? — questions that signal you know the job is a system, not a pile of tasks.</li>
+  </ul>
+  <p><strong>Before the interview:</strong> re-read the posting, re-read your own resume, and bring both. Arrive early, dress clean and neat for the role, and bring a pen. Afterward, send the thank-you email from Unit 3 the same day.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 4</h4>
+    <ol>
+      <li><strong>Resume draft.</strong> Produce a one-page resume for Jamie Alvarez following Lesson 4.2, using Jamie's history as the experience evidence. Include at least two quantified bullets.</li>
+      <li><strong>Bullet repair.</strong> Rewrite these three weak bullets to the Lesson 4.2 standard, using only Jamie's history: "Helped at a grocery store." / "Good with people and computers." / "Volunteered at a kitchen."</li>
+      <li><strong>Interview rehearsal.</strong> Write out your answers (4–6 sentences each) to two questions in Lesson 4.4, in your own words, stating the reason behind each answer.</li>
+      <li><strong>Market check.</strong> In 3–4 sentences, explain why "the posting pays $19.50 an hour, so that is what the job pays everywhere" is a wrong way to read a posted rate — and what you would check instead.</li>
+    </ol>
+    <p class="small"><strong>Check before you submit:</strong> Use the checklist, fix anything it catches, and submit your first complete version. Submit it here in the course, in the submission box below.</p>
+  </div>
+
+  <div class="passbar"><h4>Check before you submit — Unit 4</h4>
+    <p>Use the checklist, fix anything it catches, and submit your first complete version.</p>
+    <p>A one-page resume with quantified, history-evidenced bullets and any credential named exactly; interview answers that state the reason, not just the answer; a market explanation that distinguishes a posted rate from a market figure.</p>
+  </div>
+
+  <div class="aifeedback">
+    <p><strong>Optional — get AI feedback.</strong> You may paste the prompt below and your work into your own AI chatbot (ChatGPT, Claude, Gemini, or Copilot) and ask it to check your work against the checklist. This is optional, never required, and never a substitute for your own self-check. Your work is not sent anywhere by this course — you choose what to paste into your chatbot.</p>
+    <textarea readonly rows="3">Check my Unit 4 exercises (resume draft, bullet repair, interview rehearsal, market check) against the Unit 4 checklist and tell me what is missing or unclear, with one suggestion for each gap. Do not rewrite them for me.</textarea>
+    <p><button type="button" class="btn ghost" data-copyprompt>Copy prompt</button></p>
+  </div>
+
+  <div class="submitbox" data-submit="u4"></div>
+</section>
+
+<!-- ================= CAPSTONE ================= -->
+<section class="unit" id="u5" data-title="Capstone: your job-search portfolio">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Capstone</span><span class="badge">Free</span></div>
+    <h2>Capstone — Your job-search portfolio</h2>
+    <p class="lede">Everything in this course lands here: a complete job-search portfolio for a fictional candidate, built to a standard an employer could act on. You will build it, check it against the checklists, and submit it. That submission — not a test score — earns your certificate of completion.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">THE TASK</span>Build the portfolio</h3>
+  <p>Build a complete job-search portfolio for the fictional candidate <strong>Jamie Alvarez</strong>, targeting the fictional <strong>Pantry Coordinator</strong> posting at Riverbend Community Alliance. The posting and Jamie's history are in Sources &amp; notes. Nothing real is pasted in or submitted — the whole portfolio is built from the fictional case, so you can practice every step without putting your own personal data into a submission.</p>
+
+  <h3 class="lesson"><span class="lno">WHAT TO HAND IN</span>Three parts</h3>
+  <ol>
+    <li><strong>The resume.</strong> One page for Jamie Alvarez, following Unit 4: contact line, two-line summary, skills, experience with quantified bullets, education. No photo, no full home address, no references list.</li>
+    <li><strong>The tailored application.</strong> A cover letter for the Pantry Coordinator posting, tailored to its requirements: part-time, 24 hours a week, Tuesday, Thursday, and Saturday; $19.50 an hour; reports to Dana Lee; on-site only; high school diploma or equivalent, no college degree required; valid Indiana driver's license; able to lift 40 lb; food-handling experience preferred; closes Friday, May 7, 2027. If you used AI to draft any part of it, include the AI log from Unit 2 showing what you checked and fixed.</li>
+    <li><strong>The interview prep sheet.</strong> Written answers to three interview questions from Unit 4, your questions for the employer, and your preparation for the practical test (lifting, food handling). Include what you will bring and how you will follow up afterward.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">THE STARTING MATERIAL</span>What you build from</h3>
+  <p>The fictional Pantry Coordinator posting and Jamie Alvarez's candidate history, both in Sources &amp; notes. The resume is built from Jamie's history; the cover letter is built from the posting's requirements; the interview prep is built from both. If a detail is not in the posting or in Jamie's history, do not invent it — say so in your log instead.</p>
+
+  <h3 class="lesson"><span class="lno">HOW IT IS COMPLETED</span>Submit, self-checked</h3>
+  <p>Submit all three parts here in the course, in the three fields below — one for the résumé, one for the cover letter, and one for the interview prep sheet. All three are required: the capstone counts as complete only when all three are filled in. Use the checklist, fix anything it catches, and submit your first complete version. The certificate of completion is issued automatically, here in the course, once all four units' exercises and the capstone portfolio have been submitted and self-checked. There is no pass or fail grading and no answer key. The check confirms all three parts are present and filled in; it does not judge whether the content is good — that judgment is yours, against the checklists. Receipt is confirmed by the completion tracker. If you want a review, email the Ledger Wren Academy reviewer — see "Who does what" in the overview.</p>
+
+  <h3 class="lesson"><span class="lno">BUILD YOUR OWN, TOO</span>The version that is yours</h3>
+  <p>Once you have built Jamie's portfolio, repeat the same steps with your own history for your own job search: your resume, your cover letter for a real posting, your interview prep. That version is yours. It is not submitted, and it is not checked by anyone — but it is the version that gets you the job, and it will be better because you already built one once.</p>
+
+  <div class="passbar"><h4>Check before you submit — Capstone</h4>
+    <p>Use the checklist, fix anything it catches, and submit your first complete version.</p>
+    <p>Resume: one page, quantified bullets, no photo, no full home address, no references list. Cover letter: tailored to the posting — hours, requirements, and closing date all match; no invented claims; AI log included if AI was used. Interview prep: three questions answered, your questions for the employer listed, practical-test preparation noted, follow-up planned. Every part checked against the Toolkit checklists.</p>
+  </div>
+
+  <div class="aifeedback">
+    <p><strong>Optional — get AI feedback.</strong> You may paste the prompt below and your work into your own AI chatbot (ChatGPT, Claude, Gemini, or Copilot) and ask it to check your work against the checklist. This is optional, never required, and never a substitute for your own self-check. Your work is not sent anywhere by this course — you choose what to paste into your chatbot.</p>
+    <textarea readonly rows="3">Check my job-search portfolio — all three parts: the resume, the cover letter, and the interview prep sheet — against the Toolkit checklists and tell me what is missing or unclear in each part, with one suggestion for each gap. Do not rewrite any of it for me.</textarea>
+    <p><button type="button" class="btn ghost" data-copyprompt>Copy prompt</button></p>
+  </div>
+
+  <div class="submitbox" data-submit="cap"></div>
+</section>
+
+<!-- ================= SOURCES & NOTES ================= -->
+<section class="unit" id="u6" data-title="Sources &amp; notes">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Sources &amp; notes</h2>
+    <p class="lede">Everything in this course is fictional. The posting, the organization, and the candidate below are invented for practice — they are the only material any exercise or the capstone is built from.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">THE FICTIONAL CASE</span>The Pantry Coordinator posting</h3>
+  <p><strong>Riverbend Community Alliance</strong> (Indiana nonprofit, 412 Elm Street) is hiring a <strong>Pantry Coordinator</strong>:</p>
+  <ul>
+    <li>Part-time, 24 hours a week — Tuesday, Thursday, and Saturday</li>
+    <li>$19.50 an hour</li>
+    <li>Reports to Dana Lee, Programs Manager</li>
+    <li>On-site only</li>
+    <li>High school diploma or equivalent; no college degree required</li>
+    <li>Valid Indiana driver's license</li>
+    <li>Able to lift 40 lb</li>
+    <li>Food-handling experience preferred</li>
+    <li>Closes Friday, May 7, 2027</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">THE FICTIONAL CASE</span>Jamie Alvarez, candidate</h3>
+  <ul>
+    <li>FreshMart grocery associate since 2023 — lifts cases up to 40 lb</li>
+    <li>Community kitchen volunteer, 2021–2023 — food handling</li>
+    <li>High school diploma; no college degree</li>
+    <li>Valid Indiana driver's license</li>
+    <li>Available Tuesday, Thursday, and Saturday, up to 24 hours a week</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">NOTES</span>What this course is, and is not</h3>
+  <ul>
+    <li><strong>Fictional throughout.</strong> Riverbend Community Alliance, the Pantry Coordinator posting, and Jamie Alvarez are invented. Never submit real personal data, a real job posting, or real work material in this course.</li>
+    <li><strong>No approval claimed.</strong> No DWD, state, or CEU approval is claimed for this course. It is a free standalone foundation course, not a funded program.</li>
+    <li><strong>About AI at Work.</strong> The AI at Work for Non-Technical Staff course uses the same fictional case for a different purpose: its job-seeker track checks AI drafts against these sources. This course is about building a portfolio; that course is about checking drafts. The two complement each other — neither replaces the other.</li>
+  </ul>
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section class="unit" id="u7" data-title="Toolkit: resume, application, and interview checklists">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Templates</span></div>
+    <h2>Toolkit — checklists and blank templates</h2>
+    <p class="lede">Keep these by your desk. The checklists are the self-check for every exercise and for the capstone — run through the list before you submit anything. The blank templates below each checklist are yours to type into: build the document, copy the text out, and paste it into your own file or email.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">CHECKLIST</span>Resume</h3>
+  <ul class="checklist">
+    <li>One page.</li>
+    <li>Contact line: name, phone, email. No full home address.</li>
+    <li>Two-line summary naming the role you want and what you bring.</li>
+    <li>Skills section, ordered so the posting's requirements come first.</li>
+    <li>Every experience bullet carries a number or an artifact — no adjectives standing alone.</li>
+    <li>Any credential named exactly as it appears on the credential record.</li>
+    <li>AI-check skill included, if you used AI and checked it.</li>
+    <li>No photo. No references list (offer them on request).</li>
+    <li>Read aloud once before sending.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">CHECKLIST</span>Application (cover letter)</h3>
+  <ul class="checklist">
+    <li>Addressed to the right person or role.</li>
+    <li>Names the role and where you saw it.</li>
+    <li>Connects your history to the posting's requirements, one by one.</li>
+    <li>Hours and availability match what the posting asks for.</li>
+    <li>Closing date noted — and the application sent before it.</li>
+    <li>No invented claims. Every claim traced to your history or the posting.</li>
+    <li>Numbers (dates, hours, pay) recomputed by you.</li>
+    <li>One ask, and an easy reply path.</li>
+    <li>AI log included, if AI was used to draft any part of it.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">CHECKLIST</span>Interview prep card</h3>
+  <ul class="checklist">
+    <li>Re-read the posting and your own resume.</li>
+    <li>"Tell me about yourself" prepared — 60 seconds, tied to the posting.</li>
+    <li>"Why this role?" prepared — your history against the posting's requirements.</li>
+    <li>A real weakness prepared, with what you are doing about it.</li>
+    <li>Hours you can work, stated plainly from your actual availability.</li>
+    <li>Practical-test preparation noted (for this role: lifting, food handling).</li>
+    <li>Your questions for them written down.</li>
+    <li>What to bring: resume, posting, pen. Arrive early.</li>
+    <li>Thank-you email sent the same day (Unit 3).</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">BLANK TEMPLATE</span>Resume — type into it</h3>
+  <p>Type into the fields below. Nothing here is filled in — this is your blank copy. Use the Copy button to copy the text out, then paste it into your own document or email. Stuck on a bullet? See the caregiving example in Unit 4, Lesson 4.2 — it shows how to turn care, volunteering, or informal work into a bullet with numbers you can support.</p>
+  <div class="blankdoc" id="tpl-resume">
+    <label>Name<input type="text" data-label="Name" placeholder="Your full name"></label>
+    <label>Phone<input type="text" data-label="Phone" placeholder="Your phone number"></label>
+    <label>Email<input type="text" data-label="Email" placeholder="Your email address"></label>
+    <label>Two-line summary — the role you want and what you bring<textarea rows="2" data-label="Summary" placeholder="Two lines: the role you want, and what you bring."></textarea></label>
+    <label>Skills<textarea rows="3" data-label="Skills" placeholder="Skills, ordered so the posting&apos;s requirements come first."></textarea></label>
+    <label>Experience — one bullet per line, each with a number or an artifact<textarea rows="5" data-label="Experience" placeholder="One bullet per line. Each bullet needs a number or an artifact — not an adjective standing alone."></textarea></label>
+    <label>Education<textarea rows="2" data-label="Education" placeholder="School or qualification, and year if you want it shown."></textarea></label>
+    <label>Credential, named exactly (if you hold one)<input type="text" data-label="Credential" placeholder="Full name exactly as it appears on the credential record."></label>
+  </div>
+  <p><button type="button" class="btn ghost" data-copy="tpl-resume">Copy resume text</button></p>
+
+  <h3 class="lesson"><span class="lno">BLANK TEMPLATE</span>Cover letter — type into it</h3>
+  <p>Type into the fields below. Nothing here is filled in — this is your blank copy. Use the Copy button to copy the text out, then paste it into your own document or email.</p>
+  <div class="blankdoc" id="tpl-letter">
+    <label>Your name<input type="text" data-label="Name" placeholder="Your full name"></label>
+    <label>Your phone<input type="text" data-label="Phone" placeholder="Your phone number"></label>
+    <label>Your email<input type="text" data-label="Email" placeholder="Your email address"></label>
+    <label>Date<input type="text" data-label="Date" placeholder="The date you are sending it."></label>
+    <label>Addressed to<input type="text" data-label="Addressed to" placeholder="The person or role the posting names."></label>
+    <label>Role and where you saw it<input type="text" data-label="Role" placeholder="The role, and where you saw the posting."></label>
+    <label>Paragraph 1 — why this role<textarea rows="3" data-label="Why this role" placeholder="Why this role, and why now. One reason, stated plainly."></textarea></label>
+    <label>Paragraph 2 — your history against the posting&apos;s requirements, one by one<textarea rows="4" data-label="History against the requirements" placeholder="Each requirement, matched to something in your history."></textarea></label>
+    <label>Paragraph 3 — hours and availability, and your ask<textarea rows="3" data-label="Hours and ask" placeholder="The hours you can work, and the one thing you are asking for."></textarea></label>
+    <label>Closing<input type="text" data-label="Closing" placeholder="Your closing line and name."></label>
+  </div>
+  <p><button type="button" class="btn ghost" data-copy="tpl-letter">Copy cover letter text</button></p>
+
+  <h3 class="lesson"><span class="lno">BLANK TEMPLATE</span>Interview prep sheet — type into it</h3>
+  <p>Type into the fields below. Nothing here is filled in — this is your blank copy. Use the Copy button to copy the text out, then paste it into your own document or email.</p>
+  <div class="blankdoc" id="tpl-interview">
+    <label>Role<input type="text" data-label="Role" placeholder="The role you are preparing for."></label>
+    <label>"Tell me about yourself" — 60 seconds, tied to the posting<textarea rows="3" data-label="Tell me about yourself" placeholder="Three sentences: the role, your relevant history, and why this job."></textarea></label>
+    <label>"Why this role?"<textarea rows="3" data-label="Why this role" placeholder="Your history against the posting&apos;s requirements, one by one."></textarea></label>
+    <label>A real weakness, and what you are doing about it<textarea rows="2" data-label="Weakness" placeholder="A real weakness, with what you are doing about it."></textarea></label>
+    <label>Hours I can work<input type="text" data-label="Hours I can work" placeholder="Your actual availability, stated plainly."></label>
+    <label>Practical-test preparation<textarea rows="2" data-label="Practical-test preparation" placeholder="What the practical test is likely to be, and how you have prepared."></textarea></label>
+    <label>My questions for the employer<textarea rows="3" data-label="My questions for the employer" placeholder="Your questions — who you report to, what a typical week looks like, what training looks like."></textarea></label>
+    <label>What to bring<textarea rows="2" data-label="What to bring" placeholder="Resume, posting, pen — and anything else the role needs."></textarea></label>
+    <label>Follow-up planned<textarea rows="2" data-label="Follow-up" placeholder="The thank-you email, and when you will send it."></textarea></label>
+  </div>
+  <p><button type="button" class="btn ghost" data-copy="tpl-interview">Copy interview prep text</button></p>
+</section>
+
+</main>
+
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Getting started: how to learn online, tools and expectations', h:'Foundation'},
+    {id:'u2',  n:'2', t:'AI-assisted job search: using AI to draft applications and prepare, checking its output, protecting your personal data', h:'Foundation'},
+    {id:'u3',  n:'3', t:'Professional communication: email, phone, handling feedback', h:'Foundation'},
+    {id:'u4',  n:'4', t:'Job search readiness: resume, portfolio, interviewing', h:'Foundation'},
+    {id:'u5',  n:'5', t:'Capstone: your job-search portfolio', h:'Capstone'},
+    {id:'u6', n:'§', t:'Sources & notes', h:'Reference'},
+    {id:'u7', n:'T', t:'Toolkit: checklists and blank templates', h:'Templates'}
+  ];
+  var STORE_KEY = 'ledgerWrenJobReadinessProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u6' && m.id !== 'u7' && m.id !== 'u8') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    // Count only the six sections the bar measures (overview + 4 units +
+    // capstone). Sources & notes and the Toolkit have no "Mark as read"
+    // button, so they never count — the bar can never go past 6 of 6.
+    var total = 6;
+    var count = META.slice(0, 6).filter(function(m){ return done[m.id]; }).length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 4 units + capstone)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var total = 6;
+    var count = META.slice(0, 6).filter(function(m){ return done[m.id]; }).length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 4 units + capstone)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+<script>
+(function(){
+  function copyTemplate(id, btn){
+    var box = document.getElementById(id);
+    if (!box) return;
+    var lines = [];
+    var fields = box.querySelectorAll('input[type="text"], textarea');
+    fields.forEach(function(f){
+      lines.push((f.getAttribute('data-label') || '') + ': ' + f.value);
+    });
+    var text = lines.join('\n');
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = 'Copied \u2713';
+      setTimeout(function(){ btn.textContent = old; }, 2000);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copyTemplate(btn.getAttribute('data-copy'), btn); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var SUB_KEY = 'ledgerWrenJobReadinessSubmissions';
+  var COURSE = 'Job-Readiness Foundation';
+  var ITEMS = [
+    {key:'u1', label:'Unit 1 — Getting started'},
+    {key:'u2', label:'Unit 2 — AI-assisted job search'},
+    {key:'u3', label:'Unit 3 — Professional communication'},
+    {key:'u4', label:'Unit 4 — Job search readiness'},
+    {key:'cap', label:'Capstone — Your job-search portfolio'}
+  ];
+  function loadSubs(){
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(SUB_KEY) || '{}') || {}; } catch(e){ s = {}; }
+    if (!s.items) s.items = {};
+    if (!('cert' in s)) s.cert = null;
+    if (!s.name) s.name = '';
+    return s;
+  }
+  function saveSubs(s){
+    try { localStorage.setItem(SUB_KEY, JSON.stringify(s)); } catch(e){}
+  }
+  function esc(str){
+    return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function fmtDate(iso){
+    try { var d = new Date(iso); return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); } catch(e){ return iso; }
+  }
+  // The capstone is one portfolio in three parts. It counts as complete
+  // only when all three parts are present — a résumé alone is not a portfolio.
+  var CAP_PARTS = [
+    {key:'resume', label:'résumé'},
+    {key:'letter', label:'cover letter'},
+    {key:'interview', label:'interview prep sheet'}
+  ];
+  function capWork(s){
+    var it = s.items.cap;
+    var w = it ? it.work : null;
+    var out = {resume:'', letter:'', interview:''};
+    if (w && typeof w === 'object') {
+      CAP_PARTS.forEach(function(p){ out[p.key] = w[p.key] ? String(w[p.key]) : ''; });
+    } else if (typeof w === 'string' && w) {
+      // Legacy single-field capstone submission: it holds one document, treated as the résumé.
+      out.resume = w;
+    }
+    return out;
+  }
+  function capMissingParts(s){
+    var w = capWork(s);
+    var missing = [];
+    CAP_PARTS.forEach(function(p){
+      if (!w[p.key] || !w[p.key].trim()) missing.push(p.label);
+    });
+    return missing;
+  }
+  function isSubmitted(s, key){
+    var it = s.items[key];
+    if (!it || !it.submittedAt || !it.selfChecked) return false;
+    if (key === 'cap') return capMissingParts(s).length === 0;
+    return true;
+  }
+  function submittedCount(s){
+    return ITEMS.filter(function(it){ return isSubmitted(s, it.key); }).length;
+  }
+  function missingItems(s){
+    return ITEMS.filter(function(it){ return !isSubmitted(s, it.key); });
+  }
+  function missingLabels(s){
+    // What the tracker prints under "Still missing". For the capstone it
+    // names the missing part(s), not just the capstone as a whole.
+    var out = [];
+    ITEMS.forEach(function(it){
+      if (it.key === 'cap') {
+        if (!isSubmitted(s, 'cap')) {
+          capMissingParts(s).forEach(function(p){ out.push('Capstone — ' + p); });
+        }
+      } else if (!isSubmitted(s, it.key)) {
+        out.push(it.label);
+      }
+    });
+    return out;
+  }
+  function maybeIssueCert(s){
+    // HARD RULE: once a certificate is issued it is never overwritten, re-dated, or re-issued.
+    if (s.cert) return false;
+    if (submittedCount(s) === ITEMS.length) {
+      s.cert = { name: s.name || 'Learner', course: COURSE, issuedAt: new Date().toISOString() };
+      saveSubs(s);
+      return true;
+    }
+    return false;
+  }
+  function submitItem(key, work, name, selfChecked){
+    var s = loadSubs();
+    if (name) s.name = name;
+    s.items[key] = { submittedAt: new Date().toISOString(), work: work || '', selfChecked: !!selfChecked };
+    maybeIssueCert(s);
+    saveSubs(s);
+    // Re-render only the box that was just submitted. The other boxes keep
+    // whatever the learner has typed in them, unsaved, until they submit those.
+    var box = document.querySelector('[data-submit="' + key + '"]');
+    if (box) renderSubmitBox(box);
+    renderTracker(); renderCert();
+    return s;
+  }
+  function certHTML(cert){
+    return '<div class="cert"><p class="small">Ledger Wren Online Academy</p><h3>Certificate of Completion</h3>' +
+      '<p>This certifies that</p><p class="cert-name">' + esc(cert.name) + '</p>' +
+      '<p>has completed the course</p><p><strong>' + esc(cert.course) + '</strong></p>' +
+      '<p class="small">Issued ' + esc(fmtDate(cert.issuedAt)) + '</p>' +
+      '<p class="small"><strong>Self-reported — not verified by Ledger Wren.</strong></p>' +
+      '<p class="small">This certificate says you completed the course. It is not a credential and it is not a grade.</p></div>';
+  }
+  function buildCertFile(cert){
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Certificate of Completion — ' + esc(cert.course) + '</title>' +
+      '<style>body{font-family:Georgia,serif;text-align:center;padding:60px 40px}h1{font-size:2rem}.name{font-size:1.6rem;font-weight:bold;margin:20px 0}.box{border:4px double #b8860b;padding:40px}</style></head><body>' +
+      '<div class="box"><p>Ledger Wren Online Academy</p><h1>Certificate of Completion</h1><p>This certifies that</p><p class="name">' + esc(cert.name) + '</p>' +
+      '<p>has completed the course</p><p><strong>' + esc(cert.course) + '</strong></p>' +
+      '<p>Issued ' + esc(fmtDate(cert.issuedAt)) + '</p>' +
+      '<p><small><strong>Self-reported — not verified by Ledger Wren.</strong></small></p>' +
+      '<p><small>This certificate says you completed the course. It is not a credential and it is not a grade.</small></p></div></body></html>';
+  }
+  function downloadCert(cert){
+    var html = buildCertFile(cert);
+    try {
+      if (window.URL && typeof window.URL.createObjectURL === 'function' && window.Blob) {
+        var blob = new Blob([html], {type:'text/html'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'job-readiness-foundation-certificate.html';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+        return true;
+      }
+    } catch(e){}
+    try {
+      var a2 = document.createElement('a');
+      a2.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
+      a2.download = 'job-readiness-foundation-certificate.html';
+      document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+      return true;
+    } catch(e){ return false; }
+  }
+  function formHTML(key, label, s){
+    return '<label>Your name, as it should appear on the certificate<input type="text" data-name value="' + esc(s.name) + '" placeholder="Your full name"></label>' +
+      '<label>Paste your work here<textarea data-work rows="6" placeholder="Paste your finished exercises or portfolio here."></textarea></label>' +
+      '<p><label style="font-weight:400"><input type="checkbox" data-selfcheck> I used the checklist, fixed anything it catches, and this is my first complete version.</label></p>' +
+      '<p><button type="button" class="btn" data-dosubmit="' + key + '">Submit ' + esc(label) + '</button></p>' +
+      '<p class="small sub-msg" data-msg></p>';
+  }
+  function capFormHTML(key, label, s){
+    var w = capWork(s);
+    var html = '<label>Your name, as it should appear on the certificate<input type="text" data-name value="' + esc(s.name) + '" placeholder="Your full name"></label>' +
+      '<p class="small">The capstone has three parts, and all three are required. Build each one in the blank template in the Toolkit, then paste it into its field below.</p>';
+    CAP_PARTS.forEach(function(p, i){
+      var hint = p.key === 'resume'
+        ? 'Build it in the blank resume template in the Toolkit, then paste it here. One page for Jamie Alvarez: contact line, two-line summary, skills, experience with quantified bullets, education.'
+        : p.key === 'letter'
+        ? 'Build it in the blank cover-letter template in the Toolkit, then paste it here. Tailored to the Pantry Coordinator posting — hours, requirements, and closing date all match. Include the AI log if you used AI.'
+        : 'Build it in the blank interview prep template in the Toolkit, then paste it here. Your three prepared answers, your questions for the employer, and your practical-test preparation.';
+      html += '<label>Part ' + (i + 1) + ' of 3 — ' + esc(p.label) + ' (required)<textarea data-cap-part="' + p.key + '" rows="6" placeholder="Paste your ' + esc(p.label) + ' here.">' + esc(w[p.key]) + '</textarea></label>' +
+        '<p class="small">' + hint + '</p>';
+    });
+    html += '<p><label style="font-weight:400"><input type="checkbox" data-selfcheck> I used the checklist, fixed anything it catches, and this is my first complete version.</label></p>' +
+      '<p><button type="button" class="btn" data-dosubmit="' + key + '">Submit ' + esc(label) + '</button></p>' +
+      '<p class="small sub-msg" data-msg></p>';
+    return html;
+  }
+  function wireBox(box){
+    var btn = box.querySelector('[data-dosubmit]');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-dosubmit');
+      var nameEl = box.querySelector('[data-name]');
+      var checkEl = box.querySelector('[data-selfcheck]');
+      var msg = box.querySelector('[data-msg]');
+      var name = nameEl ? nameEl.value.trim() : '';
+      var checked = checkEl ? checkEl.checked : false;
+      if (key === 'cap') { wireCapSubmit(box, name, checked, msg); return; }
+      var workEl = box.querySelector('[data-work]');
+      var work = workEl ? workEl.value.trim() : '';
+      if (!name) { if (msg) msg.textContent = 'Add your name first — it is the name that will appear on the certificate.'; return; }
+      if (!work) { if (msg) msg.textContent = 'Paste your work first — a blank submission cannot be submitted.'; return; }
+      if (!checked) { if (msg) msg.textContent = 'Tick the self-check box first — use the checklist, fix anything it catches, then submit.'; return; }
+      submitItem(key, work, name, true);
+    });
+  }
+  function wireCapSubmit(box, name, checked, msg){
+    var parts = {resume:'', letter:'', interview:''};
+    CAP_PARTS.forEach(function(p){
+      var el = box.querySelector('[data-cap-part="' + p.key + '"]');
+      parts[p.key] = el ? el.value.trim() : '';
+    });
+    var missing = CAP_PARTS.filter(function(p){ return !parts[p.key]; }).map(function(p){ return p.label; });
+    if (!name) {
+      if (msg) msg.textContent = 'Add your name first — it is the name that will appear on the certificate.';
+      saveCapDraft(parts); renderTracker(); return;
+    }
+    if (missing.length) {
+      var joined = missing.length === 1 ? missing[0]
+        : missing.length === 2 ? missing[0] + ' and the ' + missing[1]
+        : missing.slice(0, -1).join(', the ') + ' and the ' + missing[missing.length - 1];
+      var text = missing.length === 1
+        ? 'The ' + joined + ' is missing — paste your ' + joined + ' before submitting the capstone.'
+        : 'The ' + joined + ' are missing — paste them before submitting the capstone.';
+      if (msg) msg.textContent = text;
+      saveCapDraft(parts); renderTracker(); return;
+    }
+    if (!checked) {
+      if (msg) msg.textContent = 'Tick the self-check box first — use the checklist, fix anything it catches, then submit.';
+      saveCapDraft(parts); renderTracker(); return;
+    }
+    submitItem('cap', parts, name, true);
+  }
+  function saveCapDraft(parts){
+    // Keep a partial capstone on this device so the tracker can name exactly
+    // which parts are still missing. A draft never counts as submitted, and
+    // it never replaces work that is already submitted.
+    var s = loadSubs();
+    if (isSubmitted(s, 'cap')) return;
+    s.items.cap = { submittedAt: null, work: parts, selfChecked: false };
+    saveSubs(s);
+  }
+  function renderSubmitBox(box){
+    var key = box.getAttribute('data-submit');
+    var item = null;
+    ITEMS.forEach(function(it){ if (it.key === key) item = it; });
+    if (!item) return;
+    var s = loadSubs();
+    if (isSubmitted(s, key)) {
+        var it = s.items[key];
+        var workView;
+        if (key === 'cap') {
+          var w = capWork(s);
+          workView = CAP_PARTS.map(function(p){
+            return '<p class="small"><strong>' + esc(p.label) + '</strong></p><p class="small" style="white-space:pre-wrap">' + esc(w[p.key] || '') + '</p>';
+          }).join('');
+        } else {
+          workView = '<p class="small" style="white-space:pre-wrap">' + esc(it.work || '') + '</p>';
+        }
+        box.innerHTML = '<p class="sub-status">Submitted on ' + esc(fmtDate(it.submittedAt)) + ' \u2713</p>' +
+          '<p class="small">Your work is saved on this device. Submitting an updated version replaces your stored work — it does not change your certificate, once issued.</p>' +
+          '<details><summary>See what you submitted</summary>' + workView + '</details>' +
+          '<p><button type="button" class="btn ghost" data-resubmit="' + key + '">Submit an updated version</button></p>' +
+          '<p class="small">Want the Ledger Wren Academy reviewer to look at this? Email <strong>hello@ledgerwren.com</strong> with the subject “Job-Readiness Foundation — Review request” and paste or attach your work. See “Who does what” in the overview.</p>';
+        var rb = box.querySelector('[data-resubmit]');
+        if (rb) rb.addEventListener('click', function(){
+          box.innerHTML = (key === 'cap' ? capFormHTML(key, item.label, s) : formHTML(key, item.label, s)) +
+            '<p class="small">Submitting an updated version replaces your stored work. It does not change your certificate, once issued — the original certificate and its original issue date stay as they are.</p>';
+          wireBox(box);
+        });
+      } else {
+        box.innerHTML = key === 'cap' ? capFormHTML(key, item.label, s) : formHTML(key, item.label, s);
+        wireBox(box);
+      }
+  }
+  function renderSubmitBoxes(){
+    document.querySelectorAll('[data-submit]').forEach(function(box){ renderSubmitBox(box); });
+  }
+  function renderTracker(){
+    var s = loadSubs();
+    var n = submittedCount(s);
+    var missing = missingItems(s);
+    var html = '<p><strong>Completion tracker — ' + n + ' of ' + ITEMS.length + ' submitted</strong></p><ul>';
+    ITEMS.forEach(function(it){
+      html += '<li>' + (isSubmitted(s, it.key) ? '\u2713 Submitted — ' : 'Not yet submitted — ') + esc(it.label) + '</li>';
+    });
+    html += '</ul>';
+    if (missing.length) {
+      html += '<p class="missing">Still missing: ' + missingLabels(s).map(function(n){ return esc(n); }).join('; ') + '.</p>';
+    } else {
+      html += '<p>All five submitted. ' + (s.cert ? 'Your certificate is issued — see below.' : 'Your certificate will be issued below.') + '</p>';
+    }
+    var side = document.getElementById('trackerSide');
+    if (side) side.innerHTML = html;
+    var ov = document.getElementById('trackerOverview');
+    if (ov) ov.innerHTML = html;
+  }
+  function renderCert(){
+    var s = loadSubs();
+    var box = document.getElementById('certBox');
+    var sheet = document.getElementById('certSheet');
+    if (!s.cert) {
+      if (box) box.innerHTML = '<p class="small">Your certificate of completion will appear here once all five are submitted and self-checked.</p>';
+      if (sheet) sheet.innerHTML = '';
+      return;
+    }
+    var c = s.cert;
+    if (box) {
+      box.innerHTML = certHTML(c) +
+        '<p><button type="button" class="btn" id="printCertBtn">Print certificate</button> ' +
+        '<button type="button" class="btn ghost" id="dlCertBtn">Download certificate</button></p>' +
+        '<p class="small">This is your original certificate, issued ' + esc(fmtDate(c.issuedAt)) + '. Submitting updated work afterwards does not change it.</p>';
+      var pb = document.getElementById('printCertBtn');
+      if (pb) pb.addEventListener('click', function(){
+        document.body.classList.add('print-cert');
+        try { window.print(); } catch(e){}
+        setTimeout(function(){ document.body.classList.remove('print-cert'); }, 500);
+      });
+      var db = document.getElementById('dlCertBtn');
+      if (db) db.addEventListener('click', function(){ downloadCert(c); });
+    }
+    if (sheet) sheet.innerHTML = certHTML(c);
+  }
+  function renderAll(){ renderSubmitBoxes(); renderTracker(); renderCert(); }
+  document.querySelectorAll('[data-copyprompt]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.aifeedback');
+      var ta = wrap ? wrap.querySelector('textarea') : null;
+      if (!ta) return;
+      var text = ta.value;
+      function done(){
+        var old = btn.textContent;
+        btn.textContent = 'Copied \u2713';
+        setTimeout(function(){ btn.textContent = old; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch(e){}
+        });
+      } else {
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+      }
+    });
+  });
+  window.__jr = {
+    loadSubs: loadSubs, saveSubs: saveSubs, submitItem: submitItem,
+    maybeIssueCert: maybeIssueCert, isSubmitted: isSubmitted,
+    submittedCount: submittedCount, missingItems: missingItems,
+    missingLabels: missingLabels, capMissingParts: capMissingParts,
+    capWork: capWork, buildCertFile: buildCertFile, renderAll: renderAll,
+    SUB_KEY: SUB_KEY, ITEMS: ITEMS, CAP_PARTS: CAP_PARTS
+  };
+  renderAll();
+})();
+</script>
+<div id="certSheet" aria-label="Certificate of completion"></div>
+</body>
+</html>

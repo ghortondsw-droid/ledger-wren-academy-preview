@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Building a Nonprofit Budget from the Ground Up — Ledger Wren Online Academy</title>
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#efe9dc; --ink:#22201c; --ink2:#5a554b;
+  --line:#ddd3bd; --navy:#1f3a5f; --navy2:#162c49; --gold:#c9a227; --gold-soft:#fbf3d9; --gold-dark:#8a6d12;
+  --green:#2e6b4f; --green-soft:#e6efe9;
+  --shadow:0 1px 4px rgba(31,58,95,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}
+section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}
+.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}
+.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}
+tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}
+.gloss dd{margin:2px 0 0 0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Building a Nonprofit Budget from the Ground Up</div>
+  <p class="brand-sub">Line by line, the way a real budget is built.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $147</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$147</span><span class="badge occ">Preview course</span></div>
+    <h2>Building a Nonprofit Budget from the Ground Up</h2>
+    <p class="subtitle">Line by line, the way a real budget is built: last year's actuals, every income line, every cost, the monthly view, and the one page your board actually reads.</p>
+    <p class="lede">This course trains you to build a nonprofit's annual budget from nothing but last year's numbers and this year's plans — so the budget you hand your board is one you can defend, line by line.</p>
+  </div>
+
+  <div class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</div>
+
+  <p>This course is for a <strong>nonprofit executive director, a board treasurer, or a staff member who has been handed the budget</strong> at a small nonprofit. You do not need an accounting background. You need last year's actual figures, this year's plans, and the willingness to write down an assumption for every line instead of copying last year and adding a percentage.</p>
+  <p>You will learn by building. The worked example follows one fictional nonprofit, Hillside Family Services, through its whole budget — income, people costs, everything else, the monthly view, the gap, and the board packet. The exercises use a different fictional nonprofit, Brookfield Neighborhood House, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is not accounting training, tax advice, or audit advice, and it does not prepare or file a Form 990. It does not replace your CPA, your auditor, or your board's finance committee. Where this course and your auditor disagree, follow your auditor. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers, and they are not a template you can paste your own organization's name onto without doing the work. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Build an annual budget line by line from last year's actuals, with a written assumption behind every line.</li>
+      <li>Estimate each kind of income honestly — contracts, grants, donations, events, fees — and name what you are not counting on.</li>
+      <li>Price the true cost of a person: salary, payroll taxes, benefits, and the rest of fringe.</li>
+      <li>Spread the budget across the year and find the tight month before it finds you.</li>
+      <li>Close a gap without pretending it is not there, and present the budget to a board in one page.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Hillside Family Services (worked example)</strong> — a fictional family-services nonprofit with $369,000 of income and $370,960 of expenses. Its budget ends $1,960 short, and the course closes the gap in front of you.</li>
+    <li><strong>Brookfield Neighborhood House (exercises)</strong> — a fictional neighborhood nonprofit with $212,400 of income and $208,900 of expenses. You build its budget yourself, in the exercises.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own organization's numbers as you go; a blank template is not a budget.</p>
+
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice, tax advice, or accounting advice; confirm anything consequential with your CPA or auditor.</p>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — Last year's actuals">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>Start where you are: last year's actuals</h2>
+    <p class="lede">A budget is not a wish. It is last year's real numbers, adjusted for what you know is changing, with the reason for each change written down.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>What a budget is, and what it is not</h3>
+  <p>A budget is a plan for the year, written in dollars, that your board approves and you are then held to. It is not a forecast of what you hope will happen, and it is not a copy of last year with 3% added to everything. The 3% method is the most common way small nonprofits build a budget, and it is the laziest: it carries forward every mistake last year made, and it hides the lines that are actually moving.</p>
+  <p>The method in this course is line by line. For every line you write down three things: last year's actual, this year's figure, and the assumption behind the change, in one sentence. If you cannot write the sentence, you do not yet know the line.</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>The three documents you need before you start</h3>
+  <ul>
+    <li><strong>Last year's actual income and expenses, by line</strong> — the full year, not a single month, and not the budget you approved last year. Actuals are what happened. Budgets are what you planned. Build from actuals.</li>
+    <li><strong>The balance sheet, or at least the bank balance</strong> — because a budget that balances on paper can still run out of cash in March, and the bank balance is what tells you how much room you have.</li>
+    <li><strong>This year's known changes</strong> — contracts signed or lost, grants awarded or ending, staff hired or leaving, a lease renewing, a fundraiser moving months. Write them down before you touch a number.</li>
+  </ul>
+
+  <div class="example">
+    <h4>Worked example: Hillside Family Services, last year</h4>
+    <p>Hillside Family Services is a fictional family-services nonprofit. Last year it took in $351,200 and spent $349,800 — a surplus of $1,400, on a bank balance of $62,600 at the start of the year. The year before that it lost $8,300. So Hillside is not a nonprofit in crisis, and it is not a nonprofit with room to spare. It is a normal small nonprofit, and its budget has to be built with care.</p>
+    <p>Three known changes for this year: the county contract rises from $198,000 to $214,000 (signed, in writing); one foundation grant of $12,000 ends and is not renewed; and the part-time admin assistant becomes full-time, which moves her salary from $24,000 to $32,000. Everything else in the budget has to be argued for on its own merits — nothing else gets a free pass from last year.</p>
+    <p class="notice"><em>Notice the shape of this: three changes, each with a source. The contract rise is signed. The grant ending is known. The salary change is a decision already made. Nothing here is a guess dressed up as a number.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.3</span>The one rule for the whole course</h3>
+  <p><strong>Do not budget money you do not trust.</strong> If a grant is applied for and not awarded, it is $0 in the budget until the award letter arrives. If a donor gave once, three years ago, and has not given since, it is $0. If a contract is "probably" renewing, it is $0 until it is signed — and you write the gap down where the board can see it, instead of hiding it inside an optimistic line. A budget that assumes money you do not have is not a plan. It is a delay.</p>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Brookfield's starting point</h4>
+    <p>Brookfield Neighborhood House is a fictional neighborhood nonprofit. Last year it took in $204,700 and spent $201,300 — a surplus of $3,400. Its bank balance at the start of this year is $41,000. Its known changes: a city contract rises from $108,000 to $118,000 (signed); a $6,000 foundation grant ends; and the program coordinator's salary rises from $38,000 to $41,000 (a raise already approved). Write down, in one sentence each: (a) what last year tells you about Brookfield, (b) the three known changes, and (c) one income line you would <em>not</em> count on yet, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) Brookfield is steady, not comfortable: a $3,400 surplus on $204,700 of income is a 1.7% margin, and $41,000 in the bank is about 2.4 months of spending — enough to absorb a bad quarter, not a bad year. (b) The contract rise is signed, so it counts; the $6,000 grant ending is known, so it comes out; the coordinator's raise is approved, so it goes in. (c) Any grant that is applied for but not awarded is $0 until the letter arrives — and so is any donor who has not given in the last year. The point is the discipline: only signed, awarded, or already-decided money goes in.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Known changes, before you start</h4>
+    <p>Fill this in before you build a single line. If a change has no source, it is not a change yet.</p>
+    <table><thead><tr><th>Change</th><th>Effect on the budget</th><th>Source (signed, awarded, decided — or not yet)</th></tr></thead><tbody>
+    <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Income, line by line">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">30 minutes</span></div>
+    <h2>Income, line by line</h2>
+    <p class="lede">Income is where budgets go wrong first, because it is where hope does its best work. Build each line from evidence, and name the money you are leaving out.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>The six kinds of income</h3>
+  <p>Every dollar a small nonprofit takes in falls into one of six kinds, and each kind is estimated a different way:</p>
+  <ul>
+    <li><strong>Government contracts</strong> — priced by a rate and a volume. You know the rate from the contract and the volume from last year. If the rate is not signed, it is $0.</li>
+    <li><strong>Foundation grants</strong> — only the awards you hold, for the months they cover. A grant that ends in June covers six months, not twelve.</li>
+    <li><strong>Individual donations</strong> — last year's actual, adjusted only for donors you can name. A fundraising plan is not income.</li>
+    <li><strong>Fundraising events</strong> — last year's net, not gross. An event that raised $20,000 gross and cost $5,100 raised $14,900.</li>
+    <li><strong>Program fees</strong> — price times expected volume, and volume means people who actually pay, not people who sign up.</li>
+    <li><strong>Other</strong> — interest, miscellaneous, small sales. Keep it small and honest. If "other" is more than 2% of your income, something is hiding in it.</li>
+  </ul>
+
+  <div class="example">
+    <h4>Worked example: Hillside's income, line by line</h4>
+    <p>Hillside's income for the year is $369,000. Government contracts $214,000: the county contract at $214,000, signed, is 58% of all income — that concentration is a fact the board needs to see, not a problem to hide. Foundation grants $68,000: three awards, $30,000, $22,000 and $16,000, all held, none ending before December. Individual donations $42,000: last year $39,800, and the spring appeal is budgeted $2,200 higher because two named donors have already pledged it. Fundraising events $18,500: the spring event's net last year, held flat. Program fees $24,000: 120 families at $200, the same as last year. Other $2,500: interest and small sales.</p>
+    <table><thead><tr><th>Income line</th><th class="num">This year</th></tr></thead><tbody>
+      <tr><td>Government contracts</td><td class="num">$214,000</td></tr>
+      <tr><td>Foundation grants</td><td class="num">$68,000</td></tr>
+      <tr><td>Individual donations</td><td class="num">$42,000</td></tr>
+      <tr><td>Fundraising events</td><td class="num">$18,500</td></tr>
+      <tr><td>Program fees</td><td class="num">$24,000</td></tr>
+      <tr><td>Other (interest, misc)</td><td class="num">$2,500</td></tr>
+      <tr class="total"><td>Total income</td><td class="num">$369,000</td></tr>
+    </tbody></table>
+    <p class="notice"><em>Notice what is not in this budget: a $25,000 grant Hillside applied for in October and has not heard about, and a $10,000 gift a board member "expects" from a friend. Both are $0 until they are real. If either lands, it is good news, not a rescue.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.2</span>The concentration question</h3>
+  <p>Add up your largest single source as a share of total income. Hillside's county contract is 58%. Brookfield's city contract is 56%. Anything over half means one decision, made by someone else, can move your year. The budget does not fix that. It makes it visible, so the board can decide what to do about it — usually by building the one line that does not depend on that source.</p>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Brookfield's income</h4>
+    <p>Brookfield's income for the year is $212,400. Contracts $118,000 (the city contract, signed). Grants $41,000 (two awards held). Donations $26,400 (last year $25,100, plus $1,300 from three named donors). Events $9,000 (last year's net). Fees $15,500 (310 families at $50). Other $2,500. In writing: (a) what share is the city contract, (b) which line is the most fragile and why, and (c) one dollar Brookfield is leaving out of the budget, and why that is the right call.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) $118,000 ÷ $212,400 = about 56%. (b) The grants: $41,000 across two awards, and if either ends, there is no replacement named — donations and fees cannot stretch that far in a year. (c) The $8,000 grant Brookfield applied for in November and has not heard about. Until the award letter arrives it is $0; budgeting it would be spending money it does not have.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Income, line by line</h4>
+    <table><thead><tr><th>Income line</th><th>Last year actual</th><th>This year</th><th>Assumption (one sentence)</th></tr></thead><tbody>
+      <tr><td>Government contracts</td><td></td><td></td><td></td></tr>
+      <tr><td>Foundation grants</td><td></td><td></td><td></td></tr>
+      <tr><td>Individual donations</td><td></td><td></td><td></td></tr>
+      <tr><td>Fundraising events (net)</td><td></td><td></td><td></td></tr>
+      <tr><td>Program fees</td><td></td><td></td><td></td></tr>
+      <tr><td>Other</td><td></td><td></td><td></td></tr>
+      <tr class="total"><td>Total</td><td></td><td></td><td></td></tr>
+      <tr><td colspan="4">Money we are NOT budgeting (and why):</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — People costs">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">30 minutes</span></div>
+    <h2>People costs: the true cost of a person</h2>
+    <p class="lede">People are three quarters of a small nonprofit's spending. Price a person wrong and the whole budget is wrong.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Salary is not the cost</h3>
+  <p>A salary of $38,000 does not cost $38,000. It costs the salary plus fringe: payroll taxes, health insurance, retirement, workers' compensation, and the rest. Hillside budgets fringe at 22% of salaries. That is a planning rate, not a law — your rate comes from your own actuals. Work it out once a year: last year's total fringe divided by last year's total salaries. If that number is 19% or 26%, use your number, not Hillside's.</p>
+
+  <div class="example">
+    <h4>Worked example: Hillside's people</h4>
+    <p>Hillside employs four people. Executive Director $68,000. Program Director $52,000. Two Family Specialists $38,000 each, $76,000 together. Admin Coordinator $32,000 — full-time this year, up from $24,000 part-time. Salaries total $228,000. Fringe at 22% is $50,160: payroll taxes at 7.65% are $17,442; health insurance is $24,000; retirement at 3% is $6,840; workers' compensation and other is $1,878. People cost $278,160 in total — about 75% of all spending. That is normal for a service nonprofit, and it is why a hiring decision is a budget decision: one Family Specialist at $38,000 costs $46,360 once fringe is in ($38,000 × 1.22 = $46,360).</p>
+    <table><thead><tr><th>Person / role</th><th class="num">Salary</th></tr></thead><tbody>
+      <tr><td>Executive Director</td><td class="num">$68,000</td></tr>
+      <tr><td>Program Director</td><td class="num">$52,000</td></tr>
+      <tr><td>Two Family Specialists ($38,000 each)</td><td class="num">$76,000</td></tr>
+      <tr><td>Admin Coordinator</td><td class="num">$32,000</td></tr>
+      <tr class="total"><td>Total salaries</td><td class="num">$228,000</td></tr>
+    </tbody></table>
+    <table><thead><tr><th>Fringe at 22% of salaries</th><th class="num">Amount</th></tr></thead><tbody>
+      <tr><td>Payroll taxes 7.65%</td><td class="num">$17,442</td></tr>
+      <tr><td>Health insurance</td><td class="num">$24,000</td></tr>
+      <tr><td>Retirement 3%</td><td class="num">$6,840</td></tr>
+      <tr><td>Workers' compensation and other</td><td class="num">$1,878</td></tr>
+      <tr class="total"><td>Total fringe</td><td class="num">$50,160</td></tr>
+    </tbody></table>
+    <p class="notice"><em>Notice the discipline: the Admin Coordinator's move to full-time is a known change from Lesson 1, and it lands here as $8,000 of salary and $1,760 of fringe — $9,760 in total. A raise is never just the salary number.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.2</span>The lines people get wrong</h3>
+  <ul>
+    <li><strong>Vacancies.</strong> If a post is empty for three months, budget nine months of that salary, not twelve — and say so. Budgeting twelve months for an empty post is a hidden surplus that will be spent twice.</li>
+    <li><strong>Overtime and stipends.</strong> On-call pay, stipends, and overtime go in their own line, not inside salaries, so the board can see them.</li>
+    <li><strong>The ED's time.</strong> If the ED spends a fifth of her time on fundraising, that does not change the salary line. It changes the story the budget tells, and it belongs in the board packet, not in the arithmetic.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Brookfield's people</h4>
+    <p>Brookfield employs three people. Executive Director $54,000. Program Coordinator $41,000 — up from $38,000, the raise already approved. Family Specialist $33,000. Salaries total $128,000. Fringe at 22% is $28,160: payroll taxes at 7.65% are $9,792; health insurance $13,500; retirement at 3% is $3,840; other $1,028. In writing: (a) Brookfield's total people cost and its share of spending, (b) what one more Family Specialist at $33,000 would really cost, and (c) the vacancy question — the Family Specialist post will be empty for January and February while Brookfield hires. What should the salary line show?</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) $128,000 + $28,160 = $156,160, about 75% of the $208,900 total — the same shape as Hillside. (b) $33,000 × 1.22 = $40,260. (c) Ten months, not twelve: $33,000 × 10 ÷ 12 = $27,500 of salary, plus fringe of $6,050, for $33,550. Budgeting the full $40,260 would hide $6,710 that is not being spent — and that money would be spent twice.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: People costs</h4>
+    <table><thead><tr><th>Person / role</th><th>Salary</th><th>Fringe (rate)</th><th>Total cost</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr class="total"><td>Total</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <p>Fringe rate used: ___%. How it was worked out: last year's fringe $___ ÷ last year's salaries $___ = ___%.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — Everything else">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">25 minutes</span></div>
+    <h2>Everything else: the lines people forget</h2>
+    <p class="lede">After people, everything else is a quarter of the budget — and the quarter where the surprises live.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>The rest of Hillside's budget</h3>
+  <p>Hillside's non-people spending is $92,800: occupancy (rent, utilities, maintenance) $28,400; program supplies and direct costs $19,800; professional fees (audit, legal, CPA) $9,600; insurance $7,200; technology and communications $6,300; travel and mileage $4,800; training and development $3,900; fundraising costs $5,100; office and miscellaneous admin $4,700. Depreciation is $3,000 — a non-cash line, shown so the board sees the full cost, and then added back when you look at cash. Total expenses $370,960; total income $369,000; net −$1,960.</p>
+  <table><thead><tr><th>Expense line</th><th class="num">Amount</th></tr></thead><tbody>
+    <tr><td>Salaries</td><td class="num">$228,000</td></tr>
+    <tr><td>Fringe / benefits</td><td class="num">$50,160</td></tr>
+    <tr><td>Occupancy</td><td class="num">$28,400</td></tr>
+    <tr><td>Program supplies &amp; direct costs</td><td class="num">$19,800</td></tr>
+    <tr><td>Professional fees</td><td class="num">$9,600</td></tr>
+    <tr><td>Insurance</td><td class="num">$7,200</td></tr>
+    <tr><td>Technology &amp; communications</td><td class="num">$6,300</td></tr>
+    <tr><td>Travel &amp; mileage</td><td class="num">$4,800</td></tr>
+    <tr><td>Training &amp; development</td><td class="num">$3,900</td></tr>
+    <tr><td>Fundraising costs</td><td class="num">$5,100</td></tr>
+    <tr><td>Office &amp; misc admin</td><td class="num">$4,700</td></tr>
+    <tr><td>Depreciation (non-cash)</td><td class="num">$3,000</td></tr>
+    <tr class="total"><td>Total expenses</td><td class="num">$370,960</td></tr>
+  </tbody></table>
+
+  <h3 class="lesson"><span class="lno">4.2</span>The lines people forget</h3>
+  <ul>
+    <li><strong>The audit.</strong> It is not optional, it is not cheap, and it is not a surprise: it is the same month every year. Budget it in the month it is paid.</li>
+    <li><strong>Insurance renewals.</strong> A renewal quote that comes in $2,000 higher is not a budget problem if you asked for the quote before you built the budget. Ask first, budget second.</li>
+    <li><strong>Technology.</strong> Software subscriptions creep: count them. If you cannot name a subscription, you are paying for it twice — once in money, once in the time it takes to find it.</li>
+    <li><strong>The small lines.</strong> Office, travel, training — each one small, together $13,400 at Hillside ($4,700 + $4,800 + $3,900). Small lines are where a budget quietly grows, because nobody argues about $400.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Brookfield's everything else</h4>
+    <p>Brookfield's non-people spending is $52,740: occupancy $16,200; program $9,400; professional $5,800; insurance $4,100; tech $3,600; travel $2,700; training $2,200; fundraising $3,100; office $2,640. Depreciation $3,000. Total expenses $208,900; total income $212,400; net +$3,500. In writing: (a) Brookfield's three largest non-people lines and what each one is for, (b) one line you would check before finalizing, and why, and (c) what depreciation does in this budget — and why it does not change the cash.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) Occupancy $16,200 — rent and utilities, the building itself. Program $9,400 — supplies and direct costs for the work. Professional $5,800 — audit, legal, CPA. (b) Insurance: a renewal quote lands before the budget is approved, and a $1,000 rise there is a real rise — check the quote, do not carry last year forward. (c) Depreciation spreads the cost of something already bought across its life. It is a real cost for the accounts, but no cash leaves the bank for it this year — so when you look at cash, you add it back. That is why Brookfield can show a $3,500 surplus and hold slightly more cash than the surplus alone suggests.</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The monthly view">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">30 minutes</span></div>
+    <h2>The monthly view: cash timing</h2>
+    <p class="lede">A budget that balances on paper can still run out of cash in March. The monthly view is where you find out.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>Spread it across the year</h3>
+  <p>An annual total hides timing. Hillside's income of $369,000 does not arrive evenly: Q1 $78,000, Q2 $96,500, Q3 $88,000, Q4 $106,500. Its expenses are steadier — $92,740 a quarter, because salaries and rent are monthly. So the year looks like this: Q1 −$14,740; Q2 +$3,760; Q3 −$4,740; Q4 +$13,760. The year ends −$1,960, but the story is the quarters: Hillside spends more than it takes in for half the year, and the bank balance carries it through.</p>
+  <table><thead><tr><th>Quarter</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Net</th></tr></thead><tbody>
+    <tr><td>Q1</td><td class="num">$78,000</td><td class="num">$92,740</td><td class="num">−$14,740</td></tr>
+    <tr><td>Q2</td><td class="num">$96,500</td><td class="num">$92,740</td><td class="num">+$3,760</td></tr>
+    <tr><td>Q3</td><td class="num">$88,000</td><td class="num">$92,740</td><td class="num">−$4,740</td></tr>
+    <tr><td>Q4</td><td class="num">$106,500</td><td class="num">$92,740</td><td class="num">+$13,760</td></tr>
+    <tr class="total"><td>Total</td><td class="num">$369,000</td><td class="num">$370,960</td><td class="num">−$1,960</td></tr>
+  </tbody></table>
+
+  <h3 class="lesson"><span class="lno">5.2</span>The bank balance is the real budget</h3>
+  <p>Hillside starts the year with $64,000 in the bank. After Q1 it holds $49,260. After Q2, $53,020. After Q3, $48,280. After Q4, $62,040. Monthly spending is $370,960 ÷ 12 = $30,913, so the bank holds about 2.1 months of spending at the start of the year — and about 1.6 months at the lowest point, the end of Q3 ($48,280 ÷ $30,913). That is the number the board needs to hear: not the annual surplus or deficit, but how many months of spending the bank holds, and when it is thinnest. A nonprofit with 1.6 months at its lowest point is not in trouble. It is a nonprofit that cannot afford a surprise in September.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>The tight month</h3>
+  <p>Every nonprofit has one. Find it before the year starts: the month where a big cost lands and the income has not. For Hillside it is the third quarter — the grant that pays late, the summer when fees dip. The answer is not to panic. The answer is to know: hold the reserve, delay the optional spend, and tell the board in advance. A tight month you saw coming is a plan. A tight month you did not see is a crisis.</p>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Brookfield's quarters</h4>
+    <p>Brookfield's income by quarter: Q1 $44,000; Q2 $58,900; Q3 $49,500; Q4 $60,000 — $212,400 in total. Its expenses are $52,225 a quarter, $208,900 for the year. In writing: (a) the net for each quarter, (b) the tightest quarter and why, and (c) Brookfield starts the year with $41,000 in the bank — what does it hold after each quarter, and how many months of spending is the lowest point?</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) Q1 $44,000 − $52,225 = −$8,225; Q2 $58,900 − $52,225 = +$6,675; Q3 $49,500 − $52,225 = −$2,725; Q4 $60,000 − $52,225 = +$7,775. Total +$3,500. (b) Q1 is tightest: $8,225 out, before the year has found its feet. (c) After Q1 $32,775; after Q2 $39,450; after Q3 $36,725; after Q4 $44,500. Monthly spending is $208,900 ÷ 12 = $17,408. The lowest point is $32,775 after Q1, which is $32,775 ÷ $17,408 = about 1.9 months. Brookfield's thinnest moment is the first quarter — so the first quarter is when the board watches the bank, not the fourth.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Quarterly cash view</h4>
+    <table><thead><tr><th>Quarter</th><th>Income</th><th>Expenses</th><th>Net</th><th>Bank at end of quarter</th><th>Months of spending held</th></tr></thead><tbody>
+      <tr><td>Q1</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Q2</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Q3</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Q4</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr class="total"><td>Total</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <p>Tightest quarter: ___. What we will do about it: ___.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Closing the gap">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Closing the gap</h2>
+    <p class="lede">Most budgets do not balance the first time. The gap is not a failure. Hiding it is.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>Hillside's gap</h3>
+  <p>Hillside's budget ends $1,960 short: $369,000 in, $370,960 out. A $1,960 gap on a $370,960 budget is half of one percent — small, and exactly the size that gets waved through. Do not wave it through. A gap you name is a decision. A gap you ignore is a draw on the bank, and the bank is the reserve.</p>
+
+  <h3 class="lesson"><span class="lno">6.2</span>The honest ways to close it</h3>
+  <p>There are only four, and the course names them in the order to try them:</p>
+  <ol>
+    <li><strong>Raise income you can name.</strong> A donor, a fee, an event — with a name attached, not a hope.</li>
+    <li><strong>Cut spending you can name.</strong> A line, an amount, and what stops happening because of it.</li>
+    <li><strong>Use the reserve, on purpose.</strong> A board decision, minuted, with a plan to rebuild it — not a quiet draw.</li>
+    <li><strong>Change the plan.</strong> Delay a hire, move an event, phase a program. The budget follows the plan; the plan does not follow the budget.</li>
+  </ol>
+  <p>What does not close a gap: raising an income line with no source behind it, cutting a line you will spend anyway, or leaving the gap in and hoping the year is kind.</p>
+
+  <div class="example">
+    <h4>Worked example: closing Hillside's gap</h4>
+    <p>Hillside closes its $1,960 gap in front of you. Raise the spring event target from $18,500 to $21,000 — an extra $2,500, because two sponsors have already said yes in writing and the ticket price is going up $5. Trim training from $3,900 to $3,400 — $500 less, because one conference moves online. The swing is $3,000. The revised budget ends +$1,040. That $1,040 is not a surplus to spend. It is a margin of about a third of one percent, and it stays in the bank.</p>
+    <p class="notice"><em>Notice what did not happen: nobody invented $25,000 of grant income, and nobody cut the audit. The gap was closed with a named sponsor, a named ticket rise, and a named conference.</em></p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Brookfield's choice</h4>
+    <p>Brookfield ends +$3,500, so it has no gap — but its board wants a $5,000 contingency for a roof repair that may or may not happen this year. In writing: (a) what happens to Brookfield's net if the roof costs $5,000, (b) which of the four honest ways would you use, and why, and (c) what would you refuse to do?</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) $3,500 − $5,000 = −$1,500. Brookfield would end the year $1,500 short. (b) Use the reserve, on purpose: the bank holds $41,000, and a roof is exactly what a reserve is for — a board decision, minuted, with the reserve rebuilt from next year's surplus. (c) Refuse to raise an income line to cover it. A roof is a cost, not a fundraising target, and budgeting $5,000 of income with no source behind it would hide the draw instead of deciding it.</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — The board packet">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">20 minutes</span></div>
+    <h2>The board packet: one page</h2>
+    <p class="lede">Your board will not read twelve pages of lines. It will read one page. Make it the right one.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>What the one page holds</h3>
+  <ul>
+    <li><strong>The headline:</strong> income, expenses, and net, this year against last year actual.</li>
+    <li><strong>The three lines that moved most,</strong> with one sentence each on why.</li>
+    <li><strong>The concentration:</strong> your largest source as a share of income.</li>
+    <li><strong>The reserve:</strong> how many months the bank holds now, and at its lowest point.</li>
+    <li><strong>The gap, if there is one,</strong> and how you propose to close it — or the surplus, and what you propose to do with it.</li>
+    <li><strong>The decision you are asking for:</strong> approve the budget. Say so, plainly.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">7.2</span>What the one page does not hold</h3>
+  <p>It does not hold every line. The full budget goes behind it, for the treasurer and the finance committee. It does not hold jargon. "Fringe at 22%" is fine; "personnel cost absorption variance" is not. And it does not hold surprises: if the board learns about the gap in the meeting, you have failed, however good the packet is. The packet goes out a week early, and the treasurer has already seen it.</p>
+
+  <div class="example">
+    <h4>Worked example: Hillside's one page</h4>
+    <p>Hillside Family Services — FY2027 budget summary. Income $369,000 (last year actual $351,200). Expenses $370,960 (last year $349,800). Net +$1,040 after the gap close (last year +$1,400). Largest source: the county contract, $214,000, 58% of income. Reserve: 2.1 months at the start of the year, 1.6 months at the lowest point (end of Q3). Gap closed by a $2,500 event rise and a $500 training trim. Decision asked: approve the budget as presented.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Brookfield's one page</h4>
+    <p>Write Brookfield's one-page summary, in the same shape: income $212,400 (last year $204,700), expenses $208,900 (last year $201,300), net +$3,500 (last year +$3,400), largest source the city contract $118,000 at 56%, reserve about 2.4 months at the start ($41,000 ÷ $17,408) and about 1.9 months at the lowest point (end of Q1), and the roof: a $5,000 contingency the board is asked to approve from the reserve. Write the decision line.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Brookfield Neighborhood House — FY2027 budget summary. Income $212,400 (last year actual $204,700). Expenses $208,900 (last year $201,300). Net +$3,500 (last year +$3,400). Largest source: the city contract, $118,000, 56% of income. Reserve: about 2.4 months at the start of the year, about 1.9 months at the lowest point (end of Q1). Contingency: a $5,000 roof repair, to be met from the reserve if it happens, by board decision. Decision asked: approve the budget as presented, including the $5,000 roof contingency from the reserve.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: The one-page board summary</h4>
+    <table><tbody>
+      <tr><th style="width:42%">Income (this year / last year actual)</th><td></td></tr>
+      <tr><th>Expenses (this year / last year actual)</th><td></td></tr>
+      <tr><th>Net</th><td></td></tr>
+      <tr><th>Largest income source and its share</th><td></td></tr>
+      <tr><th>Reserve now (months)</th><td></td></tr>
+      <tr><th>Reserve at lowest point (months)</th><td></td></tr>
+      <tr><th>Gap or surplus, and how it is handled</th><td></td></tr>
+      <tr><th>Decision asked</th><td></td></tr>
+    </tbody></table>
+    <p class="small">One line each, no jargon.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — Monitoring and revising">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>After approval: monitoring and revising</h2>
+    <p class="lede">A budget is not finished when the board approves it. It is finished when the year ends, and you have watched it every month in between.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>Budget-to-actual, monthly</h3>
+  <p>Every month, put two columns next to each other: what the budget said, and what actually happened. The difference is the variance, and the variance is the conversation. A variance with a reason is information. A variance without one is a question you have to answer before the board asks it.</p>
+
+  <h3 class="lesson"><span class="lno">8.2</span>When to revise</h3>
+  <p>Revise the budget when something real changes: a contract lost, a grant awarded, a post empty for six months, a cost that will not come back down. Do not revise it because a month was bad — a month is weather. Do revise it when the year has changed. A revised budget goes back to the board, with the same one page, showing what changed and why. A budget revised in private is not a budget. It is a guess you are keeping to yourself.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>The three numbers to watch all year</h3>
+  <ol>
+    <li><strong>Cash in the bank, in months of spending.</strong> Not the surplus. The months.</li>
+    <li><strong>Your largest income source, against plan.</strong> If it slips, everything slips.</li>
+    <li><strong>People costs, against plan.</strong> Three quarters of spending, and the hardest to change mid-year.</li>
+  </ol>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Brookfield in June</h4>
+    <p>It is June. Brookfield's city contract has paid $59,000 of the $118,000 budgeted — exactly half, on time. Donations are $11,000 against a half-year plan of $13,200 — $2,200 behind. The Family Specialist post was empty in January and February, so salaries are $5,500 under plan. In writing: (a) is Brookfield ahead or behind, and by how much, (b) what would you tell the board, and (c) would you revise the budget?</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>(a) Roughly level, and slightly ahead: donations are $2,200 behind, but salaries are $5,500 under plan, so Brookfield is about $3,300 ahead of where the budget said it would be — but the $2,200 of missing donations is a real shortfall, and the $5,500 of salary saving is a vacancy, not a saving that lasts. (b) Tell the board both facts, plainly: the contract is on track, donations are soft, and the vacancy saving ends when the post is filled. (c) Not yet. A $2,200 donation shortfall in June is weather, not a changed year — watch July and August, and revise in September if donations are still behind.</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+
+  <dl class="gloss">
+    <dt>Actuals</dt><dd>what really happened, as opposed to what the budget planned.</dd>
+    <dt>Budget-to-actual</dt><dd>the comparison of planned figures against real ones, usually monthly.</dd>
+    <dt>Concentration</dt><dd>how much of your income depends on one source.</dd>
+    <dt>Depreciation</dt><dd>spreading the cost of something already bought across its useful life. A real cost for the accounts; no cash leaves the bank for it this year.</dd>
+    <dt>Fringe</dt><dd>the cost of employing a person beyond salary: payroll taxes, health insurance, retirement, workers' compensation.</dd>
+    <dt>Net</dt><dd>income minus expenses. Positive is a surplus; negative is a deficit.</dd>
+    <dt>Reserve</dt><dd>money held back, usually measured in months of spending, for the tight month and the surprise.</dd>
+    <dt>Variance</dt><dd>the difference between the budget and the actual. A variance with a reason is information.</dd>
+  </dl>
+
+  <h3 class="lesson">About this course</h3>
+  <p>Building a Nonprofit Budget from the Ground Up is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own organization's numbers.</p>
+
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+
+  <p class="small">Building a Nonprofit Budget from the Ground Up · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice, tax advice, or accounting advice.</p>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var KEY = 'lw-nonprofit-budget-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — Last year\u2019s actuals', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — Income, line by line', sub:'30 minutes'},
+  {id:'u3', label:'Lesson 3 — People costs', sub:'30 minutes'},
+  {id:'u4', label:'Lesson 4 — Everything else', sub:'25 minutes'},
+  {id:'u5', label:'Lesson 5 — The monthly view', sub:'30 minutes'},
+  {id:'u6', label:'Lesson 6 — Closing the gap', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — The board packet', sub:'20 minutes'},
+  {id:'u8', label:'Lesson 8 — Monitoring & revising', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = btn.textContent.replace(/^✓ Read — tap to undo$/, 'Mark as read'); if(!btn.textContent.startsWith('Mark')) btn.textContent = 'Mark as read'; 
+      // restore specific labels
+      var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+      btn.textContent = labels[idx]; btn.classList.remove('done-state');
+    }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+// mark buttons
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+// pager
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

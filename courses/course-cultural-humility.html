@@ -1,0 +1,702 @@
+<!doctype html>
+<!-- Cultural Humility in Family Services — Ledger Wren Online Academy, First edition (built 2026-12-04) -->
+<!-- Learner copy. Self-study course. Certificate of completion only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Cultural Humility in Family Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .warnbox.danger{background:var(--red-soft);border:1px solid var(--red)}
+  .warnbox.danger h4{color:var(--red)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Cultural Humility in Family Services</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 9 sections (overview + 8 lessons)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course with a Certificate of completion. Work the exercises first, then check your thinking against the model answers in the Answers section.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course lessons"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first · about 3 hours</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace.<br>
+    Planned price: $59. This is a planned price, not a live price.<br><br>
+    <strong>Your reporting duties do not change:</strong> if you have reason to believe a child is being harmed, report it. In Indiana, the DCS child abuse and neglect hotline is 1-800-800-5556. See the Academy&rsquo;s Ethics, Boundaries &amp; Mandatory Reporting course for the full duties.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Cultural Humility in Family Services</h2>
+    <p class="subtitle">Listening across difference, and repairing the mistakes — for the workers who sit in the room</p>
+    <p class="lede">This course trains frontline workers in cultural humility: the habit of noticing what you do not know about another person&rsquo;s life, asking about it instead of guessing, and adapting your practice without stereotyping — and of repairing the mistake when you get it wrong.</p>
+  </div>
+
+  <p><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</p>
+
+  <div class="warnbox">
+    <h4>Read this first: respect is the method, not the decoration</h4>
+    <p>This course is about how you work with families, not about their private lives. Nothing in it asks you to question a family&rsquo;s beliefs, food, prayer, or routines — it asks you to make room for them. If a family&rsquo;s practices are unfamiliar to you, that is a reason to ask and to listen, not a reason to judge. If you are a worker and something in this course touches your own experience, take it to supervision, not to the family in front of you.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>What this course is — and what it is not</h4>
+    <p>This course is facilitated support and planning, not therapy. It does not diagnose or treat anything, and it does not train you to provide clinical care. Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician, and this course does not claim otherwise.</p>
+    <p>This course states no statute, penalty, or fee as fact. Where agency rules or reporting duties are mentioned, the course states only the general point — check your agency&rsquo;s current policy, and check the law yearly, because rules change.</p>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Say what cultural humility is, and how it differs from cultural competence.</li>
+      <li>Notice your own culture, values, and assumptions before they shape a visit.</li>
+      <li>Ask about a family&rsquo;s routines and preferences instead of guessing them.</li>
+      <li>Listen across difference — including silence, disagreement, and things left unsaid.</li>
+      <li>Work with a professional interpreter, and know why a family member should not be the interpreter.</li>
+      <li>Adapt your practice — times, food, forms, language — without stereotyping the family in front of you.</li>
+      <li>Repair a mistake plainly: name it, apologize, fix what can be fixed, and do not make the family carry it.</li>
+      <li>Keep a practice of reflection, supervision, and feedback that lasts after the course ends.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <p><em>Elena, Ana, Luis, Sofia, and the families in this course are fictional composites, invented for teaching. They describe no real person. Any resemblance to a real person is coincidence. Every vignette in this course is labeled as a fictional composite.</em></p>
+  <ul>
+    <li><strong>Elena and the family of Ana and Luis (worked example)</strong> — a fictional composite: a worker who books a home visit across a family&rsquo;s prayer and meal time, and learns to ask first. You will follow Elena through every lesson.</li>
+    <li><strong>Sofia&rsquo;s five-worker intake team (exercise case)</strong> — a different fictional composite. The exercises use Sofia&rsquo;s team, so no worked example solves an exercise for you.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. The eight lessons total exactly 180 minutes — about 3 hours. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles in the Answers section.</p>
+  <table>
+    <tr><th>Lesson</th><th>Title</th><th class="num">Minutes</th></tr>
+    <tr><td>1</td><td>What cultural humility is</td><td class="num">20</td></tr>
+    <tr><td>2</td><td>Your own culture first</td><td class="num">20</td></tr>
+    <tr><td>3</td><td>Listening across difference</td><td class="num">25</td></tr>
+    <tr><td>4</td><td>Working with interpreters</td><td class="num">20</td></tr>
+    <tr><td>5</td><td>Adapting practice without stereotyping</td><td class="num">25</td></tr>
+    <tr><td>6</td><td>When you get it wrong: repair</td><td class="num">25</td></tr>
+    <tr><td>7</td><td>Power, bias, and the systems around the work</td><td class="num">20</td></tr>
+    <tr><td>8</td><td>A practice you can keep</td><td class="num">25</td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="num">180</td></tr>
+  </table>
+
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; check your agency&rsquo;s current policy and refer legal questions to a lawyer or an advocate.</p>
+</section>
+
+<!-- ================= LESSON 1 ================= -->
+<section class="unit" id="u1" data-title="Lesson 1: What cultural humility is">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 1</span><span class="badge ready">20 minutes</span></div>
+    <h2>What cultural humility is</h2>
+    <p class="lede">Cultural humility is not a list of facts about other people. It is a habit: noticing what you do not know, asking about it, and letting the person in front of you be the expert on their own life.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>The definition</h3>
+  <p>Cultural humility means approaching each person with the understanding that you do not know their life from the inside, and that your job is to learn from them rather than to teach them about themselves. It has three parts that run through the whole course: self-reflection — noticing your own culture and assumptions; listening — asking open questions and believing the answers; and repair — owning mistakes and fixing what can be fixed. Humility is not the same as uncertainty about everything. You can be sure of your professional duties and still be humble about a family&rsquo;s life.</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>Humility is not competence</h3>
+  <p>Cultural competence is often taught as knowledge: learn the customs, learn the phrases, learn the rules, and you will be ready. The trouble is that no list of facts covers the family in front of you. A list tells you what some people do; it cannot tell you what this family does. Competence, taught that way, tempts a worker to guess — to assume the family fasts, or does not, or eats this, or prays that — and guessing is where stereotyping starts. Humility keeps the competence and changes the order: learn what you can, and then ask the family what is true for them. Knowledge is the starting point, not the answer.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>Why it matters in family services</h3>
+  <p>A worker holds power in the room: the worker decides the time of the visit, the questions on the form, the words in the note, and often whether a service continues. A family that feels judged or misread will stop telling the worker what matters — and the worker will keep working from a wrong picture. Humility is what keeps the information flowing. A family that is asked, listened to, and believed will tell you what you need to know to help. A family that is assumed about will not.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: the visit that did not fit</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena books her first home visit with Ana and Luis for 6:30 p.m., for 60 minutes. On paper, the time is convenient: after the working day, before the evening is over. The visit would end at 7:30 p.m. What Elena does not know yet is that the family prays together from 7:00 to 7:20 p.m., and eats the main shared meal of the day together at 7:30 p.m. Her 60-minute visit would overlap their prayer by 20 minutes and run straight into their meal. She has not done anything unkind. She has done something ordinary: she chose a time without asking what the family&rsquo;s evening looks like. That is the moment this course starts from — not a failure of character, but a failure to ask.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Sofia&rsquo;s team: competence or humility?</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team of 5 workers is preparing for a new set of families. One worker says, &ldquo;I have read about these families&rsquo; customs, so I know what to expect.&rdquo; Another says, &ldquo;I have read the same material, and I still need to ask each family what is true for them.&rdquo; In writing: (a) which worker is practicing cultural humility, and why, in two sentences; (b) name the risk in the first worker&rsquo;s approach, in one sentence; and (c) write the one question the team should ask every family at the first meeting.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section class="unit" id="u2" data-title="Lesson 2: Your own culture first">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 2</span><span class="badge ready">20 minutes</span></div>
+    <h2>Your own culture first</h2>
+    <p class="lede">You cannot see your own assumptions until you look at them. The worker&rsquo;s culture — not only the family&rsquo;s — is in the room at every visit.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>What &ldquo;your own culture&rdquo; means here</h3>
+  <p>Your culture is not only where your family came from. It is the ordinary things you take for granted: what time dinner is, who speaks first in a family, whether you knock or walk in, whether you take your shoes off, whether a direct question is polite or rude, whether a professional should be warm or formal. None of these is right or wrong. All of them shape what you notice, what surprises you, and what you silently expect a family to do. A worker who has never examined those expectations will read a family&rsquo;s difference as a problem, when it is only a difference.</p>
+
+  <h3 class="lesson"><span class="lno">2.2</span>The worker&rsquo;s power in the room</h3>
+  <p>The worker holds the pen, the form, and the clock. The worker decides when the visit happens, how long it lasts, what is written down, and what happens next. That power is real even when the worker is kind, and it is felt most by the family with the least power of their own. Humility starts with naming that: &ldquo;I am the one with the form and the timetable. The family is the one with the knowledge of their own life.&rdquo; A worker who forgets the power imbalance will mistake a family&rsquo;s politeness for agreement, and silence for consent.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>A short self-reflection before each visit</h3>
+  <p>Elena spends 15 minutes before each visit reviewing her notes and her questions — 6 visits a week, so 90 minutes a week of preparation. Three of those minutes are for herself, and she asks three questions: What am I assuming about this family before I walk in? What would surprise me, and would I treat the surprise as a problem? What do I need to ask rather than guess? She writes the answers in her own notes, not in the family file. The reflection is private. The change it makes is visible: she walks in asking, not assuming.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: what she assumed about 6:30</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena chose 6:30 p.m. because it suited her day: after her other visits, before her evening. She assumed the family&rsquo;s evening would look like hers — dinner at some point, nothing fixed, a visitor welcome whenever. She did not ask what the family&rsquo;s evening looks like, because it had not occurred to her that an evening could be structured differently from her own. Her assumption was not hostile. It was invisible to her, which is exactly why it shaped the visit. When she later asks Ana what the family&rsquo;s evenings look like, Ana tells her about the 7:00 p.m. prayer and the 7:30 p.m. meal — and Elena can see, for the first time, what her 6:30 p.m. booking would have cost them.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Sofia&rsquo;s team: the assumption on the form</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team reviews their 24-question intake form and finds a question that assumes every family eats dinner together at a table, at a fixed time, every night. In writing: (a) name the assumption inside that question, in one sentence; (b) say what the question misses about a family whose evenings run differently; and (c) rewrite the question so it asks instead of assuming.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section class="unit" id="u3" data-title="Lesson 3: Listening across difference">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 3</span><span class="badge ready">25 minutes</span></div>
+    <h2>Listening across difference</h2>
+    <p class="lede">Listening across difference is not waiting for your turn to speak. It is making room for an answer you did not expect, and believing it when it comes.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Ask open questions, then stop</h3>
+  <p>The most useful question in this course is an open one with a full stop after it: &ldquo;Tell me how your household runs in the evenings.&rdquo; &ldquo;What should I know before I visit?&rdquo; &ldquo;What would make this easier for your family?&rdquo; Then stop. Do not fill the silence with suggestions. Do not offer your own routine as a model. A family that is given room will tell you what matters to them; a family that is led will tell you what you seem to want to hear.</p>
+
+  <h3 class="lesson"><span class="lno">3.2</span>Silence is information, not failure</h3>
+  <p>A pause after your question is not a problem to fix. The person may be thinking, translating, deciding how much to share, or waiting to see whether you are safe to tell. A worker who rushes to fill silence teaches the family that their careful answer is not wanted — only a quick one is. Wait. If the silence lasts, you can say, &ldquo;Take your time,&rdquo; and mean it. The answer that comes after a pause is often the honest one.</p>
+
+  <h3 class="lesson"><span class="lno">3.3</span>Disagreement is information too</h3>
+  <p>A family may disagree with your suggestion, your timetable, or your reading of a situation. Disagreement is not resistance to help. It is information about what fits their life and what does not. The humble response is not to push harder but to ask: &ldquo;What would work better?&rdquo; A worker who treats disagreement as a problem will keep offering the wrong help, more firmly. A worker who treats it as information will adjust.</p>
+
+  <h3 class="lesson"><span class="lno">3.4</span>Write down what they said, in their words</h3>
+  <p>A note that says &ldquo;family prays 7:00–7:20 p.m., meal at 7:30 p.m.&rdquo; is useful. A note that says &ldquo;family has a rigid evening routine&rdquo; is a judgment wearing a note&rsquo;s clothes. Record what the family told you, in their words, with the facts: times, names, routines. Do not tidy the language, do not add your interpretation, and do not write a conclusion where a fact belongs. The note is the record the next worker will read — and the next worker should meet the family, not your opinion of them.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: asking, and hearing the answer</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena telephones Ana before the first visit and asks, &ldquo;What should I know about how your household runs in the evenings, so that I fit my visits around your life?&rdquo; Ana tells her: the family prays together from 7:00 to 7:20 p.m., and eats the main shared meal together at 7:30 p.m. Elena writes it down in Ana&rsquo;s words — the times, the prayer, the meal — and she does not add a comment of her own. She now knows what she did not know when she booked 6:30 p.m.: the visit would have overlapped the prayer by 20 minutes and run into the meal. She has not yet fixed anything. She has done the thing that makes fixing possible: she asked, she listened, and she believed the answer.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Sofia&rsquo;s team: twelve families, one question</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team asks 12 families over 4 weeks — 3 families a week — for feedback on the intake form. 9 of the 12 families (75%) say one question felt intrusive. 3 of the 12 (25%) say the form missed something important. In writing: (a) what should the team do first with that feedback — defend the question, or change it — and why, in two sentences; (b) write the one question the team should ask the 9 families next, to learn what made the question feel intrusive; and (c) say what the team should do with the 3 families&rsquo; point about what the form missed.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<section class="unit" id="u4" data-title="Lesson 4: Working with interpreters">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 4</span><span class="badge ready">20 minutes</span></div>
+    <h2>Working with interpreters</h2>
+    <p class="lede">An interpreter is a professional, not a favor. The way you book, brief, and work with one decides whether the family is heard — or only half heard.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>Book a professional, not a family member</h3>
+  <p>Use a professional interpreter whenever one is available. Do not ask a child to interpret — a child should never carry an adult conversation, and a child who interprets for a parent loses the protection of being a child in the room. Do not ask a relative or a friend to interpret for the family either: the family may not want them to hear what is being said, and the relative may soften, skip, or reshape the words. If no professional interpreter is available, say so plainly, record what you did instead, and keep the visit short and the questions simple — and raise the gap with your supervisor, because it is a service gap, not the family&rsquo;s problem.</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>Brief before, debrief after</h3>
+  <p>Elena books the interpreter for 85 minutes: 15 minutes briefing before the visit, 60 minutes in the visit, and 10 minutes debrief after it. In the briefing she says what the visit is for, what she hopes to learn, and any words or topics that may be sensitive. In the debrief she checks what was unclear, what she may have missed, and whether anything needs following up. The briefing and the debrief are part of the work, not extras — an interpreter who walks in cold cannot do the job well, and a worker who never debriefs cannot learn from the visit.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>How to work in the room</h3>
+  <p>Speak to the family, not to the interpreter. Look at the person you are speaking with. Use short sentences, one idea at a time, and pause so the interpreter can work. Do not say &ldquo;tell them…&rdquo; — say what you mean, directly, to the family. Do not ask the interpreter for their opinion of the family, and do not let the interpreter answer for the family. If the family and the interpreter speak to each other, wait: they may be clarifying a word. Then check with the family, through the interpreter, that you have understood.</p>
+
+  <h3 class="lesson"><span class="lno">4.4</span>Check understanding, both ways</h3>
+  <p>At the end of the visit, check understanding in both directions: &ldquo;Can I say back what I have understood, so you can correct me?&rdquo; and &ldquo;Is there anything you would like me to explain again?&rdquo; Then write down what the family said, in their words as interpreted, and note that an interpreter was present. A note that hides the interpreter&rsquo;s role misleads the next worker about how the conversation happened.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: the interpreter, briefed and debriefed</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena books a professional interpreter for her rescheduled visit with Ana and Luis — 15 minutes briefing, 60 minutes in the visit, 10 minutes debrief, 85 minutes in all. In the briefing she explains that the visit is about the family&rsquo;s routines and what support would fit, and she mentions the evening prayer and meal so the interpreter is not surprised by them. In the visit she speaks to Ana and Luis, not to the interpreter, in short sentences, and she pauses. In the debrief she asks what was unclear. The interpreter says one of Elena&rsquo;s questions about the children&rsquo;s bedtime did not translate cleanly, and Elena writes that down so she can ask it differently next time. The visit costs Elena 85 minutes of the interpreter&rsquo;s time. It buys her a conversation the family could actually take part in.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Sofia&rsquo;s team: who interprets?</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team is about to meet a family and no professional interpreter is available that day. A worker suggests asking the family&rsquo;s 16-year-old daughter to interpret, because she speaks both languages fluently. In writing: (a) say whether the team should do that, and why, in two sentences; (b) name two things the team should do instead; and (c) write what the team should record about the visit.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 5 ================= -->
+<section class="unit" id="u5" data-title="Lesson 5: Adapting practice without stereotyping">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 5</span><span class="badge ready">25 minutes</span></div>
+    <h2>Adapting practice without stereotyping</h2>
+    <p class="lede">Adapting your practice means changing what you do to fit the family in front of you. Stereotyping means deciding what the family needs before you meet them. They look similar from the outside. They are opposites.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>Adapt the practice, not the person</h3>
+  <p>The practice is yours to change: the time of the visit, the length of the visit, the questions on the form, the words in the note, the food you bring, the room you meet in. The person is not yours to change. When Elena moves her visit from 6:30 p.m. to 5:00 p.m., she is adapting her practice — the family&rsquo;s evening stays exactly as it is. Adaptation is a change you make. Stereotyping is a change you expect the family to make, or a conclusion you draw about them before you have asked.</p>
+
+  <h3 class="lesson"><span class="lno">5.2</span>One family at a time</h3>
+  <p>What is true for one family may not be true for the next, even when the two families look similar to you. Two families may share a language, a faith, a country of origin, or a neighborhood — and keep different hours, eat different food, pray differently, or not at all. The only way to know what is true for this family is to ask this family. A worker who says &ldquo;I know how these families live&rdquo; has stopped learning, and has started stereotyping.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>Food, prayer, and the ordinary details</h3>
+  <p>Food and prayer are where respect shows up in the ordinary details. If you bring food to a visit, ask first what the family eats and what they do not — and do not bring food the family cannot eat and then ask them to be grateful for it. If a visit falls near a family&rsquo;s prayer time, do not schedule across it, and do not ask the family to move it for you. If you do not know whether something matters to the family, ask: &ldquo;Is there anything about how we meet that I should change so it fits your household?&rdquo; The question costs nothing. The assumption it replaces can cost the relationship.</p>
+
+  <h3 class="lesson"><span class="lno">5.4</span>What not to do</h3>
+  <p>Do not compliment a family on how &ldquo;well&rdquo; they have adapted to your way of doing things — the compliment says your way is the standard and theirs was a problem. Do not ask a family to explain their whole culture to you, as if one family owed you a lesson. Do not use what one family told you as a fact about the next family. And do not write a family&rsquo;s routines into a note as a label — &ldquo;religious family,&rdquo; &ldquo;traditional household&rdquo; — when the facts will do: &ldquo;prays together 7:00–7:20 p.m., meal at 7:30 p.m.&rdquo;</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: the visit, moved</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena moves the visit to 5:00 p.m. for 45 minutes. It ends at 5:45 p.m., leaving 75 minutes before the family&rsquo;s 7:00 p.m. prayer — room for the family to carry on with their evening, and room for Elena to leave without rushing. She does not ask the family to move their prayer or their meal. She does not tell them the new time is a favor. She says, plainly: &ldquo;I booked the first time without asking about your evenings. This time fits around yours.&rdquo; The change she made was small — 6:30 p.m. to 5:00 p.m., 60 minutes to 45. The message it carries is not small: your household runs your way, and my visit fits around it.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Sofia&rsquo;s team: the form, changed</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team changes the intake form on the basis of the 12 families&rsquo; feedback: they remove 6 questions, reword 8, and add 2 new ones. The form goes from 24 questions to 20 (24 − 6 + 2 = 20). Completion time falls from 45 minutes to 30 minutes, saving 15 minutes per intake — and with 40 intakes a month, that is 600 minutes, or 10 hours a month, given back to families and workers. In writing: (a) say why removing questions is an adaptation and not a loss, in two sentences; (b) name one thing the team must check after the change, and how; and (c) write the one sentence the team should say to the next family about the new form.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 6 ================= -->
+<section class="unit" id="u6" data-title="Lesson 6: When you get it wrong — repair">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 6</span><span class="badge ready">25 minutes</span></div>
+    <h2>When you get it wrong: repair</h2>
+    <p class="lede">You will get it wrong. Every worker does. What matters is not the mistake — it is what you do in the minute after it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>Name it plainly</h3>
+  <p>Repair starts with naming what happened, without softening it into nothing: &ldquo;I booked the visit across your prayer time without asking.&rdquo; Not &ldquo;there was a misunderstanding,&rdquo; which spreads the blame around, and not &ldquo;I am sorry if you were offended,&rdquo; which asks the family to carry the apology. Name the act, in plain words, and name who did it. A family that hears a plain account can believe the next thing you say. A family that hears a fog cannot.</p>
+
+  <h3 class="lesson"><span class="lno">6.2</span>Apologize, then fix what can be fixed</h3>
+  <p>An apology is not the repair — it is the door to the repair. After the apology, fix what can be fixed: move the visit, change the form, correct the note, rebook the interpreter. Do it promptly, and do it yourself where you can — do not hand the family the job of fixing your mistake. Then say what you will do differently: &ldquo;Next time I will ask about your evenings before I book.&rdquo; A repair the family has to supervise is not a repair.</p>
+
+  <h3 class="lesson"><span class="lno">6.3</span>Do not make the family carry it</h3>
+  <p>Do not ask the family to reassure you: &ldquo;You are not upset, are you?&rdquo; Do not ask them to educate you on the spot: &ldquo;Tell me everything about your culture so I do not get it wrong again.&rdquo; Do not perform the apology so that the family ends up comforting you. The family&rsquo;s job is to live their life. Your job is to learn from the mistake and to do the learning somewhere else — in supervision, in training, in your own reading — not in their living room.</p>
+
+  <h3 class="lesson"><span class="lno">6.4</span>What repair is not</h3>
+  <p>Repair is not pretending the mistake did not happen, and it is not over-apologizing until the family gives up and says it is fine. It is not a single apology that closes the subject forever — if the same mistake happens again, the first repair did not hold, and the family is entitled to say so. And repair is not a substitute for changing the practice: an apology for a bad form, followed by the same bad form, is not a repair at all.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: the apology, and the new time</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena telephones Ana and says, plainly: &ldquo;I booked our first visit for 6:30 p.m. without asking about your evenings. That time would have run across your prayer and your meal, and that was my mistake, not yours.&rdquo; She does not ask Ana to reassure her. She offers the fix herself: a 5:00 p.m. visit for 45 minutes, ending at 5:45 p.m., leaving 75 minutes before the family&rsquo;s 7:00 p.m. prayer. Ana accepts. Elena writes the new time in her notes, and she writes the family&rsquo;s evening times — 7:00–7:20 p.m. prayer, 7:30 p.m. meal — in the family file, in Ana&rsquo;s words, so the next worker does not repeat the mistake. The apology took a minute. The note makes it last.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Sofia&rsquo;s team: the apology the team owes</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team realises the old 24-question form asked 12 families a question that felt intrusive — and that 9 of the 12 said so. In writing: (a) write the two sentences the team should say to the families, naming the mistake plainly; (b) name two fixes the team should make, beyond the apology; and (c) write the one thing the team should not ask the families to do.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 7 ================= -->
+<section class="unit" id="u7" data-title="Lesson 7: Power, bias, and the systems around the work">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 7</span><span class="badge ready">20 minutes</span></div>
+    <h2>Power, bias, and the systems around the work</h2>
+    <p class="lede">Humility is not only a personal habit. It is also a question about the systems you work inside: the forms, the timetables, the rules — and who they were written for.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>The form is a system, not a person</h3>
+  <p>A worker can be humble and still hand a family a form that is not. Sofia&rsquo;s team found that out: the 24-question form was nobody&rsquo;s personal rudeness — it was a document the team had inherited, and nobody had asked the families about it until Sofia&rsquo;s team did. Systems carry bias quietly: a question that assumes one kind of household, a timetable that assumes one kind of working day, a rule that assumes one kind of family. Finding that bias is part of the job, not an extra.</p>
+
+  <h3 class="lesson"><span class="lno">7.2</span>Notice who the system was written for</h3>
+  <p>Ask, about any form, timetable, or rule: who was this written for? Whose evening does it assume? Whose language does it use? Who would find it easy, and who would find it intrusive, confusing, or impossible? If the answer is &ldquo;people like us, in this office,&rdquo; the system needs changing — and the people to ask about the change are the families who use it, not only the workers who administer it. Sofia&rsquo;s team asked 12 families. That is the method.</p>
+
+  <h3 class="lesson"><span class="lno">7.3</span>Your reporting duties do not change</h3>
+  <div class="warnbox">
+    <h4>The duty is the same for everyone</h4>
+    <p>Cultural humility does not change your professional duties. If you have reason to believe a child is being harmed, you report it — the duty is the same whatever the family&rsquo;s background, and it is never softened by respect for a family&rsquo;s culture. The Academy&rsquo;s Ethics, Boundaries &amp; Mandatory Reporting course sets out the reporting duties in full. In Indiana, the DCS child abuse and neglect hotline is 1-800-800-5556. Do not use cultural respect as a reason to look away from harm, and do not use a family&rsquo;s difference as a reason to report what you would not report for another family. The duty is the same for everyone. Check your agency&rsquo;s current policy, and check the law yearly.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.4</span>What you can change, and what you raise</h3>
+  <p>Some things you can change yourself: the time of a visit, the questions you ask, the words in your note. Some things you cannot change alone: a form owned by the agency, a timetable set by a contract, a rule set by a funder. Those you raise — with your supervisor, in writing, with the families&rsquo; feedback attached — and you keep raising them until they are answered. Raising a problem is not complaining. It is the work.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: the timetable she could not change</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Elena&rsquo;s agency sets home-visit hours as 9:00 a.m. to 7:00 p.m. Her rescheduled 5:00 p.m. visit fits inside those hours. But a family that can only meet after 7:00 p.m. would not fit — and Elena cannot change the agency&rsquo;s hours on her own. She raises it with her supervisor, in writing, with the facts: the hours, the families affected, and what she is asking for — a small number of later visits, agreed in advance. She does not promise the family anything she cannot deliver. She tells the family what she has asked for, and when she will tell them the answer. That is humility inside a system: honest about what you can change, and active about what you cannot.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Sofia&rsquo;s team: the rule that does not fit</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team finds an agency rule: every intake must be completed in one sitting, in the office, within 45 minutes. Several families have said the office is hard to reach and 45 minutes is too long in one sitting. In writing: (a) name the two assumptions inside that rule; (b) say what the team can change themselves and what they must raise, in two sentences; and (c) write the one sentence the team should say to a family while the rule is still in place.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 8 ================= -->
+<section class="unit" id="u8" data-title="Lesson 8: A practice you can keep">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 8</span><span class="badge ready">25 minutes</span></div>
+    <h2>A practice you can keep</h2>
+    <p class="lede">A course ends. The practice does not. Humility is kept alive by a routine: reflect, ask, check, and let the families tell you whether it is working.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>A monthly reflection, in writing</h3>
+  <p>Elena brings one written reflection a month to supervision — 12 a year. Each one is short: one visit, one assumption she noticed, one thing she asked instead of guessing, one thing she would do differently. She writes it for herself, not for the file. The routine matters more than any single reflection: a worker who reflects once a month will catch a pattern before it becomes a habit, and a worker who never reflects will keep making the same mistake politely.</p>
+
+  <h3 class="lesson"><span class="lno">8.2</span>Supervision is where the learning goes</h3>
+  <p>Take the hard moments to supervision, not to the family. &ldquo;I got this wrong — what should I have done?&rdquo; is a supervision question. So is &ldquo;I am not sure what I am missing about this family — help me see it.&rdquo; A supervisor who hears those questions can teach. A family that hears them is being asked to do the worker&rsquo;s learning for them. If your supervision does not make room for these questions, raise that too — supervision that only checks the paperwork is not supervision.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>Ask the families, again and again</h3>
+  <p>Sofia&rsquo;s team did not ask 12 families once and stop. They changed the form, and then they asked the next families whether the new form felt respectful and whether anything was still missing. Feedback is not a single survey. It is a loop: ask, change, ask again. A team that asks once and files the answers has performed humility. A team that keeps asking is practicing it.</p>
+
+  <h3 class="lesson"><span class="lno">8.4</span>The numbers to keep</h3>
+  <table>
+    <tr><th>Elena&rsquo;s week</th><th class="num">Figure</th></tr>
+    <tr><td>Caseload</td><td class="num">18 families</td></tr>
+    <tr><td>Home visits</td><td class="num">6 a week</td></tr>
+    <tr><td>Time per visit</td><td class="num">60 + 30 + 30 = 120 minutes (2 hours)</td></tr>
+    <tr><td>Visit time a week</td><td class="num">6 × 2 hours = 12 hours</td></tr>
+    <tr><td>Preparation</td><td class="num">15 minutes × 6 = 90 minutes a week</td></tr>
+    <tr><td>Reflection</td><td class="num">1 a month = 12 a year</td></tr>
+  </table>
+  <table>
+    <tr><th>Sofia&rsquo;s team</th><th class="num">Figure</th></tr>
+    <tr><td>Team</td><td class="num">5 workers</td></tr>
+    <tr><td>Intake form</td><td class="num">24 questions → 20 (6 removed, 8 reworded, 2 added)</td></tr>
+    <tr><td>Families asked</td><td class="num">12 over 4 weeks (3 a week)</td></tr>
+    <tr><td>Question felt intrusive</td><td class="num">9 of 12 (75%)</td></tr>
+    <tr><td>Said something was missing</td><td class="num">3 of 12 (25%)</td></tr>
+    <tr><td>Completion time</td><td class="num">45 minutes → 30 minutes</td></tr>
+    <tr><td>Time saved</td><td class="num">15 minutes per intake, 10 hours a month at 40 intakes</td></tr>
+  </table>
+  <p class="small">All figures in this course are invented for teaching. Re-check your agency&rsquo;s current policy before relying on any rule or number in it, and check the law yearly.</p>
+
+  <div class="example">
+    <h4>Worked example — Elena: one year on</h4>
+    <p><em>Elena is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>A year later, Elena&rsquo;s notes look different. Every family file carries the family&rsquo;s own words about their routines — prayer times, meal times, the hours that work and the hours that do not — written down when the family said them, not guessed afterwards. Her 6 visits a week still take 12 hours, and her 15 minutes of preparation before each visit still add up to 90 minutes a week, but the visits themselves are shorter and easier: she arrives at a time the family chose, she asks the questions the family can answer, and she leaves before the family&rsquo;s evening begins. She still gets things wrong. The difference is that she notices sooner, names it plainly, and fixes it faster — and the families tell her so, because she keeps asking.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Sofia&rsquo;s team: the loop, kept going</h4>
+    <p><em>Sofia and her team are fictional composites, invented for teaching. They describe no real person.</em></p>
+    <p>Sofia&rsquo;s team has a new form: 20 questions, 30 minutes to complete. The team meets for 30 minutes a week for 6 weeks — 180 minutes, 3 hours in all — to review how the new form is working. In writing: (a) name two things the team should check in those 6 weeks; (b) say what the team should do if the new form still feels wrong to families; and (c) write the one question the team should keep asking every family, at every intake, from now on.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u9" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. Each model answer is hidden until you choose to see it.</p>
+  </div>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 1</summary>
+    <p>(a) The second worker. She treats what she has read as a starting point, not an answer, and she still asks each family what is true for them — that is humility: knowledge plus asking. (b) The risk is stereotyping: assuming the family in front of her matches what she read, and missing what is actually true for them. (c) Any open question that invites the family to describe their own routines, for example: &ldquo;What should I know about how your household runs, so that I fit my visits around your life rather than the other way round?&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 2</summary>
+    <p>(a) The question assumes that a shared evening meal at a table, at a fixed time, is how every family lives. (b) It misses a family whose main shared meal is at a different time, or whose evening is shaped by prayer, work, or other routines — and it makes that family sound as if they are doing something wrong, when they are only doing something different. (c) Any open rewrite that asks rather than assumes, for example: &ldquo;Tell me about how meals and evenings usually work in your household, so we can plan around them.&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 3</summary>
+    <p>(a) Change it, or at least stop using it as it stands. When 9 of 12 families say a question feels intrusive, the question is the problem, not the families — defending it would teach the team nothing and cost them trust. (b) Any open question that invites the detail, for example: &ldquo;Can you tell me what about that question felt intrusive, so we can ask it differently or not at all?&rdquo; (c) Ask those 3 families what the form missed, write down what they say in their words, and add it — the families are the experts on what the form needs to ask.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 4</summary>
+    <p>(a) No. A child should never carry an adult conversation for the family — it puts her in the middle of her parents&rsquo; business and takes away her place as a child in the room, however fluent she is. (b) Any two of: rebook the visit for a day a professional interpreter is available; keep the visit short and the questions simple; use the time to agree the next visit and the interpreter booking; raise the gap with a supervisor so it is recorded as a service gap. (c) That no professional interpreter was available, what the team did instead, and that the gap was raised with a supervisor — so the next worker knows how the conversation happened and what was not covered.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 5</summary>
+    <p>(a) The questions removed were the ones families said felt intrusive or unnecessary — removing them does not lose information the team needs, it stops the team asking for information it has no right to demand at intake. Adaptation means changing the practice to fit the family, and a shorter form that families trust is better than a longer one they resent. (b) Any one check, done properly, for example: ask the next 12 families whether the new form feels respectful and whether anything is still missing, and compare the answers with the first round of feedback — the check is only real if the team asks again and listens again. (c) Any plain sentence, for example: &ldquo;Families told us the old form asked too much, so we changed it — please tell us if this version still gets anything wrong.&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 6</summary>
+    <p>(a) Any two plain sentences, for example: &ldquo;Our old form asked you a question that felt intrusive, and we should not have asked it that way. That was our mistake — the form was ours, and the question should never have been on it.&rdquo; (b) Any two of: remove the question from the form; reword the questions around it; add the two questions families said were missing; write the change into the team&rsquo;s notes so the next worker does not bring the old form back; ask the next 12 families whether the new form feels respectful. (c) Do not ask the families to reassure the team, to educate the team on the spot, or to do the work of fixing the form — the learning belongs in supervision and in the team&rsquo;s own review, not in the families&rsquo; time.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 7</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 7</summary>
+    <p>(a) That every family can reach the office, and that every family can give 45 minutes in one sitting — the rule assumes one kind of household, one kind of transport, and one kind of day. (b) The team can change how they run the sitting — shorter, with breaks, and with the questions that matter first — but they cannot change the rule itself; that they must raise with their supervisor, in writing, with the families&rsquo; feedback attached. (c) Any honest sentence, for example: &ldquo;The rule says we have to do this in one sitting in the office, and I know that is hard to reach — I have raised it with my supervisor, and in the meantime we will take breaks whenever you need them.&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 8</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 8</summary>
+    <p>(a) Any two of: whether families say the new form feels respectful; whether anything is still missing; whether the 30-minute completion time holds in practice; whether the 2 new questions are doing the work they were added for; whether any worker has quietly gone back to the old form. (b) Change it again, and say so — the loop does not stop because the team already changed the form once; a second change is not a failure, it is the practice working. (c) Any open question that keeps the loop alive, for example: &ldquo;Is there anything about this form, or about how we work with you, that we should change?&rdquo;</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u10" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Adaptation</strong> — Changing your own practice — the time of a visit, the questions on a form, the words in a note — to fit the family in front of you. The family does not change; the practice does.</p>
+  <p><strong>Cultural competence</strong> — Knowledge about cultures, customs, and practices. Useful as a starting point; dangerous as an answer, because no list of facts covers the family in front of you.</p>
+  <p><strong>Cultural humility</strong> — A habit, not a qualification: noticing what you do not know about another person&rsquo;s life, asking about it instead of guessing, and repairing the mistake when you get it wrong. Self-reflection, listening, and repair.</p>
+  <p><strong>Interpreter</strong> — A professional who carries the conversation between two languages. A child, a relative, or a friend of the family should not be asked to interpret.</p>
+  <p><strong>Power imbalance</strong> — The fact that the worker holds the form, the timetable, and the pen, and the family holds the knowledge of their own life. Humility starts with naming that imbalance.</p>
+  <p><strong>Repair</strong> — Naming a mistake plainly, apologizing, fixing what can be fixed, and changing the practice so it does not happen again — without asking the family to carry the apology.</p>
+  <p><strong>Self-reflection</strong> — The habit of noticing your own culture, values, and assumptions before they shape a visit: what you assume, what would surprise you, and what you need to ask rather than guess.</p>
+  <p><strong>Stereotyping</strong> — Deciding what a family needs, believes, or does before you have asked them, on the basis of what you know — or think you know — about a group they belong to.</p>
+  <p><strong>Supervision</strong> — The place the hard moments go: the mistakes, the uncertainties, and the questions you cannot answer alone. Not the family&rsquo;s living room.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u11" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — frontline workers, bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a lesson and do something differently the same week.</p>
+
+  <h3 class="lesson">About this course</h3>
+  <p><em>Cultural Humility in Family Services</em> sits in the Academy&rsquo;s Behavioral Health Continuing Education pillar. It is written for frontline workers and helping professionals — case managers, family support workers, intake staff, peer supporters, and anyone who sits in a room with a family. Planned price: $59 — shown as a planned price, not a live price.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician. This course is facilitated support and planning, and it does not present any technique as clinical treatment. She spent years working with families across difference, and this course draws on that work.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">About the law</h3>
+  <p>This course states no statute, penalty, or fee as fact. Where agency rules or reporting duties are mentioned, the course states only the general point — check your agency&rsquo;s current policy, and check the law yearly, because rules change. The DCS hotline number in Lesson 7 was verified December 4, 2026. This course is general information, not legal advice.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Ethics, Boundaries &amp; Mandatory Reporting</strong> — the Academy&rsquo;s flagship course in this pillar, for helping professionals who need a clear line on boundaries and reporting duties.</li>
+    <li><strong>Trauma-Informed Practice Foundations</strong> — the practitioner&rsquo;s version of trauma-informed work, for the same frontline staff.</li>
+    <li><strong>Documentation &amp; Case Notes That Hold Up</strong> — for the workers who write the notes, and the supervisors who read them.</li>
+  </ul>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Teaching inside the purchasing organization is permitted. In practice: run Lessons 1, 3, and 6 as a 90-minute team session, give Exercises 1, 3, and 6 as pre-reading, and keep Lesson 8 for supervision conversations. The reflection questions in Lesson 2 and the feedback loop in Lesson 8 may be reproduced in your own team materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course asks you to know everything about another person&rsquo;s life. It asks something narrower and harder: to notice what you do not know, to ask about it plainly, to listen to the answer, and to repair the mistake when you get it wrong. Do that consistently, and you will be the worker families trust with the truth.</p>
+
+  <p class="small">Cultural Humility in Family Services &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'What cultural humility is', h:'Lesson 1 · 20 min'},
+    {id:'u2',  n:'2', t:'Your own culture first', h:'Lesson 2 · 20 min'},
+    {id:'u3',  n:'3', t:'Listening across difference', h:'Lesson 3 · 25 min'},
+    {id:'u4',  n:'4', t:'Working with interpreters', h:'Lesson 4 · 20 min'},
+    {id:'u5',  n:'5', t:'Adapting practice without stereotyping', h:'Lesson 5 · 25 min'},
+    {id:'u6',  n:'6', t:'When you get it wrong: repair', h:'Lesson 6 · 25 min'},
+    {id:'u7',  n:'7', t:'Power, bias, and the systems around the work', h:'Lesson 7 · 20 min'},
+    {id:'u8',  n:'8', t:'A practice you can keep', h:'Lesson 8 · 25 min'},
+    {id:'u9',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u10', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u11', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-cultural-humility-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u9' && m.id !== 'u10' && m.id !== 'u11') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

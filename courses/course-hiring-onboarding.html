@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Hiring, Onboarding &amp; Keeping Frontline Staff — Ledger Wren Online Academy</title>
+<style>
+  :root{
+    --navy:#1f3a5f; --navy-dark:#16293f; --cream:#f7f4ee; --paper:#fffdf8;
+    --gold:#c9a227; --gold-soft:#e9dcb0; --ink:#2b2b26; --ink-soft:#55534a;
+    --line:#ddd5c3; --warn-bg:#fdf3e3; --warn-line:#c9a227;
+    --ok:#2e6b3e;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.65;}
+  button,[role="button"],summary{min-height:2.25rem;}
+
+  /* ---------- Layout ---------- */
+  .layout{display:flex;min-height:100vh;}
+  aside{width:290px;flex:0 0 290px;background:var(--navy);color:#eef1f6;
+    position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.6rem 1.3rem 2rem;}
+  main{flex:1;min-width:0;padding:2.4rem 2.6rem 4rem;}
+  .wrap{max-width:820px;margin:0 auto;}
+
+  /* ---------- Sidebar ---------- */
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+  .brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+  .brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+  .side-course{font-size:.85rem;color:#c7d2e0;margin:.6rem 0 1.4rem;line-height:1.45;}
+  .progress-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#c7d2e0;display:flex;justify-content:space-between;}
+  .progress-track{height:8px;background:#33507c;border-radius:4px;margin:.45rem 0 1.5rem;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:var(--gold);border-radius:4px;transition:width .3s ease;}
+  nav a{display:block;color:#dbe4ef;text-decoration:none;font-size:.95rem;
+    padding:.5rem .6rem;border-radius:4px;border-left:3px solid transparent;line-height:1.35;}
+  nav a:hover{background:#28497a;color:#fff;}
+  nav a.done{color:#fff;}
+  nav a.done::after{content:" ✓";color:var(--gold);}
+  nav a .mins{color:#93a7c2;font-size:.8rem;}
+  .side-note{margin-top:1.6rem;border-top:1px solid #33507c;padding-top:1rem;font-size:.85rem;color:#c7d2e0;line-height:1.55;}
+  .side-note strong{color:#fff;}
+  .reset-btn{margin-top:1rem;background:transparent;border:1px solid #5b7ba6;color:#dbe4ef;
+    font-family:inherit;font-size:.82rem;padding:.45rem .8rem;border-radius:4px;cursor:pointer;}
+  .reset-btn:hover{background:#28497a;}
+
+  /* ---------- Content ---------- */
+  section{margin-bottom:3.2rem;scroll-margin-top:1.2rem;}
+  .badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem;}
+  .badge{font-size:.78rem;letter-spacing:.05em;border:1px solid var(--gold);color:#7a6110;
+    background:#fbf6e2;padding:.22rem .6rem;border-radius:999px;}
+  .badge.solid{background:var(--navy);border-color:var(--navy);color:#fff;}
+  h1{font-size:2.1rem;line-height:1.2;margin:.2rem 0 .5rem;color:var(--navy);font-weight:normal;}
+  h2{font-size:1.65rem;line-height:1.25;margin:.2rem 0 .6rem;color:var(--navy);font-weight:normal;}
+  h3{font-size:1.15rem;margin:1.6rem 0 .45rem;color:var(--navy);}
+  .subtitle{font-size:1.12rem;font-style:italic;color:var(--ink-soft);margin:0 0 1rem;}
+  .lede{font-size:1.13rem;line-height:1.6;}
+  .price-line{font-size:1.02rem;}
+  p{margin:.7rem 0;}
+  ul,ol{margin:.6rem 0 .6rem 1.3rem;padding:0;}
+  li{margin:.35rem 0;}
+  .warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);border-left:5px solid var(--gold);
+    padding:1rem 1.2rem;margin:1.3rem 0;border-radius:4px;}
+  .warnbox strong:first-child{display:block;margin-bottom:.3rem;color:#7a6110;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.2rem 1.4rem;margin:1.3rem 0;}
+  .card h3{margin-top:0;}
+  .example{border-top:4px solid var(--navy);}
+  .exercise{border-top:4px solid var(--gold);}
+  details.model{margin-top:1rem;border:1px dashed var(--gold);border-radius:4px;background:#fbf6e2;}
+  details.model summary{cursor:pointer;padding:.6rem .9rem;font-weight:bold;color:#7a6110;list-style:none;}
+  details.model summary::-webkit-details-marker{display:none;}
+  details.model summary::before{content:"▸ ";}
+  details.model[open ] summary::before{content:"▾ ";}
+  details.model .model-body{padding:0 .9rem .9rem;}
+  table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.96rem;background:var(--paper);}
+  th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top;}
+  th{background:var(--navy);color:#fff;font-weight:normal;}
+  td.entry{color:#9a9584;font-style:italic;min-width:110px;}
+  .checklist{list-style:none;margin:.6rem 0 .6rem 0;}
+  .checklist li{padding:.4rem 0 .4rem 1.7rem;position:relative;border-bottom:1px solid var(--line);}
+  .checklist li::before{content:"";position:absolute;left:.15rem;top:.62rem;width:.85rem;height:.85rem;
+    border:2px solid var(--gold);border-radius:2px;background:var(--paper);}
+  .checklist li:last-child{border-bottom:none;}
+  .motto{font-style:italic;color:var(--navy);margin-top:.8rem;}
+  .complete-row{margin-top:1.6rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;}
+  .complete-btn{background:var(--navy);color:#fff;border:none;font-family:inherit;font-size:.95rem;
+    padding:.6rem 1.2rem;border-radius:4px;cursor:pointer;min-height:2.75rem;}
+  .complete-btn:hover{background:#2a4d7d;}
+  .complete-btn.is-done{background:var(--ok);}
+  .complete-note{font-size:.88rem;color:var(--ink-soft);}
+  .smallprint{font-size:.85rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem;}
+  .glossary dt{font-weight:bold;color:var(--navy);margin-top:1rem;}
+  .glossary dd{margin:.2rem 0 0 0;}
+  .sources li{margin:.5rem 0;}
+  a{color:var(--navy);}
+  .fig{white-space:nowrap;}
+
+  /* ---------- Mobile ---------- */
+  .mobilebar{display:none;}
+  @media (max-width:860px){
+    .layout{flex-direction:column;}
+    aside{position:static;width:100%;flex:none;height:auto;padding:1.1rem 1.1rem 1.3rem;}
+    nav{display:none;}
+    nav.open{display:block;margin-top:.6rem;}
+    main{padding:1.4rem 1.1rem 3rem;}
+    h1{font-size:1.7rem;} h2{font-size:1.4rem;}
+    .mobilebar{display:block;width:100%;background:#28497a;color:#fff;border:1px solid #5b7ba6;
+      font-family:inherit;font-size:.95rem;padding:.6rem;border-radius:4px;cursor:pointer;margin-top:.4rem;min-height:2.75rem;}
+    td.entry{min-width:70px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;} .progress-fill{transition:none;}
+  }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Hiring, Onboarding &amp; Keeping Frontline Staff</div>
+  <p class="side-course">Hiring, Onboarding &amp; Keeping Frontline Staff — Financial &amp; Operational Readiness pillar</p>
+  <div class="progress-label"><span>Your progress</span><span id="progressPct">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <button class="mobilebar" id="navToggle" aria-expanded="false">Course contents ▾</button>
+  <nav id="sideNav" aria-label="Course sections">
+    <a href="#overview" data-sec="overview">Overview — Start here</a>
+    <a href="#lesson1" data-sec="lesson1">1 · At-will employment <span class="mins">(20 min)</span></a>
+    <a href="#lesson2" data-sec="lesson2">2 · Offer letters <span class="mins">(20 min)</span></a>
+    <a href="#lesson3" data-sec="lesson3">3 · Background checks: the FCRA sequence <span class="mins">(25 min)</span></a>
+    <a href="#lesson4" data-sec="lesson4">4 · How far back a report may go, and expungement <span class="mins">(25 min)</span></a>
+    <a href="#lesson5" data-sec="lesson5">5 · Ban the box: Indiana has none <span class="mins">(20 min)</span></a>
+    <a href="#lesson6" data-sec="lesson6">6 · Form I-9 and E-Verify in Indiana <span class="mins">(25 min)</span></a>
+    <a href="#lesson7" data-sec="lesson7">7 · The first-week file <span class="mins">(25 min)</span></a>
+    <a href="#lesson8" data-sec="lesson8">8 · References, negligent hiring, and keeping staff <span class="mins">(20 min)</span></a>
+    <a href="#glossary" data-sec="glossary">Glossary &amp; About</a>
+    <a href="#sources" data-sec="sources">Sources</a>
+  </nav>
+  <div class="side-note">
+    <strong>A note before you start.</strong> This course is general information about Indiana employment law and hiring practice, not legal advice. The law changes — check the citations yearly, and refer legal questions to a lawyer.
+  </div>
+  <button class="reset-btn" id="resetBtn">Reset my progress</button>
+</aside>
+
+<main>
+<div class="wrap">
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="badges">
+    <span class="badge solid">Course</span>
+    <span class="badge">8 lessons</span>
+    <span class="badge">About 3 hours</span>
+    <span class="badge">Self-paced</span>
+    <span class="badge">$147 planned</span>
+  <span class="badge occ">Preview course</span></div>
+  <h1>Hiring, Onboarding &amp; Keeping Frontline Staff</h1>
+  <p class="subtitle">Hiring, onboarding, and keeping frontline staff — what Indiana law actually requires, what it does not, and how to hire well without a human-resources department.</p>
+  <p class="lede">A small nonprofit hires the way it does everything else — with one person doing three jobs, and no margin for a mistake that costs a good worker or a lawsuit. This course is the hiring file you wish you had: the law, in plain language, and the paperwork, in order.</p>
+  <p class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+  <p>You will follow one fictional executive director — Susan Okafor of Hickory Grove Community Services — through a year of hiring, from the job ad to the first week on the job to the worker who leaves. The exercises use a different fictional nonprofit, Juniper House Youth Services, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page. The law in this course is Indiana law, verified against the Indiana Code in December 2026, with the federal rules that sit on top of it. Two of those rules changed in 2026 alone — the FAIRNESS Act took effect on July 1, 2026, and the EEOC rescinded its 2012 criminal-history guidance on October 28, 2026 — so the course tells you to check the citations yearly, and means it.</p>
+
+  <div class="warnbox">
+    <strong>What this course is not</strong>
+    This course is general information about Indiana employment law and hiring practice, not legal advice. The Indiana law in it was verified against the Indiana Code (Justia, 2025 Code), the U.S. Code, and USCIS Handbook for Employers (M-274) in December 2026, and the course cites the sections it relies on — but the law changes, your articles and bylaws may say something different, and a lawyer is the person to ask when a decision carries real risk. Check the citations yearly. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers. Certificate of completion. No CEU credit. It is a working skill, not a credential.
+  </div>
+
+  <h3>What you will be able to do</h3>
+  <ol>
+    <li>Explain at-will employment in Indiana and the three narrow exceptions a court will recognize.</li>
+    <li>Write an offer letter that says what the job is — and never promises what you cannot keep.</li>
+    <li>Run a background check in the FCRA's fixed order, and know what the report may and may not show.</li>
+    <li>Ask about criminal history lawfully in Indiana, and handle an expunged record correctly.</li>
+    <li>Complete Form I-9 on time, and decide about E-Verify with the FAIRNESS Act in front of you.</li>
+    <li>File the first-week paperwork — new-hire reporting, W-4, WH-4 — and pay the final wages on time.</li>
+    <li>Make a reference call that protects the organization, and know when the duty to check is at its highest.</li>
+    <li>Do the retention math honestly, and keep the staff you already have.</li>
+  </ol>
+
+  <h3>Your two cases</h3>
+  <ul>
+    <li><strong>Hickory Grove Community Services</strong> (worked example) — a fictional small nonprofit, ED Susan Okafor, 14 frontline staff at $19 an hour, 3 hires a year, hiring cost $621 per hire.</li>
+    <li><strong>Juniper House Youth Services</strong> (exercises) — a fictional small nonprofit, ED Alan Pierce, 9 frontline staff at $18 an hour, 2 hires a year, hiring cost $479 per hire. You build its hiring year yourself, in the exercises.</li>
+  </ul>
+
+  <h3>How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="overview">Mark overview complete</button>
+    <span class="complete-note">Progress is saved on this device.</span>
+  </div>
+  <p class="smallprint">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; follow your organization's policies, and check the Indiana citations yearly.</p>
+</section>
+
+<!-- ================= LESSON 1 ================= -->
+<section id="lesson1">
+  <div class="badges"><span class="badge solid">Lesson 1</span><span class="badge">20 minutes</span></div>
+  <h2>At-will employment: the default, and how narrow the exceptions are</h2>
+  <p class="lede">In Indiana, employment is at-will unless something says otherwise. That is the whole doctrine — and the exceptions are so narrow that most executive directors will never meet one.</p>
+
+  <h3>1.1 The default</h3>
+  <p>Indiana is an at-will employment state, and the doctrine is common law, not statute. Where an employment contract contains no definite or ascertainable term, the employment is at-will and is presumptively terminable at any time, with or without cause, by either party. Either side may end it. No reason is required, and no notice period is set by law. That is the starting point for every hire you make — and the reason the offer letter matters as much as it does, which is Lesson 2.</p>
+
+  <h3>1.2 The three exceptions</h3>
+  <p>The presumption is strong, and Indiana courts are disinclined to adopt broad exceptions. In <em>Baker v. Tremco Inc.</em>, 917 N.E.2d 650 (Ind. 2009), the Indiana Supreme Court said it has “recognized only three exceptions” to at-will employment:</p>
+  <ol>
+    <li><strong>Adequate independent consideration.</strong> The employee gave consideration independent of the employment itself, indicating the parties intended termination only for good cause — for example, leaving a job with assured permanency to accept the new one on promises of the same permanency. To establish a promise of permanent employment or termination only for cause, Indiana courts require evidence that the employee explicitly bargained for job security.</li>
+    <li><strong>Public policy.</strong> Termination that contravenes a clear statutory expression of a right or duty. Indiana courts have recognized this in only a few circumstances: firing an employee for filing a workers' compensation claim (a <em>Frampton</em> claim — <em>Frampton v. Central Indiana Gas Co.</em>, 260 Ind. 249, 297 N.E.2d 425 (1973)); firing for serving on a jury; and firing for refusing to commit an illegal act (<em>McClanahan v. Remington Freight Lines, Inc.</em>, 517 N.E.2d 390 (Ind. 1988)). General expressions of public policy in statutes do not support new exceptions.</li>
+    <li><strong>Promissory estoppel.</strong> The employer made a promise, the employee relied on it to their detriment, and the promise fits the Restatement test.</li>
+  </ol>
+
+  <h3>1.3 What Indiana courts have not adopted</h3>
+  <p>Two things Indiana courts have <strong>not</strong> adopted: an implied covenant of good faith and fair dealing in the at-will context, and a broad implied-contract exception for employee handbooks. A handbook does not, by itself, turn an at-will job into a contract job. But — and this is the point of Lesson 2 — the handbook is the one place where an employer's own words can accidentally create the exception. In <em>Orr v. Westminster Village North, Inc.</em>, 689 N.E.2d 712 (Ind. 1997), the Indiana Supreme Court declined to treat an employee handbook as a unilateral contract, and held that a handbook bearing a disclaimer — stating it is not a contract and its terms may be changed at any time — generally does not create a contract as a matter of law, particularly when the employee has signed the disclaimer. The disclaimer is what does the work.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's at-will statement</h3>
+    <p>Hickory Grove's offer letter says, in plain words: “Your employment is at-will, meaning either you or the organization may end it at any time, for any reason, with or without notice.” Susan does not promise a term, a schedule, or a caseload. She does not say “permanent” and she does not say “for cause.” The handbook carries the same statement on its first page, and every new hire signs an acknowledgment that the handbook is not a contract and its terms may be changed at any time. The at-will default holds — because Susan never gave it away in writing.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 1 — Three firings at Juniper House</h3>
+    <p>Alan is considering three separations. In writing: for each one, say whether the at-will default protects the organization, or whether an exception may apply — and why.</p>
+    <ol type="a">
+      <li>A case aide who filed a workers' compensation claim last month, and is now the slowest worker on the team.</li>
+      <li>A driver who refused to drive a van he believed was unsafe, and was written up for insubordination.</li>
+      <li>A family specialist who was told at hiring, “This is a permanent position — you will be here as long as you want to be,” and who turned down another job to take it.</li>
+    </ol>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) The public-policy exception may apply — firing an employee for filing a workers' compensation claim is a <em>Frampton</em> claim, one of the few public-policy exceptions Indiana courts recognize. Alan must be able to show a reason unrelated to the claim, documented before the claim, or he is exposed. (b) The public-policy exception may apply — firing for refusing to commit an illegal act is recognized in <em>McClanahan</em>; driving an unsafe van is close to that line, and Alan should not fire on the write-up alone. (c) The adequate-independent-consideration exception may apply — the worker was promised permanency and gave something up (the other job) to rely on it. Indiana courts require evidence the employee explicitly bargained for job security, and this is the shape of that evidence. In all three, the at-will default does not decide the case by itself.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The at-will check</h3>
+  <table>
+    <tr><th scope="col">Item</th><th scope="col">Your entry</th></tr>
+    <tr><td>Offer letter says at-will, in plain words (yes/no)</td><td class="entry">—</td></tr>
+    <tr><td>Handbook says it is not a contract (yes/no)</td><td class="entry">—</td></tr>
+    <tr><td>Signed handbook acknowledgment on file (yes/no)</td><td class="entry">—</td></tr>
+    <tr><td>No promise of permanency, cause-only termination, fixed term, or guaranteed schedule (yes/no)</td><td class="entry">—</td></tr>
+    <tr><td>If a separation touches a workers' compensation claim, jury service, or a refusal to break the law — stop and get advice before acting</td><td class="entry">—</td></tr>
+  </table>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson1">Mark Lesson 1 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section id="lesson2">
+  <div class="badges"><span class="badge solid">Lesson 2</span><span class="badge">20 minutes</span></div>
+  <h2>Offer letters: what belongs, what never to promise</h2>
+  <p class="lede">The offer letter is the smallest document in the hiring file and the one that does the most damage when it is wrong. Write it short, write it plain, and never promise what the organization cannot keep.</p>
+
+  <h3>2.1 What belongs in the offer letter</h3>
+  <p>No Indiana statute prescribes the contents of an offer letter. What follows is best practice grounded in the cases in Lesson 1, not law, and the course says so. What belongs: the job title and reporting line; the at-will statement, in plain words (“your employment is at-will, meaning either you or the organization may end it at any time, for any reason, with or without notice”); the pay rate and pay schedule; the start date and work location and hours; and any contingency the offer depends on, stated plainly — “this offer is contingent on a satisfactory background check” — with the contingency completed before the first day of work where possible.</p>
+
+  <h3>2.2 What never to promise</h3>
+  <p>Do not promise: permanent employment; termination only for cause; a fixed term of employment; or a guaranteed schedule or caseload. Indiana courts require evidence that the employee explicitly bargained for job security before they will enforce such a promise — so the danger is not the promise alone, it is the promise plus a candidate who gave something up to rely on it (Lesson 1, promissory estoppel). A candidate who turned down another job, moved house, or left a job with assured permanency on the strength of your words is the candidate who can make the promise stick. The words cost nothing to write and everything to defend.</p>
+
+  <h3>2.3 The handbook acknowledgment</h3>
+  <p>A signed acknowledgment that the employee received the handbook, that the handbook is not a contract, and that its terms may be changed at any time. That signed disclaimer is what <em>Orr</em> says generally prevents the handbook from becoming a unilateral contract. Keep the acknowledgment with the offer letter, in the first-week file — Lesson 7. A handbook without a signed disclaimer is a handbook that argues against you.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's offer letter</h3>
+    <p>Susan's offer letter to a new case aide fits on one page. Job title: Family Support Specialist. Reports to: the Program Supervisor. Pay: $19 an hour, 35 hours a week, paid every two weeks — $665 a week, $34,580 a year. Start date: Monday, March 2. Location: the Hickory Grove office, with home visits in the county. At-will statement, in the plain words from Lesson 1. Contingency: “This offer is contingent on a satisfactory background check, completed before your first day.” No promise of permanency, no fixed term, no guaranteed schedule or caseload. The candidate signs the offer and the handbook acknowledgment on the same day, and both go in the file.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 2 — Alan's offer letter</h3>
+    <p>Alan drafted this sentence for a Juniper House offer letter: “We are delighted to offer you a permanent position as Family Specialist, 30 hours a week guaranteed, at $18 an hour. You will be with us for at least two years, and we will only let you go for cause.” In writing: (a) the four promises in that sentence that must come out, and why each one is dangerous, and (b) the corrected sentence.</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) “Permanent position” — promises permanency, which Indiana courts will enforce if the employee explicitly bargained for it and gave something up. “30 hours a week guaranteed” — promises a guaranteed schedule. “For at least two years” — promises a fixed term. “Only let you go for cause” — promises termination only for cause. Each one is a promise the organization cannot keep, and together they hand the employee the evidence for an adequate-independent-consideration or promissory-estoppel claim. (b) “We offer you the position of Family Specialist, 30 hours a week, at $18 an hour — $540 a week, $28,080 a year. Your employment is at-will, meaning either you or the organization may end it at any time, for any reason, with or without notice. This offer is contingent on a satisfactory background check, completed before your first day.”</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The offer letter</h3>
+  <ul class="checklist">
+    <li>Job title and reporting line</li>
+    <li>At-will statement, in plain words</li>
+    <li>Pay rate and pay schedule</li>
+    <li>Start date, location, hours</li>
+    <li>Contingency stated plainly (background check before the first day, where possible)</li>
+    <li>No promise of permanency, cause-only termination, fixed term, or guaranteed schedule</li>
+    <li>Handbook acknowledgment signed and filed</li>
+  </ul>
+  <p class="motto">A promise costs nothing to write and everything to defend.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson2">Mark Lesson 2 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section id="lesson3">
+  <div class="badges"><span class="badge solid">Lesson 3</span><span class="badge">25 minutes</span></div>
+  <h2>Background checks: the FCRA sequence</h2>
+  <p class="lede">A background check is not one step. It is five steps, in a fixed order, and skipping one is a federal violation. The sequence is the compliance.</p>
+
+  <h3>3.1 When the FCRA applies</h3>
+  <p>The Fair Credit Reporting Act applies when the employer buys a report from a third-party consumer reporting agency (a background-check company). It generally does <strong>not</strong> apply to checks the employer runs in-house from public records itself. When it applies, the steps run in a fixed order. The steps are federal law, 15 U.S.C. § 1681b.</p>
+
+  <h3>3.2 The five steps, in order</h3>
+  <ol>
+    <li><strong>Standalone written disclosure</strong> — before the report is procured, a clear and conspicuous disclosure in writing, “in a document that consists solely of the disclosure,” that a consumer report may be obtained for employment purposes. 15 U.S.C. § 1681b(b)(2)(A)(i). The notice cannot be buried in the job application, and it cannot carry a liability waiver or release.</li>
+    <li><strong>Written authorization</strong> — the applicant must authorize the report in writing before it is obtained. The authorization may be on the same document as the disclosure, and nothing else may be on that document. § 1681b(b)(2)(A)(ii).</li>
+    <li><strong>Certification to the screening company</strong> — the employer certifies to the agency that it complied with the disclosure and authorization steps and will comply with the adverse-action steps.</li>
+    <li><strong>Pre-adverse-action notice</strong> — before taking any adverse action based in whole or in part on the report, the employer must give the applicant a copy of the report itself and a copy of the CFPB's <em>Summary of Your Rights Under the Fair Credit Reporting Act</em>. § 1681b(b)(3)(A). The statute sets <strong>no fixed number of days</strong> to wait; FTC guidance and court practice treat about five days as reasonable — that is practice, not a waiting period set by law.</li>
+    <li><strong>Adverse-action notice</strong> — after the decision, the employer must tell the applicant: that the action was taken; the name, address, and telephone number of the screening company; that the company did not make the decision and cannot give the specific reasons; that the applicant may obtain a free copy of the report from the company within 60 days; and that the applicant may dispute its accuracy or completeness. § 1681m(a).</li>
+  </ol>
+
+  <h3>3.3 The most common failure</h3>
+  <p>The most common failure is step 4 — deciding first and sending the report after. The pre-adverse-action notice exists so the applicant can see the report and correct it before the decision is made. A report that is wrong and a decision that is already made is the violation, and it is the one a small nonprofit is most likely to commit, because the hiring decision feels finished the moment the report arrives. It is not finished. The notice comes first.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's FCRA checklist</h3>
+    <p>Susan buys a report on a case-aide candidate from a screening company. The file shows the order: first, the standalone disclosure, signed; second, the written authorization, signed, on the same document as the disclosure and nothing else on it; third, the certification to the screening company; fourth, the pre-adverse-action notice with the report and the <em>Summary of Your Rights</em> — sent before any decision, with time for the candidate to respond; fifth, the adverse-action notice, after the decision, with the screening company's name, address, and telephone number, the 60-day free-copy right, and the dispute right. The background check cost $65 — one line in the $621 hiring cost from the overview. The sequence cost nothing extra. Skipping a step would have cost the case.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 3 — Juniper House decides too fast</h3>
+    <p>Alan received a background report on a candidate on Tuesday. The report showed a conviction. Alan withdrew the offer on Wednesday, and sent the candidate a copy of the report on Thursday with a note saying the decision was final. In writing: (a) the two FCRA steps Alan skipped or reversed, (b) what he should have done instead, and (c) what the candidate's rights are now.</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) Alan skipped step 4, the pre-adverse-action notice — he decided first and sent the report after — and he sent no adverse-action notice with the screening company's details, the 60-day free-copy right, and the dispute right. (b) He should have sent the pre-adverse-action notice with the report and the <em>Summary of Your Rights</em> before deciding, given the candidate time to respond, and only then sent the adverse-action notice after the decision. (c) The candidate may obtain a free copy of the report from the screening company within 60 days and may dispute its accuracy or completeness. The background check cost $65 — one line in the $479 hiring cost. The sequence cost nothing extra.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The FCRA checklist</h3>
+  <ul class="checklist">
+    <li>1. Standalone written disclosure, signed, before the report is procured (nothing else on the document, no liability waiver)</li>
+    <li>2. Written authorization, signed, before the report is obtained</li>
+    <li>3. Certification to the screening company</li>
+    <li>4. Pre-adverse-action notice — report plus <em>Summary of Your Rights</em> — before any decision</li>
+    <li>5. Adverse-action notice — after the decision, with the screening company's name, address, and telephone number, the 60-day free-copy right, and the dispute right</li>
+  </ul>
+  <p class="motto">Deciding first and sending the report after is the violation.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson3">Mark Lesson 3 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<section id="lesson4">
+  <div class="badges"><span class="badge solid">Lesson 4</span><span class="badge">25 minutes</span></div>
+  <h2>How far back a report may go, and expungement</h2>
+  <p class="lede">“Seven years” is the rule people quote, and it is wrong in the two directions that matter most. Convictions have no federal limit, and the limit disappears entirely for a $75,000-a-year job.</p>
+
+  <h3>4.1 The 7-year rule</h3>
+  <p>Section 1681c of the FCRA tells a consumer reporting agency what it may no longer print. The limits bind the agency, not an employer searching public records itself. 15 U.S.C. § 1681c:</p>
+  <ul>
+    <li><strong>Bankruptcy cases:</strong> 10 years from the order for relief or adjudication. § 1681c(a)(1).</li>
+    <li><strong>Civil suits, civil judgments, and records of arrest:</strong> 7 years from date of entry, or until the governing statute of limitations has expired, whichever is longer. § 1681c(a)(2).</li>
+    <li><strong>Paid tax liens:</strong> 7 years from date of payment. § 1681c(a)(3).</li>
+    <li><strong>Accounts placed for collection or charged to profit and loss:</strong> 7 years. § 1681c(a)(4).</li>
+    <li><strong>Any other adverse item of information, other than records of convictions of crimes:</strong> 7 years. § 1681c(a)(5).</li>
+    <li><strong>Records of criminal convictions:</strong> <strong>no federal time limit.</strong> A conviction from 20 years ago can appear on an employment background check under federal law. State law may add a limit; the FCRA sets none.</li>
+    <li><strong>The $75,000 exception:</strong> none of the time limits apply to a report used for employment at an annual salary that “equals, or which may reasonably be expected to equal $75,000, or more.” § 1681c(b)(3). (The same subsection suspends the limits for a $150,000 credit transaction and a $150,000 life-insurance policy.)</li>
+  </ul>
+
+  <h3>4.2 Expungement — Indiana's “Second Chance Law”</h3>
+  <p>Indiana's expungement law, IC 35-38-9 (enacted 2013, amended frequently since, including 2019 amendments unifying the terminology), seals records; it does not destroy them. The record still exists, but it is hidden from public view. A person whose record is expunged is treated as if the person had never been convicted of the offense (IC 35-38-9-10). Arrest records and misdemeanor and Level 6 felony convictions are sealed and removed from public court records and the public version of the state criminal history. Higher-level felony convictions remain visible to the public but are clearly and visibly marked as expunged. Law enforcement, prosecutors, and courts retain access to sealed records.</p>
+
+  <h3>4.3 What an employer may ask — and may not do</h3>
+  <p>An application for employment may only ask about prior records in terms that exclude expunged convictions and arrests — for example, “Have you ever been convicted of a crime that has not been expunged?” A question that does not exclude expunged records is not a lawful question. It is unlawful under IC 35-38-9-10 to refuse to employ, suspend, expel, refuse a license or permit, or otherwise discriminate against a person because of an expunged or sealed record. A violation is a Class C infraction, enforceable by a court through contempt or an injunction. Eligibility and waiting periods: arrest records, misdemeanor convictions, Level 6 felonies, and some higher-level felonies may be eligible; the waiting period is one year for arrests and five years for misdemeanors and lower-level felonies reduced to misdemeanors. Some offenses are never eligible, including sex or violent offenses, homicide, and offenses involving a deadly weapon.</p>
+
+  <h3>4.4 The stale-database problem</h3>
+  <p>Commercial background-check companies buy bulk court data and may keep stale copies for months after an expungement. A background check that returns an expunged record is a stale-database problem, not a hiring fact. A written dispute with a copy of the expungement order usually resolves it within 30 days, under the FCRA dispute right from Lesson 3. Do not treat the returned record as the truth about the candidate — treat it as a record to check.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's report</h3>
+    <p>A background report on a Hickory Grove candidate returns two items: a conviction from 14 years ago, and an arrest record that was expunged three years ago. Susan's file shows the reasoning. The 14-year-old conviction may appear on the report — the FCRA sets no federal time limit for convictions — and Susan may consider it, weighing the nature of the offense, the time since, and the role. The expunged arrest may not be used at all: the person is treated as if never convicted, the question that produced it was not a lawful question, and using it would violate IC 35-38-9-10. Susan disputes the stale record with the screening company and a copy of the expungement order, and the record is corrected within 30 days. The candidate is hired.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 4 — Juniper House's application</h3>
+    <p>Alan's application asks: “Have you ever been convicted of a crime?” A candidate's background report shows a misdemeanor conviction from 9 years ago and a bankruptcy from 11 years ago. In writing: (a) what is wrong with Alan's application question, and the lawful wording, (b) whether each item on the report may lawfully appear, and (c) whether Alan may consider the 9-year-old misdemeanor.</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) The question is not lawful as written — it does not exclude expunged records. The lawful wording is “Have you ever been convicted of a crime that has not been expunged?” (b) The 9-year-old misdemeanor conviction may appear — convictions have no federal time limit under § 1681c. The 11-year-old bankruptcy may not appear — the limit for bankruptcy is 10 years under § 1681c(a)(1). (c) Yes, Alan may consider the misdemeanor, weighing the nature of the offense, the time since, and the role — the conviction is on the report lawfully, and the FCRA sets no time limit for it.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: Reading a report</h3>
+  <table>
+    <tr><th scope="col">Item</th><th scope="col">Your entry</th></tr>
+    <tr><td>Item on the report</td><td class="entry">—</td></tr>
+    <tr><td>May it appear? (bankruptcy 10 years; arrests, civil suits and judgments, paid tax liens, collections, other adverse items 7 years; convictions — no federal limit; $75,000-a-year job — no limits apply)</td><td class="entry">—</td></tr>
+    <tr><td>May it be used? (expunged or sealed — no, and the question that produced it was not lawful; stale copy — dispute it, do not rely on it)</td><td class="entry">—</td></tr>
+    <tr><td>What to weigh (nature of the offense, time since, the role)</td><td class="entry">—</td></tr>
+  </table>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson4">Mark Lesson 4 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 5 ================= -->
+<section id="lesson5">
+  <div class="badges"><span class="badge solid">Lesson 5</span><span class="badge">20 minutes</span></div>
+  <h2>Ban the box: Indiana has none, and the federal guidance just changed</h2>
+  <p class="lede">Indiana is the reverse of the ban-the-box story most learners have heard. The state does not restrict the question — it restricts local governments from restricting the question.</p>
+
+  <h3>5.1 Indiana has no ban-the-box law for private employers</h3>
+  <p><strong>Indiana has no statewide ban-the-box law for private employers.</strong> A private employer in Indiana may ask about criminal history at any stage of the hiring process, including on the initial application. That is the rule, and it surprises almost everyone who learned hiring anywhere else.</p>
+
+  <h3>5.2 Preemption — IC 22-2-17</h3>
+  <p>Senate Bill 312 (P.L. 210-2017, effective July 1, 2017) prohibits a political subdivision — a county, municipality, or township — from enacting an ordinance that restricts an employer's ability to obtain or use criminal history information during hiring, to ask about criminal history on applications, or to require disclosure. Indiana was the first state to preempt local ban-the-box ordinances. The City of Indianapolis and Marion County enacted a ban-the-box ordinance in February 2014 (Ordinance 671), applying to city jobs, city vendors, and employers receiving city economic incentives. SB 312 voided it. One protection SB 312 does give employers: criminal history information about a current or former employee may not be introduced against the employer in a civil action based on the employee's conduct if the history does not bear a direct relationship to the underlying facts, the records have been sealed, the conviction has been reversed, vacated, or expunged, the individual received a pardon, or the arrest or charge did not result in a conviction.</p>
+
+  <h3>5.3 State jobs only — Executive Order 17-15</h3>
+  <p>When Governor Holcomb signed SB 312 on June 29, 2017, he issued Executive Order 17-15, “Fair Chance Hiring Process,” under which applications for employment with Indiana's executive branch do not include questions about criminal history unless otherwise required by law. That order covers state government jobs, not private employers. A nonprofit is not the state. Do not tell a nonprofit it must follow the state hiring process.</p>
+
+  <h3>5.4 The federal guidance changed in 2026</h3>
+  <p>The EEOC's 2012 Enforcement Guidance on the consideration of arrest and conviction records was rescinded on October 28, 2026 — the Commission voted 2-1 to rescind it, announced the rescission on October 29, 2026 (EEOC Press Release, “EEOC Votes to Rescind Enforcement Guidance on Arrest and Conviction Records”), effective immediately, and the guidance has been removed from the agency's website. This is confirmed against the EEOC's own publication. Two things did not change. First, Title VII of the Civil Rights Act of 1964 still prohibits discrimination based on race or national origin, including employment requirements that are proxies for intentional discrimination — the rescission does not give employers license to discriminate. Second, Indiana's own anti-discrimination law, the Indiana Civil Rights Law (IC 22-9-1), still applies to every question asked in the hiring process. And the FCRA still applies to every report bought from a screening company (Lesson 3), and the expungement law still applies to every question asked (Lesson 4). What changed is the federal guidance, not the underlying law.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's application</h3>
+    <p>Hickory Grove's application asks about criminal history on the first page — and that is lawful in Indiana, for a private employer, at any stage. What the application does not ask is the question from Lesson 4: it asks “Have you ever been convicted of a crime that has not been expunged?” — never the unqualified version. Susan also does not use the answer as a blanket bar. She weighs the nature of the offense, the time since, and the role — because Title VII and IC 22-9-1 still apply, the EEOC rescission did not change that, and a blanket bar is where a lawful question becomes an unlawful practice.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 5 — Juniper House's new policy</h3>
+    <p>Alan wants to adopt a policy: “We will not ask about criminal history until after a conditional offer, like the ban-the-box laws require.” In writing: (a) is that policy required in Indiana, (b) is it lawful for Alan to adopt it anyway, and (c) what must the policy still include, whatever Alan decides?</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) No — Indiana has no ban-the-box law for private employers, and IC 22-2-17 preempts local ones, so no law requires Alan to delay the question. (b) Yes — nothing stops a private employer from adopting a fair-chance policy voluntarily; the law sets the floor, not the ceiling. (c) Whatever Alan decides, the application question must exclude expunged records (“that has not been expunged”), the decision must weigh the nature of the offense, the time since, and the role, and Title VII and IC 22-9-1 still apply — the EEOC's October 2026 rescission of its 2012 guidance did not change the underlying law.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The criminal-history question</h3>
+  <table>
+    <tr><th scope="col">Item</th><th scope="col">Your entry</th></tr>
+    <tr><td>May the application ask about criminal history? (Yes — Indiana has no ban-the-box law for private employers; IC 22-2-17 preempts local ones)</td><td class="entry">—</td></tr>
+    <tr><td>The lawful wording (“Have you ever been convicted of a crime that has not been expunged?”)</td><td class="entry">—</td></tr>
+    <tr><td>What the decision must weigh (nature of the offense, time since, the role)</td><td class="entry">—</td></tr>
+    <tr><td>What still applies (Title VII; IC 22-9-1; FCRA; IC 35-38-9)</td><td class="entry">—</td></tr>
+    <tr><td>What changed in 2026 (EEOC rescinded its 2012 guidance on October 28, 2026 — the guidance is gone, the law is not)</td><td class="entry">—</td></tr>
+  </table>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson5">Mark Lesson 5 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 6 ================= -->
+<section id="lesson6">
+  <div class="badges"><span class="badge solid">Lesson 6</span><span class="badge">25 minutes</span></div>
+  <h2>Form I-9 and E-Verify in Indiana</h2>
+  <p class="lede">Every hire in the United States needs a Form I-9, and Indiana added a second layer in 2026. The two are not the same thing, and confusing them is the mistake.</p>
+
+  <h3>6.1 Form I-9 — federal, every employer, Section 2 in 3 business days</h3>
+  <p>Form I-9 is federal (Immigration and Nationality Act § 274A) and applies to every employer in the United States. USCIS Handbook for Employers (M-274). The employer must complete Form I-9 each time it hires any person to perform labor or services in the United States in return for wages or other remuneration — every new hire, hired after November 6, 1986. Section 1: the employee completes and signs Section 1 at the time of hire, no later than the first day of employment. It may be completed before the time of hire, but not before the employer extends the job offer and the employee accepts it. Section 2: the employer or its authorized representative must complete Section 2 <strong>within 3 business days of the date employment begins</strong>, by examining original, acceptable, unexpired documentation (or an acceptable receipt) — one document from List A, or one from List B and one from List C — that reasonably appears genuine and relates to the person presenting it. Example from USCIS: an employee who begins on Monday, Section 2 completed on or before Thursday. If the employee is hired for less than three business days, Section 2 must be completed no later than the first day of employment. What the employer may not do: the employer may not request or require specific documents from the lists, and may not demand more or different documents than the lists require. Retention: keep the Form I-9 for 3 years after the date of hire or 1 year after the date employment ends, whichever is later (USCIS Handbook M-274). Current form: Form I-9, edition 01/20/25, expires 05/31/2027.</p>
+
+  <h3>6.2 E-Verify for public employers and contractors — IC 22-5-1.7</h3>
+  <p>Since 2011, IC 22-5-1.7 has required state agencies, political subdivisions, and public contractors in Indiana to use E-Verify. A private employer generally is <strong>not</strong> required to use E-Verify unless it enters a public contract or receives a state grant that triggers the statutory requirement. A federal contract with the FAR E-Verify clause is a separate federal requirement. If your nonprofit holds a public contract, the contract is what requires E-Verify — read the contract.</p>
+
+  <h3>6.3 The FAIRNESS Act — a safe harbor, not a mandate</h3>
+  <p>Senate Enrolled Act 76 (2026), the FAIRNESS Act, added a new chapter to the Indiana Code — <strong>IC 22-5-9</strong>. Signed by Governor Braun on March 5, 2026, effective July 1, 2026. It makes it unlawful for <strong>any</strong> Indiana employer, of any size and in any industry — private companies, government contractors, and nonprofits alike — to knowingly or intentionally recruit, hire, or continue employing a worker who is not authorized to work in the United States. It does <strong>not</strong> order employers to enroll in E-Verify. Instead, an employer that verifies a worker through E-Verify gets a rebuttable presumption that it did not knowingly hire an unauthorized worker — E-Verify is the safe harbor, the defense the law was written around. Enforcement is by the Indiana Attorney General, with court-ordered suspension or revocation of the business's Indiana licenses, permits, and registrations as the main penalty; the Attorney General must give a first-time employer 15 business days' notice before suing. Construction is the stated enforcement priority. One more fact: the federal lawsuit over SEA 76 — <em>Sheriff Ruben Marté v. Todd Rokita</em>, filed April 8, 2026 in the U.S. District Court for the Southern District of Indiana — challenged only the law-enforcement detainer provisions, not the employer provisions, and a federal judge declined to halt enforcement. The employer provisions were never challenged, and they remain in effect. Check the status yearly — the case may move to state court.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's E-Verify decision</h3>
+    <p>Hickory Grove holds no public contract, so IC 22-5-1.7 does not require it to use E-Verify. Susan enrolled anyway, because of the FAIRNESS Act: E-Verify is the safe harbor, and the defense the law was written around is the one she wants in the file. The cost is in the hiring cost from the overview — 2 hours of supervisor time at $28, $56 per hire, inside the $621. A new case aide starts on a Monday; Section 2 of the I-9 is completed by Thursday, with one document from List A. The I-9 is filed separately from the personnel file, and kept for 3 years after hire or 1 year after termination, whichever is later.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 6 — Juniper House's Monday hire</h3>
+    <p>A new family specialist starts at Juniper House on Monday. Alan has no public contract. In writing: (a) the last day for Section 2 of the I-9, and what Alan must examine, (b) whether Alan must use E-Verify, and why, and (c) what E-Verify would give him if he enrolled.</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) Thursday — Section 2 within 3 business days of the first day of employment. Alan must examine original, acceptable, unexpired documentation — one document from List A, or one from List B and one from List C — and he may not demand a specific document or more documents than the lists require. (b) No — IC 22-5-1.7 requires E-Verify for state agencies, political subdivisions, and public contractors, and Juniper House holds no public contract. (c) The FAIRNESS Act (IC 22-5-9) safe harbor: an employer that verifies a worker through E-Verify gets a rebuttable presumption that it did not knowingly hire an unauthorized worker. The cost is 2 hours of supervisor time at $26, $52 per hire, inside the $479 hiring cost.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The I-9 and E-Verify file</h3>
+  <ul class="checklist">
+    <li>Form I-9, edition 01/20/25 (check the edition)</li>
+    <li>Section 1 — no later than the first day</li>
+    <li>Section 2 — within 3 business days (Monday start, Thursday deadline)</li>
+    <li>List A, or List B and List C — no specific document demanded</li>
+    <li>I-9 filed separately from the personnel file</li>
+    <li>Retention — 3 years after hire or 1 year after termination, whichever is later</li>
+    <li>E-Verify — required if a public contract triggers IC 22-5-1.7; otherwise the FAIRNESS Act (IC 22-5-9) safe harbor</li>
+  </ul>
+  <p class="motto">E-Verify is the safe harbor, not the mandate.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson6">Mark Lesson 6 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 7 ================= -->
+<section id="lesson7">
+  <div class="badges"><span class="badge solid">Lesson 7</span><span class="badge">25 minutes</span></div>
+  <h2>The first-week file: reporting, withholding, and final pay</h2>
+  <p class="lede">The first week is paperwork, and the paperwork is the law. Get it in order and it never comes up again. Get it wrong and it comes up in the audit.</p>
+
+  <h3>7.1 New-hire reporting — 20 days</h3>
+  <p>Every employer in Indiana — public, private, nonprofit, and government — must report all newly hired <strong>and rehired</strong> employees to the Indiana New Hire Reporting Center (in-newhire.com) <strong>within 20 days</strong> of the hire or rehire date (IC 22-4-10-8; Personal Responsibility and Work Opportunity Reconciliation Act of 1996, 42 U.S.C. § 653a). Reports are electronic. The report carries the employer's name, address, and FEIN, and the employee's name, mailing address, Social Security number, date of hire, and starting salary. Failure to report can draw a fine of $25 per employee not reported, or up to $500 if the failure was part of a conspiracy between the employer and the employee. Multi-state employers may register with the federal program and report all new hires to a single state. Three hires missed at Hickory Grove would cost $75; two missed at Juniper House would cost $50. The report takes minutes. The fine is the reminder.</p>
+
+  <h3>7.2 W-4 and WH-4 — two forms, not one</h3>
+  <p><strong>Form W-4 (federal).</strong> The Employee's Withholding Certificate, completed by the employee at hire so the employer can withhold the correct federal income tax. Keep it on file; do not send it to the IRS. <strong>Form WH-4 (Indiana).</strong> The Employee's Withholding Exemption &amp; County Status Certificate (State Form 48845, edition R10/8-23), issued by the Indiana Department of Revenue. Every Indiana new hire completes one, separate from the federal W-4, upon initial employment. It captures the employee's county of residence and county of principal employment as of January 1 — which sets the county income-tax rate, locked for the full calendar year — plus personal exemptions. The completed form stays with the employer; do not send it to the Department of Revenue. The employee should update it when their information changes. If no WH-4 is on file, no exemptions apply and state and county tax are withheld on gross wages with zero exemptions. Indiana's individual income-tax rate is a flat 2.95% for 2026, with a county tax on top in all 92 counties (rates in Departmental Notice #1).</p>
+
+  <h3>7.3 Final pay — the next regular payday</h3>
+  <p>When an employee is separated from the payroll for any reason, Indiana requires final wages by the next regular payday for the pay period in which the separation occurred — IC 22-2-9-2(a) (involuntary separation; the statute's only exemption is railroads) and IC 22-2-5-1(b) (voluntary quit, same next-payday rule, with a leniency provision: if the employer does not know the former employee's address, the deadline does not run until 10 business days after the employee demands the wages or provides an address). Accrued, unused vacation/PTO counts as earned wages and generally must be paid out at separation, unless there is a clear written policy to the contrary. IC 22-2-9-2 carries no late-payment penalty clause.</p>
+
+  <h3>7.4 The minimum wage — $7.25, and why it is $7.25</h3>
+  <p>Indiana's minimum wage is <strong>$7.25 an hour</strong>, the same as the federal rate — confirmed against IC 22-2-2-4, which ties the state rate to the federal Fair Labor Standards Act rate, unchanged since July 24, 2009. Local governments may not set a higher minimum (IC 22-2-2-10.5). The rate moves only if Congress moves the federal rate. A job ad that promises more than the minimum is a promise about pay, not about the law — and the pay in the ad is the pay in the offer letter (Lesson 2).</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's first week</h3>
+    <p>A new case aide starts at Hickory Grove on a Monday at $19 an hour, 35 hours a week — $665 a week, $34,580 a year. By Friday, Susan's file holds: the signed offer letter and handbook acknowledgment; Form I-9, Section 2 completed by Thursday; Form W-4 on file; Form WH-4 on file, county of residence St. Joseph County, county of principal employment St. Joseph County. The new-hire report goes to in-newhire.com within 20 days. The tax math, for the aide's own understanding: state income tax 2.95% of $34,580 is $1,020.11 a year; county tax 1.75% of $34,580 is $605.15 a year. When a worker leaves, the final wages go out by the next regular payday — and any accrued, unused PTO goes with them, unless a clear written policy says otherwise.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 7 — Juniper House's first week</h3>
+    <p>A new family specialist starts at Juniper House on a Monday at $18 an hour, 30 hours a week — $540 a week, $28,080 a year. In writing: (a) the five items that must be in the first-week file, and the deadline for each, (b) the state and county tax on $28,080, and (c) the final-pay rule if the specialist leaves.</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) Signed offer letter and handbook acknowledgment (first day); Form I-9, Section 2 completed by Thursday (within 3 business days); Form W-4 on file (at hire); Form WH-4 on file (at hire); new-hire report to in-newhire.com within 20 days of the hire date. (b) State income tax 2.95% of $28,080 is $828.36 a year; county tax 1.75% of $28,080 is $491.40 a year. (c) Final wages by the next regular payday for the pay period in which the separation occurred (IC 22-2-9-2(a); IC 22-2-5-1(b)), with accrued, unused PTO paid out unless a clear written policy says otherwise. If two hires were never reported, the fine would be $50 — $25 per employee not reported.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The first-week file</h3>
+  <ul class="checklist">
+    <li>Signed offer letter</li>
+    <li>Signed handbook acknowledgment</li>
+    <li>Form I-9 — Section 2 within 3 business days</li>
+    <li>Form W-4 on file</li>
+    <li>Form WH-4 on file (county of residence and county of principal employment as of January 1)</li>
+    <li>New-hire report to in-newhire.com within 20 days</li>
+    <li>Emergency contact</li>
+    <li>Role-specific acknowledgments (confidentiality; mandatory-reporting duties for children and endangered adults — IC 31-33-5-1 and IC 12-10-3-9)</li>
+  </ul>
+  <p>Keep the file in one place, and keep it separate from the personnel file's medical and I-9 records.</p>
+  <p class="motto">The report takes minutes. The fine is the reminder.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson7">Mark Lesson 7 complete</button>
+  </div>
+</section>
+
+<!-- ================= LESSON 8 ================= -->
+<section id="lesson8">
+  <div class="badges"><span class="badge solid">Lesson 8</span><span class="badge">20 minutes</span></div>
+  <h2>References, negligent hiring, and keeping the staff you have</h2>
+  <p class="lede">The reference call is where the duty of care meets the fear of lawsuits, and the law resolves it in favor of telling the truth. And the cheapest hire is the one you never have to make.</p>
+
+  <h3>8.1 Negligent hiring — the duty is highest where the people are most vulnerable</h3>
+  <p>Negligent hiring and retention is a recognized claim in Indiana. An employer may be liable if it knew or should have known the employee was unfit for hiring. <em>Tindall v. Enderle</em>, 320 N.E.2d 764, 767 (Ind. Ct. App. 1974). The duty turns on foreseeability and on knowledge of the likelihood of harm: one who takes charge of a third person whom he knows or should know is likely to cause bodily harm to others if not controlled is under a duty to exercise reasonable care to control that person (Restatement (Second) of Torts §§ 317, 319; discussed in <em>Sandage v. Board of Commissioners of Vanderburgh County</em>, 897 N.E.2d 507 (Ind. Ct. App. 2008)). Failing to conduct reference checks, failing to contact a prior employer to ask why the employee left, and failing to examine the information on an application have all been treated as hiring negligence. The duty is at its highest for roles working with children and families. A family-services nonprofit places workers alone in homes with children. That is the setting where a court will ask hardest what the employer checked before the hire. The course teaches the check as proportionate to the risk: the more unsupervised access to vulnerable people the role carries, the more thorough the screening must be. One limit, stated plainly: no Indiana statute was verified that mandates a specific background check for family-services or home-visiting roles as such. The duty comes from the common-law negligent-hiring standard and from funders' and contracts' requirements, which vary. This course does not state a statutory background-check mandate for these roles.</p>
+
+  <h3>8.2 What a reference may say — IC 22-5-3-1</h3>
+  <p>An employer that discloses information about a current or former employee is <strong>immune from civil liability</strong> for the disclosure and its consequences, unless it is proven by a preponderance of the evidence that the information disclosed was known to be false at the time it was disclosed. IC 22-5-3-1(b). The immunity is lost only on proof of knowing falsity, not on a mistake. Separately, “blacklisting” — preventing a discharged employee from obtaining other employment — is a Class C infraction with penal damages recoverable by civil action, but the statute expressly allows informing a prospective employer in writing of a truthful statement of the reasons for the discharge. IC 22-5-3-1(a). And a candidate may, on written request made within 30 days of applying, obtain copies of any written communications from former employers that may affect the hiring decision. IC 22-5-3-1(c). Indiana law does not restrict truthful disclosure, and the common “name, rank, and serial number” practice — confirming only dates and title — is a policy choice, not a legal requirement; the fear of defamation suits for truthful references is overstated. What the law does forbid is asking about a record that has been expunged (Lesson 4), and federal and Indiana anti-discrimination law (IC 22-9-1, the Indiana Civil Rights Law) still applies to every question asked in the hiring process.</p>
+
+  <h3>8.3 Keeping staff — do the retention math honestly</h3>
+  <p>No turnover-cost percentage is stated in this course as a fact. The figure most often quoted — that replacing an employee costs six to nine months of the person's salary — is an estimate attributed to SHRM and repeated by secondary sources; Gallup's published range is one-half to two times annual salary depending on the role. Neither is a statute, an agency figure, or a measured fact about a small nonprofit, and the two ranges do not agree with each other. So this course does what every course in this Academy does: it invents its own teaching figures, labeled as invented, and does the arithmetic in front of you. The point of the arithmetic is not the number. The point is that the hiring bill is small next to the cost of the vacancy, and the raise is large next to both — so if you want to argue for the raise, argue it on the vacancy and the work, not on the hiring bill.</p>
+
+  <div class="card example">
+    <h3>Worked example: Hickory Grove's retention math</h3>
+    <p>Hickory Grove has 14 frontline staff and hires 3 a year — turnover of about 21%. The direct cost of one hire is $621 (advertising $180, background check $65, I-9 and E-Verify supervisor time $56, onboarding $152, first-week supervision $168), and three hires a year cost $1,863. A $1-an-hour raise for all 14 staff costs $25,480 a year — $1 × 35 hours × 52 weeks × 14 staff. The raise costs more than thirteen times the hiring bill. That does not mean the raise is wrong. It means the argument for the raise cannot be “it is cheaper than hiring” — it has to be “the vacancy costs us the work, and the work is the mission.” Susan keeps the staff she has by doing the small things the math cannot see: a supervisor who answers the phone, a schedule set two weeks out, and a reference call that tells the truth about the last job — because the next hire starts with the last reference.</p>
+  </div>
+
+  <div class="card exercise">
+    <h3>Exercise 8 — Juniper House's retention math</h3>
+    <p>Juniper House has 9 frontline staff and hires 2 a year — turnover of about 22%. In writing: (a) the direct cost of one hire and of two hires a year, (b) the cost of a $1-an-hour raise for all 9 staff, and (c) the argument Alan should make to his board for the raise — and the argument he should not make.</p>
+    <details class="model">
+      <summary>Reveal the model answer</summary>
+      <div class="model-body">
+        <p>(a) One hire costs $479 (advertising $150, background check $65, I-9 and E-Verify supervisor time $52, onboarding $108, first-week supervision $104); two hires a year cost $958. (b) A $1-an-hour raise for all 9 staff costs $14,040 a year — $1 × 30 hours × 52 weeks × 9 staff. (c) Alan should argue the raise on the vacancy and the work — the unfilled caseload, the supervisor's time, the families waiting — not on the hiring bill, because the raise ($14,040) costs far more than the hiring bill ($958). The figures are invented for teaching, and the point is the arithmetic, not the number.</p>
+      </div>
+    </details>
+  </div>
+
+  <h3>Template: The hiring file, complete</h3>
+  <ul class="checklist">
+    <li>Offer letter — at-will, in plain words, no promises (Lesson 2)</li>
+    <li>FCRA checklist — five steps, in order (Lesson 3)</li>
+    <li>Report read — 7-year rule, convictions, $75,000 exception, expungement (Lesson 4)</li>
+    <li>Application question — excludes expunged records (Lessons 4 and 5)</li>
+    <li>Form I-9 — Section 2 within 3 business days (Lesson 6)</li>
+    <li>E-Verify — required by contract, or the FAIRNESS Act safe harbor (Lesson 6)</li>
+    <li>First-week file — W-4, WH-4, new-hire report within 20 days (Lesson 7)</li>
+    <li>References called — truthfully, and the duty proportionate to the risk (Lesson 8)</li>
+    <li>Retention math done — in front of you, labeled as invented (Lesson 8)</li>
+  </ul>
+  <p class="motto">The cheapest hire is the one you never have to make.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="lesson8">Mark Lesson 8 complete</button>
+  </div>
+</section>
+
+<!-- ================= GLOSSARY + ABOUT ================= -->
+<section id="glossary">
+  <div class="badges"><span class="badge solid">Reference</span></div>
+  <h2>Glossary</h2>
+  <dl class="glossary">
+    <dt>Adverse action</dt>
+    <dd>A hiring decision based in whole or in part on a consumer report, such as withdrawing an offer. The FCRA requires a pre-adverse-action notice before the decision and an adverse-action notice after it.</dd>
+    <dt>At-will employment</dt>
+    <dd>Employment with no definite or ascertainable term, presumptively terminable at any time, with or without cause, by either party. The Indiana default.</dd>
+    <dt>Ban the box</dt>
+    <dd>A law delaying or barring questions about criminal history in hiring. Indiana has none for private employers; IC 22-2-17 preempts local ones.</dd>
+    <dt>Consumer report</dt>
+    <dd>A report bought from a third-party consumer reporting agency, such as a background-check company. The FCRA governs it.</dd>
+    <dt>Expungement</dt>
+    <dd>Sealing a record under IC 35-38-9 so it is hidden from public view. The person is treated as if never convicted of the offense.</dd>
+    <dt>FAIRNESS Act</dt>
+    <dd>Senate Enrolled Act 76 (2026), adding IC 22-5-9 to the Indiana Code, effective July 1, 2026. It makes it unlawful for any Indiana employer to knowingly recruit, hire, or continue employing a worker not authorized to work in the United States; E-Verify is the safe harbor, not a mandate.</dd>
+    <dt>Form I-9</dt>
+    <dd>The federal employment eligibility verification form. Section 2 within 3 business days of the first day of employment.</dd>
+    <dt>Form W-4</dt>
+    <dd>The federal Employee's Withholding Certificate, completed at hire.</dd>
+    <dt>Form WH-4</dt>
+    <dd>The Indiana Employee's Withholding Exemption &amp; County Status Certificate (State Form 48845), completed at hire, separate from the W-4.</dd>
+    <dt>Negligent hiring</dt>
+    <dd>A claim that an employer knew or should have known an employee was unfit for hiring. The duty is highest where the people served are most vulnerable.</dd>
+    <dt>Pre-adverse-action notice</dt>
+    <dd>The notice, with the report and the <em>Summary of Your Rights</em>, that must go to the applicant before an adverse action is taken.</dd>
+    <dt>Promissory estoppel</dt>
+    <dd>An exception to at-will employment: the employer made a promise, the employee relied on it to their detriment, and the promise fits the Restatement test.</dd>
+    <dt>Rebuttable presumption</dt>
+    <dd>A presumption the law makes that can be overturned by evidence to the contrary. Under the FAIRNESS Act, an employer that verifies a worker through E-Verify gets a rebuttable presumption that it did not knowingly hire an unauthorized worker.</dd>
+    <dt>Reference immunity</dt>
+    <dd>Under IC 22-5-3-1(b), an employer that discloses information about a current or former employee is immune from civil liability unless the information was known to be false when disclosed.</dd>
+  </dl>
+
+  <h2 style="margin-top:2.4rem;">About this course</h2>
+  <p>Hiring, Onboarding &amp; Keeping Frontline Staff is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own hiring.</p>
+  <p><strong>Instructor:</strong> Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing <em>The Vine and the Ledger</em>. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="glossary">Mark Glossary &amp; About complete</button>
+  </div>
+  <p class="smallprint">Hiring, Onboarding &amp; Keeping Frontline Staff · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice; check the Indiana citations yearly, and refer legal questions to a lawyer.</p>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+  <div class="badges"><span class="badge solid">Reference</span></div>
+  <h2>Sources for the legal rules in this course</h2>
+  <ul class="sources">
+    <li><strong>At-will doctrine and exceptions</strong> — <em>Baker v. Tremco Inc.</em>, 917 N.E.2d 650 (Ind. 2009); <em>Frampton v. Central Indiana Gas Co.</em>, 260 Ind. 249, 297 N.E.2d 425 (1973); <em>McClanahan v. Remington Freight Lines, Inc.</em>, 517 N.E.2d 390 (Ind. 1988); <em>Orr v. Westminster Village North, Inc.</em>, 689 N.E.2d 712 (Ind. 1997).</li>
+    <li><strong>Final pay</strong> — IC 22-2-9-2(a); IC 22-2-5-1(b).</li>
+    <li><strong>FCRA employment screening</strong> — 15 U.S.C. § 1681b(b)(2), § 1681b(b)(3), § 1681m(a); FTC/CFPB guidance for employers.</li>
+    <li><strong>FCRA 7-year rule</strong> — 15 U.S.C. § 1681c(a), (b).</li>
+    <li><strong>Expungement</strong> — IC 35-38-9, including IC 35-38-9-10; Indiana “Second Chance Law” (2013, as amended).</li>
+    <li><strong>Ban the box and preemption</strong> — IC 22-2-17 (SB 312, P.L. 210-2017, effective July 1, 2017); Indianapolis Ordinance 671 (2014, voided); Governor's Executive Order 17-15 (June 29, 2017).</li>
+    <li><strong>EEOC guidance rescission</strong> — EEOC Press Release, “EEOC Votes to Rescind Enforcement Guidance on Arrest and Conviction Records” (October 29, 2026); the Commission voted 2-1 to rescind the 2012 Enforcement Guidance on October 28, 2026, effective immediately. Title VII of the Civil Rights Act of 1964 still prohibits discrimination based on race or national origin.</li>
+    <li><strong>Form I-9</strong> — USCIS Handbook for Employers (M-274), §§ 2.0 and 4.0; Form I-9 edition 01/20/25, expires 05/31/2027.</li>
+    <li><strong>E-Verify</strong> — IC 22-5-1.7; FAIRNESS Act, Senate Enrolled Act 76 (2026), IC 22-5-9 (signed March 5, 2026, effective July 1, 2026); <em>Sheriff Ruben Marté v. Todd Rokita</em>, No. 26-cv-00701 (S.D. Ind., filed April 8, 2026) — the lawsuit challenged only the law-enforcement detainer provisions, not the employer provisions, and a federal judge declined to halt enforcement.</li>
+    <li><strong>New-hire reporting</strong> — IC 22-4-10-8; Personal Responsibility and Work Opportunity Reconciliation Act of 1996, 42 U.S.C. § 653a; Indiana New Hire Reporting Center, in-newhire.com.</li>
+    <li><strong>W-4</strong> — Internal Revenue Service, Form W-4. <strong>WH-4</strong> — Indiana Department of Revenue, Form WH-4, State Form 48845 (R10/8-23).</li>
+    <li><strong>References and negligent hiring</strong> — IC 22-5-3-1; <em>Tindall v. Enderle</em>, 320 N.E.2d 764, 767 (Ind. Ct. App. 1974); <em>Sandage v. Board of Commissioners of Vanderburgh County</em>, 897 N.E.2d 507 (Ind. Ct. App. 2008); Restatement (Second) of Torts §§ 317, 319.</li>
+    <li><strong>Minimum wage</strong> — IC 22-2-2-4 (state rate tied to the federal Fair Labor Standards Act rate, $7.25 an hour, unchanged since July 24, 2009); IC 22-2-2-10.5 (local minimum wages preempted).</li>
+    <li><strong>Indiana income tax</strong> — flat 2.95% for 2026, plus county income tax in all 92 counties (Indiana Department of Revenue, Departmental Notice #1); St. Joseph County 1.75%.</li>
+    <li><strong>Mandatory reporting</strong> — IC 31-33-5-1 (children) and IC 12-10-3-9 (endangered adults).</li>
+  </ul>
+  <div class="warnbox">
+    <strong>Check it yearly</strong>
+    The FAIRNESS Act, the EEOC guidance rescission, and the E-Verify landscape all moved in 2026. Re-check every citation in this list against the current Indiana Code and the current USCIS and IRS forms.
+  </div>
+
+  <div class="complete-row">
+    <button class="complete-btn" data-complete="sources">Mark Sources complete</button>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY = "lw-hiring-onboarding-progress";
+  var SECTIONS = ["overview","lesson1","lesson2","lesson3","lesson4","lesson5","lesson6","lesson7","lesson8","glossary","sources"];
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ done = {}; }
+
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+
+  function render(){
+    var count = 0;
+    SECTIONS.forEach(function(id){ if(done[id]) count++; });
+    var pct = Math.round(count / SECTIONS.length * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressPct").textContent = pct + "%";
+    document.querySelectorAll("nav a[data-sec]").forEach(function(a){
+      a.classList.toggle("done", !!done[a.getAttribute("data-sec")]);
+    });
+    document.querySelectorAll("[data-complete]").forEach(function(btn){
+      var id = btn.getAttribute("data-complete");
+      var isDone = !!done[id];
+      btn.classList.toggle("is-done", isDone);
+      btn.textContent = isDone
+        ? btn.textContent.replace(/^Mark /, "✓ ").replace(/ complete$/, " — completed (tap to undo)")
+        : btn.getAttribute("data-label");
+    });
+  }
+
+  document.querySelectorAll("[data-complete]").forEach(function(btn){
+    btn.setAttribute("data-label", btn.textContent);
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-complete");
+      done[id] = !done[id];
+      if(!done[id]) delete done[id];
+      save(); render();
+    });
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    done = {}; save(); render();
+  });
+
+  var toggle = document.getElementById("navToggle");
+  var nav = document.getElementById("sideNav");
+  toggle.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Course contents ▴" : "Course contents ▾";
+  });
+  nav.addEventListener("click", function(e){
+    if(e.target.closest("a") && window.innerWidth <= 860){
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+      toggle.textContent = "Course contents ▾";
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

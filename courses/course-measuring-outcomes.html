@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Measuring Outcomes Without a Data Team — Ledger Wren Online Academy</title>
+<style>
+:root{--navy:#1f3a5f;--navy2:#162c47;--cream:#f7f4ee;--paper:#fffdf8;--gold:#c9a227;--gold-dark:#9a7d1a;--ink:#1e2a3a;--muted:#5a6577;--line:#ddd6c4;--warn-bg:#fdf3d7;--warn-border:#c9a227;--ex-bg:#eef2f7;--exercise-bg:#f3efe4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:var(--navy)}button{font-family:inherit;cursor:pointer}
+.layout{display:grid;grid-template-columns:292px 1fr;min-height:100vh}
+.sidebar{background:var(--navy);color:#eef1f6;padding:28px 22px 32px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:18px 0 8px}.progress-label{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cbd6e6;display:flex;justify-content:space-between}
+.progress-track{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:8px;overflow:hidden}.progress-fill{height:100%;background:var(--gold);width:0%;transition:width .3s}
+.nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+.nav a{color:#dbe4f0;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;line-height:1.3;display:flex;gap:10px;align-items:flex-start;min-height:44px}
+.nav a:hover,.nav a.active{background:rgba(255,255,255,.12);color:#fff}
+.nav a .dot{width:18px;height:18px;border:1.5px solid #8aa0bd;border-radius:50%;flex-shrink:0;margin-top:1px;display:grid;place-items:center;font-size:11px;color:transparent}
+.nav a.done .dot{background:var(--gold);border-color:var(--gold);color:#1f3a5f}
+.side-note{margin-top:26px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-size:13.5px;line-height:1.55;color:#cbd6e6}
+.side-note strong{color:#fff}
+.main{padding:0 0 80px}
+.inner{max-width:820px;margin:0 auto;padding:36px 28px 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:99px;color:var(--navy)}
+.badge.gold{background:var(--navy);color:#fff;border-color:var(--navy)}
+h1{font-size:38px;line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+.subtitle{font-size:20px;line-height:1.4;color:#334155;margin:0 0 18px}
+.lede{font-size:19px;line-height:1.6;border-left:3px solid var(--gold);padding-left:16px;margin:22px 0}
+.price-line{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:8px}
+section.course-section{padding:36px 0 8px;border-top:1px solid var(--line);margin-top:36px}
+section.course-section:first-of-type{border-top:none;margin-top:0;padding-top:8px}
+h2{font-size:28px;line-height:1.15;margin:0 0 8px}h3{font-size:19px;margin:26px 0 8px}h4{font-size:16px;margin:18px 0 6px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn-border);border-left:5px solid var(--gold);padding:16px 18px;border-radius:6px;margin:20px 0}
+.warnbox strong{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.outcomes{background:#fff;border:1px solid var(--line);padding:20px 22px;border-radius:8px;margin:20px 0}
+.outcomes ol{margin:8px 0 0 20px;padding:0}.outcomes li{margin:7px 0}
+.example{background:var(--ex-bg);border:1px solid #cbd8ea;padding:18px 20px;border-radius:8px;margin:20px 0}
+.example-label,.exercise-label,.template-label{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+.exercise{background:var(--exercise-bg);border:1px solid var(--line);padding:18px 20px;border-radius:8px;margin:20px 0}
+.reveal-btn{margin-top:14px;background:var(--navy);color:#fff;border:none;padding:11px 16px;border-radius:6px;font-size:14px;min-height:44px}
+.model-answer{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px 16px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;background:#fff;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td.amount,th.amount{text-align:right;white-space:nowrap}
+.checklist{list-style:none;padding:0;margin:12px 0}.checklist li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #eee6d3}.checklist li:before{content:"☐";position:absolute;left:2px;top:7px;color:var(--gold-dark);font-size:18px}
+.mark-btn{margin-top:18px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);padding:10px 16px;border-radius:99px;font-size:14px;min-height:44px}
+.mark-btn.done{background:var(--gold);border-color:var(--gold);color:#1a1a1a;font-weight:700}
+.smallprint{font-size:13px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.glossary dt{font-weight:700;margin-top:14px}.glossary dd{margin:2px 0 0 0;color:#334155}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:20px 18px}.nav{flex-direction:row;flex-wrap:wrap}.nav a{flex:1 1 44%;font-size:14px}.inner{padding:24px 18px 0}h1{font-size:30px}.subtitle{font-size:18px}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Measuring Outcomes Without a Data Team</div>
+<div class="progress-wrap"><div class="progress-label"><span>Your progress</span><span id="pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="fill"></div></div></div>
+<nav class="nav" id="nav">
+<a href="#overview" data-id="overview"><span class="dot">✓</span><span>Overview — Start here</span></a>
+<a href="#lesson1" data-id="lesson1"><span class="dot">✓</span><span>1 · Why outcomes, why now</span></a>
+<a href="#lesson2" data-id="lesson2"><span class="dot">✓</span><span>2 · Logic models and theories of change</span></a>
+<a href="#lesson3" data-id="lesson3"><span class="dot">✓</span><span>3 · Choosing indicators that mean something</span></a>
+<a href="#lesson4" data-id="lesson4"><span class="dot">✓</span><span>4 · Collecting data with the staff you have</span></a>
+<a href="#lesson5" data-id="lesson5"><span class="dot">✓</span><span>5 · Basic analysis without a data team</span></a>
+<a href="#lesson6" data-id="lesson6"><span class="dot">✓</span><span>6 · Reading the numbers honestly</span></a>
+<a href="#lesson7" data-id="lesson7"><span class="dot">✓</span><span>7 · Reporting to funders and boards</span></a>
+<a href="#lesson8" data-id="lesson8"><span class="dot">✓</span><span>8 · Using outcomes to improve, not just to prove</span></a>
+<a href="#glossary" data-id="glossary"><span class="dot">✓</span><span>Glossary + About</span></a>
+</nav>
+<div class="side-note"><strong>How to use this course</strong><br>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</div>
+</aside>
+<main class="main"><div class="inner">
+
+<!-- OVERVIEW -->
+<section class="course-section" id="overview">
+<div class="badges"><span class="badge gold">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge">$147</span><span class="badge occ">Preview course</span></div>
+<h1>Measuring Outcomes Without a Data Team</h1>
+<p class="subtitle">How a nonprofit executive director shows funders and boards what a program achieves — logic models, simple measures, and honest reports — without a data team.</p>
+<p class="lede">A funder does not ask how busy you were. A funder asks what changed, for whom, and how you know. This course teaches you to answer that question with numbers you collected yourself, on a spreadsheet, with the staff you already have — and to read those numbers honestly, including when they are bad.</p>
+<p class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+<p>Most small nonprofits measure what is easiest to count — the number of people who walked in the door — and then wonder why the funder is not convinced. This course starts from the other end: what the program is trying to change, the three or four numbers that would show whether it changed, and the simplest honest way to collect them. You will follow one fictional executive director — Rachel Torres of Alderbrook Family Services — through a year of measuring a family support program: 120 families enrolled, 96 who completed, and a six-month follow-up. The exercises use a different fictional nonprofit, Heron Lake Youth Center, so no example solves an exercise for you. Lessons 5 and 6 add two short examples from two more fictional nonprofits — Maplewood Housing Support for the worked examples and Pinecrest Youth Mentoring for the exercises — so the benchmarking and unit-cost methods are shown on a second program as well as Alderbrook&rsquo;s. Every figure in every case is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+<div class="warnbox"><strong>What this course is not</strong><p>This course is general information about measuring program outcomes, not legal advice and not evaluation advice for a regulated program. It states no law and no funder rule: if a funder or a regulator tells you what to report, their instructions win, and you should check the current rules before you share anyone&rsquo;s personal information. The figures in all fictional cases are invented for teaching; they are not any real organization&rsquo;s numbers. Certificate of completion. No CEU credit. It is a working skill, not a credential.</p></div>
+<div class="outcomes"><h3 style="margin-top:0">What you will be able to do</h3><ol>
+<li>Tell an output from an outcome — and answer the question a funder actually asks.</li>
+<li>Draw a one-page logic model and a theory of change for your own program.</li>
+<li>Choose three or four indicators that mean something, and drop the ones that do not.</li>
+<li>Collect data with the staff you have: counts, short surveys, and case notes as data.</li>
+<li>Do the basic analysis yourself: counts, rates, before and after, this year against last year, and cost per outcome.</li>
+<li>Read the numbers honestly: what the denominator does, who did not answer, what the numbers cannot prove, and how to compare with others fairly.</li>
+<li>Write a one-page report for a funder or a board — including when the numbers are bad.</li>
+<li>Use the numbers to change the program, not just to prove it worked.</li>
+</ol></div>
+<h3>Your cases</h3>
+<ul>
+<li><strong>Alderbrook Family Services (worked example)</strong> — a fictional small nonprofit, ED Rachel Torres, family support program, 120 families enrolled, 96 completed (80%), 84 still stable at home at six months.</li>
+<li><strong>Heron Lake Youth Center (exercises)</strong> — a fictional small nonprofit, ED Daniel Okafor, after-school mentoring program, 80 young people enrolled, 64 completed (80%), 52 still in school and engaged at six months. You build its outcome year yourself, in the exercises.</li>
+<li><strong>Maplewood Housing Support (worked examples, Lessons 5–6)</strong> — a fictional housing nonprofit, rapid rehousing program, 120 households enrolled, 96 completed, 71 still housed at six months, $540,000 program cost.</li>
+<li><strong>Pinecrest Youth Mentoring (exercises, Lessons 5–6)</strong> — a fictional mentoring program, 60 young people matched, 48 matches lasting 12 months, 41 improving school attendance, $210,000 program cost.</li>
+</ul>
+<h3>The cases at a glance</h3>
+<table><tr><th>Item</th><th>Alderbrook Family Services</th><th>Heron Lake Youth Center</th></tr>
+<tr><td>Executive director</td><td>Rachel Torres</td><td>Daniel Okafor</td></tr>
+<tr><td>Program</td><td>Family support — weekly home visits for 12 weeks</td><td>After-school mentoring — two afternoons a week for 40 weeks, 80 sessions</td></tr>
+<tr><td>Staff</td><td>4 family-support workers, each carrying 30 families</td><td>4 mentors, each carrying 20 young people</td></tr>
+<tr><td>Enrolled</td><td>120 families</td><td>80 young people</td></tr>
+<tr><td>Completed</td><td>96 families — 80%</td><td>64 young people — 80%</td></tr>
+<tr><td>Left early</td><td>24 families — 20%</td><td>16 young people — 20%</td></tr>
+<tr><td>Quarterly completion</td><td>Q1 70%, Q2 80%, Q3 80%, Q4 90%</td><td>Q1 70%, Q2 80%, Q3 80%, Q4 90%</td></tr>
+<tr><td>Last year</td><td>100 enrolled, 70 completed (70%)</td><td>60 enrolled, 42 completed (70%)</td></tr>
+<tr><td>Program cost</td><td>$96,000 a year — $800 per family enrolled, $1,000 per completer, about $1,143 per family still stable</td><td>$72,000 a year — $900 per young person enrolled, $1,125 per completer, about $1,385 per young person still engaged</td></tr>
+<tr><td>Confidence (1 to 5)</td><td>2.1 at intake, 3.8 at exit, change +1.7</td><td>2.4 at intake, 3.6 at exit, change +1.2</td></tr>
+<tr><td>Survey</td><td>72 of 96 returned — 75%</td><td>44 of 64 returned — about 69%</td></tr>
+<tr><td>Six-month follow-up</td><td>Reached 90 of 96; 84 stable — about 93% of those reached, 70% of all enrolled</td><td>Reached 58 of 64; 52 engaged — about 90% of those reached, 65% of all enrolled</td></tr>
+<tr><td>Waitlist</td><td>18 families</td><td>12 young people</td></tr>
+<tr><td>Funder target</td><td>80% completion — hit exactly 80%</td><td>75% completion — beat it at 80%</td></tr>
+</table>
+<h3>How to use this course</h3>
+<p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+<p class="smallprint">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. All cases are fictional. No law or funder rule is stated in this course; check the current rules before sharing personal information.</p>
+<button class="mark-btn" data-mark="overview">Mark Overview complete</button>
+</section>
+
+<!-- LESSON 1 -->
+<section class="course-section" id="lesson1">
+<p class="kicker">Lesson 1 · 20 minutes</p><h2>Why outcomes, why now</h2>
+<p class="lede">A funder does not ask how busy you were. A funder asks what changed, for whom, and how you know.</p>
+<h3>1.1 What funders and boards actually ask</h3>
+<p>A funder&rsquo;s question is almost always the same, in different words: what did our money change? A board&rsquo;s question is its twin: are we doing any good, and how do we know? Neither question is answered by how many people walked in the door, how many meetings you held, or how hard the staff worked. Those are facts about your effort. The funder and the board want facts about the change.</p>
+<h3>1.2 Outputs are not outcomes</h3>
+<p>An output counts what you did. An outcome counts what changed. &ldquo;We enrolled 120 families&rdquo; is an output. &ldquo;96 families completed the program&rdquo; is still an output — it counts completion, not change. &ldquo;84 of the families we reached at six months still had their children safely at home&rdquo; is an outcome: something in those families&rsquo; lives is different, and you can say how many. Both kinds of number belong in a report. Only the second kind answers the funder&rsquo;s question.</p>
+<h3>1.3 The question behind every number</h3>
+<p>Before you collect a single number, write down the question it is supposed to answer, in one sentence. &ldquo;Did families stay together after the program ended?&rdquo; is a question. &ldquo;How many families did we serve?&rdquo; is a question too — but it is a different question, and it is answered by a different number. A number without a question behind it is a number nobody needs, and a report full of them is a report nobody reads.</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s funder letter</div><p>Alderbrook&rsquo;s funder wrote: &ldquo;Tell us what changed for the families you served this year.&rdquo; Rachel&rsquo;s first draft answered with outputs: 120 families enrolled, 4 workers, 18 families on the waitlist. Her second draft answered the question: 120 families enrolled, 96 completed the program (80%), and of the 90 completers the team reached at six months, 84 still had their children safely at home — about 93% of those reached. The waitlist of 18 families stayed in the report, but as a separate fact: it shows demand, not change. The funder renewed.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 1 — Heron Lake&rsquo;s outputs and outcomes</div><p>Heron Lake&rsquo;s funder asks the same question: what changed for the young people you served? In writing: (a) two outputs from Heron Lake&rsquo;s year, with their numbers, (b) two outcomes from Heron Lake&rsquo;s year, with their numbers, and (c) one sentence that answers the funder&rsquo;s question.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) Outputs: 80 young people enrolled, and 64 completed the year (80%). (b) Outcomes: of the 58 completers the team reached at six months, 52 were still in school and engaged — about 90% of those reached; and 48 of the 64 completers improved their grades in at least one subject (75%). (c) &ldquo;Of the 80 young people who enrolled, 64 completed the year, and of the 58 we reached six months later, 52 were still in school and engaged.&rdquo;</div></div>
+<p class="template-label">Template: Outputs and outcomes, side by side</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>Our outputs (what we did) — with your numbers</td><td></td></tr><tr><td>Our outcomes (what changed) — with your numbers</td><td></td></tr><tr><td>The funder&rsquo;s question, in one sentence</td><td></td></tr><tr><td>The number that answers it</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson1">Mark Lesson 1 complete</button>
+</section>
+
+<!-- LESSON 2 -->
+<section class="course-section" id="lesson2">
+<p class="kicker">Lesson 2 · 20 minutes</p><h2>Logic models and theories of change</h2>
+<p class="lede">A logic model is the program on one page. A theory of change is the reason it should work. You need both, and neither needs a consultant.</p>
+<h3>2.1 The logic model, left to right</h3>
+<p>A logic model reads left to right in five boxes: inputs, activities, outputs, outcomes, impact. Inputs are what you put in: money, staff, time. Activities are what you do: the visits, the sessions, the calls. Outputs are what the activities produce: how many people, how many sessions. Outcomes are what changes for the people: in the short term, then the longer term. Impact is the change in the community, years out — and it is the box you are allowed to leave as a hope, because you cannot measure it this year.</p>
+<h3>2.2 A theory of change is the &ldquo;why&rdquo;</h3>
+<p>The logic model shows the steps. The theory of change says why each step should lead to the next. &ldquo;Weekly home visits build a family&rsquo;s confidence, and confidence is what keeps a family together after the visits stop&rdquo; is a theory of change. It is a claim, and it can be wrong — that is the point. When the numbers come back, they test the theory: if confidence rose and families stayed together, the theory held. If confidence rose and families still fell apart, the theory needs work.</p>
+<h3>2.3 Keep it on one page</h3>
+<p>A logic model that takes three pages is a document nobody uses. One page, five boxes, plain words. If a box needs a paragraph, the program is not clear enough yet — go back and say it in a sentence. Pin the page where the staff can see it. When someone asks why you collect a number, the answer should be on that page.</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s logic model</div><p>Alderbrook&rsquo;s logic model, on one page. Inputs: $96,000 and 4 family-support workers, each carrying 30 families. Activities: weekly home visits for 12 weeks. Outputs: 120 families enrolled, 96 completed. Short-term outcome: families&rsquo; confidence rises — the average went from 2.1 at intake to 3.8 at exit on a 1-to-5 scale, a change of +1.7. Longer-term outcome: families stay together — of the 90 completers reached at six months, 84 still had their children safely at home, about 93%. Impact, as a hope: fewer families in crisis in the county. The theory of change, in one sentence: &ldquo;Steady weekly visits build a family&rsquo;s confidence, and confidence is what holds a family together after the visits stop.&rdquo;</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 2 — Heron Lake&rsquo;s logic model</div><p>Draw Heron Lake&rsquo;s logic model in five boxes. In writing: (a) the inputs, (b) the activities, (c) the outputs, (d) the short-term and longer-term outcomes, with their numbers, and (e) the theory of change, in one sentence.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) Inputs: $72,000 and 4 mentors, each carrying 20 young people. (b) Activities: after-school mentoring, two afternoons a week for 40 weeks — 80 sessions. (c) Outputs: 80 young people enrolled, 64 completed the year (80%). (d) Short-term outcome: confidence rose — the average went from 2.4 at intake to 3.6 at exit, a change of +1.2; and completers attended an average of 32 of 40 sessions (80%). Longer-term outcome: of the 58 completers reached at six months, 52 were still in school and engaged — about 90% of those reached. (e) &ldquo;Two afternoons a week with a steady mentor builds a young person&rsquo;s confidence and attendance, and confidence and attendance are what keep a young person in school.&rdquo;</div></div>
+<p class="template-label">Template: One-page logic model</p>
+<table><tr><th>Box</th><th>Your entry</th></tr><tr><td>Inputs</td><td></td></tr><tr><td>Activities</td><td></td></tr><tr><td>Outputs</td><td></td></tr><tr><td>Short-term outcomes</td><td></td></tr><tr><td>Longer-term outcomes</td><td></td></tr><tr><td>Impact (the hope)</td><td></td></tr><tr><td>Theory of change, in one sentence</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson2">Mark Lesson 2 complete</button>
+</section>
+
+<!-- LESSON 3 -->
+<section class="course-section" id="lesson3">
+<p class="kicker">Lesson 3 · 25 minutes</p><h2>Choosing indicators that mean something</h2>
+<p class="lede">Three good indicators beat ten weak ones. An indicator is a promise: this number will tell us whether the program worked.</p>
+<h3>3.1 An indicator is a promise</h3>
+<p>An indicator is a number you commit to, before the year starts, that will show whether the program did what it set out to do. &ldquo;The share of families who complete the program&rdquo; is an indicator. &ldquo;The share of completers still stable at home at six months&rdquo; is an indicator. &ldquo;The change in families&rsquo; confidence from intake to exit&rdquo; is an indicator. Each one answers a question the funder and the board actually ask. Each one can be counted by the staff you have.</p>
+<h3>3.2 Three good indicators beat ten weak ones</h3>
+<p>A program that reports twenty numbers reports nothing — nobody can hold twenty numbers in mind, and nobody tries. Pick three or four, and pick them for the whole year. One for reach: who came, and who stayed. One for change: what is different now. One for staying power: does the change hold six months later. If a number does not answer one of those three questions, it does not go on the list.</p>
+<h3>3.3 What not to count</h3>
+<p>Do not count what is easy instead of what matters. The number of flyers handed out, the number of meetings held, the number of posters on the wall — all easy to count, none of them proof of anything. Do not count a number you cannot define: &ldquo;families helped&rdquo; means nothing until you say what counts as helped. And do not change the indicator halfway through the year because the first one looks bad — that is not measuring, it is shopping for a better number.</p>
+<h3>3.4 Write each indicator down so two people count it the same way</h3>
+<p>An indicator is only useful if two staff count it the same way. Write each one down as a definition sheet: the name, the definition in one sentence, the numerator (what you count), the denominator (what you divide by), what else to report (who you could not reach), where the number comes from, who counts it and when, the baseline, and the target. Without that sheet, the same indicator drifts — one worker counts completers, another counts everyone enrolled — and next year&rsquo;s comparison is worthless. The sheet is also what makes comparing with another organization possible at all: two programs can only be compared on an indicator they define the same way (Lesson 6).</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s definition sheet — the completion rate</div><p>Name: completion rate. Definition: of the families enrolled, the percentage who completed the program. Numerator: families who completed — 96. Denominator: families enrolled — 120. Also report: 24 families left early, 15 of them in the first month. Source: the case list. Who and when: each worker records every completion; Rachel checks the list monthly. Baseline: last year 70%. Target: this year 80% — the funder&rsquo;s target.</p></div>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s three indicators</div><p>Alderbrook chose three indicators for the year, and reported the same three all year. Reach: the completion rate — 96 of 120 families, 80%. Change: confidence — the average rose from 2.1 at intake to 3.8 at exit, a change of +1.7 on a 1-to-5 scale. Staying power: six-month stability — of the 90 completers the team reached, 84 still had their children safely at home, about 93%. The funder&rsquo;s target was 80% completion, and Alderbrook hit exactly 80%. The number of flyers handed out was not on the list, and nobody missed it.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 3 — Heron Lake&rsquo;s three indicators</div><p>Choose Heron Lake&rsquo;s three indicators — one for reach, one for change, one for staying power — and give each one&rsquo;s number. In writing: (a) the reach indicator and its number, (b) the change indicator and its number, (c) the staying-power indicator and its number, (d) one number Heron Lake should not count, and why, and (e) the definition sheet for Heron Lake&rsquo;s staying-power indicator — &ldquo;still in school and engaged at six months&rdquo; — with the name, definition, numerator, denominator, what else to report, and the source.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) Reach: the completion rate — 64 of 80 young people, 80%. (b) Change: confidence — the average rose from 2.4 at intake to 3.6 at exit, a change of +1.2 on a 1-to-5 scale; or grades — 48 of the 64 completers improved in at least one subject (75%). (c) Staying power: six-month engagement — of the 58 completers the team reached, 52 were still in school and engaged, about 90%. (d) Do not count the number of posters on the wall or the number of snacks served — easy to count, and proof of nothing. (e) Name: still in school and engaged at six months. Definition: of the completers reached at the six-month follow-up, the percentage still in school and engaged. Numerator: 52 young people still engaged. Denominator: 58 completers reached. Also report: 6 completers not reached. Source: the six-month follow-up call, recorded in the case notes. Who and when: mentors call within two weeks of the six-month date; Daniel checks the list monthly.</div></div>
+<p class="template-label">Template: Indicator sheet</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>Reach — indicator, how it is counted, this year&rsquo;s number</td><td></td></tr><tr><td>Change — indicator, how it is counted, this year&rsquo;s number</td><td></td></tr><tr><td>Staying power — indicator, how it is counted, this year&rsquo;s number</td><td></td></tr><tr><td>The funder&rsquo;s target</td><td></td></tr><tr><td>One number we will not count</td><td></td></tr><tr><td>Definition sheet for each indicator — name, definition, numerator, denominator, also report, source, who and when, baseline, target</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson3">Mark Lesson 3 complete</button>
+</section>
+
+<!-- LESSON 4 -->
+<section class="course-section" id="lesson4">
+<p class="kicker">Lesson 4 · 20 minutes</p><h2>Collecting data with the staff you have</h2>
+<p class="lede">You do not need a data team. You need a count you already make, a survey you can send in a week, and notes your staff already write.</p>
+<h3>4.1 Count what already exists</h3>
+<p>Start with the numbers the program already produces. Enrollment: the sign-in sheet. Completion: the case list. Attendance: the register. Cost: the budget. None of these needs a new form, a new system, or a new hire. The first rule of collecting data with the staff you have is to collect less, and to collect it from what already happens.</p>
+<h3>4.2 Short surveys, asked well</h3>
+<p>A survey should be short enough to finish in five minutes, and every question should be one you will use. Five questions, not twenty-five. Ask the same questions at intake and at exit, so you can see the change: &ldquo;How confident are you, from 1 to 5?&rdquo; asked twice is worth more than twenty questions asked once. And count the response rate — how many answered out of how many were asked — because a survey that only the happy people answer is a survey that flatters you.</p>
+<h3>4.3 Case notes are data</h3>
+<p>Case notes are not just a record. Counted properly, they are data. How many families had a visit this week? How many young people came to both sessions? A note that says what happened, on what date, for whom, is a number waiting to be added up. A note that says &ldquo;went well&rdquo; is not. The discipline is the same as the survey: write down what you will count, in the note, every time.</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s survey and notes</div><p>Alderbrook&rsquo;s exit survey was five questions, asked at intake and again at exit — including &ldquo;How confident are you, from 1 to 5?&rdquo; The survey went to all 96 completers, and 72 returned it: a 75% response rate, with 24 who did not return it. The confidence average moved from 2.1 to 3.8, a change of +1.7. The case notes carried the rest: each worker recorded every visit, so the count of families enrolled (120) and the count who completed (96) came from the notes themselves, not from a separate form. No new system, no new hire.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 4 — Heron Lake&rsquo;s data collection</div><p>Heron Lake collects its data the same way. In writing: (a) the survey response rate, with the arithmetic, (b) what the attendance count comes from, and (c) one question Heron Lake should ask at intake and again at exit.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) The end-of-year survey went to all 64 completers, and 44 returned it: 44 ÷ 64 is about 69%, with 20 who did not return it. (b) The attendance count comes from the sign-in sheet: completers attended an average of 32 of 40 sessions — 80%. (c) &ldquo;How confident are you, from 1 to 5?&rdquo; — asked at intake and again at exit, so the change can be seen: Heron Lake&rsquo;s average moved from 2.4 to 3.6, a change of +1.2.</div></div>
+<p class="template-label">Template: Data collection plan</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>What we count already (enrollment, completion, attendance, cost)</td><td></td></tr><tr><td>Our survey — how many questions, who gets it, when</td><td></td></tr><tr><td>Response rate (returned ÷ sent)</td><td></td></tr><tr><td>What the case notes must record</td><td></td></tr><tr><td>Who adds it up, and when</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson4">Mark Lesson 4 complete</button>
+</section>
+
+<!-- LESSON 5 -->
+<section class="course-section" id="lesson5">
+<p class="kicker">Lesson 5 · 25 minutes</p><h2>Basic analysis without a data team</h2>
+<p class="lede">The analysis is four moves: count it, rate it, compare it to before, and compare it to last year. A spreadsheet does all four.</p>
+<h3>5.1 Counts and rates</h3>
+<p>A count says how many. A rate says how many out of how many. &ldquo;96 families completed&rdquo; is a count. &ldquo;96 out of 120, or 80%&rdquo; is a rate — and the rate is the number that travels, because it lets a funder compare your year to another program&rsquo;s year. Always write the count beside the rate: &ldquo;96 of 120 (80%)&rdquo;. A rate without its count is a number with no weight behind it.</p>
+<h3>5.2 Before and after</h3>
+<p>Before and after is the simplest honest measure of change: ask the same question at the start and at the end, and subtract. Alderbrook asked &ldquo;How confident are you, from 1 to 5?&rdquo; at intake and at exit: 2.1, then 3.8 — a change of +1.7. The subtraction is the whole analysis. The caution is in Lesson 6: before and after shows that something changed, not that your program caused it.</p>
+<h3>5.3 This year against last year</h3>
+<p>A single year tells you where you are. Two years tell you which way you are going. Put this year&rsquo;s numbers beside last year&rsquo;s, in the same table, counted the same way: enrolled, completed, the rate, the cost per completer. If the rate went up and the cost per completer went down, that is a year worth reporting. If the counting changed between the years, say so — a comparison counted two different ways is not a comparison.</p>
+<h3>5.4 Cost per outcome, not just cost per completer</h3>
+<p>Cost per completer tells you what a finished place cost. Cost per outcome tells you what a changed life cost: divide the program cost by the number of people who achieved the outcome, not by the number who finished. Alderbrook&rsquo;s cost per completer is $1,000 ($96,000 ÷ 96). Its cost per family still stable at home at six months is about $1,143 ($96,000 ÷ 84) — more per person, because not every completer held the change. The outcome number is the one to put beside the completer number in a funder report: it says what the money bought in change, not just in finished places.</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s year in numbers</div><p>Alderbrook&rsquo;s year, against last year. Enrolled: 100 last year, 120 this year — 20 more. Completed: 70 last year, 96 this year — 26 more. Completion rate: 70% last year, 80% this year — up 10 percentage points. Cost per completer: about $1,286 last year ($90,000 ÷ 70), $1,000 this year ($96,000 ÷ 96) — down about $286. Cost per outcome: $96,000 ÷ 84 families still stable at six months = about $1,143 per family still stable — more than the $1,000 per completer, because not every completer held the change. Confidence: 2.1 at intake, 3.8 at exit, a change of +1.7. And the trend inside the year: the quarterly completion rate ran 70% in Q1, 80% in Q2, 80% in Q3, and 90% in Q4 — the year got better as it went on.</p></div>
+<div class="example"><div class="example-label">Worked example · Maplewood&rsquo;s unit costs</div><p>Maplewood Housing Support runs a rapid rehousing program: 120 households enrolled, 96 completed, 82 housed at exit — 85.4% of completers — and of the 82 housed, 78 were reached at six months and 71 were still housed — 91.0% of those reached. Four households could not be reached. The program cost $540,000 for the year. Cost per household enrolled: $540,000 ÷ 120 = $4,500. Cost per household housed at exit: $540,000 ÷ 82 = $6,585. Cost per household still housed at six months: $540,000 ÷ 71 = $7,606. Check: 82 ÷ 96 = 85.4%. 71 ÷ 78 = 91.0%. (Maplewood&rsquo;s 120 enrolled and 96 completed match Alderbrook&rsquo;s by coincidence — a different program in a different place, with a much larger budget.) Against its own baseline, six-month retention rose from 87% in 2025 to 91.0% in 2026, after Maplewood added a landlord liaison. That is evidence the change helped, not proof: other things changed too, such as rents.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 5 — Heron Lake&rsquo;s year in numbers</div><p>Put Heron Lake&rsquo;s year against last year. In writing: (a) enrolled and completed, this year against last year, (b) the completion rate, this year against last year, and the change in percentage points, (c) the cost per completer, this year against last year, and the change, (d) the confidence change, (e) the cost per outcome: $72,000 divided by the 52 young people still in school and engaged at six months, and (f) Pinecrest Youth Mentoring matched 60 young people; 48 matches lasted 12 months; 41 of those 48 improved their school attendance. The program cost $210,000. Calculate the 12-month match rate, the attendance improvement rate, the cost per match, the cost per 12-month match, and the cost per young person with improved attendance.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) Enrolled: 60 last year, 80 this year — 20 more. Completed: 42 last year, 64 this year — 22 more. (b) Completion rate: 70% last year, 80% this year — up 10 percentage points. (c) Cost per completer: about $1,429 last year ($60,000 ÷ 42), $1,125 this year ($72,000 ÷ 64) — down about $304. (d) Confidence: 2.4 at intake, 3.6 at exit, a change of +1.2. The quarterly completion rate ran 70% in Q1, 80% in Q2, 80% in Q3, and 90% in Q4. (e) Cost per outcome: $72,000 ÷ 52 = about $1,385 per young person still in school and engaged at six months. (f) 12-month match rate: 48 ÷ 60 = 80%. Attendance improvement: 41 ÷ 48 = 85.4% of young people in 12-month matches. Cost per match: $210,000 ÷ 60 = $3,500. Cost per 12-month match: $210,000 ÷ 48 = $4,375. Cost per young person with improved attendance: $210,000 ÷ 41 = $5,122.</div></div>
+<p class="template-label">Template: The year in numbers</p>
+<table><tr><th>Item</th><th>Last year</th><th>This year</th><th>Change</th></tr><tr><td>Enrolled</td><td></td><td></td><td></td></tr><tr><td>Completed</td><td></td><td></td><td></td></tr><tr><td>Completion rate</td><td></td><td></td><td></td></tr><tr><td>Cost per completer</td><td></td><td></td><td></td></tr><tr><td>Cost per outcome</td><td></td><td></td><td></td></tr><tr><td>Confidence — intake, exit, change</td><td></td><td></td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson5">Mark Lesson 5 complete</button>
+</section>
+
+<!-- LESSON 6 -->
+<section class="course-section" id="lesson6">
+<p class="kicker">Lesson 6 · 25 minutes</p><h2>Reading the numbers honestly</h2>
+<p class="lede">A number is honest when you can say what it leaves out. The three things to say are the denominator, the missing answers, and what the number cannot prove.</p>
+<h3>6.1 The denominator decides the story</h3>
+<p>The same 84 families can be 93%, 88%, or 70% — it depends what you divide by. Of the 90 completers Alderbrook reached at six months, 84 were stable: about 93%. Of all 96 completers, 84 is 87.5%, about 88%. Of all 120 families who enrolled, 84 is 70%. None of these is wrong. But the honest report says which one it is, and why. A rate that hides its denominator is not a result. It is a headline.</p>
+<h3>6.2 Who did not answer</h3>
+<p>A survey that 72 of 96 people returned has a 75% response rate — and 24 people who did not answer. The 24 who did not answer may be the least happy, the busiest, or the ones who moved. You do not know, and the honest report says so: &ldquo;72 of 96 completers returned the survey (75%); the 24 who did not return it may differ from those who did.&rdquo; The same is true of follow-up: Alderbrook reached 90 of its 96 completers at six months — about 94% — and could not reach the other 6, and those 6 are unknown, not successes.</p>
+<h3>6.3 What the numbers do not prove</h3>
+<p>Before and after shows that something changed. It does not show that your program caused the change. Families&rsquo; confidence may have risen because the program helped — or because time passed, or because the families who stayed were the ones already doing better. Without a comparison group — a similar set of families who did not get the program — you cannot prove cause. Say what the numbers show, and do not claim more: &ldquo;Families who completed the program were more confident at exit than at intake&rdquo; is honest. &ldquo;Our program caused the change&rdquo; is not, on these numbers alone.</p>
+<h3>6.4 Comparing with others, fairly</h3>
+<p>Your own past results are the most reliable benchmark — the comparison in Lesson 5, counted the same way two years running. Comparing with another organization is useful but harder, and it only works when four things line up. Same definitions: a peer that measures retention at three months instead of six is not comparable. Same population: serving families with higher barriers will lower your rates and raise your costs — say so. Same costs: does the peer&rsquo;s cost per household include rental assistance and administration, or only staff? And sources: funder reports that publish grantee results, peer exchanges where three or four organizations agree on definitions, and public government performance reports are more useful than a single figure found online. Maplewood&rsquo;s own baseline did the work in Lesson 5: six-month retention rose from 87% in 2025 to 91.0% in 2026 after the program added a landlord liaison. That is evidence the change helped, not proof — other things changed too, such as rents.</p>
+<div class="warnbox"><strong>A cheaper cost per outcome is not always better</strong><p>An organization can lower its cost per outcome by serving people who would have done well anyway. Read unit costs next to who was served.</p></div>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s 84, three ways</div><p>Alderbrook&rsquo;s headline number is 84 families still stable at home at six months. Read honestly, three ways. Of the 90 completers the team reached, 84 were stable — about 93%. Of all 96 completers, 84 is 87.5%, about 88% — the 6 the team could not reach are counted here as not known to be stable. Of all 120 families who enrolled, 84 is 70% — because 24 families left early and are not in the 84. The honest sentence for the report is: &ldquo;Of the 120 families who enrolled, 84 were still stable at home six months later (70%); of the 90 completers we reached, 84 were stable (about 93%).&rdquo; Both numbers, both denominators, in one sentence.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 6 — Heron Lake&rsquo;s 52, three ways</div><p>Heron Lake&rsquo;s headline number is 52 young people still in school and engaged at six months. In writing: (a) the share of the completers the team reached, (b) the share of all completers, (c) the share of all young people who enrolled, (d) one sentence that reports the number honestly, and (e) a neighboring mentoring program reports a 12-month match rate of 90% and a cost per match of $2,100. Pinecrest&rsquo;s rate is 80% and its cost per match is $3,500. Name three questions Pinecrest should ask before concluding it is doing worse.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) Of the 58 completers the team reached — 58 of 64, about 91% — 52 were still engaged — about 90%. (b) Of all 64 completers, 52 is about 81% — the 6 the team could not reach are counted here as not known to be engaged. (c) Of all 80 young people who enrolled, 52 is 65% — because 16 left early and are not in the 52. (d) &ldquo;Of the 80 young people who enrolled, 52 were still in school and engaged six months later (65%); of the 58 completers we reached, 52 were engaged (about 90%).&rdquo; Both numbers, both denominators, in one sentence. (e) Do they define a match the same way — meeting frequency, start date? Do they serve the same young people — age, school, level of need? Does their cost include the same things — staff, screening, events, administration?</div></div>
+<p class="template-label">Template: The honest reading</p>
+<ul class="checklist"><li>The count and the rate, side by side</li><li>The denominator, stated in words</li><li>Who did not answer, and how many</li><li>Who could not be reached at follow-up, and how many</li><li>Compared with others only where definitions, population and costs line up</li><li>What the numbers show — and what they do not prove</li></ul>
+<p><em>A rate that hides its denominator is not a result. It is a headline.</em></p>
+<button class="mark-btn" data-mark="lesson6">Mark Lesson 6 complete</button>
+</section>
+
+<!-- LESSON 7 -->
+<section class="course-section" id="lesson7">
+<p class="kicker">Lesson 7 · 20 minutes</p><h2>Reporting to funders and boards</h2>
+<p class="lede">A funder reads the first page. A board reads the first page. Write the report so the first page is the report.</p>
+<h3>7.1 One page, four numbers</h3>
+<p>A funder report needs four numbers, and no more on the first page: how many came, how many finished, what changed, and what it cost per person. Everything else — the story, the quotes, the photographs — goes after the numbers, not before them. A funder who reads only the first page should still know the year.</p>
+<h3>7.2 Report the bad news first</h3>
+<p>Bad numbers reported by you are information. Bad numbers discovered by a funder are a reason not to renew. Alderbrook&rsquo;s first quarter ran at 70% completion, and 24 families left early — the report says so, on the first page, beside the year&rsquo;s 80%. Then it says what changed: the first-month check-in call, in Lesson 8. A funder trusts a report that shows the bad quarter. A funder distrusts a report that shows only the good ones.</p>
+<h3>7.3 Names stay out of the report</h3>
+<p>A funder report carries counts, not names. No family&rsquo;s name, no young person&rsquo;s name, no detail that would let a reader pick a person out of the numbers. If a story is included, it is included with permission, and with anything identifying taken out. The rule for personal information is simple: share the number, keep the name — and check the current rules before you share anything about a person at all.</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s one-page funder report</div><p>Alderbrook&rsquo;s one-page report to its funder. How many came: 120 families enrolled. How many finished: 96 completed — 80%, against the funder&rsquo;s target of 80%. What changed: confidence rose from 2.1 at intake to 3.8 at exit (+1.7), and of the 90 completers reached at six months, 84 still had their children safely at home (about 93%). What it cost: $96,000 for the year, $800 per family enrolled, $1,000 per completer. The bad news, on the same page: the first quarter ran at 70% completion, and 24 families left early — 15 of them in the first month, about 63% of the early leavers. No names anywhere in the report.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 7 — Heron Lake&rsquo;s one-page report</div><p>Write Heron Lake&rsquo;s one-page report to its funder. In writing: (a) how many came, (b) how many finished, against the target, (c) what changed, (d) what it cost, and (e) the bad news, on the same page.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) 80 young people enrolled. (b) 64 completed — 80%, against the funder&rsquo;s target of 75%. (c) Confidence rose from 2.4 at intake to 3.6 at exit (+1.2); 48 of the 64 completers improved their grades in at least one subject (75%); and of the 58 completers reached at six months, 52 were still in school and engaged (about 90%). (d) $72,000 for the year, $900 per young person enrolled, $1,125 per completer. (e) The first quarter ran at 70% completion, and 16 young people left early — 11 of them in the first month, about 69% of the early leavers. No names anywhere in the report.</div></div>
+<p class="template-label">Template: One-page funder report</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>How many came</td><td></td></tr><tr><td>How many finished (and the target)</td><td></td></tr><tr><td>What changed — confidence, and one more outcome</td><td></td></tr><tr><td>What it cost — total, per person enrolled, per completer</td><td></td></tr><tr><td>The bad news, on the same page</td><td></td></tr><tr><td>Names in the report (none)</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson7">Mark Lesson 7 complete</button>
+</section>
+
+<!-- LESSON 8 -->
+<section class="course-section" id="lesson8">
+<p class="kicker">Lesson 8 · 25 minutes</p><h2>Using outcomes to improve, not just to prove</h2>
+<p class="lede">A number that only proves the program worked is a number wasted. The number&rsquo;s real job is to show you what to change.</p>
+<h3>8.1 Find the leak</h3>
+<p>Every program loses people somewhere. Find where. Alderbrook lost 24 families — 20% of the 120 who enrolled — and 15 of them — about 63% of the early leavers — left in the first month. That is not a program problem. That is a first-month problem. Heron Lake lost 16 young people — 20% of the 80 who enrolled — and 11 of them — about 69% — left in the first month. Same shape, same place. The numbers point at the first month before anyone&rsquo;s opinion does.</p>
+<h3>8.2 Change one thing</h3>
+<p>Change one thing, and measure it the same way next year. Alderbrook added a check-in call in the first month: a worker calls every new family in week two, asks what is getting in the way, and fixes what can be fixed. One change, one measure: does the first-month leaving fall? A program that changes five things at once cannot tell which one worked.</p>
+<h3>8.3 Set the next target</h3>
+<p>A target is a number with a date on it. Alderbrook&rsquo;s funder target was 80% completion, and Alderbrook hit exactly 80%. Next year&rsquo;s target is 85%: of 120 families enrolled, that would be 102 completers. If the first-month call works, the target is reachable; if it does not, the number will say so, and the program will change again. That is what measuring is for.</p>
+<div class="example"><div class="example-label">Worked example · Alderbrook&rsquo;s first-month call</div><p>Alderbrook&rsquo;s numbers said the leak was the first month: 15 of the 24 families who left early left in the first month, about 63%. So Rachel changed one thing: a check-in call in week two for every new family. The target for next year is 85% completion — of 120 families enrolled, 102 completers. The measure stays the same: the completion rate, counted the same way, and the share of early leavers who leave in the first month. If the first-month leaving falls and the completion rate rises, the call worked. If not, the program tries the next thing.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 8 — Heron Lake&rsquo;s first-month call</div><p>Heron Lake&rsquo;s numbers say the same thing. In writing: (a) where the leak is, with the numbers, (b) the one change Heron Lake makes, (c) next year&rsquo;s target, with the arithmetic, and (d) how Heron Lake will know whether the change worked.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) The leak is the first month: 11 of the 16 young people who left early left in the first month, about 69%. (b) One change: a welcome call in week two for every new young person — a mentor calls, asks what is getting in the way, and fixes what can be fixed. (c) Next year&rsquo;s target is 85% completion: of 80 young people enrolled, that would be 68 completers. (d) Heron Lake will know by the same measures, counted the same way: the completion rate, and the share of early leavers who leave in the first month. If the first-month leaving falls and the completion rate rises, the call worked.</div></div>
+<p class="template-label">Template: From number to change</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>Where the leak is (and the numbers)</td><td></td></tr><tr><td>The one change</td><td></td></tr><tr><td>Next year&rsquo;s target (and the arithmetic)</td><td></td></tr><tr><td>How we will know it worked</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson8">Mark Lesson 8 complete</button>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="course-section" id="glossary">
+<p class="kicker">Reference</p><h2>Glossary + About</h2>
+<dl class="glossary">
+<dt>Baseline</dt><dd>the starting measurement, taken before the program begins, so change can be seen: the intake score, the first count.</dd>
+<dt>Benchmark</dt><dd>a point of comparison: the organization&rsquo;s own past results, or a comparable peer&rsquo;s, measured the same way.</dd>
+<dt>Before and after</dt><dd>measuring the same thing at the start and at the end, and subtracting: the simplest measure of change.</dd>
+<dt>Comparison group</dt><dd>a similar group of people who did not get the program, used to test whether the program caused the change. Without one, before-and-after shows change, not cause.</dd>
+<dt>Completion rate</dt><dd>the share of the people who enrolled who finished the program: completers divided by enrolled.</dd>
+<dt>Cost per outcome</dt><dd>the program cost divided by the number of people who achieved the outcome: what a changed life cost, not just what a finished place cost.</dd>
+<dt>Follow-up</dt><dd>checking back with people after the program ends, usually at three or six months, to see whether the change held.</dd>
+<dt>Indicator</dt><dd>a number a program commits to, before the year starts, that will show whether the program did what it set out to do.</dd>
+<dt>Logic model</dt><dd>a program on one page, left to right: inputs, activities, outputs, outcomes, impact.</dd>
+<dt>Outcome</dt><dd>what changed for the people a program serves: confidence, stability, grades, engagement.</dd>
+<dt>Output</dt><dd>what a program did: how many people enrolled, how many sessions ran.</dd>
+<dt>Percentage points</dt><dd>the unit for the difference between two percentages: 70% to 80% is a rise of 10 percentage points, not 10%.</dd>
+<dt>Response rate</dt><dd>the share of the people asked who answered: returned divided by sent.</dd>
+<dt>Theory of change</dt><dd>the reason a program should work: why each step should lead to the next.</dd>
+</dl>
+<h3>About this course</h3>
+<p>Measuring Outcomes Without a Data Team is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own program.</p>
+<h3>Instructor</h3>
+<p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+<p class="smallprint">Measuring Outcomes Without a Data Team · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. No law or funder rule is stated in this course; check the current rules before sharing personal information.</p>
+<button class="mark-btn" data-mark="glossary">Mark Glossary + About complete</button>
+</section>
+
+</div></main>
+</div>
+<script>
+(function(){
+var KEY='lw-measuring-outcomes-progress';
+var ids=['overview','lesson1','lesson2','lesson3','lesson4','lesson5','lesson6','lesson7','lesson8','glossary'];
+var state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function render(){
+  var done=ids.filter(function(id){return state[id]}).length;
+  var pct=Math.round(done/ids.length*100);
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
+  document.querySelectorAll('#nav a').forEach(function(a){ if(state[a.getAttribute('data-id')]) a.classList.add('done'); else a.classList.remove('done'); });
+  document.querySelectorAll('[data-mark]').forEach(function(b){ var id=b.getAttribute('data-mark'); if(state[id]){ b.classList.add('done'); b.textContent='✓ Completed — tap to undo'; } else { b.classList.remove('done'); b.textContent=b.getAttribute('data-label')||b.textContent; } });
+}
+document.querySelectorAll('[data-mark]').forEach(function(b){ b.setAttribute('data-label', b.textContent); b.addEventListener('click', function(){ var id=b.getAttribute('data-mark'); state[id]=!state[id]; save(); render(); }); });
+document.querySelectorAll('.reveal-btn').forEach(function(btn){ btn.addEventListener('click', function(){ var ans=btn.nextElementSibling; if(!ans) return; var hidden=ans.hasAttribute('hidden'); if(hidden){ ans.removeAttribute('hidden'); btn.textContent='Hide model answer'; } else { ans.setAttribute('hidden',''); btn.textContent='Show model answer'; } }); });
+render();
+})();
+</script>
+</body>
+</html>

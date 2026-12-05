@@ -1,0 +1,926 @@
+<!doctype html>
+<!-- Trauma-Informed Supervision — Ledger Wren Online Academy, First edition (built 2026-12-03) -->
+<!-- Learner copy. Self-study course. Certificate of completion only. Preview course. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Trauma-Informed Supervision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Trauma-Informed Supervision</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 9 sections (overview + 8 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course with a Certificate of completion. Work the exercises first, then check your thinking against the model answers in the Answers section.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Preview course · Self-paced · online, text-first · about 3 hours</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.<br>
+    Planned price: $59. This is a planned price, not a live price.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">8 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge ready">Preview course</span></div>
+    <h2>Trauma-Informed Supervision</h2>
+    <p class="subtitle">Leading trauma-informed practice on a team — coaching staff, holding the culture, and keeping supervision itself safe</p>
+    <p class="lede">A practical course for supervisors, team leads, and managers in helping organizations. Your staff can learn trauma-informed practice in a training room, but they will only keep doing it if supervision backs it up. This course teaches you how to lead that: how to coach a worker through a hard moment, how to run supervision that steadies people instead of wearing them down, and how to spot secondary trauma on a team before someone quits.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>Please read this first: about CEU credit</h4>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Eight modules, each with worked examples and exercises.<br>
+    Two fictional composite teams carried through the course, so every idea lands on a real-feeling situation.<br>
+    Model answers to every exercise, a glossary, and script banks you can use word for word in your own supervision sessions.<br>
+    A Certificate of completion when you finish.</p>
+  </div>
+
+  <p><em>Dana, Priya, Tom, Elena, Samira, Ben, and Grace are fictional composite people, invented for teaching. They describe no real person. Harborview Community Services and Cedar Street Youth &amp; Family Hub are fictional composite organizations, invented for teaching. They describe no real organization. Any resemblance to a real person or organization is coincidence. Every vignette in this course is labeled as a fictional composite.</em></p>
+
+  <h3 class="lesson">Before you start</h3>
+
+  <h4>What this course is — and what it is not</h4>
+  <p>This course is facilitated support and practice for supervisors. It teaches organizational and administrative supervision: how to lead a team, coach staff, set up supervision rhythms, give feedback, keep records, and hold a trauma-informed culture. It is NOT clinical supervision, and it does not train you to supervise psychotherapy or any clinical treatment. It is not therapy, and it does not train you to diagnose or to treat trauma. When a supervisee or a client needs clinical care, your job is to notice, to support, and to connect them with a clinician or an employee assistance program (EAP) — not to become that help yourself.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She holds no clinical license, and this course claims none. No licensed clinician co-authored this course, so nothing in it is presented as clinical supervision.</p>
+
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Supervisors and team leads</strong> in community services, family support, youth work, housing support, and similar settings — anyone responsible for the day-to-day work of frontline staff.</li>
+    <li><strong>New supervisors</strong> who have been promoted from frontline work and want a clear way to lead, not just a heavier caseload.</li>
+    <li><strong>Experienced managers</strong> who want language and structure for what they already do well, and a steadier plan for the hard weeks.</li>
+  </ul>
+
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Explain why supervision — not training alone — decides whether trauma-informed practice survives on a team.</li>
+    <li>Steady yourself before and during supervision, so your own activation does not set the tone for the team.</li>
+    <li>Coach a staff member through an activated moment, in the moment and in debrief afterward, without taking the case over.</li>
+    <li>Run individual, group, and case-review supervision on a rhythm your team can rely on, and protect that time.</li>
+    <li>Spot secondary trauma in individual staff and across a whole team, and act on it early.</li>
+    <li>Respond well when a supervisee&rsquo;s own history shows up at work, with support and referral — not treatment.</li>
+    <li>Give feedback that is honest and kind, including when the work was unsafe or a boundary was crossed.</li>
+    <li>Repair trust after a rupture, keep supervision records that protect staff and clients, and set a supervision plan for your first 90 days.</li>
+  </ol>
+
+  <h4>How it is built</h4>
+  <p>Eight modules. Each opens with the idea, works it through on a fictional composite team, and closes with exercises. The worked examples use Dana&rsquo;s team at Harborview Community Services. The exercises use a different fictional composite team, Cedar Street Youth &amp; Family Hub — so no worked example solves an exercise for you. Work the exercise before you turn to the Answers section, because the point is your own judgment, not the model wording.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read Modules 1, 3, and 5, and work Exercises 3 and 5. That covers why supervision matters, coaching through an activated moment, and spotting secondary trauma — which is most of what a hard week asks of a supervisor.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for a new supervisor&rsquo;s first month, or for a management team learning together.</p>
+  </div>
+
+  <h4>Companion course</h4>
+  <p>This is the supervisor&rsquo;s version of trauma-informed work. The Academy&rsquo;s course <em>Trauma-Informed Practice Foundations</em> teaches frontline staff how to practice trauma-informed care in the room with a client. This course teaches supervisors how to lead it across a team. The companion course does not teach supervision, and this course does not teach frontline practice. The two are built to be used together: send your staff to the companion course, and take this one yourself.</p>
+
+  <h3 class="lesson">The teams</h3>
+
+  <h4>Meet Dana&rsquo;s team — the worked-example team</h4>
+  <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+  <p>Dana Whitfield supervises a team of six at Harborview Community Services, a neighborhood family support service. Three of her supervisees appear in the worked examples: Priya Nair, a caseworker in her second year; Tom Okafor, an intake worker who is new to the field; and Elena Ruiz, a family support worker with eight years of experience. Dana has supervised for four years. She is good at the work and honest about the weeks when she is not. You will meet her team in the worked examples. Watch what Dana does as a supervisor — and notice what she does not do: she does not take cases over, she does not treat supervision as therapy, and she does not ask staff to retell a client&rsquo;s painful history in order to prove they care.</p>
+
+  <h4>Meet the Cedar Street team — the exercise team</h4>
+  <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+  <p>In the exercises, <em>you</em> are the supervisor of a team of five at Cedar Street Youth &amp; Family Hub, a youth and family service. Three of your supervisees appear in the exercises: Samira Haddad, a caseworker who is warm, capable, and stretched thin; Ben Kowalski, a youth worker in his first year, eager and unsure of himself; and Grace Adeyemi, a family support worker with ten years of experience who has started to sound tired in a way that worries you. Your job in the exercises is to plan what <em>you</em> would do as their supervisor — the worked examples with Dana&rsquo;s team will not answer them for you.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Planned price: $59 — shown as a planned price, not a live price. Not legal, clinical, or medical advice; confirm anything consequential with your manager and your organization&rsquo;s policies.</p>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Where trauma-informed practice lives or dies">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span><span class="badge">About 18 minutes</span></div>
+    <h2>Where trauma-informed practice lives or dies</h2>
+    <p class="lede">A team can send every worker to trauma-informed training and still lose the practice within a month. What decides whether it survives is not the training. It is supervision: what the supervisor notices, rewards, corrects, and models, week after week.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The supervisor sets the weather</h3>
+  <p>Staff watch their supervisor more closely than they listen to any training. If you rush through sessions, skip breaks, and praise the worker who closes the most cases the fastest, your team will learn that speed matters more than safety — whatever the training slides said. If you slow down, ask what helped the client feel safe, and thank the worker who paused a session to protect a client&rsquo;s dignity, your team will learn that safety is the real standard.</p>
+  <p>This is the supervisor&rsquo;s leverage, and it is larger than most supervisors think. You decide:</p>
+  <ul>
+    <li><strong>What gets asked about.</strong> If supervision always opens with numbers — how many cases, how many closed — numbers become the work. If it opens with &ldquo;Tell me about a moment this week when a client felt safe with you,&rdquo; safety becomes the work.</li>
+    <li><strong>What gets praised.</strong> Praise is a policy. The behavior you name and thank is the behavior the team repeats.</li>
+    <li><strong>What gets corrected.</strong> A rushed, shaming interaction that goes unmentioned in supervision is an interaction the organization has approved by silence.</li>
+    <li><strong>What the pace is.</strong> A supervisor who never takes a break teaches the team that breaks are for other people. A supervisor who protects their own lunch teaches the team that rest is part of the job.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2</span>The five principles, in the supervisor&rsquo;s version</h3>
+  <p>The companion course, <em>Trauma-Informed Practice Foundations</em>, teaches the five principles for frontline work with clients. Your version of the same five principles is about the team, not the client in the room.</p>
+  <table>
+    <tr><th>Principle</th><th>For a client (frontline)</th><th>For your team (supervision)</th></tr>
+    <tr><td><strong>Safety</strong></td><td>The client feels safe enough to stay in the room.</td><td>Staff feel safe enough to say &ldquo;I am struggling&rdquo; and &ldquo;I made a mistake&rdquo; without fear of punishment.</td></tr>
+    <tr><td><strong>Trustworthiness</strong></td><td>The worker does what they say they will do.</td><td>Supervision happens when it is scheduled, decisions are explained, and what you promise in supervision actually happens.</td></tr>
+    <tr><td><strong>Choice</strong></td><td>The client has real options, including saying no.</td><td>Staff have real input into their caseload, their development, and how supervision runs.</td></tr>
+    <tr><td><strong>Collaboration</strong></td><td>Worker and client plan together.</td><td>Supervisor and supervisee plan together. The supervisee is the expert on their own work.</td></tr>
+    <tr><td><strong>Empowerment</strong></td><td>The work builds the client&rsquo;s own strength.</td><td>Supervision builds the worker&rsquo;s own judgment, so they need you less over time, not more.</td></tr>
+  </table>
+  <p>Notice the parallel: the way you treat your staff is the way they will treat their clients. A team that is rushed, shamed, or kept in the dark cannot offer calm, choice, and patience to anyone else. Supervision is where the principles are practiced first — on your own people.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>What this supervision is — and what it is not</h3>
+  <ul>
+    <li><strong>It is</strong> organizational and administrative supervision: leading a team, coaching practice, setting rhythms, giving feedback, keeping records, and holding the culture of a service.</li>
+    <li><strong>It is</strong> coaching a worker&rsquo;s judgment — helping them think clearly about a hard case, not thinking for them.</li>
+    <li><strong>It is not</strong> clinical supervision. This course does not train you to supervise psychotherapy or any clinical treatment, and no licensed clinician co-authored it. If your organization needs clinical supervision, that must come from a qualified clinician.</li>
+    <li><strong>It is not</strong> therapy for your staff. You can support a supervisee, adjust their work, and refer them to a clinician or an EAP. You cannot treat them, and you should not try.</li>
+    <li><strong>It is not</strong> case management by another name. Supervision is not you doing the worker&rsquo;s cases through them. If you leave every session with the worker&rsquo;s to-do list in your hands, supervision has become something else.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>The sentence worth memorizing</h4>
+    <p>Your staff will treat their clients the way supervision treats them.<br>
+    If you want calm, choice, and patience in the room with a client, build calm, choice, and patience into supervision first.</p>
+  </div>
+
+  <div class="example">
+    <h4>Worked example — Dana: what the supervisor notices</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>On Monday, Dana reads the week&rsquo;s notes before supervision. Two things catch her eye. Tom, the new intake worker, closed six intake appointments in a day — fast work, and his notes are thin: no record of what choices he offered, no note of how clients responded. Elena, the experienced worker, took an extra hour with a parent who was distressed, and wrote a careful note about what helped the parent settle.</p>
+    <p>In supervision, Dana does not start with the numbers. She starts with Elena: &ldquo;Tell me about the hour with that parent. What did you do that helped them settle?&rdquo; Elena describes slowing down, offering water, and letting the parent choose the order of the paperwork. Dana names it plainly: &ldquo;That is exactly the practice we want. Thank you.&rdquo;</p>
+    <p>With Tom, she does not scold him for speed. She asks, &ldquo;Six intakes in a day is a lot. Walk me through the third one — what choices did the client get?&rdquo; Tom pauses. He cannot remember offering any. Dana says, &ldquo;Speed is not the standard here. Next week, I want four intakes a day, with a note on what each client chose. We will look at them together.&rdquo; Tom leaves with a clear standard, not a telling-off — and the whole team hears, in the following week&rsquo;s group supervision, that the work Dana praises is the slow, careful kind.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>1.1</strong>&nbsp; In your Cedar Street team, supervision has always opened with caseload numbers: how many cases each worker holds, how many are overdue. Name which of the five principles is weakest in that opening, and write the two sentences you would use to open supervision differently next week.<br>
+    <strong>1.2</strong>&nbsp; Ben, your first-year youth worker, rushed a first meeting and the young person left early. Samira, your caseworker, spent an extra 40 minutes with a parent who was distressed and wrote a careful note about what helped. What would you praise in supervision this week, and what would you correct — and in what order?<br>
+    <strong>1.3</strong>&nbsp; Pick one of the five principles and write down one concrete thing you will do differently as a supervisor this week because of it — not something your staff will do, something <em>you</em> will do.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Your own regulation first">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span><span class="badge">About 18 minutes</span></div>
+    <h2>Your own regulation first</h2>
+    <p class="lede">A supervisor&rsquo;s mood is a team event. If you walk into supervision rushed, tense, or irritated, your staff will read it in seconds — and they will spend the session managing your mood instead of thinking about their work. Steadying yourself is not self-indulgence. It is the first supervision skill.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Your nervous system is a team tool</h3>
+  <p>Activation spreads. A supervisor who raises their voice, talks fast, or checks their phone through a session teaches the team that urgency is normal and listening is optional. A supervisor who is calm, unhurried, and fully present teaches the opposite — and the team carries that calm into their own sessions with clients.</p>
+  <p>This is not about pretending to be calm when you are not. Staff can tell the difference between a calm supervisor and a supervisor holding their breath. It is about having a real way to steady yourself before supervision starts, so the calm is genuine.</p>
+  <p>Watch for your own early signs the way you would watch for them in a client: a tight jaw, shallow breathing, snapping at small things, rereading the same email three times, or deciding you have no time for the break you scheduled. Those are information, not failure. They mean you need a pause before you supervise anyone.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>A sixty-second reset before supervision</h3>
+  <p>Build a short reset into the gap before every supervision session, and protect it like an appointment. It takes about a minute:</p>
+  <ol>
+    <li><strong>Stop.</strong> Close the laptop, put the phone face down, and sit with both feet on the floor.</li>
+    <li><strong>Breathe out slowly.</strong> Three slow breaths out, longer than the breaths in. You are telling your own body the emergency is over.</li>
+    <li><strong>Name what you are carrying.</strong> One sentence, to yourself: &ldquo;I am carrying the complaint email, and I am annoyed.&rdquo; Naming it stops it from running the session unnamed.</li>
+    <li><strong>Set it aside, out loud if needed.</strong> &ldquo;That can wait forty-five minutes. This session is for Samira.&rdquo;</li>
+    <li><strong>Choose your opening.</strong> Decide the first sentence before you walk in, so you do not open with whatever is loudest in your head.</li>
+  </ol>
+  <p>If you have no gap between meetings, make one: end the meeting before supervision five minutes early, every time. A supervisor who arrives late and breathless has already taught the team that supervision is the meeting that can be squeezed.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>When you get activated during supervision</h3>
+  <p>Sometimes the activation happens mid-session: a supervisee tells you something that shocks you, disagrees with you sharply, or describes a mistake that worries you. You feel your own alarm go off. What you do next is the lesson your supervisee will remember.</p>
+  <ul>
+    <li><strong>Pause before you speak.</strong> A slow breath and a short silence are not weakness. They are the supervisor doing visibly what you ask staff to do with clients.</li>
+    <li><strong>Name it simply, without drama.</strong> &ldquo;That is a lot to hear. Give me a moment to take it in.&rdquo; That sentence buys you time and shows the supervisee that strong news can be held calmly.</li>
+    <li><strong>Do not decide in the heat.</strong> Unless someone is in immediate danger, you do not have to solve it in this minute. &ldquo;Here is what we will do now, and here is what I will decide by Thursday&rdquo; is a complete answer.</li>
+    <li><strong>Repair it if you get it wrong.</strong> If you snapped, interrupted, or rushed a supervisee, own it in the same session or the next one: &ldquo;I was sharper than I meant to be earlier. I am sorry. Let us go back to what you were saying.&rdquo; Module 8 covers repair in full. The point here is that your regulation includes your recovery.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>If someone may be harmed</h4>
+    <p>If a supervisee tells you a client may be harmed, or a staff member may be harmed, follow your organization&rsquo;s safeguarding and escalation policy right away. Do not try to handle a serious concern alone, and do not promise to keep it secret. This course cannot replace your organization&rsquo;s procedures — know them before you need them, and make sure your team knows them too.</p>
+  </div>
+
+  <div class="example">
+    <h4>Worked example — Dana: the complaint email before supervision</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>On Tuesday morning, ten minutes before supervision with Priya, Dana reads an email from a client&rsquo;s family member complaining about Harborview. Her jaw tightens. Her first thought is to cancel supervision and deal with the email. Her second thought — the one she has trained herself to have — is that Priya will read her mood in the first ten seconds and spend the session wondering what she did wrong.</p>
+    <p>Dana does her reset. She closes the laptop, breathes out slowly three times, and names it to herself: &ldquo;I am carrying the complaint, and I am annoyed and a bit defensive.&rdquo; Then: &ldquo;That can wait forty-five minutes. This session is for Priya.&rdquo; She decides her opening sentence: &ldquo;Priya, what was the best moment of your week?&rdquo;</p>
+    <p>Supervision goes well. Priya talks about a home visit that went better than expected, and Dana coaches her on what made it work. At the end, Dana tells Priya honestly: &ldquo;I had a hard email just before this session, and I am glad I took a minute first. If I ever bring that tension into a session with you, I want you to tell me.&rdquo; Priya says she will. Dana has just taught her team, without a training slide, that a supervisor can be activated and still choose how to act — and that naming it is allowed.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>2.1</strong>&nbsp; Write your own sixty-second reset, in your own words, in five steps or fewer. Make it something you could actually do in the corridor outside a supervision room.<br>
+    <strong>2.2</strong>&nbsp; You are halfway through supervision with Ben when he tells you he raised his voice at a young person yesterday. You feel a flash of alarm and irritation. Write out, word for word, what you would say in the next minute — including the pause — before you decide anything.<br>
+    <strong>2.3</strong>&nbsp; List your own three earliest warning signs that you are activated before supervision. Then write the one change you will make to your diary this week so you have a gap before supervision sessions.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: Coaching through an activated moment">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span><span class="badge">About 20 minutes</span></div>
+    <h2>Coaching through an activated moment</h2>
+    <p class="lede">A client becomes distressed in front of your staff member. The worker comes to you shaken, or you were in the room when it happened. Your job is not to take the case over, and not to tell the worker what they did wrong. Your job is to coach: help them steady, think, and go back in with a plan.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Debrief, don&rsquo;t dissect</h3>
+  <p>The most common supervision mistake after a hard moment is the detailed replay: &ldquo;Tell me exactly what the client said, then what you said, then what they said.&rdquo; A blow-by-blow replay can re-activate the worker, and it teaches the team that supervision is an inquiry, not a support. Debrief differently:</p>
+  <ul>
+    <li><strong>Start with the worker, not the client.</strong> &ldquo;How are you? What do you need right now?&rdquo; comes before any question about the case.</li>
+    <li><strong>Ask what happened in outline, not in detail.</strong> You need enough to coach well. You do not need the client&rsquo;s painful history retold in supervision, and you should not ask for it.</li>
+    <li><strong>Ask what helped.</strong> &ldquo;What did you do that helped, even a little?&rdquo; Workers who have just had a hard session often cannot see what went right. Your job is to help them find it.</li>
+    <li><strong>Agree the next step together.</strong> One step, named and written down: who will do what, and by when.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2</span>Coaching in the moment, when you are there</h3>
+  <p>Sometimes you are present when a client becomes activated — you are sitting in on a session, or the worker fetches you. Stepping in is a skill of its own:</p>
+  <ul>
+    <li><strong>Step in briefly, then hand back.</strong> Model the calm response — a steady voice, a simple choice, a pause — and then hand the session back to the worker. If you take over, the worker learns they cannot handle hard moments, and the client learns the supervisor is the real worker.</li>
+    <li><strong>Narrate, don&rsquo;t rescue.</strong> A quiet sentence to the worker — &ldquo;Let us pause here for a minute&rdquo; — is coaching. Doing the whole rest of the session yourself is not.</li>
+    <li><strong>Debrief the same day.</strong> Never let a worker go home after a hard joint session without a short debrief, even if it is ten minutes. What they carry home overnight hardens.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">3</span>Four coaching questions that work every time</h3>
+  <p>When a worker brings you an activated moment, these four questions carry the whole conversation. Use them in order, and let the worker do most of the talking.</p>
+  <div class="keybox">
+    <h4>The four questions</h4>
+    <p><strong>1. What did you notice?</strong> &mdash; &ldquo;What did you see or hear just before things changed?&rdquo;<br>
+    <strong>2. What did you do?</strong> &mdash; &ldquo;What did you try, and what happened next?&rdquo;<br>
+    <strong>3. What helped?</strong> &mdash; &ldquo;What settled things, even a little? What would you repeat?&rdquo;<br>
+    <strong>4. What would you try next time?</strong> &mdash; &ldquo;If this happens again on Thursday, what is your first move?&rdquo;</p>
+  </div>
+  <p>Notice what the questions do: they keep the worker in the position of the person who acted and learned, not the person being judged. They also build judgment over time. A worker who has answered these questions twenty times starts asking them of themselves in the room — which is the point of supervision.</p>
+
+  <div class="example">
+    <h4>Worked example — Dana: coaching Elena after a hard session</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>Elena comes to Dana&rsquo;s office straight after a home visit. A parent she supports became very distressed during the visit — raised voice, tears, then sudden silence — and Elena is shaken. She starts apologizing: &ldquo;I think I said the wrong thing. I should have&hellip;&rdquo;</p>
+    <p>Dana starts with Elena, not the case: &ldquo;Sit down. Have some water. How are you right now?&rdquo; Elena breathes. Then Dana asks the four questions, in order. What did Elena notice? The parent went quiet when Elena mentioned a letter from the housing office. What did Elena do? She stopped, put the letter down, and offered a break. What helped? The break — and offering the parent the choice of what to do next. What would Elena try next time? &ldquo;Ask about the letter before I bring it out, and give the choice first.&rdquo;</p>
+    <p>Dana names what Elena did well: &ldquo;You noticed the change, you stopped the work, and you offered a choice. That is exactly the practice.&rdquo; Then they agree the next step together: Elena will phone the parent tomorrow, keep it short, and start by asking how the parent is, not by returning to the letter. Dana writes the plan down, and so does Elena. The whole debrief takes twenty minutes. Elena leaves steadier than she arrived — and with a plan she made herself.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>3.1</strong>&nbsp; Samira comes to you after a session in which a parent raised their voice, pushed the paperwork away, and said, &ldquo;Nobody listens.&rdquo; Samira is upset and keeps saying, &ldquo;I handled it badly.&rdquo; Write out the coaching conversation you would have, using the four questions in order, including your opening sentence to Samira.<br>
+    <strong>3.2</strong>&nbsp; Ben comes to you after a young person went very quiet in a session — one-word answers, eyes on the floor, body very still. Ben says, &ldquo;Nothing happened. It was fine.&rdquo; What is different about coaching Ben this time, and what stays the same as with Samira?<br>
+    <strong>3.3</strong>&nbsp; After either debrief, write the supervision note you would record: what happened in outline, what the worker did that helped, and the next step you agreed together. Keep it to five sentences, with no theory about why the client reacted.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: Supervision rhythms — individual, group, case review">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span><span class="badge">About 20 minutes</span></div>
+    <h2>Supervision rhythms — individual, group, case review</h2>
+    <p class="lede">Trauma-informed supervision is not a style you switch on in a crisis. It is a rhythm: regular, predictable sessions that staff can rely on. A team that never knows when supervision will happen learns not to bring the hard things — because the hard things need a room that will be there.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Individual supervision: thirty minutes, every week</h3>
+  <p>Individual supervision is the backbone. For most frontline teams, thirty minutes every week per supervisee is the right shape: short enough to protect, long enough to think. Longer, less frequent sessions look efficient and quietly fail — a worker who has waited three weeks to talk about a hard case has already carried it alone for three weeks.</p>
+  <p>Give every session the same simple shape, so staff know what to expect:</p>
+  <ol>
+    <li><strong>Check in (5 minutes).</strong> &ldquo;How are you, and what needs attention today?&rdquo;</li>
+    <li><strong>One real situation (15 minutes).</strong> A case, a hard moment, a decision. Use the coaching questions from Module 3.</li>
+    <li><strong>Development and workload (5 minutes).</strong> What is the worker learning? Is the caseload sustainable?</li>
+    <li><strong>Agree and record (5 minutes).</strong> One or two agreed actions, written down, with who does what by when.</li>
+  </ol>
+  <p>Let the supervisee set part of the agenda. A worker who brings their own question is a worker who is thinking, not just reporting. Ask for the agenda item the day before, and start with it.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Group supervision and case review</h3>
+  <p><strong>Group supervision</strong>, ninety minutes every two weeks, is where the team learns from each other. One worker presents a situation; the group asks questions and offers ideas; the supervisor holds the structure and keeps it safe. Ground rules matter more here than anywhere else:</p>
+  <ul>
+    <li>What is said in the room stays in the room, except for safeguarding concerns, which follow policy.</li>
+    <li>Questions before advice. &ldquo;What have you already tried?&rdquo; comes before &ldquo;Here is what I would do.&rdquo;</li>
+    <li>No retelling a client&rsquo;s painful history for the sake of the story. The group needs enough to help, not everything there is to know.</li>
+    <li>The presenting worker keeps the decision. The group advises; the worker decides.</li>
+  </ul>
+  <p><strong>Case review</strong>, sixty minutes once a month, is different from group supervision: it is the supervisor&rsquo;s structured look at the caseload as a whole. Which cases are stuck? Which clients have had no contact for too long? Where is risk building that nobody has named? Case review protects clients and workers alike, because drift is what happens when nobody looks at the whole list.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>The time budget — and protecting it</h3>
+  <p>Supervision costs time, and a supervisor who cannot show the cost cannot defend it. Here is the budget for a team of six, worked out in full. Every figure below is recomputed from the same numbers, so you can check it yourself.</p>
+  <table>
+    <tr><th>Supervision</th><th>Session</th><th>How often</th><th class="num">Minutes per week</th><th class="num">Hours per year*</th></tr>
+    <tr><td>Individual supervision</td><td>30 minutes &times; 6 staff</td><td>Weekly</td><td class="num">180</td><td class="num">144</td></tr>
+    <tr><td>Group supervision</td><td>90 minutes, whole team</td><td>Every two weeks</td><td class="num">45</td><td class="num">36</td></tr>
+    <tr><td>Case review</td><td>60 minutes, whole caseload</td><td>Monthly</td><td class="num">15</td><td class="num">12</td></tr>
+    <tr class="total"><td colspan="3">Total supervision time</td><td class="num">240</td><td class="num">192</td></tr>
+  </table>
+  <p class="small">* Hours per year are calculated on 48 working weeks: individual, 180 minutes &times; 48 = 8,640 minutes = 144 hours; group, 24 sessions &times; 90 minutes = 2,160 minutes = 36 hours; case review, 12 sessions &times; 60 minutes = 720 minutes = 12 hours. Total: 144 + 36 + 12 = 192 hours per year, or 240 minutes — 4 hours — per week.</p>
+  <p>Four hours a week for a team of six. That is the honest cost, and it is worth naming to your own manager: supervision is not the time left over after the real work. It <em>is</em> part of the real work. When supervision is canceled, say so plainly and rebook it in the same week. A canceled session that is never rebooked tells the team that supervision is optional — and the next hard thing will not be brought to you.</p>
+
+  <div class="example">
+    <h4>Worked example — Dana: the fortnight supervision slipped</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>One busy fortnight, Dana cancels individual supervision twice — once for an urgent meeting, once because she is behind on reports. She tells herself she will catch up next week. She does not. The following Monday, Tom handles an intake badly: he rushes a parent who is distressed, and the parent complains. In the debrief, Tom says, &ldquo;I wanted to ask you about a case like this last week, but supervision was canceled, so I just got on with it.&rdquo;</p>
+    <p>Dana does not defend herself. She sees the link plainly: two canceled sessions, one worker left to improvise, one parent badly served. She rebooks both missed sessions that week, and she tells the team what happened: &ldquo;I canceled supervision twice, and it cost us. I am putting it back in the diary as protected time, and if I have to move it, I will rebook it the same week.&rdquo; Then she does the arithmetic with her own manager, using the table above, and gets the four hours a week agreed as protected supervision time. The team notices — not because Dana gave a speech, but because supervision happened, on time, for the next six weeks running.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>4.1</strong>&nbsp; Build the supervision rhythm for your Cedar Street team of five. Use the same shape as the table above: 30 minutes of individual supervision per person per week, 90 minutes of group supervision every two weeks, and 60 minutes of case review a month. Work out the minutes per week and the hours per year on 48 working weeks, and write the totals down.<br>
+    <strong>4.2</strong>&nbsp; Write five ground rules for your group supervision, in words you would actually read out to the team at the first session.<br>
+    <strong>4.3</strong>&nbsp; Supervision has been canceled three weeks running at Cedar Street, and Grace says, &ldquo;There is no point booking it — it never happens.&rdquo; Write what you would say to Grace, and the two practical changes you would make so supervision happens next week.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: Secondary trauma on a team">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span><span class="badge">About 20 minutes</span></div>
+    <h2>Secondary trauma on a team</h2>
+    <p class="lede">Secondary trauma is the strain that builds in workers from sitting with other people&rsquo;s distress day after day. The companion course, <em>Secondary Trauma &amp; Burnout — Staying in the Work</em>, teaches the individual worker how to recognize it in themselves. This module teaches you, the supervisor, how to spot it in your people — and across the whole team — before someone quits or breaks down.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What it looks like in one person</h3>
+  <p>Secondary trauma rarely announces itself. It shows up as small changes, and the supervisor who knows their team well is often the first person who can see them:</p>
+  <ul>
+    <li><strong>Withdrawal:</strong> a warm worker goes quiet in team meetings, stops eating lunch with colleagues, or stops bringing cases to supervision.</li>
+    <li><strong>Irritability:</strong> short temper with clients or colleagues, impatience with questions that used to be easy, a sharper tone in notes.</li>
+    <li><strong>Over-involvement:</strong> the opposite of withdrawal — a worker who cannot let a case go, works late every night, answers messages at midnight, and takes a client&rsquo;s outcome personally.</li>
+    <li><strong>Numbness:</strong> flat descriptions of serious situations, gallows humor that has stopped being funny, or &ldquo;I&rsquo;m fine&rdquo; said too quickly and too often.</li>
+    <li><strong>Body signs:</strong> tiredness that sleep does not fix, headaches, dread on Sunday evening, or sick leave that clusters around the hardest weeks.</li>
+  </ul>
+  <p>None of these signs, on its own, proves secondary trauma. A worker can be tired for many reasons. But a pattern — two or three signs, over several weeks, in a worker whose caseload is heavy — is information a supervisor should act on, not wait out.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>What it looks like across a team</h3>
+  <p>Secondary trauma is not only individual. A whole team can show it, and the signs are different:</p>
+  <ul>
+    <li><strong>Cynicism becomes the team language.</strong> Clients are described in shorthand that is unkind. New ideas are met with &ldquo;That will never work here.&rdquo;</li>
+    <li><strong>Shortcuts become normal.</strong> Notes get thinner, follow-up calls are skipped, and nobody raises it because everyone is doing it.</li>
+    <li><strong>Supervision goes quiet.</strong> Workers stop bringing hard cases. Sessions fill with admin instead. The team has learned, without anyone saying so, that the hard things are not welcome.</li>
+    <li><strong>Turnover and sick leave rise together.</strong> One resignation follows another, and the remaining staff absorb the work until they leave too.</li>
+  </ul>
+  <p>Team-level signs are the supervisor&rsquo;s responsibility in a way individual signs are not. A single worker struggling is a supervision conversation. A whole team going quiet is a leadership problem, and it needs a leadership response: workload, rhythms, and culture, not a pep talk.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>What a supervisor can actually do</h3>
+  <p>You cannot take the weight of the work away. You can change how it is carried:</p>
+  <ul>
+    <li><strong>Adjust the load.</strong> Reduce the number of high-intensity cases one worker holds at a time, rotate the hardest cases, and protect time between difficult sessions. A worker who goes from one distressed client straight into another, all day, has no room to recover.</li>
+    <li><strong>Make debrief normal, not exceptional.</strong> A ten-minute debrief after a hard session should be routine, not something a worker has to ask for specially — and a supervisor who offers it first removes the stigma.</li>
+    <li><strong>Name it plainly.</strong> &ldquo;This work gets into you. It is normal for it to affect you, and it is my job to notice and to help.&rdquo; A supervisor who says that out loud gives the team permission to say it too.</li>
+    <li><strong>Refer, don&rsquo;t treat.</strong> If a worker needs more than supervision can offer, connect them with your organization&rsquo;s employee assistance program, their own clinician, or their doctor. Your role is to notice, to support, and to refer — not to provide care yourself.</li>
+    <li><strong>Fix the team-level causes.</strong> If supervision keeps being canceled, if caseloads are unmanageable, or if the team has no time to recover between hard sessions, say so to your own manager, with the numbers. Secondary trauma that is caused by the workload cannot be solved by resilience alone.</li>
+  </ul>
+
+  <div class="example">
+    <h4>Worked example — Dana: noticing Tom withdraw</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>Over three weeks, Dana notices a change in Tom. He used to bring two or three questions to supervision; now he brings none. He eats lunch at his desk instead of with the team. His notes get shorter, and in a team meeting he snaps at Elena over a small thing — the first time Dana has heard him raise his voice at a colleague. Tom&rsquo;s caseload has been heavy: four new intakes a week for a month, including two families in crisis.</p>
+    <p>Dana does not wait for Tom to ask for help. In supervision she names what she has seen, kindly and specifically: &ldquo;Tom, over the last three weeks I have noticed you going quieter in meetings, eating at your desk, and bringing fewer questions here. That worries me, because it is a change. How are you, really?&rdquo; Tom is quiet for a moment, then says he is exhausted and dreads coming in, and he feels guilty about it.</p>
+    <p>Dana does three things. First, she normalizes it: &ldquo;This work gets into you. Feeling like this does not mean you are failing.&rdquo; Second, she adjusts the load: she moves two of Tom&rsquo;s high-intensity cases to Elena for a month, cuts his new intakes from four a week to two, and builds a ten-minute gap between his intake appointments. Third, she offers the EAP and the name of a clinician, and she books a check-in with Tom in two weeks to see whether the changes are helping. She writes down what she agreed, and she tells Tom what she has written. Four weeks later, Tom is eating lunch with the team again — and bringing questions to supervision.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>5.1</strong>&nbsp; Grace, your most experienced worker, has started sounding flat in supervision, describing serious situations in a bored voice, and saying &ldquo;I&rsquo;m fine&rdquo; before you finish asking. Name the signs you are seeing, write the opening sentences you would use in supervision with her, and say what you would offer her.<br>
+    <strong>5.2</strong>&nbsp; Across your Cedar Street team, you notice three things in the same month: supervision sessions are filling with admin instead of cases, two workers have used the same unkind shorthand about a family, and nobody has brought a hard case to group supervision in three weeks. Is this an individual problem or a team-level problem? Write the leadership response you would make, naming at least two changes to workload, rhythm, or culture.<br>
+    <strong>5.3</strong>&nbsp; Samira tells you she is lying awake thinking about a parent she supports, and she has started answering that parent&rsquo;s messages late at night. What do you say, what do you adjust, and where does supervision end and referral begin? Write your reply and your plan.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: When a supervisee's own history shows up at work">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span><span class="badge">About 18 minutes</span></div>
+    <h2>When a supervisee&rsquo;s own history shows up at work</h2>
+    <p class="lede">Many people come into helping work because of their own life experience. That lived experience is often what makes them good at it. It also means that, sooner or later, a client&rsquo;s situation will echo something in a supervisee&rsquo;s own past. How you respond in that moment decides whether the worker feels safe — or whether they learn to hide it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Why it happens, and why it is normal</h3>
+  <p>A worker whose own history includes loss, violence, or a difficult childhood does not leave that history at the office door. A particular client, a particular story, or a particular kind of case can bring it close to the surface — sometimes without the worker expecting it. This is normal in this workforce, and it is not a weakness. Workers with lived experience often notice things others miss, and clients often trust them more quickly because of it.</p>
+  <p>The supervisor&rsquo;s job is not to find out what happened to the worker, and not to treat it. Your job is to notice when the work is touching something personal, to make room for the worker to say so, and to adjust the work so the worker can keep doing it safely.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The line: support is yours, treatment is not</h3>
+  <p>There is a clear line in this module, and it matters more than anywhere else in the course:</p>
+  <ul>
+    <li><strong>Support is yours.</strong> Listening, believing, adjusting workload, changing which cases a worker holds, offering time, and checking in afterward. All of that is supervision.</li>
+    <li><strong>Treatment is not yours.</strong> Exploring a worker&rsquo;s past, interpreting their reactions, or offering anything that resembles therapy. All of that belongs to a clinician, not to a supervisor — and attempting it can cause real harm, as well as damaging trust.</li>
+    <li><strong>Referral is yours.</strong> Offering the EAP, suggesting the worker&rsquo;s own clinician or doctor, and making it easy to take that step — time off to attend, no questions asked about the content — is supervision at its best.</li>
+  </ul>
+  <p>If a supervisee discloses something painful to you, your response should be simple: thank them for trusting you, believe them, ask what would help at work, and offer the referral. Do not ask for details. Do not ask &ldquo;What happened?&rdquo; You do not need the story to adjust the work.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>Practical responses that help</h3>
+  <ul>
+    <li><strong>Adjust the work, not the worker.</strong> Move a case that echoes the worker&rsquo;s history to a colleague for a time. Reduce the number of similar cases one worker holds at once. This is a workload decision, not a judgment about the worker&rsquo;s ability.</li>
+    <li><strong>Agree a plan together.</strong> &ldquo;What would help this month? Fewer cases like this one? A check-in after difficult sessions? Time to use the EAP?&rdquo; Let the worker choose.</li>
+    <li><strong>Protect privacy fiercely.</strong> What a supervisee tells you about their own history stays between you and them, except where safeguarding policy requires otherwise — and if that exception ever applies, tell the worker first, plainly.</li>
+    <li><strong>Watch for the quiet ones.</strong> Some workers will never disclose. What you can still do is build a team where it is safe to say &ldquo;This case is hard for me personally, and I need a change&rdquo; — and then honor that request without demanding a reason.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>What never to do</h4>
+    <p>Never ask a supervisee to retell their own painful history so you can decide whether their reaction is justified. Never use something a worker told you in confidence against them later — in a performance discussion, a reference, or a team conversation. And never treat lived experience as a problem to be managed out of the team. It is part of why many of your best workers are good at this work.</p>
+  </div>
+
+  <div class="example">
+    <h4>Worked example — Dana: Priya tells her something personal</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>In supervision, Priya tells Dana that a case she is holding — a parent who is frightened at home — echoes something in Priya&rsquo;s own past. Priya does not give details, and Dana does not ask for any. Priya says the case is keeping her awake, and she is worried she is too close to it to think clearly.</p>
+    <p>Dana&rsquo;s reply is simple: &ldquo;Thank you for trusting me with that. You were right to tell me. Let us look at what would help at work.&rdquo; Together they agree three things: the case moves to Elena, who has capacity; Priya keeps two of her other cases and takes on a new, less intense one; and Dana gives Priya the EAP number and an afternoon off to make the call. Dana asks, &ldquo;Would you like me to check in with you about this in two weeks, or would you rather raise it yourself?&rdquo; Priya chooses the check-in.</p>
+    <p>Dana writes a short supervision note: the case was reallocated, the workload was adjusted, and the EAP was offered. She writes nothing about Priya&rsquo;s personal history. The note protects Priya&rsquo;s privacy and still records the supervision decision — which is exactly what a good supervision record should do. Module 8 covers records in full.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>6.1</strong>&nbsp; Ben tells you in supervision that a young person he supports reminds him of his own younger brother, and the case is staying with him after hours. He does not give details. Write out, word for word, your reply — including what you thank him for, what you ask, and what you offer.<br>
+    <strong>6.2</strong>&nbsp; What workload adjustments could you reasonably make for Ben this month? Name at least two, and say what you would tell the rest of the team about the change — without sharing anything Ben told you in confidence.<br>
+    <strong>6.3</strong>&nbsp; Write down three things a supervisor should never do when a supervisee&rsquo;s own history shows up at work, and for each one, say what to do instead.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 7 ================= -->
+<section class="unit" id="u7" data-title="Module 7: Feedback that doesn't re-traumatize">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 7</span><span class="badge">About 18 minutes</span></div>
+    <h2>Feedback that doesn&rsquo;t re-traumatize</h2>
+    <p class="lede">Feedback is where supervision most often breaks trust. A worker who has lived through harsh authority — at home, at school, or in a previous job — can hear ordinary correction as an attack. That does not mean you stop giving feedback. It means you give it in a way the worker can actually hear.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Why feedback lands so hard</h3>
+  <p>Feedback carries power. You are the person who writes the appraisal, approves leave, and decides who gets the difficult cases. A supervisee hears your words through that power, whatever your tone. Add to that a worker&rsquo;s own history — a childhood where mistakes were punished, a previous manager who shouted — and a sentence you meant as mild can land as a threat.</p>
+  <p>This is not a reason to soften feedback until it means nothing. Vague praise and avoided corrections harm workers too: a worker who never hears what needs to change cannot improve, and a worker who discovers a problem at appraisal time, months after it happened, has been failed by their supervisor. The goal is feedback that is both honest and safe to hear.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>A feedback structure that holds</h3>
+  <p>Use the same shape every time, so feedback becomes familiar rather than frightening:</p>
+  <ol>
+    <li><strong>Ask first.</strong> &ldquo;How do you think that session went?&rdquo; A worker who names the problem themselves has already done half the work — and you learn how they see their own practice.</li>
+    <li><strong>Name the specific, observable behavior.</strong> Not &ldquo;You were unprofessional&rdquo; — that is a judgment. Say what you saw: &ldquo;In the session on Tuesday, you raised your voice when the client disagreed with you.&rdquo;</li>
+    <li><strong>Name the impact.</strong> &ldquo;The client went quiet after that, and we lost the rest of the session.&rdquo; Impact is factual and hard to argue with; character judgments invite a fight.</li>
+    <li><strong>Ask what they think, and listen.</strong> &ldquo;What was happening for you in that moment?&rdquo; There may be context you do not have.</li>
+    <li><strong>Agree the next step together.</strong> One concrete change, practiced in advance if needed: &ldquo;Next time, what will your first sentence be when a client disagrees?&rdquo;</li>
+    <li><strong>Check how it landed.</strong> &ldquo;How was it hearing that? Is there anything I said that did not feel fair?&rdquo; This is not optional. It is how you find out whether your feedback was heard as intended.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">3</span>Feedback when the work was unsafe</h3>
+  <p>Some feedback cannot wait, and cannot be softened into a suggestion: a safeguarding step missed, a boundary crossed, a client put at risk. Be firm and kind at the same time:</p>
+  <ul>
+    <li><strong>Be direct about the standard.</strong> &ldquo;That step is not optional. Here is the policy, and here is why it exists.&rdquo; Clarity is kindness when safety is involved.</li>
+    <li><strong>Separate the person from the practice.</strong> &ldquo;You are a good worker, and this piece of practice needs to change&rdquo; is a sentence a worker can hear. &ldquo;You are careless&rdquo; is a sentence they will defend themselves against.</li>
+    <li><strong>Act in the right order.</strong> Fix the risk first, then coach. If a client needs a call today, make sure the call happens before you sit down to discuss how the step was missed.</li>
+    <li><strong>Follow up in writing.</strong> Record what was agreed and what support you will offer, and give the worker a copy. Module 8 covers how to write that record.</li>
+  </ul>
+
+  <div class="example">
+    <h4>Worked example — Dana: feedback for Elena</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>Dana sat in on one of Elena&rsquo;s sessions and heard Elena raise her voice when a parent disagreed with her about a referral. The parent went quiet, and the rest of the session was strained. Elena is experienced and proud of her work, and Dana knows this feedback could sting.</p>
+    <p>Dana starts by asking: &ldquo;How do you think that session went?&rdquo; Elena says, &ldquo;Not my best. I got frustrated.&rdquo; Dana names what she saw, specifically: &ldquo;When the parent disagreed about the referral, your voice went up, and the parent went quiet after that. We lost the rest of the session.&rdquo; Then she asks what was happening for Elena. Elena says she had been worrying about the referral all week, and the disagreement felt like a criticism of her judgment.</p>
+    <p>Dana separates the person from the practice: &ldquo;You are a strong worker, Elena, and this moment needs a change. When a client disagrees, I want your first move to be a question, not an answer — &lsquo;Tell me more about what worries you.&rsquo;&rdquo; They practice it once, out loud, in supervision. Then Dana checks how it landed: &ldquo;How was it hearing that?&rdquo; Elena says it was fair, and hard, and she is glad Dana said it in supervision rather than letting it sit until appraisal. Dana writes down what they agreed, and gives Elena a copy.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>7.1</strong>&nbsp; Samira missed a safeguarding step: she did not record a concern a parent raised, and the follow-up did not happen. The risk has now been fixed. Write the feedback conversation you would have with Samira, using the six-step structure in order — including how you separate Samira the worker from the practice that needs to change.<br>
+    <strong>7.2</strong>&nbsp; Halfway through the conversation, Samira starts crying and says, &ldquo;You think I am useless.&rdquo; Write out, word for word, what you would say next, and what you would not say.<br>
+    <strong>7.3</strong>&nbsp; There is a piece of feedback you have been putting off giving to one of your Cedar Street supervisees. Write the plan for it: what you observed, what the impact was, the first sentence you will use, and the next step you will agree together.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 8 ================= -->
+<section class="unit" id="u8" data-title="Module 8: Repair, records, and your first 90 days">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 8</span><span class="badge">About 20 minutes</span></div>
+    <h2>Repair, records, and your first 90 days</h2>
+    <p class="lede">This module brings the course together: what to do when trust breaks on your team, how to keep supervision records that protect everyone, and how to build all of it into a plan for your first 90 days as a trauma-informed supervisor.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Repair after a rupture on a team</h3>
+  <p>A rupture is a break in trust: a promise missed, a supervision session canceled again and again, a decision made without the team, a moment when a worker felt unheard, judged, or blamed. Ruptures happen on every team. What matters is whether the supervisor notices, owns their part, and repairs.</p>
+  <p>Repair on a team follows the same four moves as repair with a client — the companion course teaches the client version; this is the supervisor&rsquo;s version:</p>
+  <ol>
+    <li><strong>Notice and pause.</strong> &ldquo;I can see something has changed in the team. Can we talk about it?&rdquo;</li>
+    <li><strong>Name what happened, plainly.</strong> &ldquo;I canceled supervision three weeks running, and I did not rebook it. That was my mistake, and I am sorry.&rdquo; No excuses, no &ldquo;but.&rdquo;</li>
+    <li><strong>Ask what would help.</strong> &ldquo;What would help put this right? What do you need from me now?&rdquo;</li>
+    <li><strong>Do it, and check later.</strong> Keep the new agreement visibly, and at the next team meeting ask, &ldquo;How are we doing since we talked about this?&rdquo;</li>
+  </ol>
+  <p>A good repair often leaves trust stronger than before, because the team has seen that a mistake does not end the relationship — it gets owned and fixed. That is the same lesson your staff then carry into their work with clients. Repair is not asking the team to comfort you about your mistake. It is not a long explanation of why you did what you did. And it is not a promise you cannot keep — &ldquo;It will never happen again&rdquo; is a promise no supervisor can make. Say what you will do differently, and then do it.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Supervision records that protect staff and clients</h3>
+  <p>Supervision records are not admin. They are the proof that supervision happened, that decisions were made carefully, and that workers were supported. A good record protects the worker, the client, and you.</p>
+  <ul>
+    <li><strong>Record what was decided, not what was felt.</strong> Write the situation in outline, the agreed actions, who does what by when, and any risk or safeguarding step. Write observable fact, not theory about why a worker or client behaved a certain way.</li>
+    <li><strong>Never record a supervisee&rsquo;s personal history.</strong> If a worker tells you about their own past, that stays out of the record. Record the workload decision and the support offered — not the disclosure.</li>
+    <li><strong>Never record a client&rsquo;s painful history in detail.</strong> Supervision notes are not the place for a client&rsquo;s story. Record the practice decision and the next step.</li>
+    <li><strong>Share the record with the supervisee.</strong> The worker should see what was written about their supervision, agree it is accurate, and have a copy. A record the worker has never seen is a record that will surprise them later — usually at the worst moment.</li>
+    <li><strong>Keep records where policy says, for as long as policy says.</strong> Know your organization&rsquo;s retention rules before you need them, and follow them.</li>
+  </ul>
+  <div class="keybox">
+    <h4>A supervision record in four lines</h4>
+    <p><strong>1. What we discussed:</strong> one sentence, in outline.<br>
+    <strong>2. What we decided:</strong> the practice decision, in plain words.<br>
+    <strong>3. Who does what, by when:</strong> named actions with dates.<br>
+    <strong>4. Support offered:</strong> what you offered the worker — time, training, a lighter load, a referral — and whether they took it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Your first 90 days</h3>
+  <p>If you are starting supervision — or restarting it properly — here is a plan for the first twelve weeks, about 90 days. It is deliberately slow at the start. Trust is built before change is asked for.</p>
+  <table>
+    <tr><th>Weeks</th><th>Focus</th><th>What you do</th></tr>
+    <tr><td><strong>Weeks 1–2</strong></td><td>Listen</td><td>Meet each supervisee individually. Ask three questions: What is working? What is hard? What do you need from supervision? Write down what you hear, and do not promise changes yet.</td></tr>
+    <tr><td><strong>Weeks 3–4</strong></td><td>Set the rhythm</td><td>Put individual, group, and case-review supervision in the diary as protected time, using the time budget from Module 4. Tell the team the shape of each session, and the ground rules for group supervision.</td></tr>
+    <tr><td><strong>Weeks 5–8</strong></td><td>Coach</td><td>Use the four coaching questions from Module 3 in every session. Give one piece of honest, kind feedback to each supervisee. Start the supervision records in the four-line shape above.</td></tr>
+    <tr><td><strong>Weeks 9–12</strong></td><td>Review</td><td>Ask the team: Is supervision helping? What should change? Adjust the rhythm, and write your plan for the next three months — including what you need from your own manager to keep supervision protected.</td></tr>
+  </table>
+  <p>After 90 days, the work is maintenance, not launch: keep the rhythm, keep the records, keep noticing secondary trauma early, and keep repairing quickly when trust breaks. The supervisor&rsquo;s job is never finished — but after 90 days, it should feel like a rhythm the team can rely on, not a project you are still starting.</p>
+
+  <div class="example">
+    <h4>Worked example — Dana: repairing, recording, and planning</h4>
+    <p><em>Dana, Priya, Tom, and Elena are fictional composites, invented for teaching. Harborview Community Services is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p>After the fortnight in Module 4 when Dana canceled supervision twice, she repairs it properly. In the next team meeting she says, &ldquo;I canceled supervision twice, and I did not rebook it. That was my mistake, and I am sorry. Tom was left to handle a hard intake alone, and a parent was badly served. That is on me.&rdquo; She asks the team what would help. Priya says, &ldquo;Tell us in advance when it moves, and rebook it the same week.&rdquo; Dana agrees, in front of everyone, and writes it down.</p>
+    <p>Her supervision record for that week reads, in four lines: <em>What we discussed:</em> supervision was canceled twice in the last fortnight and a worker handled a hard intake without support. <em>What we decided:</em> supervision is protected time; any moved session is rebooked the same week. <em>Who does what, by when:</em> Dana to rebook both missed sessions this week and confirm the diary with her manager by Friday. <em>Support offered:</em> a debrief for Tom, which he took up, and a check-in with Elena, who covered the extra work.</p>
+    <p>At the twelve-week review, Dana asks the team whether supervision is helping. Tom says, &ldquo;I bring the hard cases now, because I know the session will happen.&rdquo; That sentence is the whole point of the course: supervision the team can rely on, week after week, is what makes trauma-informed practice survive.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 8</h4>
+    <p><em>Samira, Ben, and Grace are fictional composites, invented for teaching. Cedar Street Youth &amp; Family Hub is a fictional composite organization, invented for teaching. None of them describes a real person or organization.</em></p>
+    <p><strong>8.1</strong>&nbsp; You canceled supervision three weeks running at Cedar Street, and Grace said, &ldquo;There is no point booking it — it never happens.&rdquo; Write your repair, word for word, using the four moves in order — including what you will do differently and how the team will know you kept your word.<br>
+    <strong>8.2</strong>&nbsp; After a supervision session with Samira, write the four-line supervision record: what you discussed (in outline), what you decided, who does what by when, and what support you offered. Samira told you the case is keeping her awake at night and she has started answering the parent&rsquo;s messages late at night. Record the decision and the support — not Samira&rsquo;s personal history.<br>
+    <strong>8.3</strong>&nbsp; No model answer — this one is about you. Write your own first-90-days plan for Cedar Street: the three questions you will ask each supervisee in weeks 1–2, the rhythm you will set in weeks 3–4, and the one change you will make first if the team tells you, at the twelve-week review, that supervision is not helping yet.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u9" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>The weakest principle is trustworthiness — supervision that opens with overdue cases teaches staff that supervision is an audit, not a support, and it does nothing to build trust. Choice is weak too: the workers have no say in what supervision is for. A different opening: &ldquo;Before we look at numbers, tell me one moment this week when a client felt safe with you — and one moment that was hard.&rdquo; Then, after the conversation: &ldquo;Now let us look at the caseload together, and you tell me which case needs attention first.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>Praise Samira first, in front of the team if she is comfortable with that: name the extra 40 minutes, the careful note, and what it tells you about her practice. Then correct Ben — privately, in individual supervision, not in front of colleagues: ask how the first meeting went, name what you observed, and agree a plan for the next first meeting. The order matters: praise first tells the team what good looks like; a private correction tells Ben he is safe enough to learn. Correcting Ben first, or praising him for speed, would teach the team the opposite of what you want.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.3</summary>
+    <p>Any one principle, made concrete and aimed at your own behavior, is what matters here. For example, on trustworthiness: &ldquo;This week I will hold every supervision session at the scheduled time, and if I have to move one, I will rebook it the same day and tell the supervisee why.&rdquo; On choice: &ldquo;I will ask each supervisee to bring one agenda item to their next session, and I will start with it.&rdquo; On safety: &ldquo;I will open my next supervision by asking how the worker is, before I ask about any case.&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>A usable version, in five steps: close the laptop and put the phone face down; breathe out slowly three times; name what you are carrying in one sentence — &ldquo;I am carrying the complaint email, and I am annoyed&rdquo;; set it aside — &ldquo;That can wait forty-five minutes&rdquo;; and choose your opening sentence before you walk in. The test of a good reset is whether you can do it in a corridor in sixty seconds, without any equipment and without anyone noticing.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>Pause first — a slow breath, a short silence — and then: &ldquo;Thank you for telling me. Give me a moment to take that in.&rdquo; Then, once you are steady: &ldquo;Ben, are you all right? Tell me what happened, in outline.&rdquo; What you do not do in that first minute: decide a consequence, lecture Ben about raising his voice, or promise that it will be fine. The decision comes after you have heard the outline and checked the risk, not while your own alarm is still ringing.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>Your warning signs are personal — for example, a tight jaw, rereading the same email three times, or snapping at a small interruption. The diary change is the practical part: end the meeting before supervision five minutes early, every time, and block those five minutes as your reset. A gap that exists in the diary is a gap you will use; a gap you hope to find is a gap that disappears.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Open with Samira, not the case: &ldquo;Sit down. Have some water. How are you right now?&rdquo; Then the four questions in order. <strong>What did you notice?</strong> — &ldquo;What did you see or hear just before the parent raised their voice?&rdquo; <strong>What did you do?</strong> — &ldquo;What did you try, and what happened next?&rdquo; <strong>What helped?</strong> — &ldquo;What settled things, even a little? What would you repeat?&rdquo; <strong>What would you try next time?</strong> — &ldquo;If this happens again on Thursday, what is your first move?&rdquo; Close by naming what Samira did well and agreeing one next step together, written down. If Samira keeps saying &ldquo;I handled it badly,&rdquo; answer that directly: &ldquo;You stayed in the room and you came to supervision. That is handling it.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>What stays the same: start with the worker, ask in outline rather than in detail, use the four questions, and agree a next step together. What is different: do not fill the silence with questions or reassurance — a quiet young person, and a quiet worker describing them, both need space, not words. Ask Ben what he noticed, and then wait. Keep the pace slow, offer one simple question at a time, and do not treat &ldquo;Nothing happened&rdquo; as the end of the conversation — it is usually the beginning of it.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>&ldquo;Samira&rsquo;s session with a parent became difficult when the parent raised their voice and pushed the paperwork away. Samira stopped the work, offered a break, and the parent chose a minute of quiet. We agreed Samira will phone the parent tomorrow, keep the call short, and start by asking how the parent is. I offered Samira a debrief after the call, and she agreed to take it.&rdquo; Five sentences, all observable fact: what happened, what helped, and the agreed next step. No theory about why the parent reacted.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>For a team of five, on 48 working weeks: individual supervision, 30 minutes &times; 5 staff = 150 minutes per week; 150 &times; 48 = 7,200 minutes = 120 hours per year. Group supervision, 90 minutes every two weeks = 45 minutes per week on average; 24 sessions &times; 90 minutes = 2,160 minutes = 36 hours per year. Case review, 60 minutes a month = 15 minutes per week on average; 12 sessions &times; 60 minutes = 720 minutes = 12 hours per year. Total: 150 + 45 + 15 = 210 minutes — 3 hours 30 minutes — per week; 120 + 36 + 12 = 168 hours per year. Check: 210 minutes &times; 48 weeks = 10,080 minutes = 168 hours, which matches the total.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Five ground rules, in words you could read out: &ldquo;What is said in this room stays in this room, except for safeguarding concerns, which follow our policy. We ask questions before we give advice. We do not retell a client&rsquo;s painful history for the sake of the story — we share only what the group needs in order to help. The worker who presents the case keeps the decision. And we speak about clients the way we would want to be spoken about.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.3</summary>
+    <p>Say to Grace: &ldquo;You are right. Supervision has been canceled three weeks running, and that is on me. I am sorry. It will happen next week — and if I have to move it, I will rebook it the same week and tell you why.&rdquo; Two practical changes: first, put supervision in the diary as protected time and tell your own manager it is protected, so it cannot be taken for other meetings; second, rebook all three missed sessions this week, even if they are shorter than usual, so the team sees supervision happen before you ask them to trust the new rhythm.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>The signs are flatness, describing serious situations in a bored voice, and a too-quick &ldquo;I&rsquo;m fine&rdquo; — a pattern over time, not a single bad day. Open with what you have seen, kindly and specifically: &ldquo;Grace, over the last few weeks I have noticed your voice going flat when you talk about serious cases, and &lsquo;I&rsquo;m fine&rsquo; coming very quickly. That is a change, and it worries me. How are you, really?&rdquo; Offer her three things: a lighter load for a month, a real break between difficult sessions, and the EAP number — and book a check-in in two weeks to see whether it is helping.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>This is a team-level problem: three signs across the team in one month — admin filling supervision, unkind shorthand about a family, and no hard cases brought to group supervision — point to a team culture under strain, not one worker struggling. A leadership response names at least two changes: for example, restore supervision as protected time and rebook the missed sessions, and reset the team&rsquo;s language standard openly in the next team meeting — &ldquo;We do not describe families that way here, and here is why.&rdquo; A pep talk alone, or a conversation with one worker, would miss the cause.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.3</summary>
+    <p>Say: &ldquo;Samira, thank you for telling me. Lying awake about a case and answering messages late at night tells me the work is getting into you, and it is my job to help with that. Let us change two things: the parent&rsquo;s messages will go through the office during working hours, not to your phone at night, and I will move one of your high-intensity cases to a colleague for a month. I would also like you to have the EAP number.&rdquo; Supervision ends and referral begins at the point where support, workload changes, and a check-in are not enough — then the right step is a clinician or the EAP, not more supervision.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for 6.1</summary>
+    <p>&ldquo;Ben, thank you for trusting me with that. You were right to tell me. I am not going to ask you for details — I do not need them to help. What I want to know is: what would help at work this month? Would it help to move this case to a colleague for a while, or to have a check-in after your difficult sessions? And here is the EAP number, in case it would help to talk to someone outside the team.&rdquo; Thank him, believe him, ask what would help, offer the referral — and ask for no details about his past.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.2</summary>
+    <p>Two reasonable adjustments: move the case that echoes Ben&rsquo;s own experience to a colleague for a time, and reduce the number of similar cases Ben holds at once, so he is not carrying several of them together. What you tell the team: &ldquo;I have moved one case from Ben to Samira for a month to balance the workload, and I have adjusted Ben&rsquo;s new cases while we do that.&rdquo; Nothing about why. A workload change needs no personal explanation, and Ben&rsquo;s confidence is not the team&rsquo;s business.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.3</summary>
+    <p>Three things never to do, and what to do instead. First, never ask a supervisee to retell their painful history so you can judge their reaction — instead, ask what would help at work, and adjust the work. Second, never use something a worker told you in confidence against them later — instead, keep it out of the record and out of every other conversation. Third, never treat lived experience as a problem to be managed out of the team — instead, treat it as part of why the worker is good at this work, and protect the worker so they can keep doing it.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 7</h3>
+  <details class="answer"><summary>Show the model answer for 7.1</summary>
+    <p>Step one, ask first: &ldquo;Samira, how do you think the follow-up on that concern went?&rdquo; Step two, the specific behavior: &ldquo;The concern the parent raised was not recorded, and the follow-up did not happen.&rdquo; Step three, the impact: &ldquo;That left a risk unaddressed for a week, and it meant the parent had to raise it twice.&rdquo; Step four, ask what Samira thinks: &ldquo;What was happening for you that week?&rdquo; Step five, agree the next step together: &ldquo;From now on, every concern raised by a parent is recorded the same day, and you bring any concern you are unsure about to me within 24 hours. Let us practice the wording of that note now.&rdquo; Step six, check how it landed: &ldquo;How was it hearing that? Is there anything I said that did not feel fair?&rdquo; Throughout, separate the worker from the practice: &ldquo;You are a good worker, Samira, and this piece of practice needs to change.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 7.2</summary>
+    <p>Say: &ldquo;Samira, I do not think you are useless. I think you are a good worker who missed a step, and my job is to name it so it does not happen again. Shall we pause for a minute?&rdquo; Then wait, offer water, and let her settle before you continue. What you do not say: &ldquo;Don&rsquo;t cry,&rdquo; &ldquo;You are overreacting,&rdquo; or anything that treats her tears as the problem. The tears are information — the feedback landed hard — and the right response is to slow down, not to argue with the feeling.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 7.3</summary>
+    <p>A usable plan has four parts: what you observed, in specific and observable words; what the impact was, in fact rather than judgment; your first sentence — usually a question, such as &ldquo;How do you think that session went?&rdquo; — so the worker speaks first; and the next step you will agree together, written down. If you cannot name the observation and the impact in one sentence each, you are not ready to give the feedback yet. Wait, write it down, and then have the conversation.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 8</h3>
+  <details class="answer"><summary>Show the model answer for 8.1</summary>
+    <p>Move one, notice and pause: &ldquo;Grace, you are right, and I can see the team has stopped believing supervision will happen. Can we talk about it?&rdquo; Move two, name it plainly: &ldquo;I canceled supervision three weeks running and I did not rebook it. That was my mistake, and I am sorry.&rdquo; Move three, ask what would help: &ldquo;What would help put this right — what do you need from me now?&rdquo; Move four, do it and check later: rebook all three missed sessions this week, put supervision in the diary as protected time, and open the next team meeting with, &ldquo;How are we doing since we talked about this?&rdquo; The team will know you kept your word because supervision will happen, on time, for the next six weeks running.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 8.2</summary>
+    <p><strong>What we discussed:</strong> Samira&rsquo;s caseload and a case that is keeping her awake at night, with late-night messages from a parent. <strong>What we decided:</strong> the parent&rsquo;s messages will go through the office during working hours; one high-intensity case moves to a colleague for a month. <strong>Who does what, by when:</strong> Samira to tell the parent about the new contact arrangement by Friday; supervisor to reallocate the case and confirm the change by Friday. <strong>Support offered:</strong> the EAP number, and a check-in in two weeks — both accepted. The record names the workload decision and the support. It records nothing about Samira&rsquo;s personal history, and nothing about the client&rsquo;s story beyond what the decision needed.</p>
+  </details>
+  <h4>8.3</h4>
+  <p>No model answer — this one is about you. If you cannot name the three questions, the rhythm, and the first change, that is useful information in itself: it means the plan needs writing down before the next hard week, not after it.</p>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u10" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Activation</strong> — The body&rsquo;s alarm response to something that feels threatening: raised voice, tears, freezing, or sudden silence. In supervision, a signal to slow down and make safety visible, not a behavior to argue with.</p>
+  <p><strong>Administrative supervision</strong> — The organizational side of supervision: workload, priorities, policy, performance, and records. One half of what this course teaches, alongside coaching practice.</p>
+  <p><strong>Case review</strong> — A regular, structured look at the whole caseload: which cases are stuck, which clients have had no contact for too long, and where risk is building that nobody has named.</p>
+  <p><strong>Choice</strong> — A real option between two or more acceptable courses of action, including the option to pause or to say no. In supervision, staff have real input into their caseload, their development, and how supervision runs.</p>
+  <p><strong>Coaching</strong> — Helping a worker think clearly about their own practice, usually by asking good questions, rather than telling them what to do or doing the work for them.</p>
+  <p><strong>Collaboration</strong> — Supervisor and supervisee planning together, with the supervisee treated as the expert on their own work.</p>
+  <p><strong>Debrief</strong> — A short, structured conversation after a hard moment: how the worker is, what happened in outline, what helped, and the next step agreed together.</p>
+  <p><strong>Empowerment</strong> — Supervision that builds a worker&rsquo;s own judgment, so they need the supervisor less over time, not more.</p>
+  <p><strong>Grounding</strong> — Simple, present-moment steps that help a distressed person steady themselves: feeling feet on the floor, holding a glass of water, naming what is in the room.</p>
+  <p><strong>Group supervision</strong> — Regular supervision with the whole team together, where one worker presents a situation and the group asks questions and offers ideas under the supervisor&rsquo;s structure.</p>
+  <p><strong>Organizational supervision</strong> — Supervision of the work of a team and a service: leading, coaching, setting rhythms, giving feedback, keeping records, and holding the culture. What this course teaches. It is not the supervision of psychotherapy or any clinical treatment.</p>
+  <p><strong>Repair</strong> — The work of owning a rupture, naming it plainly, asking what would help, and doing what was agreed — then checking later that it held.</p>
+  <p><strong>Rupture</strong> — A break in trust between supervisor and supervisee, or across a team: a missed promise, a decision made without the team, or a moment when a worker felt unheard or judged.</p>
+  <p><strong>Safety</strong> — The first principle: staff feel safe enough to say &ldquo;I am struggling&rdquo; and &ldquo;I made a mistake&rdquo; without fear of punishment.</p>
+  <p><strong>Safeguarding</strong> — The policies and actions that protect a client, a worker, or others from harm, including when to escalate and who to tell.</p>
+  <p><strong>Secondary trauma</strong> — The strain that builds in a worker from sitting with other people&rsquo;s distress day after day. A sign the work is heavy, not a sign the worker is failing.</p>
+  <p><strong>Supervision record</strong> — A short written record of a supervision session: what was discussed in outline, what was decided, who does what by when, and what support was offered. Shared with the supervisee.</p>
+  <p><strong>Trauma-informed supervision</strong> — Supervision organized around safety, trustworthiness, choice, collaboration, and empowerment, so that the way a team is led matches the way its clients are treated.</p>
+  <p><strong>Trustworthiness</strong> — Doing what you say you will do, and being honest about what you cannot do or cannot promise. In supervision, it means sessions happen when scheduled and decisions are explained.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u11" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span><span class="badge ready">Preview course</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — frontline workers, supervisors, bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+
+  <h3 class="lesson">About this course</h3>
+  <p><em>Trauma-Informed Supervision</em> sits in the Academy&rsquo;s Behavioral Health Continuing Education pillar. It is the supervisor&rsquo;s companion to <em>Trauma-Informed Practice Foundations</em>: that course teaches direct-service staff to practice trauma-informed care, and this course teaches supervisors to lead it across a team. Planned price: $59 — shown as a planned price, not a live price. Preview course. For organizations, planned bulk pricing is $875 per 25 seats — $35 per seat — shown as a planned price, not a live price.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She holds no clinical license, and this course claims none. No licensed clinician co-authored this course. This course teaches organizational and administrative supervision. It is NOT clinical supervision, it does not train you to supervise psychotherapy or any clinical treatment, and it is not therapy. It is facilitated support and practice for supervisors.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Ethics, Boundaries &amp; Mandatory Reporting</strong> — the Academy&rsquo;s flagship course in this pillar, for helping professionals who need a clear line on boundaries and reporting duties.</li>
+    <li><strong>Trauma-Informed Practice Foundations</strong> — the companion course for frontline staff, teaching them to practice trauma-informed care in the room with a client. The recommended companion to this course: send your staff to it, and take this one yourself.</li>
+    <li><strong>Secondary Trauma &amp; Burnout — Staying in the Work</strong> — the companion course for individual workers on recognizing secondary trauma in themselves. Where that course teaches the worker to stay well, this course teaches the supervisor to lead the team that does.</li>
+  </ul>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Teaching inside the purchasing organization is permitted. In practice: run Modules 1 and 3 as a 90-minute session for new supervisors, give Exercises 3 and 5 as pre-reading, and keep Module 8 for a supervisor&rsquo;s first month in post. The script banks in Modules 2, 3, 4, and 7 may be reproduced in your own team materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course asks you to be a hero, and none of it asks your staff to be grateful. What it asks is narrower and more useful: steady yourself first, coach instead of taking over, keep supervision on the calendar, notice secondary trauma early, give feedback a worker can hear, and when trust breaks, own your part and repair it. Do that consistently, and you will be the supervisor whose team keeps doing trauma-informed work long after the training day is forgotten.</p>
+
+  <p class="small">Trauma-Informed Supervision &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Where trauma-informed practice lives or dies', h:'Module 1 · ~18 min'},
+    {id:'u2',  n:'2', t:'Your own regulation first', h:'Module 2 · ~18 min'},
+    {id:'u3',  n:'3', t:'Coaching through an activated moment', h:'Module 3 · ~20 min'},
+    {id:'u4',  n:'4', t:'Supervision rhythms — individual, group, case review', h:'Module 4 · ~20 min'},
+    {id:'u5',  n:'5', t:'Secondary trauma on a team', h:'Module 5 · ~20 min'},
+    {id:'u6',  n:'6', t:'When a supervisee\'s own history shows up at work', h:'Module 6 · ~18 min'},
+    {id:'u7',  n:'7', t:'Feedback that doesn\'t re-traumatize', h:'Module 7 · ~18 min'},
+    {id:'u8',  n:'8', t:'Repair, records, and your first 90 days', h:'Module 8 · ~20 min'},
+    {id:'u9',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u10', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u11', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-trauma-supervision-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u9' && m.id !== 'u10' && m.id !== 'u11') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Knowing Your Worth — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Knowing Your Worth</div>
+  <p class="brand-sub">Negotiating pay — what your work is worth, how to find the range, and how to ask for it without apologizing.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 75 minutes in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 75 minutes</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Knowing Your Worth</h2>
+    <p class="subtitle">Negotiating pay — what your work is worth, how to find the range, and how to ask for it without apologizing.</p>
+    <p class="lede">This course is for a woman coming back to paid work after a life change who has been offered a wage and does not know whether to take it, ask for more, or walk away — and who has never been taught how to ask.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>Most women returning to work take the first number they are offered. Not because the number is right, but because asking feels rude, risky, or ungrateful — and because no one ever taught them how to ask. This course teaches the ask as a skill: what your work is worth, how to find the pay range for a role, how to work out your number from your own budget, the exact language of asking, what to do when the answer is no, what to ask for when the money will not move, and how to ask for a raise once you are in the job.</p>
+  <p>You will learn by following one woman through a negotiation. The worked example follows Maya Brennan, a fictional composite woman who was out of paid work for five years caring for her children and her father, and who is offered $20 an hour for part-time administrative work. The exercises use a different fictional composite woman, Rosa Delgado, who was out for four years, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general career information, not legal advice, not financial advice, and not a job placement service. It does not promise a job, a wage, or a hiring decision. Pay, hours and budget figures in both fictional cases are invented for teaching; real pay varies by employer, place, and role, and you should confirm the actual pay in the job posting before you apply. This course says nothing about any pay law or minimum wage — if you need to know the law where you live, check the current rules with the relevant agency. This course is facilitated support and planning, not therapy and not counselling, and it does not diagnose or treat anything. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Name what your work is worth — in hours, skills, and numbers, not in feelings.</li>
+      <li>Find the pay range for a role from real postings, and read what the range is telling you.</li>
+      <li>Work out your ask from your own budget — the number you need, and the number you want.</li>
+      <li>Ask for the number in plain language, without apologizing for asking.</li>
+      <li>Handle &ldquo;no&rdquo; and the counter-offer — and know when to accept, when to push, and when to walk away.</li>
+      <li>Negotiate beyond pay: hours, flexibility, time off, and training.</li>
+      <li>Ask for a raise once you are in the job, with the proof in hand.</li>
+      <li>Build a 90-day plan that ends in a review — and an ask.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Maya Brennan (worked example)</strong> — a fictional composite woman who was out of paid work for five years caring for her children and her father. She is offered $20 an hour for part-time administrative work and asks for $22. Her ask is worth $2,496 a year more than the offer.</li>
+    <li><strong>Rosa Delgado (exercises)</strong> — a fictional composite woman who was out of paid work for four years caring for her children and volunteering at a school office. You build her negotiation yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or financial advice; confirm pay and benefits in the job posting.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — What your work is worth, and why women under-ask">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">10 minutes</span></div>
+    <h2>What your work is worth, and why women under-ask</h2>
+    <p class="lede">The wage you accept is not the wage you are worth. It is the wage you asked for — or the wage you did not ask about.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>What your work is worth</h3>
+  <p>Worth is not a feeling. It is three things you can count: the hours the work takes, the skills it needs, and what other employers pay for the same work. Start with the hours and the skills, because those are yours. Maya managed a household of $2,150 a month — $25,800 a year — for five years. She coordinated her father&rsquo;s care: two appointments a month, 24 a year, with the records kept. She ran a community lunch rota: 12 volunteers, $3,600 raised in a year. Those are not &ldquo;time off.&rdquo; They are budgeting, scheduling, record-keeping, and team coordination — the same skills an administrative assistant is paid for. Write your own three numbers down before you look at any wage. If you cannot name what you did, you cannot price it.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>Why women under-ask</h3>
+  <p>Most women under-ask for the same three reasons. The first is gratitude: the job feels like a favor, and asking for more feels ungrateful. It is not a favor. It is a hire, and the employer needs the work done. The second is fear: if I ask, they will take the offer away. An employer who withdraws an offer because you asked, politely, for a number is telling you how they treat their staff — and you have learned something worth knowing before the first day. The third is not knowing the number: if you have never seen a pay range, any number sounds plausible, and the first number you hear becomes the number. The cure for all three is the same: a number of your own, worked out before the conversation, so you are not deciding in the moment.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s worth</h4>
+    <p>Maya was out for five years: three years at home with two young children, then two years caring for her father. Her unpaid work, counted: household spending of $2,150 a month, $25,800 a year, for five years; her father&rsquo;s care, two appointments a month, 24 a year, records kept; the community lunch rota, 12 volunteers, $3,600 raised in a year. Translated: budgeting ($25,800 a year), scheduling and coordination (24 appointments a year, plus a household of four), record-keeping, and team coordination (12 volunteers, $3,600 raised). That is the work of an administrative assistant, and it is the reason her ask is $22 an hour, not the $20 she was offered.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Rosa&rsquo;s worth</h4>
+    <p>Rosa was out for four years: four years at home with two young children, and volunteering at a school office through the last two of those years. In writing: (a) Rosa&rsquo;s three counted numbers from the years away, (b) the four skills they translate into, and (c) the one sentence Rosa says to herself before she looks at any wage.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Household spending of $2,200 a month, $26,400 a year, for four years; the school office, six hours a week for two years — 624 hours in total; 8 volunteers coordinated. (b) Budgeting ($26,400 a year), scheduling and coordination (a household of four, plus a school office rota), record-keeping (the office files, kept for two years), and team coordination (8 volunteers, 624 hours). (c) &ldquo;I did the work of a customer service representative for two years without being paid for it — the wage is not a favor.&rdquo;</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My worth, counted</h4>
+    <table><thead><tr><th>What I did (task)</th><th>How often and how long</th><th>The number</th><th>The skill, in the employer&rsquo;s words</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>The sentence I say to myself before I look at any wage</td><td colspan="3"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Researching the pay range for a role">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">10 minutes</span></div>
+    <h2>Researching the pay range for a role</h2>
+    <p class="lede">Never negotiate against a single number. Negotiate against a range — and the range comes from postings, not from guessing.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>Three postings, one range</h3>
+  <p>Find three current postings for the same role, in the same kind of place, and write down the hourly rate each one names. Not the salary — the hourly rate, because that is what you will be paid. Three postings are enough to see a range; one posting is only a rumour. Maya found three postings for administrative assistant work: $19 an hour, $21 an hour, and $23 an hour. The range is $19 to $23 an hour. The middle is $21 an hour. The offer on her table is $20 an hour — below the middle, and only $1 above the bottom of the range. That is what the range is telling her: the offer is low, and she has room to ask.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>The floor, the middle, and the ask</h3>
+  <p>The range gives you three numbers of your own. The floor is the lowest you will accept — for Maya, $21 an hour, the middle of the range. The ask is the number you open with — for Maya, $22 an hour, above the middle, inside the range. The top of the range is not your ask; it is the number that tells you your ask is reasonable. Never open at the top, and never open at the floor: open above the middle, inside the range, and leave yourself room to come down. Write all three numbers down before the conversation. If you do not know your floor, you will find it in the middle of the conversation — and it will be lower than the one you would have chosen at your kitchen table.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s range</h4>
+    <p>Maya&rsquo;s three postings: $19, $21, and $23 an hour. The range is $19 to $23 an hour. The middle is $21 an hour. Her floor is $21 an hour — she will not take less than the middle of the range. Her ask is $22 an hour — above the middle, inside the range, with $1 of room to come down. The offer is $20 an hour — below her floor. That is why she asks.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Rosa&rsquo;s range</h4>
+    <p>Rosa finds three postings for customer service work: $18 an hour, $20 an hour, and $22 an hour. The offer on her table is $18 an hour. In writing: (a) Rosa&rsquo;s range and its middle, (b) Rosa&rsquo;s floor and her ask, and why, and (c) what the range tells Rosa about the $18 offer.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The range is $18 to $22 an hour. The middle is $20 an hour. (b) Her floor is $19 an hour — the number that covers her budget, above the bottom of the range and below the middle; her ask is $20 an hour — the middle of the range, with $1 of room to come down. (c) The $18 offer is the very bottom of the range. It is the lowest number any employer is paying for this work, and Rosa has room to ask.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My range</h4>
+    <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody>
+      <tr><td>Posting 1 (rate)</td><td></td></tr>
+      <tr><td>Posting 2 (rate)</td><td></td></tr>
+      <tr><td>Posting 3 (rate)</td><td></td></tr>
+      <tr><td>The range (lowest to highest)</td><td></td></tr>
+      <tr><td>The middle</td><td></td></tr>
+      <tr><td>My floor (lowest I will accept)</td><td></td></tr>
+      <tr><td>My ask (what I open with)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Working out your ask from your own numbers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">10 minutes</span></div>
+    <h2>Working out your ask from your own numbers</h2>
+    <p class="lede">The range tells you what the market pays. Your budget tells you what you need. The ask sits where the two meet.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The budget against the pay</h3>
+  <p>Work the household budget against the pay, month by month, at each number on the table. Maya&rsquo;s monthly budget is $2,150 — rent $900, utilities $170, groceries $400, transport $150, childcare $300, phone $60, miscellaneous $170. At the offer of $20 an hour, 24 hours a week, she earns $2,080 a month — $70 a month short. At the counter of $21 an hour, she earns $2,184 a month — a surplus of $34 a month. At her ask of $22 an hour, she earns $2,288 a month — a surplus of $138 a month. The difference between the offer and the ask is $208 a month — and the difference between short and surplus is the difference between borrowing from savings every month and not borrowing at all. A $2-an-hour difference sounds small in the interview. It is $2,496 a year.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>The number you need and the number you want</h3>
+  <p>The budget gives you two numbers. The number you need is the lowest wage that covers the budget — for Maya, $21 an hour, which leaves $34 a month over. The number you want is the wage that leaves a real cushion — for Maya, $22 an hour, which leaves $138 a month over. Your floor is the number you need. Your ask is the number you want. Never ask for the number you need: if the employer comes down $1, you are below it. Ask for the number you want, and let the negotiation land on the number you need.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s numbers</h4>
+    <p>Maya&rsquo;s budget is $2,150 a month. The offer, $20 an hour for 24 hours a week, is $480 a week, $24,960 a year, $2,080 a month — $70 a month short. The counter, $21 an hour, is $504 a week, $26,208 a year, $2,184 a month — a surplus of $34 a month. The ask, $22 an hour, is $528 a week, $27,456 a year, $2,288 a month — a surplus of $138 a month. The ask is worth $48 a week — $2,496 a year — more than the offer, and $1,248 a year more than the counter. Her floor is $21 an hour. Her ask is $22 an hour.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Rosa&rsquo;s numbers</h4>
+    <p>Rosa&rsquo;s monthly budget is $2,200 — rent $850, utilities $160, groceries $390, transport $140, childcare $420, phone $55, miscellaneous $185. Her offer is $18 an hour, 28 hours a week; the counter is $19 an hour; her ask is $20 an hour. In writing: (a) Rosa&rsquo;s weekly, annual, and monthly figures at the offer, the counter, and the ask, (b) her budget against each one — the shortfall or the surplus, and (c) her floor and her ask, and the yearly difference between the ask and the offer.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Offer: $18 × 28 = $504 a week; $504 × 52 = $26,208 a year; $26,208 ÷ 12 = $2,184 a month. Counter: $19 × 28 = $532 a week; $532 × 52 = $27,664 a year; $27,664 ÷ 12 = about $2,305 a month. Ask: $20 × 28 = $560 a week; $560 × 52 = $29,120 a year; $29,120 ÷ 12 = about $2,427 a month. (b) Offer: $2,200 − $2,184 = $16 a month short. Counter: about $2,305 − $2,200 = a surplus of about $105 a month. Ask: about $2,427 − $2,200 = a surplus of about $227 a month. (c) Her floor is $19 an hour — the number that covers the budget. Her ask is $20 an hour — the number that leaves a cushion. The ask is worth $56 a week — $2,912 a year, about $243 a month — more than the offer.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My numbers</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>My monthly budget (rent, utilities, groceries, transport, childcare, phone, miscellaneous)</td><td></td><td></td></tr>
+      <tr><td>The offer (rate, hours, weekly, monthly)</td><td></td><td></td></tr>
+      <tr><td>The counter (rate, hours, weekly, monthly)</td><td></td><td></td></tr>
+      <tr><td>My ask (rate, hours, weekly, monthly)</td><td></td><td></td></tr>
+      <tr><td>The number I need (my floor)</td><td></td><td></td></tr>
+      <tr><td>The number I want (my ask)</td><td></td><td></td></tr>
+      <tr><td>The yearly difference between the ask and the offer</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The language of asking, without apologizing">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">10 minutes</span></div>
+    <h2>The language of asking, without apologizing</h2>
+    <p class="lede">The ask is one sentence. It names the number, it names the reason, and it stops. Everything after the sentence is the apology — so do not say it.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The sentence</h3>
+  <p>The sentence has three parts: the number, the reason, and the pause. &ldquo;I would like $22 an hour. The range for this role is $19 to $23, and I bring five years of budgeting, scheduling, and coordination to it.&rdquo; Then stop. Do not fill the silence. The silence is where the employer thinks, and the employer is allowed to think. If you fill it, you will fill it with a reason to say no — an apology, a discount, or a story about why you need the money. Need is not the reason. Worth is the reason. Say the number, say the worth, and stop.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>What not to say</h3>
+  <p>Do not apologize: &ldquo;I&rsquo;m sorry to ask, but…&rdquo; tells the employer the ask is something to be sorry about. Do not discount yourself before they do: &ldquo;I know I&rsquo;ve been out of work, so I&rsquo;d understand if…&rdquo; hands them the reason to pay you less. Do not make it personal: &ldquo;I really need the money&rdquo; turns a negotiation into a plea, and a plea is easy to refuse. Do not threaten: &ldquo;I&rsquo;ll have to walk away&rdquo; is a card you play once, at the end, and only if you mean it. And do not lie about another offer. A lie found out ends the negotiation and the job with it.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s sentence</h4>
+    <p>Maya&rsquo;s sentence: &ldquo;I would like $22 an hour. The range for this role is $19 to $23, and I bring five years of budgeting, scheduling, and coordination to it.&rdquo; She says it once, and then she stops. She does not say she is sorry. She does not say she has been out of work. She does not say she needs the money. The employer thinks for a moment, and then answers.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Rosa&rsquo;s sentence</h4>
+    <p>Rosa&rsquo;s range is $18 to $22 an hour, her ask is $20 an hour, and her worth is four years of budgeting, scheduling, record-keeping, and team coordination. In writing: (a) Rosa&rsquo;s three-part sentence, (b) the one phrase Rosa must not put in it, and why, and (c) what Rosa does after she says the sentence.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I would like $20 an hour. The range for this role is $18 to $22, and I bring four years of budgeting, scheduling, record-keeping, and coordination to it.&rdquo; (b) &ldquo;I&rsquo;m sorry to ask, but…&rdquo; — an apology tells the employer the ask is something to be sorry about. (c) She stops. She does not fill the silence — the silence is where the employer thinks.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My sentence</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>My number</td><td></td></tr>
+      <tr><td>The range</td><td></td></tr>
+      <tr><td>My worth (in one line)</td><td></td></tr>
+      <tr><td>My sentence (all three parts together)</td><td></td></tr>
+      <tr><td>The phrase I will not use</td><td></td></tr>
+      <tr><td>What I do after I say it</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — Handling &ldquo;no&rdquo; and the counter-offer">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">10 minutes</span></div>
+    <h2>Handling &ldquo;no&rdquo; and the counter-offer</h2>
+    <p class="lede">&ldquo;No&rdquo; is not the end of the negotiation. It is the middle of it. The counter-offer is the employer&rsquo;s number — and it is a number you can work with.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>The counter-offer, worked out</h3>
+  <p>The employer answers Maya&rsquo;s $22 with $21. Do not answer a number with a feeling. Answer it with arithmetic. $21 an hour for 24 hours a week is $504 a week, $26,208 a year, $2,184 a month. Against Maya&rsquo;s budget of $2,150 a month, that is a surplus of $34 a month. The counter is $1 an hour below her ask: $24 a week, $1,248 a year, $104 a month. The question is not whether $21 is a good number in the abstract. The question is whether $21 covers the budget — and it does, by $34 a month. A counter that covers your budget is a counter you can accept. A counter that does not cover it is a counter you push back on, with the budget as your reason.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>Accept, push, or walk away</h3>
+  <p>There are three moves. Accept: the counter covers your budget, and you take it — and you ask for a review in 90 days, in writing, so the next ask has a date. Push: the counter does not cover your budget, so you name the number that does, once, and you stop. &ldquo;I can accept $21 if we agree a review in 90 days&rdquo; is a push that costs the employer nothing today. Walk away: the employer will not move, the number does not cover your budget, and the job would cost you money every month. Walking away is not failure. It is the floor doing its job — the floor is the number below which the job is not worth taking. Never accept a number below your floor because you are afraid there will not be another offer. There will be another posting, and there is another range.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s counter</h4>
+    <p>Maya asked $22 an hour. The employer countered $21 an hour, 24 hours a week: $504 a week, $26,208 a year, $2,184 a month. The gap is $1 an hour: $24 a week, $1,248 a year, $104 a month. Against Maya&rsquo;s budget of $2,150 a month, the counter leaves a surplus of $34 a month — it covers the budget. Maya accepts $21, and she asks for a review in 90 days, in writing. She does not accept $20: that is $70 a month short, below her floor, and it would cost her money every month.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Rosa&rsquo;s counter</h4>
+    <p>Rosa asked $20 an hour. The employer counters $19 an hour, 28 hours a week. Rosa&rsquo;s budget is $2,200 a month and her floor is $19 an hour. In writing: (a) the counter worked out — weekly, annual, and monthly, (b) the gap between the counter and Rosa&rsquo;s ask, in a week, a year, and a month, (c) the counter against Rosa&rsquo;s budget, and (d) Rosa&rsquo;s move — accept, push, or walk away — and what she asks for with it.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $19 × 28 = $532 a week; $532 × 52 = $27,664 a year; $27,664 ÷ 12 = about $2,305 a month. (b) $1 an hour: $28 a week, $1,456 a year, about $121 a month. (c) About $2,305 − $2,200 = a surplus of about $105 a month — the counter covers the budget. (d) Accept — the counter is her floor, and it covers the budget — and ask for a review in 90 days, in writing, so the next ask has a date.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My counter</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>My ask</td><td></td></tr>
+      <tr><td>The counter</td><td></td></tr>
+      <tr><td>The gap (per week, per year, per month)</td><td></td></tr>
+      <tr><td>The counter against my budget</td><td></td></tr>
+      <tr><td>My floor</td><td></td></tr>
+      <tr><td>My move (accept, push, or walk away)</td><td></td></tr>
+      <tr><td>What I ask for with it</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Negotiating beyond pay: hours, flexibility, benefits">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">10 minutes</span></div>
+    <h2>Negotiating beyond pay: hours, flexibility, benefits</h2>
+    <p class="lede">When the money will not move, the job can still move. Hours, flexibility, time off, and training are all pay — they are just paid in a different coin.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>What else is on the table</h3>
+  <p>The hourly rate is one line of the offer. The rest of the lines are hours, flexibility, paid time off, and training — and each one has a value you can count. One work-from-home day a week saves Maya $6 a day in parking — $312 a year. Five paid days off at $22 an hour, 8 hours a day, are worth $176 a day — $880 a year. An earlier finish that lets her collect the children herself instead of paying for after-school care is worth whatever the care costs. A training course the employer pays for is worth its price, and it is worth more than its price, because it is the next role. Count each one the way you count the rate: in a week, in a year, in a month. A job that will not move $1 an hour will often move a day at home, and a day at home is $312 a year.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>Asking for it</h3>
+  <p>Ask for the non-pay item the same way you ask for the rate: name it, name its value, and stop. &ldquo;One work-from-home day a week would save me $6 a day in parking, and I can do the records work from home.&rdquo; Do not ask for everything at once. Pick the one item that matters most to you, ask for it, and let the employer say yes to something. A negotiation where both sides get one thing is a negotiation that ends well. And write it down: an agreement about hours or flexibility that lives only in a conversation is an agreement that can be forgotten. Ask for it in the offer letter, or in an email you both keep.</p>
+  <div class="example">
+    <h4>Worked example: Maya beyond pay</h4>
+    <p>Maya accepted $21 an hour, and the money would not move further. She asked for one work-from-home day a week: $6 a day in parking saved, $312 a year. She asked for five paid days off a year, at her ask rate of $22 an hour for an 8-hour day: $176 a day, $880 a year. Together, the day at home and the five paid days are worth $1,192 a year — nearly the $1,248 a year she gave up when she accepted $21 instead of $22. The money did not move. The job did.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Rosa beyond pay</h4>
+    <p>Rosa accepted $19 an hour, and the money will not move further. She asks for one work-from-home day a week, which saves her $5 a day in bus fare, and for three paid days off a year at her ask rate of $20 an hour for an 8-hour day. In writing: (a) the yearly value of the work-from-home day, (b) the value of one paid day, and of the three days together, (c) the two together, and what they are worth against the $1,456 a year Rosa gave up when she accepted $19 instead of $20, and (d) the one thing Rosa does so the agreement is not forgotten.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $5 a day × 52 weeks = $260 a year. (b) One paid day: $20 × 8 = $160. Three paid days: $480 a year. (c) $260 + $480 = $740 a year — about half of the $1,456 a year she gave up on the rate. It does not close the whole gap, and it is still worth asking for. (d) She asks for both in the offer letter, or in an email she and the employer both keep — an agreement that lives only in a conversation can be forgotten.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Beyond pay</h4>
+    <table><thead><tr><th>What I ask for</th><th>What it is worth a week</th><th>What it is worth a year</th><th>Why it matters to me</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>The one item I ask for first</td><td colspan="3"></td></tr>
+    </tbody></table>
+    <p>Written down where: ___.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Asking for a raise once you are in the job">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">10 minutes</span></div>
+    <h2>Asking for a raise once you are in the job</h2>
+    <p class="lede">The raise is not asked for in the moment you feel underpaid. It is asked for in the meeting where you bring the proof — and the proof is the work, counted.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>The proof, counted</h3>
+  <p>A year in, Maya is working 32 hours a week at $21 an hour: $672 a week, $34,944 a year, $2,912 a month. She wants $23 an hour: $736 a week, $38,272 a year, about $3,189 a month. The raise is $2 an hour: $64 a week, $3,328 a year, about $277 a month. The proof is not &ldquo;I work hard.&rdquo; The proof is counted: the records she keeps, the appointments she schedules, the volunteers she coordinates, the hours she covers when someone is away. Write the proof down before the meeting, in numbers, the way you wrote your worth in Lesson 1. A supervisor can argue with a feeling. A supervisor cannot argue with a list.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>The meeting</h3>
+  <p>Ask for the meeting, do not ambush it: &ldquo;Could we talk about my pay at the review?&rdquo; Bring three things: what you have done, counted; what the range for the role is now, from three current postings; and the number, said once. &ldquo;I would like $23 an hour. The range for this role is $21 to $25, and here is what I have done this year.&rdquo; Then stop, the same way you stopped in Lesson 4. If the answer is no, ask what would have to change for the answer to be yes, and ask for the next review date, in writing. A no with a date is a plan. A no with no date is a dismissal.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s raise</h4>
+    <p>A year in, Maya works 32 hours a week at $21 an hour: $672 a week, $34,944 a year, $2,912 a month. Her ask is $23 an hour, 32 hours a week: $736 a week, $38,272 a year, about $3,189 a month. The raise is $2 an hour: $64 a week, $3,328 a year, about $277 a month. Her proof, counted: the office records, kept current for a year; the care appointments scheduled — two a month for her father, and the office diary on top of it; the lunch rota, 12 volunteers, $3,600 raised. She asks at the review, she says the number once, and she stops.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Rosa&rsquo;s raise</h4>
+    <p>Rosa is working 30 hours a week at $19 an hour. She wants $21 an hour. In writing: (a) Rosa&rsquo;s weekly, annual, and monthly figures now, and at her ask, (b) the raise, in an hour, a week, a year, and a month, and (c) the three things Rosa brings to the meeting.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Now: $19 × 30 = $570 a week; $570 × 52 = $29,640 a year; $29,640 ÷ 12 = $2,470 a month. Ask: $21 × 30 = $630 a week; $630 × 52 = $32,760 a year; $32,760 ÷ 12 = $2,730 a month. (b) $2 an hour: $60 a week, $3,120 a year, $260 a month. (c) What she has done, counted — the school office files, the customers served, the 8 volunteers coordinated; what the range for the role is now, from three current postings; and the number, $21 an hour, said once.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My raise</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>My pay now (rate, hours, weekly, monthly)</td><td></td></tr>
+      <tr><td>My ask (rate, hours, weekly, monthly)</td><td></td></tr>
+      <tr><td>The raise (per hour, per week, per year, per month)</td><td></td></tr>
+      <tr><td>My proof, counted (three items)</td><td></td></tr>
+      <tr><td>The range now (three postings)</td><td></td></tr>
+      <tr><td>The review date</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — A 90-day plan">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">5 minutes</span></div>
+    <h2>A 90-day plan</h2>
+    <p class="lede">The negotiation does not end when you accept. It ends at the day-90 review — and the review is your meeting, not only your supervisor&rsquo;s.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>Day 30, day 60, day 90</h3>
+  <p>Day 30: you know the routine, the names, and the files, and you have asked one question a day. Day 60: you do the core tasks without checking each one, and you have had your first honest conversation with your supervisor about how it is going. Day 90: you are doing the job, not learning it, and you ask for the review — and for what comes next. Maya starts at $21 an hour, 24 hours a week: $504 a week, $26,208 a year, $2,184 a month. At day 90 she asks for more hours — 32 hours a week at $21 an hour: $672 a week, $34,944 a year, $2,912 a month. That is $168 a week more, $8,736 a year more, $728 a month more. Write each date on the calendar before the first day, not after. Bring three things to the review: what you have done, what you have learned, and what you want next — more hours, a different shift, a training, or the raise. A review where you only listen is a review someone else writes. A review where you bring your own list is a negotiation.</p>
+  <div class="example">
+    <h4>Worked example: Maya&rsquo;s 90-day plan</h4>
+    <p>Maya started part-time on a Monday, as an administrative assistant at $21 an hour, 24 hours a week: $504 a week, $2,184 a month. Day 30: she knew the routine, the names, and the files. Day 60: she did the core tasks without checking each one, and she told her supervisor the scheduling system was the one thing she still wanted to practice. Day 90: she asked for the review, and for 32 hours a week at $21 an hour — $672 a week, $34,944 a year, $2,912 a month. That is $168 a week more, $8,736 a year more, $728 a month more — and her plan had the dates on it before the first day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Rosa&rsquo;s 90-day plan</h4>
+    <p>Rosa starts part-time on a Monday, as a customer service representative at $19 an hour, 28 hours a week: $532 a week, about $2,305 a month. In writing: (a) Rosa&rsquo;s 90-day plan in four dated lines — the start, day 30, day 60, and day 90 — and (b) what Rosa asks for at day 90, worked out: the hours, the weekly, annual, and monthly figures, and the gain over her starting pay.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Start: part-time customer service representative, $19 an hour, 28 hours a week. Day 30: she knows the routine, the names, and the customer records. Day 60: she answers customers without checking each reply, and she tells her supervisor the records system is the one thing she still wants to practice. Day 90: she asks for the review, and for 30 hours a week at $19 an hour. (b) 30 hours at $19 an hour: $570 a week, $29,640 a year, $2,470 a month. That is $38 a week more, $1,976 a year more, about $165 a month more than her starting pay of $532 a week.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My 90-day plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting role</td><td></td></tr>
+      <tr><td>Date I start</td><td></td></tr>
+      <tr><td>Day 30 (what I will know)</td><td></td></tr>
+      <tr><td>Day 60 (what I will do without checking)</td><td></td></tr>
+      <tr><td>Day 90 review date</td><td></td></tr>
+      <tr><td>What I bring to the review</td><td></td></tr>
+      <tr><td>What I ask for</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Ask</dt><dd>the number you open the negotiation with: above the middle of the range, inside the range, with room to come down.</dd>
+    <dt>Counter-offer</dt><dd>the employer&rsquo;s number in reply to your ask. Work it out against your budget before you answer it.</dd>
+    <dt>Floor</dt><dd>the lowest wage you will accept: the number that covers your budget. Below the floor, the job costs you money.</dd>
+    <dt>Paid time off</dt><dd>days off the employer pays for: at your hourly rate, an 8-hour day is worth 8 times the rate.</dd>
+    <dt>Pay range</dt><dd>the lowest to the highest hourly rate current postings show for the same role. Three postings are enough to see it.</dd>
+    <dt>Raise</dt><dd>a higher hourly rate in the job you already hold, asked for at a review, with the proof counted.</dd>
+    <dt>90-day plan</dt><dd>the plan for the first three months back: day 30, day 60, and the day-90 review, with dates.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Knowing Your Worth is a course of Ledger Wren Online Academy, under the Women Returning to Work pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own negotiation. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Knowing Your Worth · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-knowing-your-worth-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — What your work is worth, and why women under-ask', sub:'10 minutes'},
+  {id:'u2', label:'Lesson 2 — Researching the pay range for a role', sub:'10 minutes'},
+  {id:'u3', label:'Lesson 3 — Working out your ask from your own numbers', sub:'10 minutes'},
+  {id:'u4', label:'Lesson 4 — The language of asking, without apologizing', sub:'10 minutes'},
+  {id:'u5', label:'Lesson 5 — Handling “no” and the counter-offer', sub:'10 minutes'},
+  {id:'u6', label:'Lesson 6 — Negotiating beyond pay: hours, flexibility, benefits', sub:'10 minutes'},
+  {id:'u7', label:'Lesson 7 — Asking for a raise once you are in the job', sub:'10 minutes'},
+  {id:'u8', label:'Lesson 8 — A 90-day plan', sub:'5 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

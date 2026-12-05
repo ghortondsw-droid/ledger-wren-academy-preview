@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Government Contracts &amp; Fee-for-Service — Ledger Wren Online Academy</title>
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#efe9dc; --ink:#22201c; --ink2:#5a554b;
+  --line:#ddd3bd; --navy:#1f3a5f; --navy2:#162c49; --gold:#c9a227; --gold-soft:#fbf3d9; --gold-dark:#8a6d12;
+  --green:#2e6b4f; --green-soft:#e6efe9;
+  --shadow:0 1px 4px rgba(31,58,95,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}
+section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}
+.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}
+.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}
+tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}
+.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:26px;position:relative}
+.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Government Contracts &amp; Fee-for-Service</div>
+  <p class="brand-sub">Units, billing, and the cash gap.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $147</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$147</span><span class="badge occ">Preview course</span></div>
+    <h2>Government Contracts &amp; Fee-for-Service</h2>
+    <p class="subtitle">Units, billing, and the cash gap: how a government contract actually pays, what a unit really costs, and how to survive the months between the work and the money.</p>
+    <p class="lede">This course trains you to run a government contract the way it actually works — in units, on a rate, paid months after the work — so you know what each unit costs, what the billing loses, and how much cash the contract needs before it pays for itself.</p>
+  </div>
+
+  <div class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</div>
+
+  <p>This course is for a <strong>nonprofit executive director, a program director, or a finance person who has to make a government contract work</strong> at a small nonprofit. You do not need an accounting background. You need the contract, last year&rsquo;s delivery numbers, and the willingness to divide the real cost by the real units.</p>
+  <p>You will learn by building. The worked example follows one fictional nonprofit, Fairview Family Services, through its whole contract — the rate, the cost per unit, the billing, the cash gap, and the decision at the end. The exercises use a different fictional nonprofit, Stonebridge Youth &amp; Family, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is not legal advice, tax advice, or accounting advice, and it does not interpret any real contract. It does not replace your CPA, your auditor, or your attorney. Where this course and your contract disagree, follow your contract. The figures in both fictional cases are invented for teaching; they are not any real organization&rsquo;s numbers, and no rate in this course is any real agency&rsquo;s rate. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Tell which kind of government money you are in — cost-reimbursement, fee-for-service, or fixed-price — and what each one asks of you.</li>
+      <li>Work out what a unit really costs, including the costs that never appear on the contract&rsquo;s budget form.</li>
+      <li>Run a billing cycle that catches denials and gets them corrected instead of written off.</li>
+      <li>Measure the cash gap — how much cash the contract needs, and for how long — before the year starts.</li>
+      <li>Decide, with numbers, whether to renegotiate the rate, fund the difference, or walk away.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Fairview Family Services (worked example)</strong> — a fictional family-services nonprofit with a state contract paying $87.50 a unit, delivering 1,080 units a year against a program that costs $108,000. Fairview&rsquo;s whole organization takes in $412,000; this contract&rsquo;s $93,450 — the amount actually received, after the units lost to denials — is about 23% of it.</li>
+    <li><strong>Stonebridge Youth &amp; Family (exercises)</strong> — a fictional youth and family nonprofit with a state contract paying $80 a unit, delivering 810 units a year against a program that costs $78,000. You work its contract yourself, in the exercises.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own contract&rsquo;s numbers as you go; a blank template is not a budget.</p>
+
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice, tax advice, or accounting advice; confirm anything consequential with your CPA, auditor, or attorney.</p>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — The three kinds of government money">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>The three kinds of government money</h2>
+    <p class="lede">&ldquo;Government contract&rdquo; is three different deals wearing one name. Which one you are in decides what you track, what you bill, and where the money leaks.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>Cost-reimbursement</h3>
+  <p>You are paid back for allowable costs, up to a cap. You track every dollar, keep every receipt, and claim only what the contract allows. The risk is a disallowance: a cost the funder decides was not allowable, which comes out of your pocket. The discipline is documentation — the cost does not exist unless you can prove it.</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>Fee-for-service (per unit)</h3>
+  <p>You are paid a fixed rate for each unit you deliver — a visit, an hour, a completed service. The rate does not change when your costs do. The risk is the gap between the rate and your real cost per unit, and the units you deliver but never bill. The discipline is delivery and documentation: every unit counted, every unit billed. Fairview and Stonebridge are both in this kind.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>Fixed-price</h3>
+  <p>You are paid a lump sum for a defined scope, and you keep the difference if it costs less — or absorb it if it costs more. The risk is scope creep: the work grows and the price does not. The discipline is the scope, in writing, with a change process for anything beyond it.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s deal</h4>
+    <p>Fairview&rsquo;s contract is fee-for-service: $87.50 per face-to-face unit, up to 1,200 units a year, which would be $105,000 if every unit were delivered and paid. Fairview delivered 1,080 units, so the most it could bill was $94,500 — and $10,500 of the contract&rsquo;s value was never delivered at all. That is the first leak, and it happens before a single form is filled in: the contract pays for delivery, and delivery fell 10% short.</p>
+    <p class="notice"><em>Notice the shape of this: the contract does not pay for effort, or for need, or for a good month. It pays for units, delivered and documented. Everything in this course follows from that sentence.</em></p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Stonebridge&rsquo;s deal</h4>
+    <p>Stonebridge&rsquo;s contract is fee-for-service: $80 per unit, up to 900 units a year, which would be $72,000 if every unit were delivered and paid. Stonebridge delivered 810 units. In writing: (a) the most Stonebridge could bill, (b) the revenue never delivered, and (c) which of the three kinds of government money this is, and the one discipline it demands.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 810 × $80 = $64,800. (b) 90 × $80 = $7,200 — 10% of the contract&rsquo;s value, gone before billing starts. (c) Fee-for-service. The discipline is delivery and documentation: every unit counted, every unit billed, because the contract pays for units and nothing else.</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — What counts as a unit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>What counts as a unit</h2>
+    <p class="lede">The contract defines the unit. Your job is to deliver exactly that, document it at the time, and bill nothing else.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>The definition is the contract</h3>
+  <p>A unit is whatever the contract says it is: a face-to-face hour, a completed visit, a service delivered to one person. Read the definition the way an auditor would — because an auditor will. If the definition says &ldquo;face-to-face,&rdquo; a phone call is not a unit. If it says &ldquo;one hour,&rdquo; forty-five minutes is not a unit. If it says &ldquo;with the client present,&rdquo; a drive to the client&rsquo;s house is not a unit. The definition is not a suggestion.</p>
+
+  <h3 class="lesson"><span class="lno">2.2</span>Document at the time, not at month-end</h3>
+  <p>A unit that is not documented at the time it happens is a unit you will have to reconstruct, and reconstruction is where billing dies. The note is written the day of the visit: who, when, how long, what was done. A note written three weeks later, from memory, is a note an auditor will not believe — and a note you will not be able to defend when a unit is denied.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>The things you cannot bill</h3>
+  <p>Travel time, unless the contract says otherwise. Preparation time, unless the contract says otherwise. A missed appointment. A unit delivered to the wrong person, or in the wrong county, or outside the contract&rsquo;s dates. Every one of these has been billed by somebody, and every one of them has been denied. The question is never &ldquo;did we do the work.&rdquo; The question is &ldquo;does the contract pay for this.&rdquo;</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s 120 missing units</h4>
+    <p>Fairview&rsquo;s contract allows 1,200 units a year. It delivered 1,080. The 120 missing units are not a paperwork problem. They are visits that did not happen: a post empty for six weeks, two workers out sick in February, and a month where referrals simply did not come. Each missing unit is $87.50 the contract would have paid. The lesson is not to bill harder. The lesson is that delivery is a staffing and referral problem before it is a billing problem — and the budget has to be built on the units you will actually deliver, not the units the contract allows.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Stonebridge&rsquo;s definition</h4>
+    <p>Stonebridge&rsquo;s contract defines a unit as one face-to-face hour with a client, in the client&rsquo;s home or at the Stonebridge office, within the contract year. In writing: (a) which of these is a billable unit — a 60-minute home visit; a 45-minute home visit; a 60-minute phone call; a 60-minute visit in the next county, outside the contract&rsquo;s area; (b) which one is the most common mistake, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The 60-minute home visit is a unit. The 45-minute visit is not — the definition says one hour. The 60-minute phone call is not — the definition says face-to-face. The visit outside the contract&rsquo;s area is not — the definition limits where the unit happens. (b) The 45-minute visit, because it feels like a unit — the worker did the work, the family was seen — and the worker will be tempted to round it up. Rounding up is how a billing audit starts.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: The unit, in writing</h4>
+    <table><thead><tr><th>Item</th><th>The contract&rsquo;s words</th><th>What it means in practice</th></tr></thead><tbody>
+      <tr><td>What the contract calls a unit (quote the definition)</td><td></td><td></td></tr>
+      <tr><td>Where it must happen</td><td></td><td></td></tr>
+      <tr><td>How long it must be</td><td></td><td></td></tr>
+      <tr><td>Who must be present</td><td></td><td></td></tr>
+      <tr><td>What documentation is required, and when</td><td></td><td></td></tr>
+      <tr><td>What is explicitly NOT billable</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — What a unit really costs">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">30 minutes</span></div>
+    <h2>What a unit really costs</h2>
+    <p class="lede">The contract pays $87.50 a unit. The unit costs $100. That $12.50 is the whole story — and most nonprofits never work it out.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>The full cost, not the contract&rsquo;s budget form</h3>
+  <p>The contract&rsquo;s budget form shows the costs the funder allows. The real cost is bigger: the supervision, the mileage, the admin time, the share of the rent. Work it out from your own books, not from the form. Add up everything the program costs in a year, and divide by the units you actually deliver — not the units the contract allows. The number you get is the cost per unit. Compare it to the rate. That comparison is the contract, in one number.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s $100 unit</h4>
+    <p>Fairview&rsquo;s program costs $108,000 a year: salaries $72,000 (program coordinator $40,000, case aide $32,000), fringe at 22% $15,840, mileage and travel $6,000, supplies $2,400, supervision $4,800, and an admin allocation of $6,960. It delivered 1,080 units. $108,000 ÷ 1,080 = $100.00 a unit, exactly. The contract pays $87.50. Every unit loses $12.50. Across the year, the rate gap is 1,080 × $12.50 = $13,500 — and that is before a single billing denial. Fairview&rsquo;s contract does not pay for itself. It pays for most of itself, and the organization funds the rest.</p>
+    <table><thead><tr><th>Cost line</th><th class="num">Amount</th></tr></thead><tbody>
+      <tr><td>Salaries — program coordinator $40,000 + case aide $32,000</td><td class="num">$72,000</td></tr>
+      <tr><td>Fringe at 22%</td><td class="num">$15,840</td></tr>
+      <tr><td>Mileage and travel</td><td class="num">$6,000</td></tr>
+      <tr><td>Supplies</td><td class="num">$2,400</td></tr>
+      <tr><td>Supervision</td><td class="num">$4,800</td></tr>
+      <tr><td>Admin allocation</td><td class="num">$6,960</td></tr>
+      <tr class="total"><td>Total program cost</td><td class="num">$108,000</td></tr>
+    </tbody></table>
+    <p class="notice"><em>Notice what the admin allocation does: $6,960 is the program&rsquo;s share of the rent, the bookkeeper, and the lights. Leave it out and the unit costs $93.56, which looks almost survivable. Put it in and the unit costs $100. The admin allocation is not padding. It is the cost of having an organization at all.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.2</span>The three questions the cost per unit answers</h3>
+  <ul>
+    <li><strong>Can we afford this contract?</strong> If the rate is below the cost, the difference has to come from somewhere — and that somewhere has a name, or the contract is being funded by accident.</li>
+    <li><strong>What would fix it?</strong> A higher rate, lower cost, or more units: the arithmetic tells you which one moves the number most.</li>
+    <li><strong>What do we say to the funder?</strong> A cost per unit, worked out from your own books, is the only argument a funder cannot dismiss as an opinion.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Stonebridge&rsquo;s unit</h4>
+    <p>Stonebridge&rsquo;s program costs $78,000 a year: salaries $52,000 (program coordinator $30,000, case aide $22,000), fringe at 22% $11,440, mileage and travel $4,800, supplies $1,600, supervision $3,600, and an admin allocation of $4,560. It delivered 810 units. In writing: (a) Stonebridge&rsquo;s cost per unit, (b) the loss per unit against the $80 rate, (c) the rate-gap loss for the year, and (d) one cost you would check first if you wanted to bring the unit cost down.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $78,000 ÷ 810 = about $96.30 a unit. (b) About $96.30 − $80 = about $16.30 a unit. (c) $78,000 − $64,800 = $13,200. (d) Mileage, at $4,800: it is the one cost that moves with how the work is scheduled — two visits in one trip instead of two trips — and it is the one the program controls directly, unlike salaries or the admin allocation.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Cost per unit</h4>
+    <table><thead><tr><th>Item</th><th>Figure</th><th>Where it came from</th></tr></thead><tbody>
+      <tr><td>Salaries</td><td></td><td></td></tr>
+      <tr><td>Fringe (rate and amount)</td><td></td><td></td></tr>
+      <tr><td>Mileage and travel</td><td></td><td></td></tr>
+      <tr><td>Supplies</td><td></td><td></td></tr>
+      <tr><td>Supervision</td><td></td><td></td></tr>
+      <tr><td>Admin allocation</td><td></td><td></td></tr>
+      <tr class="total"><td>Total program cost</td><td></td><td></td></tr>
+      <tr><td>Units actually delivered</td><td></td><td></td></tr>
+      <tr><td>Cost per unit</td><td></td><td></td></tr>
+      <tr><td>Contract rate</td><td></td><td></td></tr>
+      <tr><td>Gap per unit</td><td></td><td></td></tr>
+      <tr><td>Gap for the year</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — Billing: the cycle, the denials, the corrections">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">30 minutes</span></div>
+    <h2>Billing: the cycle, the denials, the corrections</h2>
+    <p class="lede">Billing is a cycle, not a task. Deliver, document, submit, get paid, reconcile, correct. The money is lost in the steps you skip.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>The cycle</h3>
+  <p>Every month, the same five steps: (1) count the units delivered; (2) check the documentation for each one; (3) submit the claim; (4) match the payment to the claim; (5) work the denials. The step that gets skipped is step five. A denial that is not worked is money given away — and denials do not age well: the longer you wait, the harder the correction, and the likelier the funder&rsquo;s window has closed.</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>Why units are denied</h3>
+  <p>The common reasons are small and fixable: the note is missing a signature, the date is wrong, the unit was billed in the wrong month, the service code is wrong, the client was not eligible on that date. None of these is a judgment on the work. All of them are a judgment on the paperwork. The fix is not better workers. The fix is a checklist before submission, and a second pair of eyes on the first ten claims of a new worker.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>The denial rate is a number to watch</h3>
+  <p>Fairview&rsquo;s denial rate is 5.6% on first submission. That is not a scandal — it is a normal rate, and the question is what happens next. Fairview corrects and resubmits, and most denials come back as payments. The ones that do not are the loss. Watch the rate month by month: a rate that creeps up is a training problem or a documentation problem, and it is cheaper to fix in the month it appears than in the quarter it is discovered.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s $1,050</h4>
+    <p>Of Fairview&rsquo;s 1,080 delivered units, 60 were denied on first submission — 5.6%. Fairview corrected and resubmitted 48 of them, and they were paid. Twelve were lost: notes that could not be fixed, dates that could not be corrected, one client who was not eligible on the day. Twelve units at $87.50 is $1,050 — gone. The program result, after the rate gap and the denials, is $93,450 received against $108,000 spent: a loss of $14,550. The denials are the smallest of the three losses — $10,500 never delivered, $13,500 in the rate gap, $1,050 denied — and they are the only one the billing process itself can fix.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Stonebridge&rsquo;s denials</h4>
+    <p>Of Stonebridge&rsquo;s 810 delivered units, 40 were denied on first submission. Stonebridge corrected and resubmitted 30 of them, and they were paid. Ten were lost. In writing: (a) Stonebridge&rsquo;s denial rate on first submission, (b) the money lost to denials, (c) the units finally paid and the money finally received, and (d) the program result.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 40 ÷ 810 = about 4.9%. (b) 10 × $80 = $800. (c) 800 units paid × $80 = $64,000. (d) $64,000 − $78,000 = −$14,000. The denials cost $800; the rate gap cost $13,200; the missing units cost $7,200. Billing is the smallest leak — and the only one that is entirely in Stonebridge&rsquo;s hands.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Monthly billing checklist</h4>
+    <ul class="checklist">
+      <li>Units delivered this month counted</li>
+      <li>Documentation checked for each unit</li>
+      <li>Claim submitted, date recorded</li>
+      <li>Payment matched to the claim</li>
+      <li>Denials listed, each with a reason</li>
+      <li>Corrections submitted, date recorded</li>
+      <li>Units finally lost, listed with the reason</li>
+    </ul>
+    <p>Denial rate this month: ___%. Denial rate last month: ___%. What changed: ___.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The cash gap">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">30 minutes</span></div>
+    <h2>The cash gap</h2>
+    <p class="lede">You do the work in January. You are paid in April. The gap between those two facts is the cash gap, and it has to be funded from somewhere.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>The lag is the contract</h3>
+  <p>Government contracts pay in arrears, and they pay late: 60 to 90 days after the work is not unusual. That is not a failure of the system. That is the system. The work is delivered, the claim is submitted, the funder checks it, and the payment is processed — each step takes weeks, and the weeks add up. A contract that pays 75 days after delivery means the organization carries two and a half months of program cost at all times, out of its own cash.</p>
+
+  <h3 class="lesson"><span class="lno">5.2</span>The standing gap and the startup float</h3>
+  <p>Two numbers matter. The <strong>standing gap</strong> is the cost you are always carrying: the lag in months, times the monthly program cost. The <strong>startup float</strong> is the cash you need before the first payment ever lands: roughly three months of program cost, because the first month&rsquo;s work is billed at month-end and paid two and a half months after that. A new contract does not pay for itself in its first quarter. It costs money for a quarter, and the organization has to have that money before it signs.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s $22,500</h4>
+    <p>Fairview&rsquo;s program costs $9,000 a month ($108,000 ÷ 12). Its payment lag is 75 days — about two and a half months. The standing gap is 2.5 × $9,000 = $22,500: that much of Fairview&rsquo;s cash is always out, doing the contract&rsquo;s work, waiting to be paid. The startup float is 3 × $9,000 = $27,000: three months of program cost before the first payment lands. Fairview&rsquo;s billing runs $7,875 a month at full delivery (90 units × $87.50), which is less than the $9,000 a month the program costs — so the gap does not close when the payments start arriving. It stays open, month after month, at about $22,500, until the contract ends or the rate changes.</p>
+    <p class="notice"><em>Notice the shape of this: the cash gap is not a one-time problem. It is a standing condition of the contract. The question is not how to close it once. The question is how to carry it, and what carrying it costs.</em></p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Stonebridge&rsquo;s gap</h4>
+    <p>Stonebridge&rsquo;s program costs $6,500 a month ($78,000 ÷ 12). Its billing runs $5,400 a month ($64,800 ÷ 12). Its payment lag is 75 days — about two and a half months. In writing: (a) the standing gap, (b) the startup float, and (c) why the gap does not close when the payments start arriving.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 2.5 × $6,500 = $16,250. (b) 3 × $6,500 = $19,500. (c) Because the billing, $5,400 a month, is less than the cost, $6,500 a month: every month the program spends $1,100 more than the contract will ever pay for it, so the gap is not a timing problem alone. It is a timing problem on top of a rate problem — and fixing the timing without fixing the rate leaves the loss in place.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: The cash gap, in numbers</h4>
+    <table><thead><tr><th>Item</th><th>Figure</th><th>What it means</th></tr></thead><tbody>
+      <tr><td>Monthly program cost</td><td></td><td></td></tr>
+      <tr><td>Monthly billing at delivery</td><td></td><td></td></tr>
+      <tr><td>Payment lag (days and months)</td><td></td><td></td></tr>
+      <tr><td>Standing gap (lag × monthly cost)</td><td></td><td></td></tr>
+      <tr><td>Startup float (3 × monthly cost)</td><td></td><td></td></tr>
+      <tr><td>Cash on hand at the start of the contract</td><td></td><td></td></tr>
+      <tr><td>Shortfall, if any</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Bridging the gap">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Bridging the gap</h2>
+    <p class="lede">The gap has to be carried. There are four honest ways to carry it, and one dishonest one.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>The reserve</h3>
+  <p>The cleanest bridge is your own money: a reserve built for exactly this. If the organization holds two months of spending in the bank, the standing gap is covered and the only question is whether the reserve is big enough for the startup float as well. The reserve is not free — it is money that could be doing something else — but it costs nothing in interest, and nobody can call it in.</p>
+
+  <h3 class="lesson"><span class="lno">6.2</span>The line of credit</h3>
+  <p>A bank line of credit is the standard bridge, and it has a price. Borrowing the standing gap at 8% a year costs 8% of the gap, every year, for as long as the contract runs. That interest is a real program cost, and it belongs in the cost per unit — which means the true cost of the contract is higher than the program cost alone. A line of credit also needs a board decision and a bank that knows the organization; do not discover in the tight month that you do not have one.</p>
+
+  <h3 class="lesson"><span class="lno">6.3</span>Timing the rest of the money</h3>
+  <p>The third bridge is timing: grants that pay quarterly, donations that arrive in December, an event in the spring. A budget that spreads income across the year on paper, and receives it in lumps in practice, has the same gap inside it. The fix is the monthly view from the Budget course: know which month the money lands, and which month the contract needs it.</p>
+
+  <h3 class="lesson"><span class="lno">6.4</span>Asking for an advance</h3>
+  <p>Some contracts allow an advance — a portion of the year&rsquo;s value paid up front, reconciled against delivery. It is worth asking for, in writing, with the cash-gap numbers attached. An advance does not change the rate. It changes the timing, and timing is the problem this lesson is about.</p>
+
+  <h3 class="lesson"><span class="lno">6.5</span>The dishonest bridge</h3>
+  <p>The dishonest bridge is delaying what you owe: paying vendors late, holding payroll, borrowing from one program to fund another without a plan to pay it back. It works for a month. It fails in the quarter, and it fails in public. Do not do it.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s $1,800</h4>
+    <p>Fairview carries its $22,500 standing gap on a line of credit at 8% a year. The interest is $22,500 × 0.08 = $1,800 a year. The true cost of running the contract is the program loss of $14,550 plus the interest of $1,800: $16,350 a year. Fairview&rsquo;s board sees that number, not the $14,550, because the $1,800 is what the gap itself costs. The reserve alternative would cost nothing in interest — but Fairview&rsquo;s reserve is thin, and the startup float alone would take most of it.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Stonebridge&rsquo;s bridge</h4>
+    <p>Stonebridge carries its $16,250 standing gap on a line of credit at 8% a year. In writing: (a) the interest cost for a year, (b) the true cost of running the contract, and (c) one reason to prefer the reserve instead — and one reason the reserve might not be available.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $16,250 × 0.08 = $1,300 a year. (b) $14,000 + $1,300 = $15,300 a year. (c) The reserve costs nothing in interest, and nobody can call it in. But the reserve might not be available because the startup float of $19,500 would take most of it, and the reserve is also the organization&rsquo;s protection against everything else that goes wrong in a year — it cannot be spent twice.</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — The rate conversation">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">25 minutes</span></div>
+    <h2>The rate conversation</h2>
+    <p class="lede">Rates are negotiated with data, not with need. Bring the cost per unit, the delivery numbers, and the gap — and ask for the number that closes it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>What the funder needs to hear</h3>
+  <p>A funder does not raise a rate because you need the money. A funder raises a rate because the data shows the rate does not cover the cost of the service they asked for. Bring three numbers: the cost per unit, worked out from your own books; the units delivered, against the target; and the gap, in dollars, for the year. Bring them in writing, a quarter before the contract renews, not a week before it ends.</p>
+
+  <h3 class="lesson"><span class="lno">7.2</span>What to ask for</h3>
+  <p>Ask for the rate that closes the gap — and know the number before you walk in. Fairview&rsquo;s break-even rate is $100 a unit. Asking for $100 is a different conversation from asking for &ldquo;more.&rdquo; And know your fallback: a rate of $95 would leave a loss of $5 a unit, or $5,400 a year — a loss the organization could choose to fund, knowingly, instead of by accident.</p>
+
+  <h3 class="lesson"><span class="lno">7.3</span>What if the answer is no</h3>
+  <p>Sometimes the answer is no, and the rate is the rate. Then the decision moves to Lesson 8: fund the difference knowingly, cut the cost, deliver more units, or walk away. A no is information. It is not a reason to keep losing money quietly.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s ask</h4>
+    <p>Fairview&rsquo;s break-even rate is $100 a unit: $108,000 ÷ 1,080 units. Its ask is $100, presented with the cost breakdown, the delivery record (1,080 of 1,200 units), and the year&rsquo;s gap of $14,550. Its fallback is $95, which would leave $5,400 a year to fund from grants — a number the board can decide on, in the open, instead of discovering at year-end.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Stonebridge&rsquo;s ask</h4>
+    <p>Stonebridge&rsquo;s cost per unit is about $96.30, against a rate of $80. In writing: (a) Stonebridge&rsquo;s break-even rate, (b) the ask, and the fallback if the funder offers $88, and (c) the one number you would put first in the letter, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) About $96.30 a unit — $78,000 ÷ 810 units. (b) The ask is $96.30, rounded to $96 in the conversation; at $88 the loss would be about $8.30 a unit, or about $6,700 a year on 810 units — a number the board could choose to fund knowingly. (c) The cost per unit, because it is the one number the funder cannot dismiss as an opinion: it is Stonebridge&rsquo;s own books, divided by Stonebridge&rsquo;s own delivery.</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — When a contract loses money">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>When a contract loses money</h2>
+    <p class="lede">A contract that loses money is not automatically a bad contract. It is a decision. Make it with the numbers, in the open, and on purpose.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>The four honest endings</h3>
+  <ul>
+    <li><strong>Fix the rate.</strong> Renegotiate with the data, as in Lesson 7.</li>
+    <li><strong>Fix the cost.</strong> Deliver more units, schedule mileage better, cut the admin allocation honestly — not by hiding it.</li>
+    <li><strong>Fund the difference, knowingly.</strong> A board decision, minuted, naming the source: a grant, a donation, a surplus from another program. The difference is funded, not absorbed by accident.</li>
+    <li><strong>Walk away.</strong> Decline the renewal, or give the contract back. A contract that loses $16,350 a year and serves no strategic purpose is a donation to the government, made without a vote.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">8.2</span>The question that decides it</h3>
+  <p>Ask: what does this contract buy that nothing else buys? If it buys access to families no other program reaches, or a relationship that brings other funding, or a mission the organization exists to serve — then funding the difference may be right. If it buys volume, or habit, or the fear of saying no — then it is not. The mission answer has to be specific. &ldquo;It serves families&rdquo; is not specific. &ldquo;It is the only service reaching the east side, and it brings the county&rsquo;s referrals for our other programs&rdquo; is specific.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>The decision, in writing</h3>
+  <p>Whatever the decision, write it down: the numbers, the reasoning, the source of the funding if the difference is funded, and the date it will be reviewed. A contract decision made in a meeting and never written down will be remade, badly, by whoever is in the room next year.</p>
+
+  <div class="example">
+    <h4>Worked example: Fairview&rsquo;s decision</h4>
+    <p>Fairview&rsquo;s contract loses $16,350 a year, true cost. Its board decides to keep it and fund the difference knowingly: $10,000 from a foundation grant that allows it, and $6,350 from the organization&rsquo;s unrestricted donations — minuted, with a review date at the next renewal, and a rate ask of $100 already sent. The contract stays because it reaches families no other Fairview program reaches, and because the county&rsquo;s referrals feed Fairview&rsquo;s other work. The loss is a decision now, not a discovery later.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Stonebridge&rsquo;s decision</h4>
+    <p>Stonebridge&rsquo;s contract loses $15,300 a year, true cost. The contract reaches families on the north side that no other Stonebridge program reaches, and it is the organization&rsquo;s only state contract. In writing: (a) the four options, in one line each, with the numbers, (b) your recommendation, and (c) the sentence you would write in the minutes.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Fix the rate: ask $96.30, fallback $88 (about $6,700 a year to fund). Fix the cost: deliver closer to 900 units and schedule mileage better — worth perhaps $2,000 to $3,000, not $15,300. Fund the difference: $15,300 a year from unrestricted donations, minuted. Walk away: lose the north-side families and the only state contract. (b) Keep it and fund the difference knowingly, while asking for the rate — because the contract is the only route to those families and the only state relationship, and $15,300 is a decision the board can make, not a surprise. (c) &ldquo;The board approves funding the Stonebridge state contract shortfall of $15,300 for the coming year from unrestricted donations, minuted, with the rate request of $96.30 submitted and the contract to be reviewed at renewal.&rdquo;</p>
+    </details>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+
+  <dl class="gloss">
+    <dt>Admin allocation</dt><dd>a program&rsquo;s fair share of the organization&rsquo;s shared costs: rent, bookkeeping, leadership. Leaving it out understates the cost per unit.</dd>
+    <dt>Cash gap</dt><dd>the cash an organization must carry between doing the work and being paid for it.</dd>
+    <dt>Cost-reimbursement</dt><dd>a contract that pays back allowable costs, up to a cap.</dd>
+    <dt>Denial</dt><dd>a billed unit the funder refuses to pay, usually for a documentation error. A denial that is corrected and resubmitted can still be paid.</dd>
+    <dt>Fee-for-service</dt><dd>a contract that pays a fixed rate for each unit delivered.</dd>
+    <dt>Fixed-price</dt><dd>a contract that pays a lump sum for a defined scope.</dd>
+    <dt>Standing gap</dt><dd>the cost an organization is always carrying while it waits to be paid: the payment lag in months, times the monthly program cost.</dd>
+    <dt>Startup float</dt><dd>the cash needed before the first payment of a new contract ever lands, roughly three months of program cost.</dd>
+    <dt>Unit</dt><dd>whatever the contract defines as one billable piece of service: a face-to-face hour, a visit, a completed service.</dd>
+  </dl>
+
+  <h3 class="lesson">About this course</h3>
+  <p>Government Contracts &amp; Fee-for-Service is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own contract&rsquo;s numbers.</p>
+
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+
+  <p class="small">Government Contracts &amp; Fee-for-Service · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice, tax advice, or accounting advice.</p>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var KEY = 'lw-government-contracts-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — The three kinds of government money', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — What counts as a unit', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — What a unit really costs', sub:'30 minutes'},
+  {id:'u4', label:'Lesson 4 — Billing', sub:'30 minutes'},
+  {id:'u5', label:'Lesson 5 — The cash gap', sub:'30 minutes'},
+  {id:'u6', label:'Lesson 6 — Bridging the gap', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — The rate conversation', sub:'25 minutes'},
+  {id:'u8', label:'Lesson 8 — When a contract loses money', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

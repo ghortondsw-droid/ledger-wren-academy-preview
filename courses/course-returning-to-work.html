@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Returning to Work — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Returning to Work</div>
+  <p class="brand-sub">Explaining the gap and rebuilding confidence.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 75 minutes in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 75 minutes</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Returning to Work</h2>
+    <p class="subtitle">Explaining the gap and rebuilding confidence — the honest story of the years away, and the plan for the first 90 days back.</p>
+    <p class="lede">This course is for a woman coming back to paid work after a life change — children, caregiving, illness, divorce, a move — who needs two things: a true sentence about the gap, and a plan she can trust.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+    <p>A gap in a r&eacute;sum&eacute; is not a gap in a life. The years away were full of work — unpaid, unrecorded, and untranslated. This course does the translation: naming the gap honestly, sorting what changed from what did not, putting the unpaid years on a r&eacute;sum&eacute;, answering the interview question about the gap, getting through the first week back, working out the money part-time and full-time, and building a 90-day plan with dates on it.</p>
+  <p>You will learn by following one woman through the return. The worked example follows June Hartley, a fictional composite woman who was out of paid work for six years caring for her children and her mother, and who returns part-time before moving to full-time. The exercises use a different fictional composite woman, Dana Whitfield, who was out for four years, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general career information, not legal advice, not financial advice, and not a job placement service. It does not promise a job, a wage, or a hiring decision. Pay, hours and budget figures in both fictional cases are invented for teaching; real pay varies by employer, place, and role, and you should confirm the actual pay in the job posting before you apply. This course is facilitated support and planning, not therapy and not counselling, and it does not diagnose or treat anything. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Name the gap honestly, in one sentence you can say out loud.</li>
+      <li>Tell what changed while you were away from what did not.</li>
+      <li>Translate unpaid and caregiving work into skills an employer recognizes.</li>
+      <li>Write a r&eacute;sum&eacute; that carries a gap without apologizing for it.</li>
+      <li>Answer the interview question about the gap in three sentences.</li>
+      <li>Get through the first week back — and handle the voice that says you do not belong.</li>
+      <li>Work out the money — part-time against full-time, benefits, and the household budget.</li>
+      <li>Build a 90-day plan, with dates, for the return.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>June Hartley (worked example)</strong> — a fictional composite woman who was out of paid work for six years caring for her children and her mother. She returns part-time at $19 an hour and moves to full-time at $22 an hour. Her first year totals $34,736.</li>
+    <li><strong>Dana Whitfield (exercises)</strong> — a fictional composite woman who was out of paid work for four years caring for her children and volunteering at a food pantry. You build her return yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or financial advice; confirm pay and benefits in the job posting.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — Naming the gap honestly">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">10 minutes</span></div>
+    <h2>Naming the gap honestly</h2>
+    <p class="lede">The gap is the first thing a hiring manager sees. Name it before they name it for you — in one true sentence, with no apology in it.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>What the gap actually was</h3>
+  <p>A gap is a period with no paid work. It is not a period with no work. Say what the years were: &ldquo;I was at home with two young children for three years, and then I cared for my mother for three years.&rdquo; That is a fact, not an excuse. An excuse tries to explain why you are not to blame. A fact states what happened and stops.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>The sentence that names it</h3>
+  <p>Build the sentence from three parts: how long, doing what, and what comes next. &ldquo;I was out of paid work for six years — three years at home with my children and three years caring for my mother — and I am returning now.&rdquo; It is short. It is true. It does not apologize, and it does not over-explain. Practice it out loud until it sounds like something you say, not something you recite. Do not apologize for the gap: &ldquo;I&rsquo;m sorry about the gap&rdquo; tells the interviewer the gap is something to be sorry about. Do not fill it with a story the interviewer did not ask for — the details of an illness, a divorce, or a family conflict belong to you. Do not lie about the dates, and do not stretch a job to cover the gap. A gap that is named honestly is a fact. A gap that is hidden is a secret, and secrets make interviewers nervous.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s sentence</h4>
+    <p>June was out for six years: three years at home with two young children, then three years caring for her mother. Her sentence: &ldquo;I was out of paid work for six years — three years at home with my children and three years caring for my mother — and I am returning now.&rdquo; She says it the same way every time. She does not add the details of her mother&rsquo;s illness. She does not apologize.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Dana&rsquo;s sentence</h4>
+    <p>Dana was out for four years: four years at home with two young children, and volunteering at a food pantry through the last two of those years. In writing: (a) Dana&rsquo;s one-sentence version of the gap, in the three parts — how long, doing what, and what comes next, (b) the one detail Dana leaves out of the sentence, and why, and (c) the one word Dana must not put in the sentence.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I was out of paid work for four years — four years at home with my children, volunteering at a food pantry through the last two — and I am returning now.&rdquo; (b) The details of the pantry work belong in the skills part of the interview, not in the gap sentence — the sentence names the gap, it does not list the proof. (c) &ldquo;Sorry&rdquo; — an apology tells the interviewer the gap is something to be sorry about.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My gap, in one sentence</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>How long</td><td></td></tr>
+      <tr><td>Doing what</td><td></td></tr>
+      <tr><td>What comes next</td><td></td></tr>
+      <tr><td>My sentence (all three parts together)</td><td></td></tr>
+      <tr><td>The detail I leave out</td><td></td></tr>
+      <tr><td>The word I will not use</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — What changed and what didn't">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">10 minutes</span></div>
+    <h2>What changed and what didn&rsquo;t</h2>
+    <p class="lede">Six years is a long time to be away, and a short time for the things that matter. Sort the two before you apply.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>What changed while you were away</h3>
+  <p>Some things genuinely changed. The software is different. The application is online now, not on paper. Some job titles are new, and some ways of working — video calls, shared documents, messaging instead of memos — are now ordinary. Make a list of what changed in the kind of work you want: look at three current job postings and write down the tools and words you do not recognize. That list is your learning list, and it is usually shorter than you fear.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>What didn&rsquo;t change — and the skills audit</h3>
+  <p>Most of the job did not change. An office still needs someone who answers the phone, keeps the calendar, files the record, and follows up. A customer still needs someone who listens, solves the problem, and writes it down. The tools changed. The trust did not. Now write two columns: the skills you had before the gap that you still have — the ones you can prove with a story — and the skills you need to refresh, from your learning list. A skill you can prove with a story is a skill. A skill you only claim is a hope. If you cannot tell a one-minute story about doing it, it goes in the second column, not the first.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s audit</h4>
+    <p>June looked at three postings for administrative work. The tools she did not recognize were a shared calendar system and a new scheduling app — two items on her learning list, and she spent one evening on each before she applied. What had not changed: answering the phone, keeping records, following up, and being the person people trusted with the diary. Her audit said: the trust is the job, and the trust never left.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Dana&rsquo;s audit</h4>
+    <p>Dana looks at three postings for customer service work. Two of them mention a live-chat system she has never used; all three mention keeping clear written records of each customer contact. In writing: (a) the one item on Dana&rsquo;s learning list, (b) the skill from her pantry volunteering that proves she can keep clear records, and (c) the sentence Dana writes in her audit about what did not change.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The live-chat system — one item, and she can learn it before she applies. (b) She kept the pantry&rsquo;s intake log for two years: every family, every visit, in order, in plain words. (c) &ldquo;The customer still needs someone who listens, solves the problem, and writes it down — and I have been doing that for two years.&rdquo;</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Changed and unchanged</h4>
+    <table><thead><tr><th>What changed (from three postings)</th><th>What I will do about it</th><th>What did not change</th><th>A story that proves I still have it</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>The one line of my audit I will say in the interview</td><td colspan="3"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Translating unpaid and caregiving work into skills">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">10 minutes</span></div>
+    <h2>Translating unpaid and caregiving work into skills</h2>
+    <p class="lede">The years away were not empty. They were unpaid, unrecorded, and untranslated. This lesson does the translation.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The translation rule</h3>
+  <p>Every task has a skill hiding inside it. The rule is: name the task, name what it took, and name it in the employer&rsquo;s words. &ldquo;I looked after my mother&rdquo; becomes &ldquo;I coordinated care: three appointments a month, records kept, transport arranged.&rdquo; The first version is a life. The second version is a skill an employer can use. Never invent a task you did not do. Translate the ones you did. A skill with a number is a skill an employer believes: how much money did you manage, and for how long? How many people did you coordinate? How many appointments, how many hours, how many times? The number does not have to be large. It has to be true, and it has to be yours.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>What counts and what doesn&rsquo;t</h3>
+  <p>What counts: work you did regularly, over time, that someone else depended on — a household budget, a care schedule, a volunteer rota, a fundraiser. What does not count: a single afternoon helping a neighbor, or a task you did once. Regularity is the test. If you did it every week for a year, it is experience. If you did it once, it is a story, not a skill.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s translation</h4>
+    <p>June managed the household spending of $2,400 a month — $28,800 a year — for six years. She coordinated her mother&rsquo;s care: three medical appointments a month, 36 a year, with the records kept and the transport arranged. She ran the school fundraiser for one year: $4,800 raised, 18 volunteers coordinated. Translated: budgeting ($28,800 a year, six years), scheduling and coordination (36 appointments a year, plus a household of four), record-keeping (care records, kept current), and team coordination (18 volunteers, $4,800 raised).</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Dana&rsquo;s translation</h4>
+    <p>Dana managed the household spending of $2,100 a month — $25,200 a year — for four years. She volunteered at a food pantry for two years, eight hours a week — 832 hours in total — and coordinated 10 volunteers. In writing: (a) Dana&rsquo;s four translated skills, each with its number, (b) the one pantry task that does not count as a skill, and why, and (c) the one line Dana puts on her r&eacute;sum&eacute; from this translation.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Budgeting: $2,100 a month, $25,200 a year, four years. Scheduling and coordination: a household of four, plus a pantry rota. Record-keeping: the pantry intake log, kept for two years. Team coordination: 10 volunteers, 832 hours over two years. (b) The single afternoon she helped a neighbor move house — it happened once, so it is a story, not a skill. (c) &ldquo;Volunteer coordinator, food pantry — coordinated 10 volunteers, 832 hours over two years; kept the intake log.&rdquo;</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My translation</h4>
+    <table><thead><tr><th>What I did (task)</th><th>How often and how long</th><th>The number</th><th>The skill, in the employer&rsquo;s words</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>The one line I put on my r&eacute;sum&eacute;</td><td colspan="3"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The résumé after a gap">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">10 minutes</span></div>
+    <h2>The r&eacute;sum&eacute; after a gap</h2>
+    <p class="lede">The r&eacute;sum&eacute; does not hide the gap. It carries it — in one line — and then gets on with the skills.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The shape: skills first</h3>
+  <p>A r&eacute;sum&eacute; after a gap leads with skills, not with dates. The top of the page says what you can do, in three or four lines, each with a number. The work history follows underneath, in order, with the gap named in one line: &ldquo;Six years: full-time caregiving — children and mother; household budget $28,800 a year; school fundraiser $4,800 raised.&rdquo; It names the length, names the work, and carries a number. It does not apologize. It does not explain. It is one line, and the page moves on.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>Dates, honestly</h3>
+  <p>List every job with its real dates, and the gap with its real dates. Do not stretch a job to cover a gap, and do not drop a short job because it looks small. A short job with real dates is a fact. A stretched job is a lie, and a lie found in a background check ends the application. If the gap is six years, say six years.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s r&eacute;sum&eacute;</h4>
+    <p>June&rsquo;s r&eacute;sum&eacute; is one page. The top says: &ldquo;Administrative skills: budgeting $28,800 a year for six years; scheduling and coordination, 36 care appointments a year; record-keeping; team coordination, 18 volunteers, $4,800 raised.&rdquo; The work history says: &ldquo;Six years: full-time caregiving — children and mother; household budget $28,800 a year; school fundraiser $4,800 raised.&rdquo; Then her earlier administrative job, with its real dates. One page, no apology, and the gap is one line.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Dana&rsquo;s r&eacute;sum&eacute;</h4>
+    <p>Dana&rsquo;s earlier paid job was a shop assistant, four years, ending the year she left to have her first child. In writing: (a) the three or four skills lines at the top of Dana&rsquo;s r&eacute;sum&eacute;, each with a number, (b) Dana&rsquo;s one-line gap entry, and (c) the one thing Dana does not do with the dates.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;Customer service skills: record-keeping — pantry intake log, two years; team coordination — 10 volunteers, 832 hours; budgeting $25,200 a year for four years; scheduling — a household of four and a pantry rota.&rdquo; (b) &ldquo;Four years: full-time caregiving — children; household budget $25,200 a year; volunteer coordinator, food pantry, 832 hours.&rdquo; (c) She does not stretch the shop assistant job to cover the gap, and she does not drop it because it looks small — real dates, in order.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My one-page r&eacute;sum&eacute;</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Skills line 1 (with a number)</td><td></td></tr>
+      <tr><td>Skills line 2 (with a number)</td><td></td></tr>
+      <tr><td>Skills line 3 (with a number)</td><td></td></tr>
+      <tr><td>Skills line 4 (with a number)</td><td></td></tr>
+      <tr><td>Gap line (dates, work, one number)</td><td></td></tr>
+      <tr><td>Earlier job (real dates)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The interview question about the gap">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">10 minutes</span></div>
+    <h2>The interview question about the gap</h2>
+    <p class="lede">They will ask. It will probably be the first question. Have the answer ready — three sentences, said the same way every time.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>The question, in its forms</h3>
+  <p>It comes in several forms, and they are all the same question. &ldquo;Tell me about the gap in your r&eacute;sum&eacute;.&rdquo; &ldquo;What have you been doing for the last few years?&rdquo; &ldquo;Why did you leave your last job?&rdquo; Each one is asking: can I trust you to stay, and can you do this job? Answer the question underneath the question, not only the words.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>The three-sentence answer</h3>
+  <p>Sentence one names the gap, the way Lesson 1 taught you. Sentence two names one skill from the gap, with its number. Sentence three turns to the job: what you can do for them, starting now. &ldquo;I was out of paid work for six years — three years at home with my children and three years caring for my mother. In that time I managed a household budget of $28,800 a year and coordinated 36 care appointments a year. I am returning now, and I want this role because I am good at keeping an office running and keeping its records straight.&rdquo; Three sentences. No apology. No life story. Do not over-explain, do not criticize a former employer, a former partner, or a family member, and do not promise you will never need time off again — no one can promise that, and a promise you cannot keep is worse than a gap. Do not end on the gap. End on the job.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s answer</h4>
+    <p>June was asked: &ldquo;Tell me about the gap in your r&eacute;sum&eacute;.&rdquo; Her answer: &ldquo;I was out of paid work for six years — three years at home with my children and three years caring for my mother. In that time I managed a household budget of $28,800 a year and coordinated 36 care appointments a year. I am returning now, and I want this role because I am good at keeping an office running and keeping its records straight.&rdquo; She said it the same way in every interview. She was offered the part-time role within a week.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Dana&rsquo;s answer</h4>
+    <p>Dana is asked: &ldquo;What have you been doing for the last few years?&rdquo; In writing: (a) Dana&rsquo;s three-sentence answer, (b) the one thing Dana does not say in her answer, and (c) the sentence Dana ends on, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I was out of paid work for four years — four years at home with my children, volunteering at a food pantry through the last two. In that time I coordinated 10 volunteers over 832 hours and kept the pantry&rsquo;s intake log. I am returning now, and I want this role because I am good with people and I keep clear records.&rdquo; (b) She does not criticize anyone, and she does not promise she will never need time off — no one can promise that. (c) She ends on the job — &ldquo;I am good with people and I keep clear records&rdquo; — because the interviewer must remember the skill, not the gap.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My three sentences</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Sentence 1 (the gap, named)</td><td></td></tr>
+      <tr><td>Sentence 2 (one skill, with its number)</td><td></td></tr>
+      <tr><td>Sentence 3 (the job, and what I bring to it)</td><td></td></tr>
+      <tr><td>What I will not say</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Confidence and the first week back">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">10 minutes</span></div>
+    <h2>Confidence and the first week back</h2>
+    <p class="lede">Confidence is not a feeling you wait for. It is a thing you do, in small pieces, until the feeling catches up.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>Confidence is a practice</h3>
+  <p>Confidence does not arrive before the first day. It arrives after the first week, when you have done the job five times and it did not break. So do not wait to feel ready. Prepare the first day instead: the route, the clothes, the lunch, the childcare, the name of the person you ask when you are stuck. Readiness is a list, not a feeling. Plan the first week in small pieces: day one, arrive early, learn three names, ask where the files live, write down the passwords and the procedures. Day two, do one task on your own, and check it with someone before you send it. By day five, you have a routine — arrive, check the diary, do the first task, ask one question a day. A week is five small days, not one big test.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>The voice that says you do not belong</h3>
+  <p>Most returning women hear a voice that says they are too slow, too old, or too out of date to belong. The voice is not evidence. It is a habit, built in the years away. Answer it the way you would answer a worry from a friend: with a fact. &ldquo;I am slow today&rdquo; is answered with &ldquo;I finished the diary by ten.&rdquo; &ldquo;I am too old&rdquo; is answered with &ldquo;I have six years of budgeting and coordinating behind me.&rdquo; Keep a small list of the facts, and read it before the voice gets loud.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s first week</h4>
+    <p>June&rsquo;s first day was a Monday. She arrived twenty minutes early, learned three names, and wrote down where the files lived and who to ask. On Tuesday she answered the phones on her own and checked the messages with her supervisor before she sent them. By Friday she had a routine: arrive, check the diary, do the first task, ask one question a day. The voice that said she was too slow went quiet on Wednesday, when she finished the diary by ten.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Dana&rsquo;s first week</h4>
+    <p>Dana&rsquo;s first day is a Monday. She is worried she will be too slow on the live-chat system she has never used. In writing: (a) the three things Dana prepares before Monday, (b) the one task Dana does on her own on day two, and how she checks it, and (c) the fact Dana writes down to answer the voice that says she is too slow.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The route and the start time, the childcare drop-off and pick-up times, and the name of the person she asks when she is stuck on the live-chat system. (b) She answers one customer on live chat, and she asks her supervisor to check the reply before she sends it. (c) &ldquo;I kept a pantry intake log for two years and coordinated 10 volunteers — I can learn a chat system.&rdquo; The fact answers the voice; the voice is not evidence.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My first week</h4>
+    <ul class="checklist">
+      <li>Route and start time</li>
+      <li>Clothes and lunch</li>
+      <li>Childcare drop-off and pick-up</li>
+      <li>The person I ask when I am stuck</li>
+      <li>Three names to learn on day one</li>
+      <li>One task I do on my own by day two</li>
+      <li>One question a day</li>
+      <li>My fact for the voice</li>
+    </ul>
+    <p>Day one date: ___. The voice says: ___. The fact answers: ___.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — The money: part-time vs full-time, benefits">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">10 minutes</span></div>
+    <h2>The money: part-time vs full-time, benefits</h2>
+    <p class="lede">The rate is not the pay. The hours are not the pay either. The pay is the rate times the hours, minus the costs of going back — and the benefits are part of the pay.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>The pay, worked out properly</h3>
+  <p>Pay is quoted by the hour, so work it out by the week, the month, and the year — and always by the same method. A week is the hours times the rate. A year is the week times 52. A month is the year divided by 12. A part-time role at $19 an hour for 24 hours a week is $456 a week, $23,712 a year, and $1,976 a month. At $22 an hour for 40 hours a week, that is $880 a week, $45,760 a year, and about $3,813 a month. The rate rose by $3 an hour. The hours rose from 24 to 40 — and the hours were the bigger raise.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>The household budget against the pay, and the benefits</h3>
+  <p>Work the household budget against the pay, month by month. June&rsquo;s part-time months cost $2,250 a month — rent $950, utilities $180, groceries $420, transport $160, childcare $350, phone $65, miscellaneous $125 — against income of $1,976 a month. That is $274 a month short, $1,644 over the six part-time months, covered from savings. Her full-time months cost $1,900 a month, because the childcare drops away — the children are in school and the after-school care is free — against income of about $3,813 a month. That is a surplus of $1,913 a month. Dropping the childcare saves $350 a month, $4,200 a year. The part-time months are a bridge, not a destination, and a bridge needs to be paid for: know the shortfall before you start, and know where it comes from. Benefits matter too: part-time roles rarely carry health insurance or paid time off, and full-time roles usually do. Ask what the benefits are, and when they start — and count them when you compare two offers. A part-time role at a higher rate with no benefits can be worth less than a full-time role at a lower rate with health insurance and paid time off.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s money</h4>
+    <p>June&rsquo;s first six months were part-time: $19 an hour, 24 hours a week, $456 a week, $1,976 a month, $11,856 for the six months. Her second six months were full-time as an office coordinator: $22 an hour, 40 hours a week, $880 a week, about $3,813 a month, $22,880 for the six months. Her first year totaled $34,736. The rate rose by $3 an hour. The hours rose from 24 to 40 — 16 more hours a week. The rate rise is worth $120 a week at 40 hours; the hours rise is worth $304 a week at $19 an hour. The hours were the bigger raise.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Dana&rsquo;s money</h4>
+    <p>Dana&rsquo;s first six months are part-time as a customer service representative: $17 an hour, 20 hours a week. Her second six months are full-time as a customer service lead: $20 an hour, 32 hours a week. Her monthly budget is $2,040 — rent $800, utilities $150, groceries $380, transport $140, childcare $400, phone $60, miscellaneous $110. In writing: (a) Dana&rsquo;s weekly, monthly, and six-month figures for step 1, (b) the same for step 2, (c) her year-1 total, (d) the bigger raise — the rate or the hours — and by how much a week, and (e) her monthly budget against each step: the shortfall in the part-time months and the surplus in the full-time months.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $17 × 20 = $340 a week; $340 × 52 = $17,680 a year; $17,680 ÷ 12 = about $1,473 a month; 26 weeks × $340 = $8,840 for the six months. (b) $20 × 32 = $640 a week; $640 × 52 = $33,280 a year; $33,280 ÷ 12 = about $2,773 a month; 26 weeks × $640 = $16,640 for the six months. (c) $8,840 + $16,640 = $25,480. (d) The hours: the rate rose $3 an hour, which is $96 a week at 32 hours, but the hours rose from 20 to 32 — 12 more hours a week — which at $17 an hour is $204 a week. The hours were worth more than twice the rate rise. (e) Part-time: $2,040 − about $1,473 = about $567 a month short, about $3,402 over the six part-time months. Full-time: about $2,773 − $2,040 = $733 a month surplus.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My money</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Step 1 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Step 2 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Year-1 total</td><td></td><td></td></tr>
+      <tr><td>My monthly budget (rent, utilities, groceries, transport, childcare, phone, miscellaneous)</td><td></td><td></td></tr>
+      <tr><td>Part-time shortfall or surplus</td><td></td><td></td></tr>
+      <tr><td>Full-time shortfall or surplus</td><td></td><td></td></tr>
+      <tr><td>Benefits (step 1, step 2)</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — A 90-day plan">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">5 minutes</span></div>
+    <h2>A 90-day plan</h2>
+    <p class="lede">The return is not one decision. It is a plan with dates on it — day 30, day 60, day 90 — and a review at the end.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>Day 30, day 60, day 90</h3>
+  <p>Day 30: you know the routine, the names, and the files, and you have asked one question a day. Day 60: you do the core tasks without checking each one, and you have had your first honest conversation with your supervisor about how it is going. Day 90: you are doing the job, not learning it, and you ask for the review — and for what comes next. Write each date on the calendar before the first day, not after. The day-90 review is your meeting, not only your supervisor&rsquo;s. Bring three things: what you have done, what you have learned, and what you want next — more hours, a different shift, a training, or the full-time role. A review where you only listen is a review someone else writes. A review where you bring your own list is a negotiation. Write the plan down: the role you start in, the date you start, the date you ask for more hours or the full-time role, and the date of the day-90 review. A plan that lives in your head is a wish. A plan with dates is a return.</p>
+  <div class="example">
+    <h4>Worked example: June&rsquo;s 90-day plan</h4>
+    <p>June started part-time on a Monday, as an administrative assistant at $19 an hour, 24 hours a week. Day 30: she knew the routine, the names, and the files. Day 60: she did the core tasks without checking each one, and she told her supervisor the scheduling app was the one thing she still wanted to practice. Day 90: she asked for the review, and for the full-time office coordinator role — and she got it, at $22 an hour, 40 hours a week. Her first year totaled $34,736, and her plan had the dates on it before the first day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Dana&rsquo;s 90-day plan</h4>
+    <p>Dana starts part-time on a Monday, as a customer service representative at $17 an hour, 20 hours a week. In writing: (a) Dana&rsquo;s year-1 total, (b) her 90-day plan in four dated lines — the start, day 30, day 60, and day 90 — and (c) the three things Dana brings to her day-90 review, and what she asks for.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $8,840 + $16,640 = $25,480. (b) Start: part-time customer service representative, $17 an hour, 20 hours a week. Day 30: she knows the routine, the names, and the live-chat system. Day 60: she answers customers without checking each reply, and she tells her supervisor the chat system is the one thing she still wants to practice. Day 90: she asks for the review, and for the full-time customer service lead role at $20 an hour, 32 hours a week. (c) What she has done (six months of customers served and records kept), what she has learned (the live-chat system), and what she wants next — the full-time lead role.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My 90-day plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting role</td><td></td></tr>
+      <tr><td>Date I start</td><td></td></tr>
+      <tr><td>Day 30 (what I will know)</td><td></td></tr>
+      <tr><td>Day 60 (what I will do without checking)</td><td></td></tr>
+      <tr><td>Day 90 review date</td><td></td></tr>
+      <tr><td>What I bring to the review</td><td></td></tr>
+      <tr><td>What I ask for</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Benefits</dt><dd>what a job pays beyond the hourly rate: health insurance, paid time off, and similar. Part-time roles rarely carry them; full-time roles usually do.</dd>
+    <dt>Caregiving</dt><dd>unpaid care for a child, a parent, or another family member, over months or years.</dd>
+    <dt>Gap</dt><dd>a period with no paid work. Not a period with no work.</dd>
+    <dt>Live-chat system</dt><dd>the messaging tool some employers use to answer customers in writing, in real time.</dd>
+    <dt>R&eacute;sum&eacute;</dt><dd>the one-page summary of what you can do and what you have done, with real dates.</dd>
+    <dt>Skills-first r&eacute;sum&eacute;</dt><dd>a r&eacute;sum&eacute; that leads with skills, each with a number, before the work history.</dd>
+    <dt>90-day plan</dt><dd>the plan for the first three months back: day 30, day 60, and the day-90 review, with dates.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Returning to Work is a course of Ledger Wren Online Academy, under the Women Returning to Work pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own return. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Returning to Work · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal or financial advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-returning-to-work-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — Naming the gap honestly', sub:'10 minutes'},
+  {id:'u2', label:'Lesson 2 — What changed and what didn\'t', sub:'10 minutes'},
+  {id:'u3', label:'Lesson 3 — Translating unpaid and caregiving work into skills', sub:'10 minutes'},
+  {id:'u4', label:'Lesson 4 — The résumé after a gap', sub:'10 minutes'},
+  {id:'u5', label:'Lesson 5 — The interview question about the gap', sub:'10 minutes'},
+  {id:'u6', label:'Lesson 6 — Confidence and the first week back', sub:'10 minutes'},
+  {id:'u7', label:'Lesson 7 — The money: part-time vs full-time, benefits', sub:'10 minutes'},
+  {id:'u8', label:'Lesson 8 — A 90-day plan', sub:'5 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

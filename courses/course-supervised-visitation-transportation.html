@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Supervised Visitation &amp; Transportation Practice — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Supervised Visitation &amp; Transportation Practice</div>
+  <p class="brand-sub">What a supervised visit actually looks like, how to document it, and how to keep everyone safe.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    Certificate of completion. CE credit is not currently available.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Supervised Visitation &amp; Transportation Practice</h2>
+    <p class="subtitle">What a supervised visit actually looks like, how to document it, and how to keep everyone safe — for the workers who do the visits and the supervisors who oversee them.</p>
+    <p class="lede">This course trains you to run a supervised visit from the pickup to the note — the transport, the hour in the room, the documentation, and the moments when the visit has to end early.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>A supervised visit is an hour when a parent and a child spend time together while a worker is present — because a court or an agency has decided the visit should happen, and that it should happen with someone watching. The worker&rsquo;s job is threefold: get the child there safely, keep the visit safe while it happens, and write down what happened so the case manager knows. It sounds simple. It is not. The visit is where a family&rsquo;s hardest hours happen, and the worker is the person in the room for all of them.</p>
+  <p>You will learn by following one worker through a week of visits. The worked example follows Angela Brooks, a fictional visitation and transport worker, through her eight visits a week with the Harper family and others. The exercises use a different fictional worker, James O&rsquo;Neill, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general professional practice, not legal advice, and it is not a substitute for your agency&rsquo;s procedure or the court order in a case. Procedures in this course are taught as a sound procedure; your agency&rsquo;s own procedure and the court order come first, always. If a child tells you something that worries you, you report it the same day — Indiana&rsquo;s reporting law, the hotline, and the procedure are covered in full in the Ethics, Boundaries &amp; Mandatory Reporting course, and the statewide DCS hotline is 1-800-800-5556. The figures in both fictional cases are invented for teaching; they are not any real agency&rsquo;s rates or standards. Certificate of completion. CE credit is not currently available. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Explain what a supervised visit is — and what it is not.</li>
+      <li>Prepare for a visit: the referral, the plan, the safety check, the room, and the car.</li>
+      <li>Run the transport: pickup, the drive, the handoff, and what happens when someone is late or does not show.</li>
+      <li>Be present during the visit: observe, intervene when you must, and stay neutral.</li>
+      <li>Write the visit note the same day — fact, in order, with times.</li>
+      <li>Recognize when a visit has to end early, and end it safely.</li>
+      <li>Hold the boundaries: not a friend, not a witness, not a case manager.</li>
+      <li>Debrief, report, and notice when a pattern over time should change the plan.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Angela Brooks (worked example)</strong> — a fictional visitation and transport worker doing 8 visits a week at $18 an hour, 20 hours a week, $360 a week, with the Harper family on Tuesdays and Thursdays.</li>
+    <li><strong>James O&rsquo;Neill (exercises)</strong> — a fictional visitation and transport worker doing 10 visits a week at $19 an hour. You build his week yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; follow your agency&rsquo;s procedure and the court order in the case.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — What a supervised visit is">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>What a supervised visit is</h2>
+    <p class="lede">A supervised visit is not a family outing with a chaperone. It is a court-ordered or agency-ordered hour, with a purpose, a plan, and a record.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>The purpose</h3>
+  <p>A supervised visit exists because a child and a parent need time together, and because someone has decided that time should happen with a worker present. The reasons vary: a child in foster care, a parent working toward reunification, a court order after a separation. The purpose is the same in every case: the child and the parent get time together, safely, and the worker makes sure of both halves — the time, and the safety.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>The types</h3>
+  <ul>
+    <li><strong>Supervised visit.</strong> The worker is in the room for the whole visit, watching, and ready to intervene. This is the most common type, and the one this course teaches.</li>
+    <li><strong>Monitored visit.</strong> The worker is nearby — in the building, checking in — rather than in the room. It is used when the risk is lower and the family has shown the visit can run with less watching.</li>
+    <li><strong>Therapeutic visit.</strong> The visit is led by a clinician, and the work is therapeutic, not observational. That is not this worker&rsquo;s role. If a visit is therapeutic, the clinician leads, and you support — you do not take the lead.</li>
+  </ul>
+  <h3 class="lesson"><span class="lno">1.3</span>Your role</h3>
+  <p>You are three things, and only three things: the transport, the observer, and the record. You get the child there. You watch the visit. You write down what happened. You are not the case manager, who makes the decisions. You are not a witness for either side. You are not the family&rsquo;s friend. The neutrality is the job.</p>
+  <div class="example">
+    <h4>Worked example: Angela and the Harpers</h4>
+    <p>Angela&rsquo;s visits with the Harper family are supervised visits: she is in the room for the whole hour, Tuesdays and Thursdays, 4:00 to 5:00 p.m., at the visitation center. The mother and her 7-year-old daughter have the hour together; Angela watches, and she writes the note afterwards. The visit exists because the court ordered it, and the plan says supervised — in the room, for the whole hour — until the case manager changes it.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — James and the Coles</h4>
+    <p>James&rsquo;s visits with the Cole family are supervised visits: he is in the room for the whole hour, Mondays, Wednesdays, and Fridays, 3:30 to 4:30 p.m. A colleague suggests James could step out for the last fifteen minutes, &ldquo;since the father is doing well.&rdquo; In writing: (a) why James stays, (b) who can change a supervised visit to a monitored one, and (c) what James writes in the note about the suggestion.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The plan says supervised — in the room, for the whole hour. &ldquo;Doing well&rdquo; is a pattern over weeks, not a feeling in one visit, and it is not James&rsquo;s decision to make. (b) Only the case manager, following the court order — James can report what he sees, and the case manager decides. (c) Nothing about the suggestion in the visit note — the note is about the visit, not the hallway conversation. James raises the suggestion with his supervisor separately, so it is on the record.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The visit at a glance</h4>
+    <table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody>
+      <tr><td>Family</td><td></td></tr>
+      <tr><td>Visit type (supervised / monitored / therapeutic)</td><td></td></tr>
+      <tr><td>Who ordered it</td><td></td></tr>
+      <tr><td>Where</td><td></td></tr>
+      <tr><td>When</td><td></td></tr>
+      <tr><td>Who is present</td><td></td></tr>
+      <tr><td>My role</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Before the visit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>Before the visit</h2>
+    <p class="lede">A good visit is decided before it starts. The preparation is the visit, done early.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>The referral and the plan</h3>
+  <p>Every visit starts with a referral and a plan: who is visiting, where, when, for how long, and what the worker is watching for. Read the plan before the visit, not during it. If the plan is missing, out of date, or unclear, call the case manager before you go — a visit run on a guess is a visit that should not have happened.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>The safety check</h3>
+  <p>Before the visit, check three things: the room, the car, and the people. The room is clean, the door is unlocked from the inside, and there is nothing in it a child should not reach. The car has fuel, the seats are fitted, and the insurance is current. The people: has anything changed since the last visit — a new court order, a new address, a parent who has not been seen in weeks? If something has changed, the plan may have changed with it. Check.</p>
+  <h3 class="lesson"><span class="lno">2.3</span>The call</h3>
+  <p>Confirm the visit the day before, with the parent and with the foster parent or caregiver, by phone or by text — whichever the agency uses. The confirmation is not a courtesy. It is how you find out, the day before, that the parent has moved, the child is ill, or the visit has been canceled by the court. A visit nobody confirmed is a drive to an empty room.</p>
+  <div class="example">
+    <h4>Worked example: Angela&rsquo;s Tuesday</h4>
+    <p>Angela&rsquo;s Tuesday visit with the Harpers starts at 4:00 p.m. On Monday she reads the plan: supervised, in the room, 4:00 to 5:00, at the center. She confirms with the mother and with the foster parent. On Tuesday she checks the room at 3:30 — clean, door unlocked from the inside, nothing a 7-year-old should not reach — and the car before she leaves. She picks the child up at 3:30 and arrives at the center at 3:50. The visit starts on time.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — James&rsquo;s Monday</h4>
+    <p>James&rsquo;s Monday visit with the Coles starts at 3:30 p.m. On Sunday he reads the plan. On Monday morning the foster parent texts: the child has a fever and the doctor&rsquo;s appointment is at 2:00. In writing: (a) what James does first, (b) who James calls, in what order, and (c) what James writes down.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) He does not drive to the pickup — a sick child does not travel for a visit, and the doctor&rsquo;s appointment comes first. (b) The case manager first, because the visit is the case manager&rsquo;s decision to change; then the father, so he hears it from the worker and not from silence; then his supervisor, so the change is on the record. (c) The time of the text, what it said, who he called, when, and what was decided — the note is written even though the visit did not happen, because a canceled visit is still a record.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Before the visit</h4>
+    <ul class="checklist">
+      <li>Plan read (who, where, when, how long, what to watch for)</li>
+      <li>Visit confirmed with the parent</li>
+      <li>Visit confirmed with the caregiver</li>
+      <li>Room checked</li>
+      <li>Car checked (fuel, seats, insurance)</li>
+      <li>Anything changed since the last visit</li>
+    </ul>
+    <p>If anything is missing or unclear, I call the case manager before I go.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — The transport">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">25 minutes</span></div>
+    <h2>The transport</h2>
+    <p class="lede">The transport is half the job and most of the risk. The drive is where the visit is won or lost before it starts.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The pickup</h3>
+  <p>Arrive fifteen minutes early, and wait where the caregiver can see you. Introduce yourself by name, every time, even to a family you have seen ten times. Check the child is ready — coat, bag, anything the plan says to bring — and check the car seat is fitted. The pickup is calm, or it is not a pickup. If the child is distressed, give them a minute. If the caregiver has something to tell you, listen for a minute. The clock can wait a minute. It cannot wait ten.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>The drive</h3>
+  <p>The drive is thirty minutes each way, and it is the worker&rsquo;s time with the child alone. Talk normally. Do not ask the child about the case, the parent, or the court. Do not promise anything about the visit. Drive the route you planned, and tell the supervisor if the route changes. The car is a workplace: no personal calls, no music the child cannot hear over, and the phone in the holder, not in your hand.</p>
+  <h3 class="lesson"><span class="lno">3.3</span>The handoff</h3>
+  <p>At the center, hand the child to the visit as the plan says: the parent is already in the room, or the parent arrives after the child is settled — whichever the plan says. The handoff is where the visit starts, and it starts on time or it starts badly. If the parent is late, wait the time the procedure says to wait, and call the case manager. If the parent does not come, take the child back, and write the note. A no-show is a visit that did not happen, and it is documented like one.</p>
+  <div class="example">
+    <h4>Worked example: Angela&rsquo;s transport</h4>
+    <p>Angela&rsquo;s transport for the Harpers is thirty minutes each way: pickup at 3:30, center at 4:00, visit 4:00 to 5:00, child back by 5:30. She arrives fifteen minutes early, checks the car seat, and drives the planned route. The drive is quiet talk — school, the weather, nothing about the case. At the center, the mother is already in the room, as the plan says. The handoff takes two minutes. The visit starts at 4:00.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — James&rsquo;s transport</h4>
+    <p>James&rsquo;s transport for the Coles is thirty minutes each way: pickup at 3:00, center at 3:30, visit 3:30 to 4:30, child back by 5:00. On Wednesday the father is twenty minutes late — the visit was meant to start at 3:30 and it is 3:50. In writing: (a) what James does with the child while they wait, (b) who James calls and when, and (c) what James does if the father has not arrived by 4:00.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) He stays with the child, calmly, in the waiting area — a book, a quiet game, normal talk. He does not explain why the father is late, because he does not know. (b) He calls the case manager at 3:40 — ten minutes late is the time to call, not twenty — and tells the case manager the time and where they are. (c) If the father has not arrived by 4:00, he follows the procedure: he does not start a half visit on his own authority. He takes the child back, calls the case manager again, and writes the note — a no-show, with the times.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The transport</h4>
+    <table><thead><tr><th>Item</th><th>Your time or action</th></tr></thead><tbody>
+      <tr><td>Pickup time</td><td></td></tr>
+      <tr><td>Arrive early by</td><td></td></tr>
+      <tr><td>Drive (minutes each way)</td><td></td></tr>
+      <tr><td>Visit start</td><td></td></tr>
+      <tr><td>Visit end</td><td></td></tr>
+      <tr><td>Child back by</td><td></td></tr>
+      <tr><td>If late, call at</td><td></td></tr>
+      <tr><td>If no-show, do this</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — During the visit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">30 minutes</span></div>
+    <h2>During the visit</h2>
+    <p class="lede">You are in the room for an hour. Your job is to watch, and to be ready. Watching is not waiting.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>What to watch</h3>
+  <p>Watch four things: the child, the parent, the interaction, and the room. The child: is the child settled, or distressed, and does that change during the hour? The parent: is the parent present — really present — or somewhere else? The interaction: does the parent follow the child&rsquo;s lead, or pull the child toward the adult&rsquo;s needs? The room: is it safe, and does it stay safe? Watch in that order, and write down what you see, not what you think it means.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>When to intervene</h3>
+  <p>Intervene when safety requires it, and only then. A parent raising their voice is a moment to watch closely and, if it continues, to step in calmly: &ldquo;Let&rsquo;s take a breath. Let&rsquo;s keep this calm for her.&rdquo; A parent leaving the room with the child, or trying to take the child out of the building, is a moment to intervene at once and, if needed, to end the visit. A parent asking the child to keep a secret from the case manager is a moment to intervene in the room — &ldquo;We don&rsquo;t keep secrets from the case manager&rdquo; — and to report it the same day. Intervention is calm, short, and in the open. It is never a lecture, and it is never a private conversation with the parent while the child waits.</p>
+  <h3 class="lesson"><span class="lno">4.3</span>What not to do</h3>
+  <p>Do not coach the parent during the visit. Do not correct the parent in front of the child. Do not answer the parent&rsquo;s questions about the case — that is the case manager&rsquo;s job, and your answer would be a guess. Do not use your phone in the room, except to call your supervisor. Do not leave the room. The hour is the hour, and you are in it.</p>
+  <div class="example">
+    <h4>Worked example: Angela in the room</h4>
+    <p>Angela is in the room with the Harpers from 4:00 to 5:00. The mother reads to her daughter, and the daughter settles. At 4:40 the mother raises her voice about the foster parent. Angela steps in calmly: &ldquo;Let&rsquo;s keep this calm for her. She is doing well — let&rsquo;s stay with the book.&rdquo; The mother returns to the book. Angela writes down the time, what was said, and what she did — in the note, that evening, in plain words.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — James in the room</h4>
+    <p>James is in the room with the Coles from 3:30 to 4:30. At 4:00 the father asks the 5-year-old to promise not to tell the case manager about something the father said. In writing: (a) what James says in the room, (b) what James does not do, and (c) what James writes in the note, and who he tells the same day.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;We don&rsquo;t keep secrets from the case manager. If there&rsquo;s something to say, it goes in the note, and the case manager hears it.&rdquo; Said calmly, in the open, in front of the child — because the child needs to hear that the secret is not theirs to keep. (b) He does not question the child about what the father said, and he does not have a private conversation with the father about it while the child waits. (c) He writes the time, the father&rsquo;s words as near as he can, and his own words — and he tells his supervisor and the case manager the same day, because a parent asking a child to keep a secret is a pattern the case manager needs to know about now, not at the next review.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: In the room</h4>
+    <ul class="checklist">
+      <li>I am in the room for the whole hour</li>
+      <li>I watch the child, the parent, the interaction, the room</li>
+      <li>I intervene only for safety, calmly and in the open</li>
+      <li>I do not coach, correct, or answer case questions</li>
+      <li>My phone is away except to call my supervisor</li>
+      <li>I do not leave the room</li>
+    </ul>
+    <p>If I intervened, the time and the words go in the note.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The note">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">30 minutes</span></div>
+    <h2>The note</h2>
+    <p class="lede">The visit is an hour. The note is the visit, on paper, for everyone who was not in the room. If the note is late, the visit did not happen on paper.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>What goes in the note</h3>
+  <p>Four things, in order: the facts, the times, the quotes, and the observations. The facts: who was there, where, when. The times: pickup, arrival, visit start, visit end, child back — every time, to the minute. The quotes: what was said, in the person&rsquo;s own words where you can, in quotation marks. The observations: what you saw — the child settled, the parent raised their voice at 4:40 — in plain words. The note is sent the same day, to the case manager, through the agency&rsquo;s system.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>Fact, not opinion</h3>
+  <p>&ldquo;The visit started at 4:00&rdquo; is a fact. &ldquo;The visit went well&rdquo; is an opinion, and it tells the case manager nothing. &ldquo;The mother raised her voice at 4:40&rdquo; is a fact. &ldquo;The mother was angry&rdquo; is an opinion — you do not know what she felt, only what she did. Write what you saw and heard. Leave what you think it means to the case manager, whose job is the meaning.</p>
+  <h3 class="lesson"><span class="lno">5.3</span>The same-day rule</h3>
+  <p>The note is written the same day, and the rule is not negotiable: a note written two days later is a note written from memory, and memory is not a record. Angela writes her notes in the thirty minutes after the visit, before she drives home. Thirty minutes a visit, eight visits a week, is four hours a week of documentation — and it is part of the job, not an extra.</p>
+  <div class="example">
+    <h4>Worked example: Angela&rsquo;s note</h4>
+    <p>Angela&rsquo;s note for Tuesday&rsquo;s Harper visit reads: &ldquo;Pickup 3:30. Arrived center 3:50. Visit 4:00 to 5:00. Mother read to daughter. Daughter settled after ten minutes. At 4:40 mother raised her voice about the foster parent. I said, &lsquo;Let&rsquo;s keep this calm for her. She is doing well — let&rsquo;s stay with the book.&rsquo; Mother returned to the book. Child back 5:30.&rdquo; Nine sentences. Every time, every quote, no opinion. Sent the same day.</p>
+    <p>Angela&rsquo;s workload, for the record: 8 visits a week. Per visit: 1 hour of visit + 1 hour of transport (30 minutes each way) + 30 minutes of documentation = 2 hours 30 minutes. Weekly: 8 × 2.5 hours = 20 hours. Pay $18 an hour: 20 × $18 = $360 a week. Annualized: $360 × 52 = $18,720 a year; monthly $18,720 ÷ 12 = $1,560. Visits a year: 8 × 52 = 416. Visits a month: 416 ÷ 12 = about 35.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — James&rsquo;s note</h4>
+    <p>James&rsquo;s Wednesday visit with the Coles ran 3:30 to 4:30. The father arrived at 3:50, twenty minutes late. The visit ran 3:50 to 4:30. At 4:00 the father asked the child to promise not to tell the case manager something. James intervened. The child was back by 5:00. In writing: (a) James&rsquo;s note, in order, with the times, (b) the one sentence James must not write, and why, and (c) when the note is sent, and to whom.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;Pickup 3:00. Arrived center 3:30. Father arrived 3:50, twenty minutes late. Visit 3:50 to 4:30. At 4:00 father asked the child to promise not to tell the case manager something he said. I said, &lsquo;We don&rsquo;t keep secrets from the case manager.&rsquo; Child back 5:00.&rdquo; (b) &ldquo;The father was trying to hide something&rdquo; — that is an opinion, not a fact. What James saw was the request for a promise; what it means is the case manager&rsquo;s job. (c) Sent the same day, to the case manager, through the agency&rsquo;s system — and a copy to the supervisor, because the secret request was reported the same day.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The visit note</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Pickup</td><td></td></tr>
+      <tr><td>Arrived center</td><td></td></tr>
+      <tr><td>Visit start</td><td></td></tr>
+      <tr><td>Visit end</td><td></td></tr>
+      <tr><td>Child back</td><td></td></tr>
+      <tr><td>What happened, in order</td><td></td></tr>
+      <tr><td>Quotes (in the person&rsquo;s words)</td><td></td></tr>
+      <tr><td>What I did (if I intervened)</td><td></td></tr>
+      <tr><td>Sent to (case manager, supervisor if needed)</td><td></td></tr>
+      <tr><td>Sent when (same day)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Safety: ending a visit early">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Safety: ending a visit early</h2>
+    <p class="lede">Most visits run their hour. Some do not, and the worker decides — calmly, quickly, and in the open.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>When a visit ends early</h3>
+  <p>A visit ends early when safety requires it: a parent who arrives intoxicated, a parent who threatens anyone in the room, a weapon, a child in distress that does not settle, or a parent who tries to leave the building with the child. The decision is the worker&rsquo;s, in the room, in the moment — and it is made for the child&rsquo;s safety, not for the parent&rsquo;s feelings. You do not need permission first. You need to act, and then to call.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>How to end it</h3>
+  <p>Calmly, in the open, in short sentences. &ldquo;This visit is ending now. I am calling my supervisor.&rdquo; Do not argue. Do not explain at length. Do not put yourself between two adults in conflict, and do not physically restrain anyone. Move the child with you, if you can do so safely, and call your supervisor at once. If anyone is in immediate danger, call emergency services.</p>
+  <h3 class="lesson"><span class="lno">6.3</span>After it ends</h3>
+  <p>Write the note the same day, with the times and the words, and tell the supervisor and the case manager the same day — in person or by phone, not only in the note. An ended visit is a decision the case manager and the court need to know about before the next visit is scheduled, not after it.</p>
+  <div class="example">
+    <h4>Worked example: Angela&rsquo;s ended visit</h4>
+    <p>In Angela&rsquo;s first quarter, one visit of 104 ended early: a parent arrived intoxicated. Angela did not start the visit. She told the parent calmly, in the open, &ldquo;We can&rsquo;t have the visit today. I am calling my supervisor.&rdquo; She called her supervisor at once, took the child back, and wrote the note the same day — the time, the parent&rsquo;s condition as she observed it (&ldquo;unsteady, smelling of alcohol, slurred speech&rdquo;), and what she did. One visit in 104 — about 1% — and the procedure worked because it was decided before it was needed.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — James&rsquo;s ended visit</h4>
+    <p>James is in the room with the Coles. The father stands up suddenly, raises his voice, and moves toward the door with the child, saying they are leaving now. In writing: (a) what James says, (b) what James does with the child, (c) who James calls, in what order, and (d) what goes in the note.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;The visit is ending now. Please stay in the room. I am calling my supervisor.&rdquo; Short, calm, in the open — no argument, no long explanation. (b) He stays with the child and keeps the child with him, if he can do so safely — he does not put himself between the father and the door, and he does not physically restrain anyone. (c) His supervisor at once, then the case manager — and emergency services if anyone is in immediate danger. (d) The time, the father&rsquo;s words and movements as observed, James&rsquo;s own words, and what happened next — written the same day, and told to the supervisor and the case manager the same day, not only in the note.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Ending a visit early</h4>
+    <ul class="checklist">
+      <li>I end the visit calmly, in the open, in short sentences</li>
+      <li>I do not argue or explain at length</li>
+      <li>I do not put myself between adults in conflict</li>
+      <li>I do not physically restrain anyone</li>
+      <li>I call my supervisor at once</li>
+      <li>I call emergency services if anyone is in immediate danger</li>
+      <li>I write the note the same day, with times and words</li>
+      <li>I tell the supervisor and the case manager the same day</li>
+    </ul>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Boundaries and neutrality">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">20 minutes</span></div>
+    <h2>Boundaries and neutrality</h2>
+    <p class="lede">The hardest part of the job is not the driving or the notes. It is staying neutral when everyone in the room wants you on their side.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>Not a friend</h3>
+  <p>You are friendly. You are not the family&rsquo;s friend. Do not give a parent your personal phone number. Do not accept gifts from a family. Do not meet a family outside the visit. Do not follow a family on social media. Friendliness is part of the job; friendship is a boundary crossed, and it will be used against you the first time a decision goes against the family.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>Not a witness</h3>
+  <p>You are not a witness for either side. Do not tell a parent what the case manager thinks. Do not tell a foster parent what the parent said. Do not tell a parent what the child said to you — unless the child&rsquo;s safety requires a report, and then you report it to your supervisor and the case manager, not to the parent. Your note is the record, and the record goes to the case manager, not to the family.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>Not a case manager</h3>
+  <p>You do not make decisions about the case. You do not change the visit plan, the visit length, or the visit type. You do not promise a parent that visits will increase, or tell a parent what the court will decide. If a parent asks, the answer is the same every time: &ldquo;That is the case manager&rsquo;s decision. I will put what you said in the note.&rdquo; Report what you see. Decide nothing.</p>
+  <h3 class="lesson"><span class="lno">7.4</span>Confidentiality</h3>
+  <p>What happens in a visit stays in the visit, except for the note and the report to the supervisor and the case manager. Do not talk about a family with another family, with your own family, or on social media. A child&rsquo;s name, a parent&rsquo;s name, and anything you saw in the room are not yours to share.</p>
+  <div class="example">
+    <h4>Worked example: Angela&rsquo;s boundary</h4>
+    <p>The Harper mother asks Angela for her personal number, &ldquo;so we can sort the visit time directly.&rdquo; Angela says, &ldquo;I can&rsquo;t share my personal number — the agency schedules the visits, and the case manager is the person to call about the time. Here&rsquo;s the office number.&rdquo; She writes nothing about it in the visit note — the note is about the visit — but she tells her supervisor, so it is on the record.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — James&rsquo;s boundary</h4>
+    <p>The Cole father tells James, after the visit, &ldquo;You&rsquo;re the only one who understands. Tell the judge I should get more time.&rdquo; In writing: (a) what James says, (b) what James does not do, and (c) what goes on the record, and where.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;That is the case manager&rsquo;s decision, and the judge&rsquo;s. I will put what you said in the note.&rdquo; (b) He does not agree, he does not promise anything, and he does not carry a message to the judge — he is not a witness for either side, and he is not a messenger. (c) The father&rsquo;s words go in the visit note, in the father&rsquo;s words, and James tells his supervisor — because a parent asking the worker to speak to the judge is something the case manager needs to know.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Boundaries</h4>
+    <ul class="checklist">
+      <li>No personal phone number</li>
+      <li>No gifts, from or to a family</li>
+      <li>No meetings outside the visit</li>
+      <li>No social media contact with a family</li>
+      <li>I do not carry messages to the judge, the case manager, or the other side</li>
+      <li>I do not promise anything about the case</li>
+      <li>What I see stays in the note and the report — nowhere else</li>
+    </ul>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — After the visit: debrief, report, patterns">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>After the visit: debrief, report, patterns</h2>
+    <p class="lede">One visit is an hour. Ten visits are a pattern. The worker who notices the pattern is the worker the case manager relies on.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>The debrief</h3>
+  <p>After the visit, debrief — briefly, with your supervisor, when something happened. Not every visit needs a debrief. A visit where you intervened does. A visit where a child was distressed does. A visit where a parent asked you to keep a secret does. The debrief is five minutes: what happened, what you did, what you wrote. It is how the supervisor knows before the note is read.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>The report</h3>
+  <p>The note is the report, and it goes to the case manager the same day. But some things go further, faster: an ended visit, a threat, a secret request, a child in distress. Those go to the supervisor and the case manager the same day, by phone or in person, not only in the note. The note is the record. The call is the warning.</p>
+  <h3 class="lesson"><span class="lno">8.3</span>The pattern</h3>
+  <p>A single late arrival is a late arrival. Three late arrivals in a month is a pattern. A single raised voice is a moment. A raised voice every visit is a pattern. A parent who is steady for six weeks and then misses two visits is a change in the pattern, and a change is worth reporting too. The worker sees the pattern because the worker is there every week. The case manager cannot see it without the notes. Write the notes, and the pattern will be there when it is needed.</p>
+  <div class="example">
+    <h4>Worked example: Angela&rsquo;s quarter</h4>
+    <p>Angela&rsquo;s first quarter was 104 visits, 104 notes sent the same day, and one visit ended early. The pattern she reported was not the ended visit — it was the Harper mother&rsquo;s steady improvement: on time every visit for six weeks, reading to her daughter, no raised voices after the first month. That pattern went into the notes, week by week, and the case manager used it when the plan was reviewed. The worker&rsquo;s notes are how a family&rsquo;s progress is proved.</p>
+    <p>First quarter (13 weeks): 8 × 13 = 104 visits. Notes sent the same day: 104 of 104. Visits ended early: 1 of 104 (about 1%).</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — James&rsquo;s quarter</h4>
+    <p>James&rsquo;s first quarter was 130 visits. Two were no-shows, and 128 notes were sent the same day. The Cole father was on time for the first six weeks, then late three times in the last month, and asked the child to keep a secret once. In writing: (a) James&rsquo;s quarter in numbers, (b) the pattern, in two sentences, and (c) what James does with the pattern, and who he tells.</p>
+    <p>James&rsquo;s workload, for the exercises: 10 visits a week. Per visit: 1 hour of visit + 1 hour of transport (30 minutes each way) + 30 minutes of documentation = 2 hours 30 minutes. Weekly: 10 × 2.5 hours = 25 hours. Pay $19 an hour: 25 × $19 = $475 a week. Annualized: $475 × 52 = $24,700 a year; monthly $24,700 ÷ 12 = about $2,058. Visits a year: 10 × 52 = 520. Visits a month: 520 ÷ 12 = about 43. First quarter (13 weeks): 10 × 13 = 130 visits. No-shows: 2 of 130 (about 1.5%). Notes sent the same day: 128 of 130.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 130 visits in the quarter; 2 no-shows (about 1.5%); 128 notes sent the same day; 2 notes late. (b) The father was on time for six weeks, then late three times in the last month, and asked the child once to keep a secret from the case manager. The visits are getting less steady, not more. (c) James writes the pattern into the notes and tells his supervisor and the case manager before the next review — the pattern is the thing the case manager needs to see, and the notes are how the case manager sees it.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The quarter, in numbers</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th></tr></thead><tbody>
+      <tr><td>Visits scheduled</td><td></td></tr>
+      <tr><td>Visits held</td><td></td></tr>
+      <tr><td>No-shows</td><td></td></tr>
+      <tr><td>Notes sent the same day</td><td></td></tr>
+      <tr><td>Notes late</td><td></td></tr>
+      <tr><td>Visits ended early</td><td></td></tr>
+      <tr><td>Patterns noticed (two sentences)</td><td></td></tr>
+      <tr><td>Reported to (supervisor, case manager)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Case manager</dt><dd>the worker who carries the case: makes the decisions, writes the plan, and receives the visit notes.</dd>
+    <dt>Monitored visit</dt><dd>a visit where the worker is nearby, checking in, rather than in the room for the whole hour.</dd>
+    <dt>No-show</dt><dd>a visit where the parent does not arrive. It is documented like a visit, with the times.</dd>
+    <dt>Supervised visit</dt><dd>a visit where the worker is in the room for the whole hour, watching and ready to intervene.</dd>
+    <dt>Therapeutic visit</dt><dd>a visit led by a clinician, where the work is therapeutic. Not this worker&rsquo;s role.</dd>
+    <dt>Visit note</dt><dd>the written record of a visit: facts, times, quotes, observations, sent the same day to the case manager.</dd>
+    <dt>Visit plan</dt><dd>the written plan for a visit: who, where, when, how long, and what the worker is watching for.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Supervised Visitation &amp; Transportation Practice is a course of Ledger Wren Online Academy, under the Behavioral Health Continuing Education pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own visits.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Supervised Visitation &amp; Transportation Practice · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-supervised-visitation-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — What a supervised visit is', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — Before the visit', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — The transport', sub:'25 minutes'},
+  {id:'u4', label:'Lesson 4 — During the visit', sub:'30 minutes'},
+  {id:'u5', label:'Lesson 5 — The note', sub:'30 minutes'},
+  {id:'u6', label:'Lesson 6 — Safety: ending a visit early', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — Boundaries and neutrality', sub:'20 minutes'},
+  {id:'u8', label:'Lesson 8 — After the visit: debrief, report, patterns', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

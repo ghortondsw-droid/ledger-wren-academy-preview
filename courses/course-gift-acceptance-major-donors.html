@@ -1,0 +1,590 @@
+<!doctype html>
+<!-- Gift Acceptance Policies & Major Donor Stewardship — Ledger Wren Online Academy, First edition (built 2026-12-04). Learner copy. DRAFT for review. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Gift Acceptance Policies &amp; Major Donor Stewardship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Gift Acceptance &amp; Major Donors</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 6 sections (overview + 5 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.<br><br>
+    <strong>Planned price: $147.</strong>
+  </div>
+</aside>
+
+<main id="mainCol">
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">5 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Gift Acceptance Policies &amp; Major Donor Stewardship</h2>
+    <p class="subtitle">For executive directors, development staff, treasurers and board members of small and midsize nonprofits</p>
+    <p class="lede">Not every gift is good for the organization. Some cost more than they bring; some come with strings that pull the mission off course. This course helps you decide before you say yes, document the gift properly, keep the donor&rsquo;s story when staff leave, and build relationships that lead to the next gift.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Five modules, each with worked examples and exercises.<br>
+    Two fictional organizations: Willowbrook Literacy Council for the worked examples, and Harborview Arts Collective for the exercises.<br>
+    A gift acceptance policy outline, a restricted-gift cost worksheet, a donor handover checklist and a gift range chart.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Willowbrook Literacy Council, Harborview Arts Collective and every donor named in this course are invented. All figures were made up for teaching.</em></p>
+
+  <p>This course is part of the Financial &amp; Operational Readiness pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal or tax advice. Tax rules on charitable contributions are summarized from IRS publications current at the date of this edition; confirm complex gifts (real estate, securities, business interests, planned gifts) with your attorney and accountant. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> who are offered gifts they are not sure they should take.</li>
+    <li><strong>Development staff</strong> — often one person — who hold most donor relationships in their head.</li>
+    <li><strong>Treasurers and finance committees</strong> who must record and report restricted and noncash gifts.</li>
+    <li><strong>Board members</strong> who adopt the policy and open doors to donors.</li>
+  </ul>
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Explain why a gift acceptance policy protects the mission, and adopt one.</li>
+    <li>Know the basic IRS acknowledgment and disclosure rules for gifts of $250 or more, quid pro quo gifts over $75, and noncash gifts.</li>
+    <li>Calculate the true cost of a restricted gift before accepting it, and negotiate a better one.</li>
+    <li>Keep donor context through staff turnover with a minimum record and a handover routine.</li>
+    <li>Run a small major-gift portfolio and build a gift range chart for a campaign.</li>
+  </ol>
+  <h4>How it is built</h4>
+  <p>Five modules: the case for a policy, writing it, vetting complex and restricted gifts, keeping donor knowledge, and building major-gift relationships. Worked examples use Willowbrook Literacy Council; exercises use Harborview Arts Collective.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. This overview, Modules 2 and 3, and the gift range chart in Module 5.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for a development committee&rsquo;s working session.</p>
+  </div>
+
+  <h4>Why this course exists</h4>
+  <p>Small organizations rarely turn gifts down, and they rarely have a written rule for when they should. That is how a nonprofit ends up with a donated building it cannot afford to insure, a restricted gift for a program it cannot sustain, or a donor relationship that walks out of the door with a departing development director.</p>
+  <p>A gift acceptance policy is a board decision made calmly in advance, so that staff do not have to make it under pressure in front of a generous donor.</p>
+  <h4>How it fits with other Academy courses</h4>
+  <p>This course extends <strong>Fundraising Beyond Grants</strong>, which covers the annual appeal, events, monthly giving and the board&rsquo;s fundraising role. Restricted funds once received are tracked as taught in <strong>Grant Budgeting &amp; Grant Reporting</strong>.</p>
+  <h4>Sources</h4>
+  <ul>
+    <li>IRS Publication 1771, <em>Charitable Contributions: Substantiation and Disclosure Requirements</em>.</li>
+    <li>IRS Publication 561, <em>Determining the Value of Donated Property</em>; Instructions for Form 8283 and Form 8282.</li>
+  </ul>
+
+</section>
+<section class="unit" id="u1" data-title="Module 1: Why a gift acceptance policy protects the mission">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Why a gift acceptance policy protects the mission</h2>
+    <p class="lede">Some gifts cost more than they bring, carry liabilities, or come with strings. A policy decided calmly in advance protects both the mission and the donor.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Why say no to money</h3>
+  <p>A gift is good for the organization when it advances the mission, the organization can carry out the donor&rsquo;s terms, and its total cost is less than its value. Most gifts pass easily. The ones that fail tend to fall into four groups:</p>
+    <table>
+      <tr><th>Risk</th><th>Example</th></tr>
+      <tr><td>Gifts that cost more than they bring</td><td>A restricted gift for a new program the organization would have to keep running after the money ends.</td></tr>
+      <tr><td>Gifts with liabilities</td><td>Real estate with back taxes, repairs or environmental problems; a vehicle that needs expensive work before it can be sold.</td></tr>
+      <tr><td>Gifts with control strings</td><td>A donor who expects a board seat, a say in hiring, or a change to who the program serves.</td></tr>
+      <tr><td>Gifts with reputational risk</td><td>Money from a source that would damage trust with the people you serve or your other funders.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Willowbrook&rsquo;s near miss</h3>
+
+  <div class="example">
+    <h4>Worked example — Willowbrook Literacy Council</h4>
+    <p>Willowbrook is a $900,000 adult literacy nonprofit. Two years ago a retired donor offered a small rental house as a gift. Staff were delighted, and the director accepted by email. Only afterwards did the treasurer learn that the house had $8,400 in unpaid property taxes, needed a new roof estimated at $14,000, and sat empty. Willowbrook paid insurance and utilities for nine months before selling it for less than the donor&rsquo;s appraised value.</p>
+    <p><strong>What a policy would have changed.</strong> Real estate would have needed board approval after a title check, an inspection and a cost estimate. The board might still have said yes — but knowing the costs, and with a plan to sell quickly.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>What the policy is for</h4>
+    <p>A gift acceptance policy lets staff say &ldquo;thank you — let me take this to our gift committee&rdquo; instead of &ldquo;yes&rdquo; or &ldquo;no&rdquo; on the spot. It protects the donor relationship as much as the organization.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Harborview Arts Collective</h4>
+    <p>Harborview is a $520,000 community arts nonprofit with seven staff and a part-time development director.<br>
+    <strong>1.1</strong>&nbsp; Harborview has been offered (a) $2,000 from a local bakery; (b) a grand piano that needs $6,000 of restoration and would take up half the rehearsal studio; (c) $40,000 to start a summer youth film camp, which Harborview does not currently run; (d) $10,000 from a business owner who asks to choose next season&rsquo;s featured artist. Sort each into &ldquo;accept,&rdquo; &ldquo;take to the committee&rdquo; or &ldquo;decline as offered,&rdquo; with a reason.</p>
+  </div>
+
+</section>
+<section class="unit" id="u2" data-title="Module 2: Writing the policy">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Writing the policy</h2>
+    <p class="lede">Who decides, what types of gifts, which restrictions and what the IRS requires — on two pages the board can adopt.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What the policy covers</h3>
+  <ol>
+    <li><strong>Purpose and principles.</strong> Gifts must advance the mission, be consistent with the organization&rsquo;s values, and not compromise its independence.</li>
+    <li><strong>Who decides.</strong> Who may accept which gifts. For example: the executive director accepts cash and publicly traded securities up to $25,000; a gift acceptance committee reviews anything larger, restricted to a new purpose, or noncash beyond everyday in-kind items; the board approves real estate and any gift with naming rights.</li>
+    <li><strong>Types of gifts.</strong> Cash and checks; publicly traded securities (normally sold promptly); in-kind goods (accepted only if the organization can use or sell them); vehicles; real estate (title check, inspection and environmental review first); planned gifts such as bequests and beneficiary designations.</li>
+    <li><strong>Restrictions.</strong> The organization accepts restrictions only for purposes it already runs or has decided to run, and asks donors to allow redirection to a similar purpose if the original becomes impossible.</li>
+    <li><strong>Naming and recognition.</strong> Minimum amounts, duration, and the right to remove a name.</li>
+    <li><strong>Declining and returning gifts.</strong> Who may decline, and how.</li>
+    <li><strong>Acknowledgment and records.</strong> Who sends receipts, and on what timeline.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>The IRS basics every policy should reflect</h3>
+    <table>
+      <tr><th>Situation</th><th>What the rules require</th></tr>
+      <tr><td>Single contribution of $250 or more</td><td>The donor needs a contemporaneous written acknowledgment from the charity to claim a deduction. It states the amount (or describes noncash property, without valuing it) and whether any goods or services were given in return, with a good-faith estimate of their value.</td></tr>
+      <tr><td>Quid pro quo contribution over $75</td><td>When a donor pays more than $75 and receives goods or services in return — a gala dinner, for example — the charity must give a written statement of the deductible amount and a good-faith estimate of the value received.</td></tr>
+      <tr><td>Noncash gift over $500</td><td>The donor files Form 8283 with their return.</td></tr>
+      <tr><td>Noncash gift over $5,000 (generally)</td><td>The donor needs a qualified appraisal and completes Section B of Form 8283, which the charity signs to acknowledge receipt. Signing does not mean the charity agrees with the value.</td></tr>
+      <tr><td>Selling that property within three years</td><td>If the charity sells or disposes of property it acknowledged in Section B within three years of receiving it, it generally files Form 8282 with the IRS and gives the donor a copy.</td></tr>
+    </table>
+  <div class="warnbox">
+    <h4>Never value a donor&rsquo;s noncash gift for them</h4>
+    <p>The donor is responsible for valuing a noncash gift. The charity describes the item and acknowledges receipt. A staff member who writes &ldquo;value: $12,000&rdquo; on a receipt for a used car or a painting creates a problem for the donor and for the organization.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Willowbrook&rsquo;s thresholds</h3>
+
+  <div class="example">
+    <h4>Worked example — who decides at Willowbrook</h4>
+        <table>
+      <tr><th>Gift</th><th>Who accepts</th></tr>
+      <tr><td>Cash, checks, card gifts, any amount, unrestricted or for existing programs</td><td>Development staff record; ED is told of any gift over $5,000</td></tr>
+      <tr><td>Publicly traded securities</td><td>ED; sold within five business days</td></tr>
+      <tr><td>Restricted gifts over $25,000, or for a purpose Willowbrook does not run</td><td>Gift acceptance committee (treasurer, development chair, ED)</td></tr>
+      <tr><td>In-kind goods beyond books and supplies</td><td>Gift acceptance committee</td></tr>
+      <tr><td>Real estate, business interests, naming rights</td><td>Board, after committee review</td></tr>
+    </table>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Harborview Arts Collective</h4>
+    <p><strong>2.1</strong>&nbsp; Draft Harborview&rsquo;s &ldquo;who decides&rdquo; table with four rows, sized for a $520,000 organization.<br>
+    <strong>2.2</strong>&nbsp; A donor gives $150 and receives two concert tickets worth $60. Is a written disclosure required? What is the deductible amount?<br>
+    <strong>2.3</strong>&nbsp; A donor gives a painting she says is worth $8,000 and asks Harborview to put that value on her receipt. What should the director do?</p>
+  </div>
+
+</section>
+<section class="unit" id="u3" data-title="Module 3: Vetting complex and restricted gifts">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Vetting complex and restricted gifts</h2>
+    <p class="lede">Price the gift before you accept it: staff, space, administration and the cost of carrying on when the money ends.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The true cost of a restricted gift</h3>
+  <p>A restricted gift for something the organization already does is easy. A restricted gift that starts something new carries costs the donor may not have counted: staff, space, supervision, administration, and the cost of continuing — or ending — the work when the gift runs out. Work out the full cost before the gift agreement is signed.</p>
+
+  <div class="example">
+    <h4>Worked example — a $60,000 gift for a new evening site</h4>
+        <table>
+      <tr><th>Item</th><th class="num">Two years</th></tr>
+      <tr><td>Part-time site coordinator (0.5 FTE, $24,000 a year &times; 2)</td><td class="num">$48,000</td></tr>
+      <tr><td>Evening space rental ($500 a month &times; 24)</td><td class="num">$12,000</td></tr>
+      <tr><td>Materials ($3,000 a year &times; 2)</td><td class="num">$6,000</td></tr>
+      <tr><td>Direct costs subtotal</td><td class="num">$66,000</td></tr>
+      <tr><td>Supervision and administration (12% of direct costs)</td><td class="num">$7,920</td></tr>
+      <tr><td>Full two-year cost</td><td class="num">$73,920</td></tr>
+      <tr><td>Donor&rsquo;s gift</td><td class="num">$60,000</td></tr>
+      <tr><td>Gap Willowbrook would have to fund</td><td class="num">$13,920</td></tr>
+    </table>
+    <p>Check: $48,000 + $12,000 + $6,000 = $66,000; 12% of $66,000 = $7,920; $66,000 + $7,920 = $73,920; $73,920 &minus; $60,000 = $13,920.</p>
+    <p>And after year two, the site costs about $36,960 a year to keep open ($24,000 + $6,000 + $3,000 + 12% administration of $3,960). If Willowbrook cannot fund that, it must plan how to close the site without abandoning its learners.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2</span>Saying yes on better terms</h3>
+  <p>Willowbrook did not decline. The director went back to the donor with three options: a $74,000 gift covering the full cost; $60,000 to expand evening classes at an existing site instead, which needed no new space; or $60,000 for the new site plus a board commitment to raise the $13,920 gap before launch. The donor chose the second option and added $5,000 for books. A gift that would have created a deficit became one that fit the organization.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>What the gift agreement says</h3>
+  <ul>
+    <li>The amount, the payment schedule, and what happens if a payment is missed.</li>
+    <li>The purpose, written broadly enough to carry out, and what reports the donor will receive.</li>
+    <li>Whether a share may cover administration.</li>
+    <li>What happens if the purpose becomes impossible or impractical — ideally, redirection to the closest related purpose after consulting the donor.</li>
+    <li>Naming or recognition, if any, and how long it lasts.</li>
+    <li>Signatures of the donor and an authorized officer.</li>
+  </ul>
+
+  <div class="keybox">
+    <h4>The question that saves most bad gifts</h4>
+    <p>&ldquo;What happens to this program when the gift is spent?&rdquo; If nobody can answer it, the gift is not ready to accept.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Harborview Arts Collective</h4>
+    <p><strong>3.1</strong>&nbsp; The $40,000 film camp gift from Exercise 1 would need: a camp director at $9,000 a summer, two assistants at $4,500 each per summer, equipment rental of $6,000 a summer, and 15% administration on direct costs. The gift is meant to cover two summers. Calculate the full two-summer cost and the gap.<br>
+    <strong>3.2</strong>&nbsp; Propose two better-fitting options to offer the donor.<br>
+    <strong>3.3</strong>&nbsp; Write the sentence for the gift agreement that covers what happens if the camp becomes impossible to run.</p>
+  </div>
+
+</section>
+<section class="unit" id="u4" data-title="Module 4: Keeping donor knowledge through staff turnover">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>Keeping donor knowledge through staff turnover</h2>
+    <p class="lede">The relationship should belong to the organization, not to one person&rsquo;s memory. A minimum record and a handover routine keep it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>When the relationship walks out of the door</h3>
+  <p>In small organizations, donor knowledge often lives in one person&rsquo;s head: who prefers a phone call to a letter, whose late husband founded the reading program, who is thinking about a bequest. When that person leaves, the organization keeps the donor&rsquo;s name and address and loses everything that made the relationship work. Nonprofit turnover is high, so plan for it.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The minimum donor record</h3>
+    <table>
+      <tr><th>Field</th><th>What it holds</th></tr>
+      <tr><td>Giving history</td><td>Every gift, date, amount, restriction and acknowledgment sent.</td></tr>
+      <tr><td>Relationship owner and backup</td><td>Two names: the person who leads the relationship and the person who knows it well enough to step in.</td></tr>
+      <tr><td>Interests and connections</td><td>What the donor cares about; why they give; family and board connections.</td></tr>
+      <tr><td>Preferences</td><td>How and how often they like to be contacted; recognition preferences, including anonymity.</td></tr>
+      <tr><td>Contact reports</td><td>After every substantive conversation: date, who, what was said, next step and date.</td></tr>
+      <tr><td>Commitments</td><td>Pledges, planned gift intentions, naming promises, reports owed.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">3</span>The handover routine</h3>
+
+  <div class="example">
+    <h4>Worked example — Willowbrook&rsquo;s development director gives notice</h4>
+        <table>
+      <tr><th>When</th><th>What happens</th></tr>
+      <tr><td>Week 1</td><td>Pull the top 40 donors by lifetime giving and every open commitment. Development director writes a five-line note on each.</td></tr>
+      <tr><td>Week 2</td><td>Director and development director call or meet the top 10 together. The message: &ldquo;Sam is leaving; you will hear from me and from Priya on our board.&rdquo;</td></tr>
+      <tr><td>Week 3</td><td>Every open commitment assigned to a named person with a date. Pledge reminders and reports scheduled.</td></tr>
+      <tr><td>Week 4</td><td>Contact reports for every conversation in the last 12 months confirmed in the database.</td></tr>
+    </table>
+    <p>Willowbrook&rsquo;s top 40 donors gave $186,000 of its $310,000 in individual giving last year — 60%. Losing their context would have cost far more than four weeks of attention.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>Two-deep, again</h4>
+    <p>Every major donor should know at least two people at the organization: the relationship owner and one other — often the executive director or a board member. If they know only one, the relationship is a single point of failure.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Harborview Arts Collective</h4>
+    <p><strong>4.1</strong>&nbsp; Harborview&rsquo;s part-time development director has resigned with three weeks&rsquo; notice. Its top 25 donors gave $64,000 of $118,000 in individual giving. What percentage is that, and what should happen in week one?<br>
+    <strong>4.2</strong>&nbsp; Write a model contact report (four lines) for a conversation in which a long-time donor mentions she has added Harborview to her will.</p>
+  </div>
+
+</section>
+<section class="unit" id="u5" data-title="Module 5: Building durable major-gift relationships">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>Building durable major-gift relationships</h2>
+    <p class="lede">Major gifts come from a few relationships built deliberately. A portfolio, a gift range chart and steady stewardship make it manageable for a small team.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>A small major-gift program</h3>
+  <p>A major gift is whatever is large for your organization — for Harborview it might be $2,500; for Willowbrook, $10,000. Major gifts come from a handful of relationships built deliberately over time, not from appeals. A small program can be run by the executive director and a development lead with a portfolio of 25 to 50 donors, each moving through five stages:</p>
+    <table>
+      <tr><th>Stage</th><th>What happens</th></tr>
+      <tr><td>Identify</td><td>Who already gives, volunteers or is connected and might give more?</td></tr>
+      <tr><td>Qualify</td><td>Do they have the interest and capacity, and do they want a closer relationship?</td></tr>
+      <tr><td>Cultivate</td><td>Visits, tours, updates and conversations about what they care about.</td></tr>
+      <tr><td>Solicit</td><td>A specific ask, for a specific amount and purpose, at the right time.</td></tr>
+      <tr><td>Steward</td><td>Thanks, reports on what the gift did, and involvement — the start of the next cycle.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">2</span>The gift range chart</h3>
+  <p>A gift range chart shows how many gifts of each size a campaign needs, and how many prospects you need to find them. A common rule is that the largest gift should be 10% to 20% of the goal, and that you need three to four prospects for every gift at the top of the chart.</p>
+
+  <div class="example">
+    <h4>Worked example — Willowbrook&rsquo;s $150,000 campaign gift range chart</h4>
+        <table>
+      <tr><th>Gift size</th><th class="num">Number of gifts</th><th class="num">Total</th><th class="num">Prospects needed</th></tr>
+      <tr><td>$25,000</td><td class="num">1</td><td class="num">$25,000</td><td class="num">4</td></tr>
+      <tr><td>$15,000</td><td class="num">2</td><td class="num">$30,000</td><td class="num">8</td></tr>
+      <tr><td>$7,500</td><td class="num">4</td><td class="num">$30,000</td><td class="num">16</td></tr>
+      <tr><td>$3,000</td><td class="num">8</td><td class="num">$24,000</td><td class="num">24</td></tr>
+      <tr><td>$1,500</td><td class="num">15</td><td class="num">$22,500</td><td class="num">45</td></tr>
+      <tr><td>$500</td><td class="num">30</td><td class="num">$15,000</td><td class="num">90</td></tr>
+      <tr><td>Under $500</td><td class="num">many</td><td class="num">$3,500</td><td class="num">—</td></tr>
+      <tr class="total"><td>Total</td><td class="num"></td><td class="num">$150,000</td><td class="num"></td></tr>
+    </table>
+    <p>Check: $25,000 + $30,000 + $30,000 + $24,000 + $22,500 + $15,000 + $3,500 = $150,000. The top gift is 16.7% of the goal. Prospects: 4 per gift for the top three levels, 3 per gift below.</p>
+    <p>The chart makes the work visible: the board can see that the campaign depends on finding about 28 people who might give $7,500 or more.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Stewardship that leads to the next gift</h3>
+  <ul>
+    <li>A thank-you within 48 hours, from a person, for every major gift.</li>
+    <li>A report on what the gift did, in the donor&rsquo;s terms, at least once a year.</li>
+    <li>An invitation to see the work, with privacy and dignity for the people served.</li>
+    <li>A planned conversation before the anniversary of the gift, not a surprise appeal.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Harborview Arts Collective</h4>
+    <p><strong>5.1</strong>&nbsp; Build a gift range chart for a $60,000 campaign to renovate Harborview&rsquo;s rehearsal studio, with a top gift of $10,000. Show that your totals add to $60,000 and say how many prospects you need at each level.<br>
+    <strong>5.2</strong>&nbsp; Harborview&rsquo;s director has 30 hours a month for major donors. Suggest a portfolio size and a monthly rhythm of activity.</p>
+  </div>
+
+</section>
+<section class="unit" id="u6" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>(a) Accept — unrestricted, mission-neutral, no strings. (b) Take to the committee — restoration costs $6,000 and space has a real cost; the committee might accept only with funding for restoration or decline. (c) Take to the committee — restricted to a new program; price it first (Module 3). (d) Decline as offered — choosing the featured artist is a control string over programming; offer recognition or sponsorship of a season instead.</p>
+  </details>
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>Example: cash and card gifts for existing purposes — development director records, ED told of gifts over $2,500. Publicly traded securities — ED, sold promptly. Restricted gifts over $10,000, or for a new purpose, and in-kind items beyond everyday supplies — gift acceptance committee. Real estate, naming rights, business interests — board after committee review.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>Yes. It is a quid pro quo contribution over $75, so Harborview must give a written statement. The deductible amount is $150 &minus; $60 = $90.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>Thank her and explain that the charity cannot value the gift. Harborview describes the painting on its acknowledgment without a value. Because she will claim more than $5,000, she generally needs a qualified appraisal and Section B of Form 8283, which Harborview signs to acknowledge receipt. If Harborview sells the painting within three years it may need to file Form 8282.</p>
+  </details>
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Per summer: $9,000 + $4,500 + $4,500 + $6,000 = $24,000 direct. Two summers: $48,000. Administration at 15%: $7,200. Full cost: $55,200. Gap: $55,200 &minus; $40,000 = $15,200.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>Option 1: a gift of $55,200 covering the full cost. Option 2: $40,000 for one fully funded summer at a larger scale, or for film workshops within Harborview&rsquo;s existing summer program, which uses current staff and space. A third option: accept $40,000 if the board commits to raise the $15,200 before launch.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>&ldquo;If, in the reasonable judgment of Harborview&rsquo;s board, the youth film camp becomes impossible or impractical to run, Harborview will consult the donor and apply any unspent funds to the closest related youth arts program.&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>$64,000 &divide; $118,000 = 54%. Week one: pull the top 25 donors and all open commitments, and have the departing director write a short note on each relationship before anything else.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>&ldquo;[Date] — [Donor], call with director. She mentioned she has named Harborview in her will; no amount given. She asked that this stay private. Next step: handwritten thank-you from director this week; invite to spring rehearsal; record as planned gift intention, anonymous.&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>Example: 1 &times; $10,000 = $10,000 (4 prospects); 2 &times; $5,000 = $10,000 (8); 4 &times; $2,500 = $10,000 (16); 8 &times; $1,000 = $8,000 (24); 20 &times; $500 = $10,000 (60); 40 &times; $250 = $10,000 (120); smaller gifts $2,000. Total $60,000. The top gift is 16.7% of the goal.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>About 25 to 30 donors. Each month: four to six visits or calls, two tours or invitations, thank-you calls within 48 hours for any gift over the major-gift level, and one hour updating contact reports. Each donor should hear from Harborview personally at least once a quarter.</p>
+  </details>
+</section>
+<section class="unit" id="u7" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">Plain-language definitions of the terms used in this course.</p>
+  </div>
+  <p><strong>Contact report</strong> — A short record of a substantive conversation with a donor and the next step.</p>
+  <p><strong>Contemporaneous written acknowledgment</strong> — The charity&rsquo;s written receipt a donor needs to deduct a single contribution of $250 or more.</p>
+  <p><strong>Form 8282</strong> — Donee information return a charity generally files if it sells or disposes of donated property, acknowledged in Section B of Form 8283, within three years.</p>
+  <p><strong>Form 8283</strong> — The donor&rsquo;s form for noncash contributions over $500; Section B, for most gifts over $5,000, needs a qualified appraisal and the charity&rsquo;s signature acknowledging receipt.</p>
+  <p><strong>Gift acceptance policy</strong> — A board-adopted rule on which gifts the organization accepts, who decides, and on what terms.</p>
+  <p><strong>Gift agreement</strong> — A signed document setting out a gift&rsquo;s amount, schedule, purpose, reporting and what happens if the purpose becomes impossible.</p>
+  <p><strong>Gift range chart</strong> — A table showing how many gifts of each size a campaign needs, and how many prospects to find them.</p>
+  <p><strong>Major gift</strong> — A gift that is large relative to the organization&rsquo;s usual gifts, usually secured through a personal relationship.</p>
+  <p><strong>Portfolio</strong> — The set of donors a staff member or volunteer is responsible for cultivating.</p>
+  <p><strong>Quid pro quo contribution</strong> — A payment partly a gift and partly in exchange for goods or services; over $75 it requires a written disclosure.</p>
+  <p><strong>Stewardship</strong> — Thanking, reporting to and involving donors after a gift.</p>
+</section>
+<section class="unit" id="u8" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This course sits in the Financial &amp; Operational Readiness pillar, beside <strong>Fundraising Beyond Grants</strong>.</p>
+  <h3 class="lesson">Using this course with a board</h3>
+  <p>Purchase includes permission to teach this course inside the purchasing organization. A practical format: a development committee works Modules 2 and 3 together and brings a draft gift acceptance policy to the board for adoption.</p>
+  <p class="small">Gift Acceptance Policies &amp; Major Donor Stewardship &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0', n:'Start', t:"Start here: how this course works", h:'Overview'},
+    {id:'u1', n:'1', t:"Why a gift acceptance policy protects the mission", h:'Module 1'},
+    {id:'u2', n:'2', t:"Writing the policy", h:'Module 2'},
+    {id:'u3', n:'3', t:"Vetting complex and restricted gifts", h:'Module 3'},
+    {id:'u4', n:'4', t:"Keeping donor knowledge through staff turnover", h:'Module 4'},
+    {id:'u5', n:'5', t:"Building durable major-gift relationships", h:'Module 5'},
+    {id:'u6', n:'§', t:"Answers", h:'Reference'},
+    {id:'u7', n:'G', t:"Glossary", h:'Reference'},
+    {id:'u8', n:'A', t:"About", h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenGiftAcceptanceProgress';
+  var REF = ["u6", "u7", "u8"];
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {} }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t + '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && REF.indexOf(m.id) < 0) {
+      var actions = document.createElement('div'); actions.className = 'unit-actions';
+      var mark = document.createElement('button'); mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read'; mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark); sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div'); pager.className = 'pager';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : ''; prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button'); next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : ''; next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id; saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id); if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function refresh(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - REF.length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 5 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
+    saveProgress(); refresh();
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id); if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  saveProgress(); refresh();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

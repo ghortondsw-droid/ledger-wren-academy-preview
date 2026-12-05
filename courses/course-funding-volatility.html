@@ -1,0 +1,478 @@
+<!doctype html>
+<!-- Navigating Funding Volatility & Revenue Diversification — Ledger Wren Online Academy, First edition (built 2026-12-04). Learner copy. DRAFT for review. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Navigating Funding Volatility &amp; Revenue Diversification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Funding Volatility</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 5 sections (overview + 4 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About two hours.<br><br>
+    <strong>Planned price: $97.</strong>
+  </div>
+</aside>
+
+<main id="mainCol">
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Navigating Funding Volatility &amp; Revenue Diversification</h2>
+    <p class="subtitle">An advanced course for executive directors, treasurers and finance committees — best taken after Cash Flow &amp; Reserves</p>
+    <p class="lede">Grant cuts, terminations and shifting foundation priorities are now part of normal planning. This course shows you how to measure how exposed you are, build a budget with three scenarios and decision triggers, respond in the first 30 days after a cut, and set a diversification plan that is realistic for a small organization.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Four modules with worked examples and exercises.<br>
+    Two fictional organizations: Sycamore Family Resource Center for the worked examples, and Linden Street Shelter for the exercises.<br>
+    A revenue concentration worksheet, a three-scenario budget with triggers, a 30-day response checklist and a diversification plan template.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Sycamore Family Resource Center and Linden Street Shelter are invented. Every figure describing them was made up for teaching.</em></p>
+
+  <p>This course is part of the Financial &amp; Operational Readiness pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice. If you receive a termination or suspension notice on a federal award, talk to your attorney and grants officer promptly; deadlines may apply. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> whose organization depends on one or two large public or foundation funders.</li>
+    <li><strong>Treasurers and finance committees</strong> asked to plan for &ldquo;what if we lose it?&rdquo;</li>
+    <li><strong>Development leads</strong> building a case for diversification.</li>
+  </ul>
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Measure revenue concentration and explain your exposure to the board in two numbers.</li>
+    <li>Build a three-scenario budget with decision triggers agreed in advance.</li>
+    <li>Act in the right order in the first 30 days after a cut or termination.</li>
+    <li>Set a three-year diversification plan with targets you can actually reach.</li>
+  </ol>
+  <h4>How it is built</h4>
+  <p>Four modules. This is an advanced course: it assumes the cash-flow forecast and reserve policy from <strong>Cash Flow &amp; Reserves</strong>, and the fundraising basics from <strong>Fundraising Beyond Grants</strong>, and does not repeat them.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about one hour. Modules 1 and 2: the exposure measures and the three-scenario budget.<br>
+    <strong>THE FULL PATH</strong>, about two hours. All four modules, with exercises.</p>
+  </div>
+
+  <h4>Why this course exists</h4>
+  <p>In the Nonprofit Finance Fund&rsquo;s 2025 State of the Nonprofit Sector Survey, 84% of respondents with government funding said they expected cuts, and 52% held three months of cash or less. The Center for Effective Philanthropy&rsquo;s 2026 survey found that 36% of nonprofits had seen reduced federal funding since January 2025, and 34% reduced state or local funding.</p>
+  <p>Organizations that come through a cut well have usually decided in advance what they will do, and when. That is what this course builds.</p>
+  <h4>How it fits with other Academy courses</h4>
+  <p>Prerequisites: <strong>Cash Flow &amp; Reserves</strong> (forecasting and reserve policy) and <strong>Fundraising Beyond Grants</strong>. Related: <strong>Government Contracts &amp; Fee-for-Service</strong> for unit costing, and <strong>Gift Acceptance Policies &amp; Major Donor Stewardship</strong> for the major-donor pipeline.</p>
+  <h4>Sources</h4>
+  <ul>
+    <li>Nonprofit Finance Fund, <em>2025 State of the Nonprofit Sector Survey</em> (June 2025).</li>
+    <li>Center for Effective Philanthropy, <em>State of Nonprofits 2026</em> (May 2026), as reported by Fortune, May 14, 2026.</li>
+    <li>2 CFR 200.340 (termination); OMB proposed rule of May 29, 2026 (proposed, not final as of this edition).</li>
+  </ul>
+
+</section>
+<section class="unit" id="u1" data-title="Module 1: Measuring your exposure">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Measuring your exposure</h2>
+    <p class="lede">How concentrated is your income, and how long could you last? Two numbers tell the board most of what it needs.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Two numbers that describe your exposure</h3>
+  <p>Volatility hurts most where income is concentrated. Two figures tell a board most of what it needs: the <strong>largest single source as a share of income</strong>, and the <strong>months of unrestricted cash</strong> (from your Cash Flow &amp; Reserves work). An organization with 60% of income from one funder and two months of cash is one letter away from a crisis.</p>
+
+  <div class="example">
+    <h4>Worked example — Sycamore Family Resource Center</h4>
+        <table>
+      <tr><th>Source</th><th class="num">Income</th><th class="num">Share</th></tr>
+      <tr><td>State contract (federal pass-through)</td><td class="num">$640,000</td><td class="num">58.2%</td></tr>
+      <tr><td>County contract</td><td class="num">$180,000</td><td class="num">16.4%</td></tr>
+      <tr><td>Foundation grants</td><td class="num">$150,000</td><td class="num">13.6%</td></tr>
+      <tr><td>Individual giving</td><td class="num">$90,000</td><td class="num">8.2%</td></tr>
+      <tr><td>Program fees</td><td class="num">$40,000</td><td class="num">3.6%</td></tr>
+      <tr class="total"><td>Total</td><td class="num">$1,100,000</td><td class="num">100%</td></tr>
+    </table>
+    <p>Check: $640,000 + $180,000 + $150,000 + $90,000 + $40,000 = $1,100,000. Unrestricted cash: $260,000. Monthly spending: $90,000. Months of cash: 2.9.</p>
+    <p><strong>Reading it.</strong> Sycamore&rsquo;s largest source is 58% of income; public money together is 75%. Its cash would cover the state contract&rsquo;s share of spending for about five months — enough to adjust, not enough to wait.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>An optional concentration score</h4>
+    <p>Square each source&rsquo;s share and add them up. Sycamore: 0.582&sup2; + 0.164&sup2; + 0.136&sup2; + 0.082&sup2; + 0.036&sup2; = 0.39. A score near 1 means one source; lower means more spread. Track it year to year: the direction matters more than the number.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Linden Street Shelter</h4>
+    <p><strong>1.1</strong>&nbsp; Linden Street&rsquo;s income: federal pass-through housing grant $410,000; city $95,000; foundations $70,000; individuals $45,000; events $20,000. Calculate the total and each share.<br>
+    <strong>1.2</strong>&nbsp; Unrestricted cash is $120,000 and monthly spending is $52,500. Calculate months of cash and write the two-sentence exposure summary for the board.</p>
+  </div>
+
+</section>
+<section class="unit" id="u2" data-title="Module 2: The three-scenario budget">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>The three-scenario budget</h2>
+    <p class="lede">Base, downside and severe, each with actions the board approves in advance — so a cut triggers a plan, not a debate.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Three budgets, decided in advance</h3>
+  <p>A single budget assumes the year will go to plan. A three-scenario budget sets out a <strong>base case</strong>, a <strong>downside</strong> (a meaningful cut) and a <strong>severe case</strong> (the largest source ends), with the actions the organization will take in each. The board approves all three, so that when a cut comes, management is carrying out a decision rather than starting a debate.</p>
+
+  <div class="example">
+    <h4>Worked example — Sycamore&rsquo;s three scenarios for the coming year</h4>
+        <table>
+      <tr><th></th><th>Base</th><th>Downside: state contract cut 25% from July</th><th>Severe: state contract ends in July</th></tr>
+      <tr><td>Income</td><td>$1,100,000</td><td>$1,020,000</td><td>$780,000</td></tr>
+      <tr><td>Planned expenses</td><td>$1,080,000</td><td>$1,080,000</td><td>$1,080,000</td></tr>
+      <tr><td>Actions</td><td>—</td><td>Hold one vacancy (&minus;$45,000); cut discretionary spending (&minus;$15,000)</td><td>Close the parenting program (&minus;$210,000); reduce administration (&minus;$40,000)</td></tr>
+      <tr><td>Expenses after actions</td><td>$1,080,000</td><td>$1,020,000</td><td>$830,000</td></tr>
+      <tr><td>Result</td><td>+$20,000</td><td>$0</td><td>&minus;$50,000, covered from reserves</td></tr>
+    </table>
+    <p>Check the downside: half a year of a 25% cut is $640,000 &times; 25% &times; &frac12; = $80,000; $1,100,000 &minus; $80,000 = $1,020,000. Actions: $45,000 + $15,000 = $60,000; $1,080,000 &minus; $60,000 = $1,020,000.</p>
+    <p>Check the severe case: half a year of the contract is $320,000; $1,100,000 &minus; $320,000 = $780,000. Actions: $210,000 + $40,000 = $250,000; $1,080,000 &minus; $250,000 = $830,000. $780,000 &minus; $830,000 = &minus;$50,000, leaving $210,000 of the $260,000 reserve.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2</span>Triggers: when each plan starts</h3>
+  <ul>
+    <li><strong>Downside trigger:</strong> written notice of a reduction of 10% or more in any source over $100,000, or two consecutive months of payments more than 60 days late.</li>
+    <li><strong>Severe trigger:</strong> written notice that a source over 25% of income will end or be suspended.</li>
+    <li><strong>Who acts:</strong> the executive director starts the matching plan within five business days and reports to the executive committee within ten.</li>
+    <li><strong>Who decides more:</strong> anything beyond the approved actions goes to the board.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>Plan the people side too</h4>
+    <p>A scenario that closes a program also ends jobs and services. The plan should say how staff are told, how participants are referred elsewhere, and what notice any contract requires. Writing that in advance is kinder than improvising it.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Linden Street Shelter</h4>
+    <p><strong>2.1</strong>&nbsp; Linden Street plans expenses of $630,000. Build its downside (federal grant cut 20% for the full year) and severe case (federal grant ends after six months). For each, propose actions and show the result. Use reserves only in the severe case.<br>
+    <strong>2.2</strong>&nbsp; Write Linden Street&rsquo;s two triggers.</p>
+  </div>
+
+</section>
+<section class="unit" id="u3" data-title="Module 3: The first 30 days after a cut">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>The first 30 days after a cut</h2>
+    <p class="lede">Read the notice, protect cash, start the approved plan, look after staff and participants, and tell other funders early.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The first 30 days after a cut or termination</h3>
+    <table>
+      <tr><th>When</th><th>What to do</th></tr>
+      <tr><td>Days 1&ndash;2</td><td>Read the notice closely: effective date, reason, what costs remain allowable, any appeal or objection process and deadline. Tell the board chair and treasurer. Pause new commitments on the affected award.</td></tr>
+      <tr><td>Days 3&ndash;5</td><td>Get legal and grants advice if the award is federal or federal pass-through. Confirm what you can still bill for work already done, and for orderly closeout.</td></tr>
+      <tr><td>Days 5&ndash;10</td><td>Start the approved scenario plan. Update the cash-flow forecast. Talk to staff affected before rumors do.</td></tr>
+      <tr><td>Days 10&ndash;20</td><td>Plan for participants: who continues, who is referred, how records are kept. Tell other funders early, with your plan.</td></tr>
+      <tr><td>Days 20&ndash;30</td><td>Report to the board: actions taken, cash position, decisions still needed.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">2</span>Federal awards: know the termination clause</h3>
+  <p>Under 2 CFR 200.340, a federal award may be terminated for noncompliance, by mutual consent, at the recipient&rsquo;s request, or by the agency under the award&rsquo;s terms — including, to the extent authorized by law, where an award no longer effectuates program goals or agency priorities. That last ground was widely used in 2025, and was challenged in court. OMB&rsquo;s proposed rewrite of May 29, 2026 would broaden discretionary termination; as of this edition it is not final. Read your award&rsquo;s own terms, and check the current rule and any litigation that applies to you.</p>
+
+  <div class="keybox">
+    <h4>Closeout costs</h4>
+    <p>Costs of an orderly closeout — such as final reports and some obligations already made — may be allowable after termination, depending on the award and the rules in force. Ask before you assume, and document everything.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Linden Street Shelter</h4>
+    <p><strong>3.1</strong>&nbsp; Linden Street receives notice that its federal pass-through housing grant will be reduced by 20% from next month. Using the 30-day table, list the five actions the director takes in the first ten days, in order.<br>
+    <strong>3.2</strong>&nbsp; Write the first paragraph of the director&rsquo;s note to Linden Street&rsquo;s largest foundation funder.</p>
+  </div>
+
+</section>
+<section class="unit" id="u4" data-title="Module 4: A diversification plan you can reach">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>A diversification plan you can reach</h2>
+    <p class="lede">Pick two or three sources that fit the mission, set three-year targets, and budget the cost of getting there.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Diversify toward what fits</h3>
+  <p>Diversification is slow, and it costs money before it brings any in. A realistic plan picks two or three sources that fit the mission and the organization&rsquo;s strengths, sets three-year targets, and budgets the cost of getting there. Common options for small human services organizations: a second public contract or service line, fee-for-service or contracted training, individual major gifts, and unrestricted reserves built from surplus.</p>
+
+  <div class="example">
+    <h4>Worked example — Sycamore&rsquo;s three-year diversification plan</h4>
+        <table>
+      <tr><th>Measure</th><th class="num">Now</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr>
+      <tr><td>State contract share</td><td class="num">58%</td><td class="num">55%</td><td class="num">52%</td><td class="num">50%</td></tr>
+      <tr><td>Individual giving</td><td class="num">$90,000</td><td class="num">$110,000</td><td class="num">$135,000</td><td class="num">$160,000</td></tr>
+      <tr><td>Fee-for-service and training</td><td class="num">$40,000</td><td class="num">$60,000</td><td class="num">$85,000</td><td class="num">$110,000</td></tr>
+      <tr><td>Unrestricted reserve (months)</td><td class="num">2.9</td><td class="num">3.2</td><td class="num">3.6</td><td class="num">4.0</td></tr>
+    </table>
+    <p><strong>What it costs.</strong> A part-time development associate ($28,000 a year) to support the director&rsquo;s major-donor portfolio, and $6,000 a year to market contracted training. <strong>Why these.</strong> Sycamore already delivers parenting education that local employers have asked to buy, and has 40 donors who give $1,000 or more who have never been visited.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>The share can fall for the wrong reason</h4>
+    <p>A falling concentration share is good news only if other income grew. If the largest funder simply cut its grant, the share falls and the organization is worse off. Always read the share next to the dollar amounts.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Linden Street Shelter</h4>
+    <p><strong>4.1</strong>&nbsp; Propose two diversification sources that might fit an emergency shelter, and one that probably would not, with a reason for each.<br>
+    <strong>4.2</strong>&nbsp; Set three-year targets for Linden Street&rsquo;s federal share (now 64%) and its unrestricted reserve (now 2.3 months), and name the yearly cost of reaching them.</p>
+  </div>
+
+</section>
+<section class="unit" id="u5" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Total: $410,000 + $95,000 + $70,000 + $45,000 + $20,000 = $640,000. Shares: federal 64.1%; city 14.8%; foundations 10.9%; individuals 7.0%; events 3.1%.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>$120,000 &divide; $52,500 = 2.3 months. &ldquo;Linden Street receives 64% of its income from one federal pass-through grant, and holds 2.3 months of unrestricted cash. A cut or delay in that grant would require action within weeks, so we propose approving a three-scenario budget now.&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>Downside: income $640,000 &minus; ($410,000 &times; 20%) = $640,000 &minus; $82,000 = $558,000. Example actions: hold one vacancy (&minus;$40,000), reduce overnight staffing by one shift a week (&minus;$22,000), cut discretionary spending (&minus;$10,000) = &minus;$72,000; expenses $558,000; result $0. Severe: income $640,000 &minus; ($410,000 &times; &frac12;) = $435,000. Example actions: reduce beds and staffing (&minus;$120,000), administration (&minus;$30,000), discretionary (&minus;$10,000) = &minus;$160,000; expenses $470,000; result &minus;$35,000 from reserves, leaving $85,000. Your actions may differ; the walk must add up.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>Downside: written notice of a reduction of 10% or more in any source over $50,000, or payments more than 60 days late for two months. Severe: written notice that the federal grant will end or be suspended.</p>
+  </details>
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Read the notice for dates, reasons and any appeal process; tell the board chair and treasurer; get legal and grants advice; start the approved downside plan and update the cash forecast; talk to affected staff.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>&ldquo;I want you to hear from us directly: our federal housing grant will be reduced by 20% from next month. Our board approved a plan for exactly this situation in advance, and we have started it. Shelter will stay open; we are adjusting staffing and costs so that we can continue without drawing on reserves this year. I will send you a short update by the end of the month.&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>Fits: a city or county contract for a related service (such as diversion or street outreach), and individual major gifts from local donors who already volunteer. Probably not: a for-profit social enterprise requiring capital and skills the shelter does not have; it would divert staff from the core service.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Example: federal share 64% &rarr; 60% &rarr; 56% &rarr; 52%; reserve 2.3 &rarr; 2.7 &rarr; 3.2 &rarr; 3.6 months. Yearly cost: about $20,000 for part-time development support, plus budgeting a $15,000&ndash;$20,000 annual surplus into reserves.</p>
+  </details>
+</section>
+<section class="unit" id="u6" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">Plain-language definitions of the terms used in this course.</p>
+  </div>
+  <p><strong>Concentration score</strong> — The sum of the squared shares of each income source; nearer 1 means more concentrated.</p>
+  <p><strong>Downside scenario</strong> — A budget for a meaningful but partial loss of income, with planned actions.</p>
+  <p><strong>Months of cash</strong> — Unrestricted cash divided by one month&rsquo;s spending.</p>
+  <p><strong>Severe scenario</strong> — A budget for the loss of the largest income source, with planned actions.</p>
+  <p><strong>Termination</strong> — Ending a federal award before its planned end date, governed by 2 CFR 200.340 and the award terms.</p>
+  <p><strong>Trigger</strong> — A pre-agreed event that starts a scenario plan.</p>
+</section>
+<section class="unit" id="u7" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This advanced course sits in the Financial &amp; Operational Readiness pillar. It builds on <strong>Cash Flow &amp; Reserves</strong> and <strong>Fundraising Beyond Grants</strong>, and does not repeat them.</p>
+  <h3 class="lesson">Keeping this course current</h3>
+  <p>Federal termination rules were in flux when this edition was written. Check 2 CFR 200.340 as currently in force, and the status of OMB&rsquo;s May 29, 2026 proposed rule, before relying on Module 3.</p>
+  <p class="small">Navigating Funding Volatility &amp; Revenue Diversification &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $97</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0', n:'Start', t:"Start here: how this course works", h:'Overview'},
+    {id:'u1', n:'1', t:"Measuring your exposure", h:'Module 1'},
+    {id:'u2', n:'2', t:"The three-scenario budget", h:'Module 2'},
+    {id:'u3', n:'3', t:"The first 30 days after a cut", h:'Module 3'},
+    {id:'u4', n:'4', t:"A diversification plan you can reach", h:'Module 4'},
+    {id:'u5', n:'§', t:"Answers", h:'Reference'},
+    {id:'u6', n:'G', t:"Glossary", h:'Reference'},
+    {id:'u7', n:'A', t:"About", h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenFundingVolatilityProgress';
+  var REF = ["u5", "u6", "u7"];
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {} }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t + '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && REF.indexOf(m.id) < 0) {
+      var actions = document.createElement('div'); actions.className = 'unit-actions';
+      var mark = document.createElement('button'); mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read'; mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark); sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div'); pager.className = 'pager';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : ''; prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button'); next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : ''; next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id; saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id); if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function refresh(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - REF.length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 4 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
+    saveProgress(); refresh();
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id); if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  saveProgress(); refresh();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

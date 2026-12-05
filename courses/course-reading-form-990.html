@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Reading Your Form 990 — Ledger Wren Online Academy</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --navy: #1f3a5f;
+        --navy-deep: #16293f;
+        --gold: #c9a227;
+        --gold-soft: #e8d488;
+        --bg: #f7f4ee;
+        --surface: #fffdf8;
+        --surface-alt: #f1ecdf;
+        --ink: #23201a;
+        --ink-soft: #4c463c;
+        --line: #ddd3bf;
+        --warn-bg: #fdf3e3;
+        --warn-line: #d9a441;
+        --example-bg: #eef2f7;
+        --example-line: #1f3a5f;
+        --exercise-bg: #f6efdd;
+        --exercise-line: #c9a227;
+        --answer-bg: #fffdf8;
+        --sidebar-ink: #eef1f6;
+        --sidebar-soft: #b9c6d8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171a20;
+          --surface: #20242c;
+          --surface-alt: #262b34;
+          --ink: #ece7db;
+          --ink-soft: #bdb5a4;
+          --line: #3a4150;
+          --warn-bg: #2c2517;
+          --warn-line: #c9a227;
+          --example-bg: #1d2735;
+          --example-line: #7d9cc4;
+          --exercise-bg: #2a2517;
+          --exercise-line: #c9a227;
+          --answer-bg: #20242c;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        font-size: 17px;
+      }
+
+      .layout { display: flex; min-height: 100vh; }
+
+      /* ---------- Sidebar ---------- */
+      .sidebar {
+        width: 290px;
+        flex: 0 0 290px;
+        background: var(--navy);
+        color: var(--sidebar-ink);
+        padding: 28px 22px 32px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+      .brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+      .brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+      .brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+
+      .progress-wrap { margin: 0 0 22px; }
+      .progress-label {
+        display: flex; justify-content: space-between;
+        font-size: 13px; color: var(--sidebar-soft); margin-bottom: 6px;
+      }
+      .progress-track {
+        height: 8px; border-radius: 4px;
+        background: rgba(255,255,255,0.18);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%; width: 0%;
+        background: var(--gold);
+        border-radius: 4px;
+        transition: width 0.35s ease;
+      }
+
+      .nav-list { list-style: none; margin: 0 0 24px; padding: 0; }
+      .nav-list li { margin: 0 0 4px; }
+      .nav-btn {
+        display: flex; align-items: baseline; gap: 8px;
+        width: 100%; text-align: left;
+        background: transparent; border: 0; cursor: pointer;
+        color: var(--sidebar-ink);
+        font-family: inherit; font-size: 15.5px;
+        padding: 9px 10px; border-radius: 6px;
+        min-height: 40px;
+      }
+      .nav-btn:hover { background: rgba(255,255,255,0.08); }
+      .nav-btn.active { background: rgba(255,255,255,0.14); box-shadow: inset 3px 0 0 var(--gold); }
+      .nav-btn .nav-num { color: var(--gold-soft); font-size: 13px; flex: 0 0 auto; min-width: 22px; }
+      .nav-btn .nav-check { margin-left: auto; color: var(--gold); font-size: 14px; visibility: hidden; flex: 0 0 auto; }
+      .nav-btn.done .nav-check { visibility: visible; }
+
+      .side-note {
+        border-top: 1px solid rgba(255,255,255,0.22);
+        padding-top: 16px;
+        font-size: 13.5px;
+        color: var(--sidebar-soft);
+        line-height: 1.55;
+      }
+      .side-note strong { color: var(--sidebar-ink); }
+
+      /* ---------- Main ---------- */
+      .main { flex: 1 1 auto; min-width: 0; }
+      .content { max-width: 780px; margin: 0 auto; padding: 40px 32px 72px; }
+
+      section.course-section { display: none; }
+      section.course-section.active { display: block; }
+
+      h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; }
+      h2 { font-size: 27px; line-height: 1.25; margin: 0 0 10px; }
+      h3 { font-size: 19.5px; margin: 30px 0 8px; color: var(--navy); }
+      @media (prefers-color-scheme: dark) { h3 { color: var(--gold-soft); } }
+      p { margin: 0 0 14px; }
+      .subtitle { font-size: 19px; font-style: italic; color: var(--ink-soft); margin: 0 0 18px; line-height: 1.5; }
+      .lede { font-size: 18.5px; line-height: 1.6; margin: 0 0 20px; }
+      .price-line { font-size: 17px; margin: 0 0 18px; }
+
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+      .badge {
+        font-size: 13.5px; padding: 5px 12px;
+        border: 1px solid var(--gold); border-radius: 999px;
+        color: var(--ink); background: var(--surface);
+        white-space: nowrap;
+      }
+      .badge.solid { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+      .warnbox {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-line);
+        border-left: 5px solid var(--warn-line);
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin: 22px 0;
+      }
+      .warnbox h3 { margin-top: 0; color: var(--ink); font-size: 17px; }
+      .warnbox p:last-child { margin-bottom: 0; }
+
+      .outcomes, .box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px 24px;
+        margin: 22px 0;
+      }
+      .outcomes h3, .box h3 { margin-top: 0; }
+      .outcomes ol { margin: 0; padding-left: 22px; }
+      .outcomes li { margin-bottom: 8px; }
+      .outcomes li:last-child { margin-bottom: 0; }
+
+      .example {
+        background: var(--example-bg);
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--example-line);
+        border-radius: 6px;
+        padding: 18px 22px;
+        margin: 24px 0;
+      }
+      .example h3 { margin-top: 0; color: var(--ink); font-size: 17.5px; }
+      .example p:last-child { margin-bottom: 0; }
+
+      .exercise {
+        background: var(--exercise-bg);
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--exercise-line);
+        border-radius: 6px;
+        padding: 18px 22px;
+        margin: 24px 0;
+      }
+      .exercise h3 { margin-top: 0; color: var(--ink); font-size: 17.5px; }
+      .reveal-btn {
+        background: var(--navy); color: #fff;
+        border: 0; border-radius: 6px;
+        font-family: inherit; font-size: 15.5px;
+        padding: 9px 18px; cursor: pointer;
+        min-height: 40px; margin-top: 6px;
+      }
+      .reveal-btn:hover { background: var(--navy-deep); }
+      .model-answer {
+        display: none;
+        background: var(--answer-bg);
+        border: 1px dashed var(--gold);
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin-top: 14px;
+      }
+      .model-answer.open { display: block; }
+      .model-answer p:last-child { margin-bottom: 0; }
+      .model-answer .ma-label {
+        font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--ink-soft); margin: 0 0 8px;
+      }
+
+      .template { margin: 24px 0; }
+      .template h3 { margin-bottom: 10px; }
+      table.template-table {
+        width: 100%; border-collapse: collapse;
+        background: var(--surface);
+        font-size: 15.5px;
+      }
+      table.template-table th, table.template-table td {
+        border: 1px solid var(--line);
+        padding: 9px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      table.template-table th {
+        background: var(--surface-alt);
+        font-weight: bold;
+      }
+      table.template-table td.entry { color: var(--ink-soft); font-style: italic; min-height: 36px; }
+
+      ul.plain { margin: 0 0 14px; padding-left: 22px; }
+      ul.plain li { margin-bottom: 8px; }
+
+      dl.glossary { margin: 0; }
+      dl.glossary dt { font-weight: bold; margin-top: 16px; }
+      dl.glossary dt:first-child { margin-top: 0; }
+      dl.glossary dd { margin: 2px 0 0 0; color: var(--ink-soft); }
+
+      .section-foot {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin-top: 36px; padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .complete-btn {
+        background: var(--gold); color: #1c1a14;
+        border: 0; border-radius: 6px;
+        font-family: inherit; font-size: 15.5px; font-weight: bold;
+        padding: 10px 18px; cursor: pointer; min-height: 44px;
+      }
+      .complete-btn.is-done { background: var(--surface-alt); color: var(--ink-soft); }
+      .pager-btn {
+        background: transparent; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 6px;
+        font-family: inherit; font-size: 15.5px;
+        padding: 10px 16px; cursor: pointer; min-height: 44px;
+      }
+      .pager-btn:hover { border-color: var(--gold); }
+      .pager-spacer { flex: 1 1 auto; }
+
+      .small-print { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin-top: 28px; }
+      .rule { border: 0; border-top: 2px solid var(--gold); width: 64px; margin: 26px 0; }
+
+      @media (max-width: 820px) {
+        .layout { flex-direction: column; }
+        .sidebar {
+          width: 100%; flex: none; position: static; height: auto;
+          padding: 20px 18px 22px;
+        }
+        .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-list li { margin: 0; }
+        .nav-btn { width: auto; font-size: 14.5px; padding: 8px 10px; }
+        .nav-btn .nav-check { margin-left: 2px; }
+        .side-note { display: none; }
+        .content { padding: 28px 18px 56px; }
+        h1 { font-size: 28px; }
+        h2 { font-size: 24px; }
+        body { font-size: 16.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .progress-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Reading Your Form 990</div>
+
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Your progress</span><span id="progressPct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <nav aria-label="Course sections">
+          <ul class="nav-list" id="navList">
+            <li><button class="nav-btn" data-target="overview"><span class="nav-num">·</span><span>Overview</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson1"><span class="nav-num">1</span><span>What the 990 is</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson2"><span class="nav-num">2</span><span>Which form you file</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson3"><span class="nav-num">3</span><span>Part I: the summary page</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson4"><span class="nav-num">4</span><span>Part III: program services</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson5"><span class="nav-num">5</span><span>Part VIII: revenue</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson6"><span class="nav-num">6</span><span>Part IX: functional expenses</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson7"><span class="nav-num">7</span><span>Part X: the balance sheet</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson8"><span class="nav-num">8</span><span>Part VII &amp; Schedule A</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="glossary"><span class="nav-num">·</span><span>Glossary + About</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+          </ul>
+        </nav>
+
+        <div class="side-note">
+          <p><strong>A note before you start.</strong> This course teaches you to read the Form 990, not to prepare or file it. It is not tax advice and not legal advice. Tax rules change — check the current Instructions for Form 990 every year before you file. Every organization in this course is fictional, and every figure is invented for teaching.</p>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="content">
+
+          <!-- ============ OVERVIEW ============ -->
+          <section class="course-section" id="overview" data-title="Overview">
+            <h1>Reading Your Form 990</h1>
+            <p class="subtitle">How a board member or treasurer reads a nonprofit's Form 990 — what each part says, what to check, and what the numbers mean.</p>
+            <div class="badges">
+              <span class="badge solid">Course</span>
+              <span class="badge">8 lessons</span>
+              <span class="badge">3 hours</span>
+              <span class="badge">Self-paced</span>
+              <span class="badge">$147</span>
+            <span class="badge occ">Preview course</span></div>
+            <p class="lede">The Form 990 is the one document that tells the truth about a nonprofit — to the IRS, to donors, to grantmakers, and to anyone who asks. It is public, and it is the document a treasurer must be able to read.</p>
+            <p class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+            <p>Every tax-exempt organization files a Form 990 every year, and almost all of it is public. A donor can read it before giving. A grantmaker can read it before awarding. A board member who cannot read it is governing blind. This course teaches you to read it, part by part: which form your organization files, the summary page, the programs, the revenue, the expenses, the balance sheet, and the people. You will follow one fictional nonprofit — Riverside Literacy Project — through its full Form 990, and you will read a second one — Maplewood Youth Arts — yourself, in the exercises. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+
+            <div class="warnbox">
+              <h3>What this course is not</h3>
+              <p>This course teaches you to read the Form 990, not to prepare or file it. It is not tax advice and not legal advice. The tax facts in it were verified against the IRS's own pages (IRS Publication 4839 and the Instructions for Form 990) on December 4, 2026, and tax rules change — check the current Instructions for Form 990 every year before you file. Every organization in it is fictional, and every figure is invented for teaching; they are not any real organization's numbers. This course carries no CEU credit and no certificate beyond completion.</p>
+            </div>
+
+            <div class="outcomes">
+              <h3>What you will be able to do</h3>
+              <ol>
+                <li>Tell which form an organization files — 990-N, 990-EZ, or the full 990 — from two numbers.</li>
+                <li>Read Part I, the summary page, and see the year in one glance.</li>
+                <li>Read Part III, the program services, and see what the money actually did.</li>
+                <li>Read Part VIII, the revenue, and see where the money came from.</li>
+                <li>Read Part IX, the functional expenses, and see how the money was spent.</li>
+                <li>Read Part X, the balance sheet, and see what the organization owns and owes.</li>
+                <li>Read Part VII and Schedule A, and see who is paid and whether the organization is publicly supported.</li>
+                <li>Use the 990 as a board member: the five checks to run every year.</li>
+              </ol>
+            </div>
+
+            <h3>Your two cases</h3>
+            <ul class="plain">
+              <li><strong>Riverside Literacy Project</strong> (worked example) — a fictional small nonprofit, total revenue $285,000, files the full Form 990.</li>
+              <li><strong>Maplewood Youth Arts</strong> (exercises) — a fictional small nonprofit, total revenue $185,000, files Form 990-EZ. You read its 990 yourself, in the exercises.</li>
+            </ul>
+
+            <h3>How to use this course</h3>
+            <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own organization's numbers as you go; a blank template is not a practice.</p>
+
+            <p class="small-print">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not tax advice. Not legal advice.</p>
+          </section>
+
+          <!-- ============ LESSON 1 ============ -->
+          <section class="course-section" id="lesson1" data-title="Lesson 1 — What the 990 is">
+            <h2>Lesson 1 — What the 990 is</h2>
+            <p class="lede">The Form 990 is not a tax return in the way a person files one. It is an information return — the organization's annual report to the IRS — and almost all of it is public.</p>
+
+            <h3>1.1 An information return</h3>
+            <p>A tax-exempt organization does not pay income tax on its exempt purpose, but it still reports every year. The Form 990 tells the IRS what the organization did, what it took in, what it spent, what it owns, and who it paid. The IRS uses it to check that the organization still qualifies for exemption. That is the form's first job.</p>
+
+            <h3>1.2 A public document</h3>
+            <p>The 990's second job is the one that matters to a board member: almost all of it is public. The law requires the organization to make its three most recent returns available for public inspection — in person, on the same day, or in writing within 30 days. A donor, a grantmaker, a journalist, or a neighbor can read it. The only part that is generally not public is the contributor list on Schedule B — the names of individual donors stay private. Write every answer as if the public will read it, because they can.</p>
+
+            <h3>1.3 The deadline</h3>
+            <p>The return is due on the 15th day of the fifth month after the end of the organization's fiscal year — May 15 for an organization on a calendar year. An organization that cannot meet the deadline files Form 8868, which gives an automatic six-month extension — November 15 for a calendar-year filer. And the rule with teeth: an organization that fails to file a required return for three consecutive years automatically loses its tax-exempt status. No hearing, no warning beyond the statute.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's filing</h3>
+              <p>Riverside Literacy Project's fiscal year ends December 31, so its Form 990 is due May 15. It files on time every year, and it posts the return on its own website — which meets the public-inspection rule for anyone who asks in writing, though it must still show the originals to anyone who walks in and asks in person. Its three most recent returns are on file, and anyone can read them.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 1 — Maplewood's filing</h3>
+              <p>Maplewood Youth Arts is on a calendar year. In writing: (a) the due date of its return, (b) the extension date if it files Form 8868, and (c) what happens if it fails to file for three consecutive years.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) May 15 — the 15th day of the fifth month after December 31. (b) November 15 — Form 8868 gives an automatic six-month extension. (c) It automatically loses its tax-exempt status. No hearing, no warning beyond the statute.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The filing facts</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
+                <tbody>
+                  <tr><td>Fiscal year ends</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Return due</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Extension (Form 8868)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Three most recent returns available (yes/no)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Posted on the website (yes/no)</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 2 ============ -->
+          <section class="course-section" id="lesson2" data-title="Lesson 2 — Which form you file">
+            <h2>Lesson 2 — Which form you file</h2>
+            <p class="lede">There are three forms in the family, and which one you file comes down to two numbers: gross receipts and total assets.</p>
+
+            <h3>2.1 The three forms</h3>
+            <p>The family is Form 990-N (the e-Postcard), Form 990-EZ (the short form), and the full Form 990. The 990-N is an eight-item electronic notice — no financial statements attached — for the smallest organizations. The 990-EZ is the short form, four pages plus schedules. The full 990 is the long form, twelve pages plus schedules. An organization eligible for the 990-N may choose to file a fuller return instead; the thresholds are a floor, not a ceiling.</p>
+
+            <h3>2.2 The thresholds</h3>
+            <p>The IRS decides the form by two numbers. Gross receipts normally $50,000 or less: the 990-N. Gross receipts under $200,000 and total assets under $500,000: the 990-EZ. Gross receipts of $200,000 or more, or total assets of $500,000 or more: the full Form 990. Note the word "or" — crossing either line alone means the full form. And private foundations file Form 990-PF regardless of size.</p>
+
+            <h3>2.3 The trap</h3>
+            <p>The trap is the asset line. An organization with $150,000 in receipts and $600,000 in assets — a building, say — files the full Form 990, because the asset line is crossed even though the receipts line is not. A treasurer who watches only the receipts watches the wrong number. Check both numbers every year, before you decide which form to file.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's form</h3>
+              <p>Riverside's gross receipts are $285,000 — at or above the $200,000 line — so it files the full Form 990. Its total assets are $410,000, below the $500,000 line, but that does not matter: crossing either line alone requires the full form. The receipts line is the one that put Riverside on the long form.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 2 — Maplewood's form</h3>
+              <p>Maplewood's gross receipts are $185,000 and its total assets are $320,000. In writing: (a) which form Maplewood files, and (b) why — naming both lines.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) Form 990-EZ. (b) Gross receipts $185,000 are under the $200,000 line, and total assets $320,000 are under the $500,000 line — both lines are below, so the short form applies. If either line were crossed, Maplewood would file the full Form 990.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Which form</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Gross receipts</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total assets</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>$50,000 line (990-N?)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>$200,000 / $500,000 lines (990-EZ or 990?)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Form to file</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 3 ============ -->
+          <section class="course-section" id="lesson3" data-title="Lesson 3 — Part I: the summary page">
+            <h2>Lesson 3 — Part I: the summary page</h2>
+            <p class="lede">Part I is the whole year on one page. Read it first, and read it slowly — everything after it is the detail.</p>
+
+            <h3>3.1 Revenue, expenses, net</h3>
+            <p>Part I opens with the year in three lines: total revenue, total expenses, and the difference. Riverside: revenue $285,000, expenses $272,000, net $13,000. A positive net means the year added to the organization's reserves. A negative net means it drew on them. One year of negative net is a bad year; three in a row is a pattern the board must name.</p>
+
+            <h3>3.2 The balance sheet, in two lines</h3>
+            <p>Part I also carries the balance sheet in two lines: total assets and total liabilities at the start and the end of the year, and the net assets that are left. Riverside: assets $410,000, liabilities $62,000, net assets $348,000. If the net assets are growing, the organization is getting steadier. If they are shrinking, the organization is spending its cushion — and the board should know how many years of that it can afford.</p>
+
+            <h3>3.3 The first read</h3>
+            <p>The first read of Part I takes two minutes, and it answers three questions: did the year make money or lose it, is the organization getting steadier or thinner, and is anything on the page surprising? If the net is $13,000 on $285,000 of revenue — about 5% — the year was steady. If the net were −$40,000, the board would want the story before the meeting, not during it.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's summary</h3>
+              <p>Riverside's Part I: revenue $285,000, expenses $272,000, net +$13,000. Assets $410,000, liabilities $62,000, net assets $348,000. The year added $13,000 to the organization's reserves, and the balance sheet is steady. A board member reading this page knows the year was sound before reading a single detail.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 3 — Maplewood's summary</h3>
+              <p>Maplewood's Part I: revenue $185,000, expenses $179,000, net +$6,000; assets $320,000, liabilities $28,000, net assets $292,000. In writing: (a) the net, and what it means, (b) the net assets, and what they mean, and (c) the one-sentence read of the year.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $185,000 − $179,000 = $6,000. The year added $6,000 to the organization's reserves. (b) $320,000 − $28,000 = $292,000. The organization owns far more than it owes, and the balance sheet is steady. (c) "The year was sound: a small surplus, a steady balance sheet, and no surprise on the page."</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Part I — the summary</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Total revenue</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total expenses</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Net (revenue − expenses)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total assets</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total liabilities</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Net assets</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>One-sentence read of the year</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 4 ============ -->
+          <section class="course-section" id="lesson4" data-title="Lesson 4 — Part III: program services">
+            <h2>Lesson 4 — Part III: program services</h2>
+            <p class="lede">Part III is the only part of the 990 that says what the organization actually did. Everything else is money. This is the mission.</p>
+
+            <h3>4.1 The three largest programs</h3>
+            <p>Part III asks for the organization's three largest program services, each with its expenses and its revenue. Riverside's three: adult literacy, $120,000 in expenses; children's reading, $65,000; family workshops, $32,600. The three add to $217,600 — exactly the program expense total from Part IX. If they do not add up, something is wrong in the return.</p>
+
+            <h3>4.2 Expenses against revenue</h3>
+            <p>Each program shows its expenses and the revenue it brought in. A program that costs $120,000 and brings in $40,000 is subsidized by the rest of the organization — which is fine, if the board knows it and chose it. A program that costs $120,000 and brings in $130,000 is self-sustaining. The point is not that every program must pay for itself; the point is that the board knows which ones do and which ones do not.</p>
+
+            <h3>4.3 What the narrative says</h3>
+            <p>Part III also asks for a short description of each program — what it did, and for whom. Read the descriptions the way a donor would: do they say what the program did, or do they say what the organization hoped to do? A description that names numbers — how many people, how often, with what result — is a program that can be checked. A description that names only good intentions is a program that cannot.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's programs</h3>
+              <p>Riverside's Part III: adult literacy $120,000, children's reading $65,000, family workshops $32,600 — the three add to $217,600, the program expense total. The adult literacy program served 90 adults, two evenings a week, and 61 of them read at a higher level by the end of the year. The description names the numbers, so a reader can check the claim.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 4 — Maplewood's programs</h3>
+              <p>Maplewood's Part III: after-school arts $78,000, summer camp $41,000, community exhibits $20,620. In writing: (a) the three programs added together, and what the total must equal, and (b) the one number a reader looks for in each program's description.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $78,000 + $41,000 + $20,620 = $139,620 — the program expense total from Part IX. If they do not add up, something is wrong in the return. (b) How many people the program reached, and with what result — a description that names numbers is a program that can be checked.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Part III — the programs</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
+                <tbody>
+                  <tr><td>Program 1 (name, expenses, revenue, people reached, result)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Program 2 (name, expenses, revenue, people reached, result)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Program 3 (name, expenses, revenue, people reached, result)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total program expenses</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Does the total match Part IX?</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 5 ============ -->
+          <section class="course-section" id="lesson5" data-title="Lesson 5 — Part VIII: revenue">
+            <h2>Lesson 5 — Part VIII: revenue</h2>
+            <p class="lede">Part VIII says where the money came from. A nonprofit that knows where its money comes from knows what would hurt if it stopped.</p>
+
+            <h3>5.1 The four kinds of revenue</h3>
+            <p>Part VIII sorts revenue into four kinds: contributions and grants, program service revenue, investment income, and other revenue. Riverside: contributions $171,000 (60%), program revenue $85,500 (30%), investment $5,700 (2%), other $22,800 (8%). The four add to $285,000, and the percentages add to 100. If yours do not, the return is wrong — re-add it.</p>
+
+            <h3>5.2 The concentration question</h3>
+            <p>The question Part VIII answers is concentration: how much of the money comes from one place? At Riverside, 60% comes from contributions and grants, and 30% from program revenue. If the largest grant were $85,500 — 30% of the revenue — losing it would be a hard year, not a fatal one. If it were $200,000 — 70% — losing it would close the organization. Read the largest single source, and ask what happens without it.</p>
+
+            <h3>5.3 Program revenue, honestly</h3>
+            <p>Program service revenue is what the organization earns from its own work — fees for classes, tickets, contracts for services. It is the money the organization controls. At Riverside it is $85,500, or 30% — a real second leg. A nonprofit with no program revenue at all is a nonprofit that lives entirely on other people's decisions, and a treasurer should know that.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's revenue</h3>
+              <p>Riverside's Part VIII: contributions and grants $171,000 (60%), program service revenue $85,500 (30%), investment income $5,700 (2%), other revenue $22,800 (8%) — the four add to $285,000, and the percentages add to 100. The largest single grant is $45,000 — about 16% of revenue. Losing it would hurt; it would not close the organization.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 5 — Maplewood's revenue</h3>
+              <p>Maplewood's Part VIII: contributions $92,500 (50%), program revenue $55,500 (30%), investment $3,700 (2%), other $33,300 (18%). In writing: (a) the four kinds added together, and the percentages, (b) the concentration read, in one sentence, and (c) the largest single grant, if it were $40,000 — what share of revenue is that, and what does it mean?</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $92,500 + $55,500 + $3,700 + $33,300 = $185,000. Percentages: 50 + 30 + 2 + 18 = 100. (b) "Half the money comes from contributions, and 30% from program revenue — the organization has a second leg, but the first leg is still half the pie." (c) $40,000 ÷ $185,000 = about 22%. Losing it would be a hard year, not a fatal one.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Part VIII — the revenue</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Contributions and grants</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Program service revenue</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Investment income</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Other revenue</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total revenue</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Percentages (must add to 100)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Largest single source</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Its share of revenue</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 6 ============ -->
+          <section class="course-section" id="lesson6" data-title="Lesson 6 — Part IX: functional expenses">
+            <h2>Lesson 6 — Part IX: functional expenses</h2>
+            <p class="lede">Part IX says how the money was spent — on programs, on running the organization, and on raising more money. The split is the story.</p>
+
+            <h3>6.1 The three columns</h3>
+            <p>Part IX sorts every expense into three columns: program services, management and general, and fundraising. Riverside: program $217,600 (80%), management $32,640 (12%), fundraising $21,760 (8%). The three add to $272,000, and the percentages add to 100. The split is the first thing a donor or a grantmaker looks at — and the first thing a treasurer should check.</p>
+
+            <h3>6.2 The program ratio</h3>
+            <p>The program ratio is program expenses divided by total expenses. At Riverside it is 80% — $217,600 of $272,000. At 80%, four dollars in five go to the work itself. The ratio is not a grade — a small organization with one staff member will spend more on management than a large one, and that is honest. But a program ratio below 60% deserves a question, and a ratio below 50% deserves a hard one.</p>
+
+            <h3>6.3 The allocation</h3>
+            <p>The hard part of Part IX is the allocation: the rent, the salaries, and the supplies that serve more than one column must be split by a reasonable method — square feet for rent, hours for salaries — and the method must be written down and used the same way every year. An allocation that changes every year is not an allocation; it is a guess. A treasurer who cannot explain the method cannot defend the ratio.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's expenses</h3>
+              <p>Riverside's Part IX: program $217,600 (80%), management $32,640 (12%), fundraising $21,760 (8%) — the three add to $272,000, and the percentages add to 100. The program ratio is 80%. The rent is split by square feet, and the executive director's salary is split by hours — 60% program, 25% management, 15% fundraising — and the method is written down and used the same way every year.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 6 — Maplewood's expenses</h3>
+              <p>Maplewood's Part IX: program $139,620 (78%), management $21,480 (12%), fundraising $17,900 (10%). In writing: (a) the three columns added together, and the percentages, (b) the program ratio, and (c) the one question the board asks about the allocation.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $139,620 + $21,480 + $17,900 = $179,000. Percentages: 78 + 12 + 10 = 100. (b) $139,620 ÷ $179,000 = 78%. Four dollars in five go to the work itself. (c) "What is the method, and is it written down?" — because an allocation that changes every year is not an allocation; it is a guess.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Part IX — the expenses</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
+                <tbody>
+                  <tr><td>Program services</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Management and general</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Fundraising</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total expenses</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Percentages (must add to 100)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Program ratio (program ÷ total)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Allocation method (rent, salaries)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Method written down (yes/no)</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 7 ============ -->
+          <section class="course-section" id="lesson7" data-title="Lesson 7 — Part X: the balance sheet">
+            <h2>Lesson 7 — Part X: the balance sheet</h2>
+            <p class="lede">Part X says what the organization owns, what it owes, and what is left. A year of good programs can still leave a thin balance sheet — and a thin balance sheet is what closes organizations.</p>
+
+            <h3>7.1 Assets, in three lines</h3>
+            <p>Part X lists the assets: cash, receivables, and property and equipment, and the total. Riverside: cash $95,000, receivables $18,000, property and equipment $297,000 — the three add to $410,000. The cash line is the one to watch first: $95,000 is about four months of expenses, and four months of cash is a cushion a board can sleep on.</p>
+
+            <h3>7.2 Liabilities and net assets</h3>
+            <p>The liabilities are what the organization owes: $62,000 at Riverside. The net assets are what is left: $410,000 − $62,000 = $348,000. Net assets are the organization's cushion, built up over the years it ran a surplus. A treasurer watches the cushion the way a driver watches the fuel gauge — not every minute, but before every long trip.</p>
+
+            <h3>7.3 The reserve, in months</h3>
+            <p>The reserve is the net assets divided by the monthly expenses — and the honest version uses the cash, not the building. Riverside's monthly expenses are $272,000 ÷ 12 = about $22,667. Its cash of $95,000 is about 4.2 months of expenses. The property and equipment — $297,000 — is real, but it is not spendable: you cannot pay the rent with a building. Count the cash.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's balance sheet</h3>
+              <p>Riverside's Part X: assets $410,000 (cash $95,000, receivables $18,000, property and equipment $297,000), liabilities $62,000, net assets $348,000. Monthly expenses are about $22,667, so the cash is about 4.2 months of expenses. The board's rule is three months of cash, minimum — and Riverside holds more than four.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 7 — Maplewood's balance sheet</h3>
+              <p>Maplewood's Part X: assets $320,000 (cash $48,000, receivables $12,000, property and equipment $260,000), liabilities $28,000, net assets $292,000. Total expenses $179,000. In writing: (a) the net assets, (b) the monthly expenses, and the cash in months, and (c) the one-sentence read of the cushion.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $320,000 − $28,000 = $292,000. (b) Monthly expenses: $179,000 ÷ 12 = about $14,917. Cash $48,000 ÷ $14,917 = about 3.2 months. (c) "The cushion is real — about three months of cash — and the property is not spendable, so the board watches the cash, not the total."</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Part X — the balance sheet</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Receivables</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Property and equipment</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total assets</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Total liabilities</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Net assets</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Monthly expenses (total ÷ 12)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Cash in months</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 8 ============ -->
+          <section class="course-section" id="lesson8" data-title="Lesson 8 — Part VII and Schedule A: people and public support">
+            <h2>Lesson 8 — Part VII and Schedule A: people and public support</h2>
+            <p class="lede">Part VII says who is paid, and Schedule A says whether the organization is publicly supported. Both are the parts a board member skips at their peril.</p>
+
+            <h3>8.1 Who is paid</h3>
+            <p>Part VII lists the officers, directors, and key employees, and what each is paid. Riverside: the executive director, $58,000; seven board members, all unpaid — $0. A board that is paid is not a scandal, but it is a question: who decided the pay, and was it independent? A board that is unpaid is the norm for a small nonprofit, and the 990 shows it in the open.</p>
+
+            <h3>8.2 The compensation question</h3>
+            <p>The question Part VII answers is whether the pay is reasonable — for the work, for the size of the organization, and for the market it hires in. A $58,000 salary for running a $285,000 organization is a number a board can defend. A salary that is twice the organization's program budget is a number a board cannot. The board's job is to set the pay, document the decision, and let the 990 show it.</p>
+
+            <h3>8.3 Schedule A: public support</h3>
+            <p>Schedule A asks whether the organization is publicly supported — whether enough of its money comes from the public, rather than from a few sources. The test is 33 1/3%: if public support is more than a third of total support, the organization passes. Riverside: contributions $171,000 of total support $285,000 = 60% — well above the line. Maplewood: $92,500 of $185,000 = 50% — also above the line. An organization that falls below the line is not necessarily in trouble, but it is a question the board must ask before the IRS does.</p>
+
+            <div class="example">
+              <h3>Worked example: Riverside's people and support</h3>
+              <p>Riverside's Part VII: the executive director, $58,000; seven board members, $0. The board set the salary, documented the decision, and the 990 shows it. Schedule A: public support 60%, above the 33 1/3% test. The people are paid fairly, the board is unpaid, and the organization is publicly supported.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 8 — Maplewood's people and support</h3>
+              <p>Maplewood's Part VII: the executive director, $46,000; nine board members, all unpaid. Schedule A: contributions $92,500 of total support $185,000. In writing: (a) the board's pay, and what it shows, (b) the public support percentage, and (c) the one sentence the board writes about both.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $0 — all nine board members are unpaid, which is the norm for a small nonprofit, and the 990 shows it in the open. (b) $92,500 ÷ $185,000 = 50%, above the 33 1/3% test. (c) "The executive director is paid $46,000, the board is unpaid, and the organization is publicly supported at 50%."</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The five checks, every year</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Check</th><th scope="col">Your answer</th><th scope="col">Action if it fails</th></tr></thead>
+                <tbody>
+                  <tr><td>(1) Which form — and do both threshold numbers agree?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>(2) Part I — did the year make money, and is the balance sheet getting steadier or thinner?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>(3) Parts III and IX — do the program expenses add up, and is the program ratio above 60%?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>(4) Part X — how many months of cash?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>(5) Part VII and Schedule A — who is paid, and is the public support above 33 1/3%?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ GLOSSARY + ABOUT ============ -->
+          <section class="course-section" id="glossary" data-title="Glossary + About">
+            <h2>Glossary</h2>
+            <dl class="glossary">
+              <dt>Form 990</dt>
+              <dd>The annual information return most tax-exempt organizations file with the IRS.</dd>
+              <dt>Form 990-EZ</dt>
+              <dd>The short form, for organizations with gross receipts under $200,000 and total assets under $500,000.</dd>
+              <dt>Form 990-N (e-Postcard)</dt>
+              <dd>The eight-item electronic notice for organizations whose gross receipts are normally $50,000 or less.</dd>
+              <dt>Form 990-PF</dt>
+              <dd>The return every private foundation files, regardless of size.</dd>
+              <dt>Form 8868</dt>
+              <dd>The form that gives an automatic six-month extension to file.</dd>
+              <dt>Functional expenses</dt>
+              <dd>Expenses sorted into program services, management and general, and fundraising.</dd>
+              <dt>Gross receipts</dt>
+              <dd>Everything the organization received in the year, without subtracting any costs or expenses.</dd>
+              <dt>Net assets</dt>
+              <dd>Total assets minus total liabilities; the organization's cushion.</dd>
+              <dt>Program ratio</dt>
+              <dd>Program expenses divided by total expenses.</dd>
+              <dt>Public support</dt>
+              <dd>The share of total support that comes from the public; the test is 33 1/3%.</dd>
+              <dt>Schedule A</dt>
+              <dd>The schedule that shows whether an organization is publicly supported.</dd>
+              <dt>Schedule B</dt>
+              <dd>The schedule of contributors; the names of individual donors are generally not public.</dd>
+            </dl>
+
+            <hr class="rule" />
+
+            <h2>About this course</h2>
+            <p>Reading Your Form 990 is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own organization's 990.</p>
+            <p><strong>Instructor:</strong> Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing <em>The Vine and the Ledger</em>. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+
+            <p class="small-print">Reading Your Form 990 · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not tax advice. Not legal advice. Tax facts verified against IRS Publication 4839 and the Instructions for Form 990, December 4, 2026. Check the current Instructions for Form 990 every year before you file.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "lw-reading-form-990-progress";
+        var sections = Array.prototype.slice.call(document.querySelectorAll(".course-section"));
+        var navBtns = Array.prototype.slice.call(document.querySelectorAll(".nav-btn"));
+        var fill = document.getElementById("progressFill");
+        var pct = document.getElementById("progressPct");
+        var order = sections.map(function (s) { return s.id; });
+
+        var state = { done: {}, current: "overview" };
+        try {
+          var saved = localStorage.getItem(KEY);
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === "object") {
+              state.done = parsed.done || {};
+              if (parsed.current && order.indexOf(parsed.current) >= 0) state.current = parsed.current;
+            }
+          }
+        } catch (e) { /* storage unavailable — run in memory */ }
+
+        function save() {
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        // Inject a footer (mark-complete + pager) into every section.
+        sections.forEach(function (sec, i) {
+          var foot = document.createElement("div");
+          foot.className = "section-foot";
+          var html = "";
+          if (i > 0) html += '<button class="pager-btn" type="button" data-goto="' + order[i - 1] + '">&larr; Previous</button>';
+          html += '<span class="pager-spacer"></span>';
+          html += '<button class="complete-btn" type="button" data-complete="' + sec.id + '">Mark section complete</button>';
+          if (i < order.length - 1) html += '<button class="pager-btn" type="button" data-goto="' + order[i + 1] + '">Next &rarr;</button>';
+          foot.innerHTML = html;
+          sec.appendChild(foot);
+        });
+
+        function render() {
+          sections.forEach(function (sec) {
+            sec.classList.toggle("active", sec.id === state.current);
+          });
+          navBtns.forEach(function (btn) {
+            var t = btn.getAttribute("data-target");
+            btn.classList.toggle("active", t === state.current);
+            btn.classList.toggle("done", !!state.done[t]);
+          });
+          var doneCount = order.filter(function (id) { return state.done[id]; }).length;
+          var p = Math.round((doneCount / order.length) * 100);
+          fill.style.width = p + "%";
+          pct.textContent = p + "%";
+          document.querySelectorAll("[data-complete]").forEach(function (btn) {
+            var id = btn.getAttribute("data-complete");
+            var done = !!state.done[id];
+            btn.classList.toggle("is-done", done);
+            btn.textContent = done ? "Completed ✓ — tap to undo" : "Mark section complete";
+          });
+        }
+
+        function goTo(id) {
+          if (order.indexOf(id) < 0) return;
+          state.current = id;
+          save();
+          render();
+          window.scrollTo(0, 0);
+          var main = document.querySelector(".main");
+          if (main) main.scrollTop = 0;
+        }
+
+        navBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () { goTo(btn.getAttribute("data-target")); });
+        });
+        document.addEventListener("click", function (ev) {
+          var gotoBtn = ev.target.closest ? ev.target.closest("[data-goto]") : null;
+          if (gotoBtn) { goTo(gotoBtn.getAttribute("data-goto")); return; }
+          var compBtn = ev.target.closest ? ev.target.closest("[data-complete]") : null;
+          if (compBtn) {
+            var id = compBtn.getAttribute("data-complete");
+            if (state.done[id]) { delete state.done[id]; } else { state.done[id] = true; }
+            save();
+            render();
+          }
+        });
+
+        // Model-answer reveal toggles.
+        document.querySelectorAll(".reveal-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var answer = btn.parentElement.querySelector(".model-answer");
+            if (!answer) return;
+            var open = answer.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.textContent = open ? "Hide model answer" : "Show model answer";
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

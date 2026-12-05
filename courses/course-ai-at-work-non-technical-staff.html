@@ -1,0 +1,767 @@
+<!doctype html>
+<!-- AI at Work for Non-Technical Staff — v3, 2026-11-27 -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — AI at Work for Non-Technical Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:block;width:104px;height:104px;border-radius:22px;background:#f7f5f0;padding:10px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;position:relative;animation:logo-float 6s ease-in-out infinite}
+  .brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(154,107,31,.28) 50%,transparent 70%);transform:translateX(-120%);animation:logo-shine 6s ease-in-out infinite}
+  @keyframes logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes logo-shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+  @media (prefers-reduced-motion: reduce){ .brand-logo,.brand-logo::after{animation:none} }
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:28px;position:relative;margin-bottom:8px}
+  .checklist li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:2px solid var(--green);border-radius:4px}
+  .passbar{background:var(--navy);color:var(--navy-ink);border-radius:12px;padding:16px 20px;margin:22px 0}
+  .passbar h4{color:#fff;margin:0 0 6px}
+  .passbar p{margin:0;color:#d7dce8}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  .src{font-size:.85rem}
+  .src li{margin-bottom:7px;word-break:break-word}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><img src="data:image/png;base64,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" alt="Ledger Wren Online Academy logo" /></span><small>Ledger Wren Online Academy</small>AI at Work for Non-Technical Staff</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 units)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a unit as read records your reading only. It is not graded completion and it earns no certificate — graded completion is separate. See “How grading works” in the overview.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course units"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. The advertised course hours will be set after the pilot.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Ledger Wren Academy</span><span class="badge ready">Workplace skills</span><span class="badge">Text-first · self-paced</span><span class="badge">Planned price: $147</span><span class="badge occ">Preview course</span></div>
+    <h2>Start here: how this course works</h2>
+    <p class="subtitle">Use AI to do your job better — and to get the next one.</p>
+    <p class="lede">This course is for any non-technical worker who wants to use AI well at work — including job seekers using AI to apply for work. No technical background. No coding. If you can write an email, you can do this course.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this course you will be able to</h4>
+    <ul>
+      <li>Explain in plain language what an AI chatbot can and cannot do at work.</li>
+      <li>Ask AI for help in a way that gets you a usable answer the first time.</li>
+      <li>Use AI for everyday work: emails, summaries, meeting notes, documents, lists, and numbers.</li>
+      <li>Check AI's work before you send it — names, numbers, dates, and claims against a source you trust.</li>
+      <li>Keep private and confidential information out of AI tools.</li>
+      <li>Hand in checked, corrected work with a verification log — and show exactly what you verified, found, and changed.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">THE ONE RULE</span>AI drafts. You decide.</h3>
+  <p>That sentence runs through the whole course. AI is good at producing a first draft fast. It is not good at knowing whether that draft is true, appropriate, or yours. Your job is the second half: read it, check it, fix it, and own it. A learner who sends an AI draft without reading it has not used AI well — they have handed their work to a stranger who sounds confident and is sometimes wrong.</p>
+  <p>Every unit in this course practices both halves: getting a useful draft out of AI, and then checking it properly before it goes anywhere.</p>
+
+  <h3 class="lesson"><span class="lno">WHO THIS IS FOR</span>Two tracks, one course</h3>
+  <p>Some learners are already in work. Some are looking for work. The skills are the same — drafting, summarizing, organizing, checking — but the material is different, so every exercise and the capstone offer two tracks:</p>
+  <ul>
+    <li><strong>In-work track:</strong> use the practice packet's workplace records — the quarterly report, the meeting notes, the budget table, and the email thread. Never your own work material.</li>
+    <li><strong>Job-seeker track:</strong> use the practice packet's job-seeker records — the Pantry Coordinator posting (Source 4) and Jamie Alvarez's candidate history (Source 6). Never a real job posting or your own resume.</li>
+  </ul>
+  <p>Pick the track that fits you. You may do both if you want to, but only one is graded.</p>
+
+  <h3 class="lesson"><span class="lno">WHAT YOU NEED</span>One AI chatbot, and the practice packet</h3>
+  <p>You need access to an AI chatbot. A free version of one of the well-known chatbots is usually enough to do the exercises in this course — ChatGPT, Claude, Gemini, or Microsoft Copilot, for example. Free tiers change often, so check what the free version currently includes before you start, and never pay for a tool for this course unless you have another reason to. Pick one and use the same one through the course so you learn how it behaves. If your workplace already provides an AI tool, use that one — but ask first whether you are allowed to, and what you are allowed to put into it. Unit 5 covers this in full.</p>
+  <p>You also need the practice packet: the file 'AI at Work Practice Packet' (Riverbend Community Alliance), which sits beside this course. It holds six fictional source records — a quarterly report, meeting notes, a budget table, a job posting, an email thread, and a candidate history — and four AI drafts written from them. Every exercise names the records it uses. Your own real work is optional practice only: you may practice the same skills on your own emails, notes, and documents, but never submit your employer's material. Do not use anyone else's private information, and do not paste in anything confidential. Unit 5 tells you exactly what never to paste.</p>
+  <p>You do not need to buy anything for this course, and you do not need to install anything. If a lesson ever asks you to try a paid feature, there is a free way to do the same exercise — the lesson says so.</p>
+
+  <h3 class="lesson"><span class="lno">HOW THE COURSE IS BUILT</span>Six units, a capstone, and a toolkit</h3>
+  <ul>
+    <li><strong>Unit 1 — What AI is (and isn't) at work.</strong> What these tools actually do, what they are good at, and where they go wrong.</li>
+    <li><strong>Unit 2 — Talking to AI so you get usable answers.</strong> How to ask: the prompt is the job description.</li>
+    <li><strong>Unit 3 — Everyday work: emails, summaries, meeting notes.</strong> The three tasks most workers use AI for first.</li>
+    <li><strong>Unit 4 — Documents, numbers and lists without being technical.</strong> Turning messy material into clean, checkable work.</li>
+    <li><strong>Unit 5 — Checking AI's work: accuracy, privacy, and what never to paste in.</strong> The unit that keeps you out of trouble.</li>
+    <li><strong>Unit 6 — Capstone: your AI-assisted work sample.</strong> Corrected versions of the prewritten drafts, with a verification log of what you checked, found, and changed.</li>
+    <li><strong>Toolkit</strong> — a prompt starter pack, a verification checklist, and a "never paste this" card to keep by your desk.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">HOW GRADING WORKS</span>Reading is not passing</h3>
+  <p>Reading and grading are two different things in this course. <strong>Reading progress</strong> is what you mark yourself in the sidebar — "Mark as read" records that you have read a unit. It is not graded, and it earns no certificate. <strong>Graded completion</strong> is separate: it is earned only by passing the exercises.</p>
+  <ul>
+    <li><strong>Certificate eligibility:</strong> the Ledger Wren certificate of completion requires Units 1–5 exercises passed plus the Unit 6 capstone passed. Reading progress alone earns nothing.</li>
+    <li><strong>Exercises:</strong> each unit ends with an exercise. Submit your first attempt — do not wait until it is perfect. Feedback comes on the attempt you send.</li>
+    <li><strong>Records:</strong> every exercise names the packet records it uses — see the track-by-track record map in Part 4 of the practice packet.</li>
+    <li><strong>Capstone:</strong> Unit 6 is assessed as one piece of work: your final version plus your verification log. The worked solution is released only after the assessed capstone submission is complete and passed.</li>
+    <li><strong>Reviewer:</strong> the designated reviewer for ambiguous grading cases is named before the pilot opens.</li>
+  </ul>
+  <p><strong>Pilot submission route:</strong> during the pilot, submit through the log builder in Part 4 of the practice packet. It builds an email to <a href="mailto:hello@ledgerwren.com">hello@ledgerwren.com</a> from what you write — your name, your track, the errors you found, and what you changed. That email contains only your work on the fictional packet. This email route is the pilot submission route.</p>
+  <p class="small">All assessed work uses the fictional practice packet only. Your own real work is optional practice — you may practice the same skills on your own emails, notes, and documents, but never submit your employer's material, not in an exercise, not in the capstone, not by email. Never share another person's private information, and never share your employer's confidential material. If your workplace has an AI policy, follow it — Unit 5 shows you how to find out what it says.</p>
+</section>
+
+<!-- ================= UNIT 1 ================= -->
+<section class="unit" id="u1" data-title="What AI is (and isn't) at work">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Unit 1</span><span class="badge">Foundation</span></div>
+    <h2>Unit 1 — What AI is (and isn't) at work</h2>
+    <p class="lede">Before you use a tool well, you need an honest picture of what it does. An AI chatbot is not a colleague, not a search engine, and not a calculator. It is a drafting machine that is very good with words and very bad at knowing whether those words are true.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this unit you will be able to</h4>
+    <ul>
+      <li>Explain in one sentence what an AI chatbot does.</li>
+      <li>Name three things AI is genuinely good at, and three things it is bad at.</li>
+      <li>Tell the difference between a chatbot, a built-in AI feature, and a specialized AI tool.</li>
+      <li>Spot the kind of task where AI will help you, and the kind where it will get you into trouble.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.1</span>What these tools actually do</h3>
+  <p>An AI chatbot — ChatGPT, Claude, Gemini, Copilot, and others like them — is a program trained on an enormous amount of text. When you write to it, it predicts the words most likely to come next in a useful-sounding reply. That is the whole trick. It does not know whether what it says is true. Some chatbots can now search the web, and some can remember things you tell them across conversations — but not all of them do, memory can be switched off, and a web search does not make an answer true. It does not understand your workplace, your clients, or your responsibilities.</p>
+  <p>That sounds like a weakness, and it is — but it is also why the tool is useful. Because it is good at producing likely-sounding words, it is good at drafting: turning rough notes into a smooth email, turning a long document into a short summary, turning a list of points into a plan. Drafting is mostly a words problem, and words are what it does.</p>
+  <p>One sentence to carry with you: <strong>AI predicts words; it does not know facts.</strong> Everything else in this course follows from that.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.2</span>What AI is good at</h3>
+  <p>AI is genuinely good at these kinds of work:</p>
+  <ul>
+    <li><strong>Drafting.</strong> A first version of an email, a letter, a report section, a social media post, a job application answer. It breaks the blank page.</li>
+    <li><strong>Rewording.</strong> Shorter, plainer, friendlier, more formal — same content, different shape. Useful when you know what to say but not how to say it.</li>
+    <li><strong>Summarizing.</strong> A long document, a long email thread, a set of meeting notes — condensed to the points that matter, if you give it the text to work from.</li>
+    <li><strong>Organizing.</strong> Turning a pile of notes into a list, a checklist, a timeline, or a plan.</li>
+    <li><strong>Brainstorming.</strong> Ten ways to open a difficult email, five headings for a report, questions to ask in an interview. You pick; it suggests.</li>
+  </ul>
+  <p>Notice what these have in common: in every case, you supply the facts and the judgment, and AI supplies the words and the structure. That is the partnership this course teaches.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.3</span>What AI is bad at</h3>
+  <p>AI is bad at these kinds of work, and using it for them is how people get into trouble:</p>
+  <ul>
+    <li><strong>Facts.</strong> Dates, names, numbers, quotes, references, links. AI will invent these confidently when it does not know them. Unit 5 is entirely about catching this.</li>
+    <li><strong>Arithmetic.</strong> Adding a column of figures, working out a total, converting a date. It gets simple sums right and harder ones wrong, with no warning. Always re-add it yourself.</li>
+    <li><strong>Anything that must be exactly right.</strong> A legal wording, a medical instruction, a safety notice, a figure going to a board or a funder. AI can draft it; a human must verify every word.</li>
+    <li><strong>Judgment about people.</strong> Who to hire, who to discipline, what a client "really meant," whether a complaint is fair. AI has no context, no responsibility, and no stake in the outcome. Those decisions stay with people.</li>
+    <li><strong>Confidential material.</strong> AI tools are not a safe place for private information — yours, your clients', or your employer's. Unit 5 lists exactly what never to paste in.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>The confidence trap</h4>
+    <p>AI writes in a confident, fluent tone even when it is wrong. A wrong answer does not look wrong — it looks polished. That is the single most dangerous thing about these tools, and the reason the check-before-you-send habit in Unit 5 matters more than any prompting trick in Unit 2.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.4</span>The three kinds of AI you will meet at work</h3>
+  <p>Not everything called "AI" is the same thing. You will meet three kinds:</p>
+  <ul>
+    <li><strong>Chatbots.</strong> A website or app you type into — ChatGPT, Claude, Gemini, Copilot. You write a request, it writes a reply. This course is mostly about these, because they are the most flexible and the most common.</li>
+    <li><strong>Built-in features.</strong> AI inside tools you already use: a "rewrite this" button in your email, a summary button in a document, a transcription tool in a meeting app. These are convenient, and the same rules apply — check the output before you rely on it.</li>
+    <li><strong>Specialized tools.</strong> Software built for one job that uses AI inside it — for example, a resume screening tool, a scheduling tool, or a customer-service helper. You do not prompt these; you use them as designed, and you should still check what they produce.</li>
+  </ul>
+  <p>When someone at work says "we use AI now," ask which kind they mean. The answer changes what you need to learn and what you need to watch out for.</p>
+
+  <div class="example">
+    <h4>Worked example — the same task, two tools</h4>
+    <p>Maria needs to tell her team that a deadline has moved from Friday to the following Wednesday. She asks a chatbot: "Write a short email telling my team the project deadline moved from Friday to next Wednesday because the client asked for one more review round. Keep it calm and clear." The chatbot drafts it in seconds. Maria reads it, fixes one thing — the chatbot wrote "the client requested additional review," which sounds like the client is unhappy; Maria changes it to "the client asked for one more review round so the final version is right." Then she sends it.</p>
+    <p>What happened here: AI did the drafting. Maria did the judgment — tone, accuracy, and what the team would hear. That is the whole course in one paragraph.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>Privacy check — before your first prompt.</strong> Complete the Privacy check at the top of Part 4 of the practice packet before you write your first prompt — every item must hold. In short: (1) packet only — the only material in your prompts is from the fictional packet; (2) approved tool only — use the tool your organization approves, and share only the information it permits for that task; (3) never-paste rule — no employer confidential material, no client or participant information, no other people's personal details; (4) settings checked — know whether your tool trains on your chats and how to turn that off; (5) rules checked — some employers ban AI use and some applications require your own words. If any item does not hold, stop and fix that first. Your own real work is optional practice only, and it stays with you.</p>
+  </div>
+  <div class="exercise">
+        <h4>Exercise 1 — Write a prompt that uses only the named records</h4>
+    <p><strong>Workplace track — records: Source 5 (email thread).</strong> Using only Source 5, write a prompt asking the AI to draft a short reply to Dana Lee's April 5 message confirming the food-drive date, time, and volunteer need — nothing the thread does not say.</p>
+    <p><strong>Job-seeker track — records: Source 6 (candidate history) + Source 4 (job posting).</strong> Using only those two records, write a prompt asking the AI to list how Jamie Alvarez's history matches the Pantry Coordinator posting, point by point, in the posting's own words.</p>
+    <p>Then run your prompt, check the output against the named records line by line, and note anything the AI added that is not in the records. Submit: your prompt, the AI output, and your notes on anything added, through the packet's log builder. <strong>Pass:</strong> your prompt and output use only the named records; nothing real — no workplace email, no personal resume — appears anywhere; any fact in the output not in the named records is flagged in your notes, not passed along as true. Worked solution — released after grading.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 2 ================= -->
+<section class="unit" id="u2" data-title="Talking to AI so you get usable answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Unit 2</span><span class="badge">Core skill</span></div>
+    <h2>Unit 2 — Talking to AI so you get usable answers</h2>
+    <p class="lede">The quality of what AI gives you depends mostly on the quality of what you ask for. A vague request gets a vague, generic answer. A clear request — with a role, a task, an audience, a format, and the material to work from — gets something you can actually use. The prompt is the job description.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this unit you will be able to</h4>
+    <ul>
+      <li>Write a prompt that names the role, the task, the audience, the format, and the length.</li>
+      <li>Give AI the material to work from instead of asking it to invent from nothing.</li>
+      <li>Improve a weak answer by asking for a second version, not by starting over.</li>
+      <li>Correct AI when it gets something wrong, in a way that improves the next answer.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.1</span>The prompt is the job description</h3>
+  <p>Think of a prompt the way a manager thinks of a job description. If you told a new colleague "write something about the project," you would get something vague and probably useless. If you told them "write a three-paragraph update for our volunteers, in plain language, saying the hall will be closed next Tuesday for repairs and the session moves to the community center at the same time," you would get something you could send. AI works the same way.</p>
+  <p>A good prompt usually names five things:</p>
+  <ul>
+    <li><strong>Role:</strong> who should AI act as? ("You are helping me draft an email as a team leader.")</li>
+    <li><strong>Task:</strong> what exactly should it do? ("Draft a short email," "Summarize this in five bullet points," "Turn these notes into a checklist.")</li>
+    <li><strong>Audience:</strong> who will read it? ("For volunteers who have never done this before," "For a hiring manager skimming twenty applications.")</li>
+    <li><strong>Format and length:</strong> how should it look? ("Three short paragraphs," "A table with two columns," "Under 150 words.")</li>
+    <li><strong>Tone:</strong> how should it sound? ("Warm and direct," "Formal," "Plain language, no jargon.")</li>
+  </ul>
+  <p>You do not need all five every time. But if the answer comes back wrong, the first thing to check is which of the five you left out.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.2</span>Give it something to work with</h3>
+  <p>AI is at its best when you give it material and ask it to reshape that material. It is at its worst when you ask it to produce facts from nothing. Compare:</p>
+  <ul>
+    <li><strong>Weak:</strong> "Write a summary of our child safety policy." AI has never seen your policy. It will invent a plausible-sounding one. That is dangerous.</li>
+    <li><strong>Strong:</strong> "Here is our child safety policy [paste the text]. Summarize it in five bullet points for new volunteers, in plain language." AI now has the facts, and its job is only to condense them — which it does well.</li>
+  </ul>
+  <p>The rule: <strong>you supply the facts; AI supplies the words.</strong> Paste in the source text, the rough notes, the email thread, the job ad. If there is no source material, say so in your prompt and treat the answer as a draft full of gaps to fill, not as a finished piece.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.3</span>Iterate: ask for a second version</h3>
+  <p>The first answer is rarely the best answer. Treat it as a draft and talk back to it:</p>
+  <ul>
+    <li>"Make it shorter — half the length, same points."</li>
+    <li>"Make it plainer — no jargon, short sentences."</li>
+    <li>"Give me two versions: one formal, one friendly, and I will pick."</li>
+    <li>"The second paragraph is right, but the first one misses the point. Rewrite the first paragraph only."</li>
+  </ul>
+  <p>This is faster than starting over, and it teaches you what the tool does well. Two or three rounds of this is normal. If you are on round six and still unhappy, the problem is usually the prompt, not the tool — go back to Lesson 2.1 and check what you left out.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.4</span>When the answer is wrong, correct it</h3>
+  <p>AI will get things wrong. When it does, correct it directly and specifically: "That date is wrong — the event is on June 12, not June 10. Use June 12." Or: "We do not offer that service. Remove that sentence." A specific correction improves the next answer; a vague complaint ("that's not right") does not.</p>
+  <p>But remember the limit: correcting AI in the conversation does not fix the underlying problem. It can still invent the next fact. A correction is a repair, not a guarantee. That is why Unit 5's checking habit exists — you verify the final version against a source you trust, no matter how many corrections you made along the way.</p>
+
+  <div class="example">
+    <h4>Worked example — weak prompt, strong prompt</h4>
+    <p><strong>Task:</strong> reply to a client who is unhappy about a delay.</p>
+    <p><strong>Weak prompt:</strong> "Write an email to an unhappy client." The result is generic, stiff, and says nothing about the actual delay.</p>
+    <p><strong>Strong prompt:</strong> "You are helping me reply as a customer service lead. Draft a short email to a client whose order will arrive three days late because our supplier missed a delivery. Apologize once, give the new date (Thursday, May 6, 2027), offer a 10% discount on their next order, and keep the tone warm and direct. Under 150 words." The result is specific, usable, and sounds like a person who knows the situation — because the prompt contained the situation.</p>
+  </div>
+
+  <div class="exercise">
+        <h4>Exercise 2 — Draft it, then check it before it goes anywhere</h4>
+    <p><strong>Workplace track — records: Source 5 (email thread) + Source 1 (quarterly report).</strong> Prompt the AI to draft a one-paragraph email to the Riverbend team summarizing the food-drive plan from Source 5 and one Q1 result from Source 1, then verify every date, name, and figure against both sources and correct it.</p>
+    <p><strong>Job-seeker track — records: Source 6 (candidate history) + Source 4 (job posting).</strong> Prompt the AI to draft a short application email for Jamie Alvarez for the Pantry Coordinator job, using only Source 6 for Jamie's history and Source 4 for the job details, then verify it: no degree Jamie does not hold, no availability Jamie did not offer, no pay or hours the posting does not state.</p>
+    <p>Submit: your draft, your corrected final version, and a note of each correction made and the record that proves it, through the packet's log builder. <strong>Pass:</strong> the corrected final contains only facts from the named records; each correction names the record and line it was checked against; a draft submitted uncorrected, with invented details still in it, does not pass. Worked solution — released after grading.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 3 ================= -->
+<section class="unit" id="u3" data-title="Everyday work: emails, summaries, meeting notes">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Unit 3</span><span class="badge">Core skill</span></div>
+    <h2>Unit 3 — Everyday work: emails, summaries, meeting notes</h2>
+    <p class="lede">Most workers meet AI first through three tasks: writing emails, summarizing long documents, and turning meeting notes into something useful. This unit works through all three, with the same pattern every time — you supply the facts, AI drafts, you check and fix.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this unit you will be able to</h4>
+    <ul>
+      <li>Draft an email with AI that still sounds like you.</li>
+      <li>Summarize a long document for a named reader, in a named length.</li>
+      <li>Turn rough meeting notes into a clear record with actions and owners.</li>
+      <li>Use the same three skills for a job application: resume bullet points, a cover letter, and application answers.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.1</span>Emails that sound like you</h3>
+  <p>The most common complaint about AI-written emails is that they sound like a robot wrote them: "I hope this email finds you well," "Please do not hesitate to reach out," "Thank you for your understanding." The fix is in the prompt. Tell AI how you write: "I write short sentences. I start with the point. I never use phrases like 'I hope this email finds you well.'" Then give it the facts — who it is to, what happened, what you need — and ask for a draft you can edit, not a finished email.</p>
+  <p>Then edit it. Every AI email draft needs at least one pass in your own voice: cut the filler, fix any fact it guessed, and read it out loud. If it does not sound like something you would say, it is not ready to send.</p>
+  <p><strong>Difficult emails.</strong> AI is useful for the first draft of a hard message — a delay, a refusal, a complaint — because it helps you say the difficult thing plainly without sounding angry or evasive. But the judgment is yours: what to say, what to leave out, and whether to send it at all. Never let AI decide the substance of a difficult message. It can draft the words; it cannot take responsibility for them.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.2</span>Summaries: long document, short version</h3>
+  <p>A good summary prompt names three things: what to summarize, who it is for, and how long it should be. "Summarize this report [paste it] in five bullet points for a manager who has two minutes, covering only the decisions and the costs." Without the audience and the length, AI will give you a summary that is either too long or misses the point.</p>
+  <p>Two warnings. First, AI summaries can drop the one thing that mattered most, or soften a warning into a mild observation. Read the summary against the original and ask: is the main point here? Is anything important missing? Second, AI cannot summarize a document it has not seen. If you cannot paste the text in — because it is confidential, or too long — say so, and do not accept a summary invented from the title alone.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.3</span>Meeting notes: from rough notes to a clear record</h3>
+  <p>Rough meeting notes are ideal material for AI: messy, full of half-sentences, but all the facts are there. Paste them in and ask: "Turn these notes into a clear record: decisions made, actions agreed, who owns each action, and by when. Keep it under one page. Do not add anything that is not in the notes."</p>
+  <p>That last sentence matters. AI will happily invent a deadline or an owner that was never agreed. "Do not add anything that is not in the notes" is the sentence that stops most of it — and you still check every action and owner against what was actually said.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.4</span>Job-seeker version: resumes, cover letters, application answers</h3>
+  <p>The same three skills apply to a job search. A resume bullet point is a summary of what you did and what changed because of it. A cover letter is an email to a specific reader about a specific job. An application answer is a short, structured response to a named question.</p>
+  <ul>
+    <li><strong>Resume bullets:</strong> give AI your rough notes about a job ("I ran the front desk, handled bookings, dealt with complaints") and ask: "Turn each of these into one bullet point that starts with a strong verb and includes a result or a number where I give one." Then fix every number yourself — AI must never invent your results.</li>
+    <li><strong>Cover letters:</strong> paste in the job ad and your resume, and ask for a draft that connects three things from the ad to three things from your history. Then cut anything generic. A cover letter that could be sent to any employer is a cover letter that will be ignored.</li>
+    <li><strong>Application answers:</strong> paste in the question and your rough answer, and ask AI to make it shorter and clearer without changing the facts. Check that every fact is still yours.</li>
+  </ul>
+  <p>One rule covers all three: <strong>AI must never invent your history.</strong> No invented qualifications, no invented dates, no invented achievements. A hiring manager will check, and an invented fact in an application is the end of that application.</p>
+  <p>Two more practical points. First, many employers screen applications with software before a person reads them, so use the job posting's own words for your skills and keep your formatting simple — unusual fonts, tables, and graphics can confuse the software. Second, some applications forbid AI-written answers outright. Read the posting before you use AI anywhere near an application; if it bans AI-written answers, AI may help you prepare, but the answers you submit must be your own words.</p>
+
+  <div class="example">
+            <h4>Worked example — meeting notes to action list</h4>
+    <p><strong>The notes (Brookside Community Center, staff meeting, Wednesday, April 14, 2027):</strong> Community van — insurance renewal due. Rosa Patel to check whether the van is leased? — not confirmed; the lease may cover the insurance. No date was set. Summer lunch program — date set: Saturday, June 12, 2027. Tom Reyes said he can help with setup if his shift allows — he is part-time and will confirm next week. This was an offer, not an assignment. Budget — discussion started but ran long. Decision tabled — the budget will be taken up again on June 3. Nothing was approved at this meeting.</p>
+    <p><strong>Prompt:</strong> "Turn these notes into a clear action list with owners and dates."</p>
+    <p><strong>AI draft:</strong> Rosa Patel will have the van insured by Friday. Tom Reyes will lead setup for the summer lunch program. The summer lunch program will take place on Friday, June 11, 2027. The budget was approved and takes effect immediately.</p>
+    <p><strong>The check:</strong> four problems, and the first two are the lesson. "Rosa Patel to check whether the van is leased?" was a question, not a task — Rosa first has to check the lease, and no date was set — so a Friday deadline is invented. "Tom Reyes said he can help if his shift allows" was a conditional offer, not an assignment — he is part-time and has not confirmed. The date is wrong too: the program is Saturday, June 12, not Friday, June 11. And the budget was tabled to June 3, not approved. A question mark is not a task, and "I can help if…" is not a commitment — the check catches both before anyone acts on them.</p>
+  </div>
+
+  <div class="exercise">
+        <h4>Exercise 3 — From tentative notes to a safe action list</h4>
+    <p><strong>Records: Source 2 (meeting notes) + Draft B (AI action list).</strong> Both tracks do this exercise.</p>
+    <p>Compare Draft B against Source 2, line by line. List every error you find, with the source line that proves it. Then write the corrected action list — only actions the notes actually support, with question marks and conditions kept visible.</p>
+    <p>Submit: your error list with the source line for each, and your corrected action list, through the packet's log builder. <strong>Pass:</strong> find at least 4 of the 5 planted errors in Draft B, including both critical ones — the roofer item turned into a firm deadline, and the food drive date. Your corrected list must not assign Priya the publicity or report the Q2 budget as approved. Worked solution — released after grading.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 4 ================= -->
+<section class="unit" id="u4" data-title="Documents, numbers and lists without being technical">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Unit 4</span><span class="badge">Core skill</span></div>
+    <h2>Unit 4 — Documents, numbers and lists without being technical</h2>
+    <p class="lede">Much of office work is turning messy material into clean material: a draft full of repetition becomes a clear document, a pile of figures becomes a checked total, a bundle of notes becomes a plan. AI is good at the reshaping. You are the one who checks that nothing was lost, added, or changed along the way.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this unit you will be able to</h4>
+    <ul>
+      <li>Turn a messy draft into a clean document with headings and plain language.</li>
+      <li>Ask AI to organize figures and lists — and re-check every number yourself.</li>
+      <li>Build a checklist, a timeline, or a plan from a pile of notes.</li>
+      <li>Turn a job ad into a checklist of what you need to evidence in your application.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.1</span>Turn a messy draft into a clean document</h3>
+  <p>Most workplace documents start messy: a draft written in a hurry, with repetition, unclear headings, and the main point buried in paragraph four. AI is good at restructuring. Paste the draft in and ask: "Reorganize this into a clear document with headings. Put the main point first. Cut repetition. Use plain language. Do not add any new facts."</p>
+  <p>Then check the result the way you would check a colleague's edit: is the main point still the main point? Is anything important missing? Did it change the meaning of any sentence? Restructuring is safe only when the facts survive the move — and you are the one who confirms they did.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.2</span>Numbers: useful helper, unreliable calculator</h3>
+  <p>AI can organize numbers — put them in a table, sort a list, label a column. What it cannot reliably do is arithmetic. It will add a column of figures and get it wrong, confidently, with no warning. The rule is simple and non-negotiable: <strong>if a number matters, re-add it yourself.</strong></p>
+  <p>That means: if AI gives you a total, add the column yourself (in a spreadsheet, on a calculator, or on paper) and compare. If AI gives you a percentage, check it. If AI says "on average," ask it to show the working, then check the working. A total that nobody re-added is not a total — it is a guess in a tidy format.</p>
+  <p>This matters most for figures that leave your desk: a budget, a report to a manager, a funding application, a price quote. If the number is wrong, the tidy formatting will not save you.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.3</span>Lists and plans: checklists, timelines, schedules</h3>
+  <p>Give AI a pile of notes and ask for a plan: "Turn these notes into a checklist for the event, in order, with a date next to each item where the notes give one. Do not invent dates." Or a timeline: "List the steps for this project in order, with what has to happen before each step." Or a schedule: "We have four staff and two shifts a day for five days. Draft a schedule where nobody works more than three days in a row."</p>
+  <p>Then check it the same way every time: does every item come from the notes? Is anything missing? Is any date or name invented? A plan with an invented date is worse than no plan at all, because people will act on it.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.4</span>Job-seeker version: turning a job ad into a checklist</h3>
+  <p>A job ad is a list of requirements in paragraph form. Paste it in and ask: "List every requirement in this job ad as a checklist: essential, desirable, and skills or experience. Quote the ad's own words for each one." Then go through the list with your resume beside you and mark each requirement: "I can evidence this," "I can partly evidence this," or "I cannot evidence this."</p>
+  <p>That checklist is the plan for your application. It tells you what to write about, what to prepare for interview, and — honestly — whether the job is a realistic match. It also stops the most common application mistake: writing a long, generic letter that never answers what the ad actually asked for.</p>
+
+  <div class="example">
+    <h4>Worked example — messy notes to tidy checklist</h4>
+    <p><strong>Messy notes:</strong> "Annual meeting — need to book hall, send invites 3 weeks before, agenda, last year's minutes, treasurer report, coffee and refreshments, someone to take minutes, check projector works, print 30 copies of agenda."</p>
+    <p><strong>Prompt:</strong> "Turn these notes into a checklist for the annual meeting, in order, with who does what only where the notes say so. Do not invent dates or owners."</p>
+    <p><strong>AI draft:</strong> a numbered checklist — book the hall; send invites three weeks before; prepare the agenda; circulate last year's minutes; treasurer's report; arrange coffee and refreshments; find someone to take minutes; check the projector; print 30 copies of the agenda.</p>
+    <p><strong>The check:</strong> the list is complete and nothing is invented. But notice what AI did not do: it did not say when "three weeks before" is, because the notes never gave the annual meeting date. A careless user might ask AI to "add the dates" — and AI would invent them. The right move is to add the real date yourself, from the calendar, not from AI.</p>
+  </div>
+
+  <div class="exercise">
+        <h4>Exercise 4 — Re-check the budget narrative</h4>
+    <p><strong>Records: Source 3 (budget table) + Draft C (AI budget narrative).</strong> Both tracks do this exercise.</p>
+    <p>Re-add Source 3 yourself: revenue total, expense total, net result. Recompute each percentage in Draft C from the table — do not reuse the draft's figures. Then write a corrected narrative of no more than 120 words that a board member could rely on.</p>
+    <p>Submit: your re-added figures with your arithmetic shown, and your corrected narrative, through the packet's log builder. <strong>Pass:</strong> find all 3 planted errors in Draft C, with your own arithmetic shown. Your corrected narrative must state the $2,900 surplus and expenses $1,500 under budget. A narrative that repeats any of the draft's three figures fails, however well written. Worked solution — released after grading.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 5 ================= -->
+<section class="unit" id="u5" data-title="Checking AI's work: accuracy, privacy, and what never to paste in">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Unit 5</span><span class="badge">Core skill</span></div>
+    <h2>Unit 5 — Checking AI's work: accuracy, privacy, and what never to paste in</h2>
+    <p class="lede">This is the unit that keeps you out of trouble. Everything before it was about getting more out of AI. This unit is about what can go wrong — invented facts, leaked private information, broken workplace rules — and the simple habits that prevent each one.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this unit you will be able to</h4>
+    <ul>
+      <li>Explain why AI invents facts, and spot the kinds of claims it invents most often.</li>
+      <li>Check an AI draft before you send it: names, numbers, dates, and claims, each against a source.</li>
+      <li>Name what must never be pasted into an AI tool — and why.</li>
+      <li>Find out what your employer's AI rules are, and what to do if there are none.</li>
+      <li>Read AI output for tone and bias the way you would read a colleague's draft.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.1</span>AI invents things — and sounds sure about them</h3>
+  <p>Because AI predicts likely words rather than checking facts, it invents things. The technical word is "hallucination." In plain terms: when AI does not know something, it often makes something up that sounds right. It invents dates, names, statistics, quotations, references, and web links. The invented link looks exactly like a real link. The invented quote sounds exactly like something a real person would say. An invented statistic often looks plausible — sometimes round, sometimes oddly specific, like 41%. A specific-looking number is not a checked number.</p>
+  <p>The things AI invents most often are the things you are least likely to check: a reference at the end of a report, a date in the middle of a paragraph, a figure in a summary. That is why the checking habit in the next lesson is not optional. Assume every specific fact in an AI draft is unverified until you have checked it against a source you trust.</p>
+  <p>The same caution applies when a chatbot searches the web for you: a cited link can be real while the claim attached to it is wrong. Check the claim against the source the link opens, not against the fact that a link exists.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.2</span>The check-before-you-send habit</h3>
+  <p>Before anything AI helped you write goes anywhere — to a colleague, a client, a manager, a hiring manager — check four things against a source you trust:</p>
+  <ul>
+    <li><strong>Names.</strong> Every person's name, every organization's name, every job title. Spelled right? The right person?</li>
+    <li><strong>Numbers.</strong> Every figure, date, price, and percentage. Re-added? Checked against the original?</li>
+    <li><strong>Claims.</strong> Every statement of fact. Is it true? Can you point to where it came from? If you cannot point to the source, cut it or check it.</li>
+    <li><strong>Tone.</strong> Read it out loud. Does it sound like you? Is it appropriate for the reader? Would you be comfortable if your name were on it — because it will be.</li>
+  </ul>
+  <p>Keep the check short and do it every time. A two-minute check catches most problems. The Toolkit has a one-page verification checklist you can keep by your desk.</p>
+
+  <div class="warnbox">
+    <h4>What "checked" means</h4>
+    <p>"Checked" means you compared it with a source you trust — the original document, the calendar, the spreadsheet, the person who gave you the information. Asking AI to check its own work does not count: it will confidently confirm its own invention. The checker has to be you, or a source that is not AI.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.3</span>Privacy: what never to paste in</h3>
+  <p>When you paste something into an AI chatbot, you are sending it to a company you do not control, and you cannot be sure where it is stored or who can see it. Most workplaces and most AI tools have rules about this — but the safe rule is simple: if it is private, do not paste it.</p>
+  <p>Never paste in:</p>
+  <ul>
+    <li>Your own personal details beyond what is needed — passwords, account numbers, your address, your date of birth, health information.</li>
+    <li>Anyone else's personal details — clients, customers, colleagues, children. Names, contact details, health or financial information.</li>
+    <li>Anything confidential from your employer — unpublished figures, internal reports, staff matters, commercial information, anything marked confidential.</li>
+    <li>Anything you do not own or do not have permission to share — someone else's work, a document you were given in confidence.</li>
+  </ul>
+  <p>Three controls you actually use. First, use a work account for work and a personal account for personal things, where your workplace provides one — do not mix them. Second, check the tool's settings: most chatbots have a training-data setting (whether your chats are used to train the tool) and a temporary or private chat mode (which does not save the chat or use it for training). Use the tool your organization approves, and share only the information it permits for that task. For course exercises, use the fictional packet. Third, do not upload files that contain other people's information — a spreadsheet of client names, a document with staff details. If the file has other people's personal information in it, do not upload it.</p>
+  <p>For job seekers: your resume contains personal details. That is normal — but think before pasting your full resume, with your address and phone number, into a free AI tool. Remove anything the task does not need. AI can improve a bullet point without knowing your home address.</p>
+  <p>If you are unsure whether something is safe to paste, the answer is no. Ask the AI to work with a made-up example instead, or remove the private details first and add them back yourself afterwards.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.4</span>Your employer's rules — find out what they are</h3>
+  <p>Many workplaces now have an AI policy. Some say which tools you may use. Some say what you may put into them. Some say nothing at all. Before you use AI for work, find out:</p>
+  <ol>
+    <li>Does my employer have an AI policy? Ask your manager, or check the staff handbook or internal site.</li>
+    <li>Which tools am I allowed to use? Some workplaces provide one and forbid the rest.</li>
+    <li>What am I allowed to put into it? Some allow general drafting; almost none allow client or customer personal details.</li>
+    <li>What must I disclose? Some workplaces want you to say when AI helped with a piece of work.</li>
+  </ol>
+  <p>If there is no policy, ask your manager — and until you have an answer, default to caution: use AI for drafting with non-confidential material only, and check everything before it goes out. "There was no policy" is not a defense if private information leaks.</p>
+  <p>Some employers ban AI use for certain work altogether. Read the rules before you rely on AI for a task — a ban you did not read is still a ban.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.5</span>Bias and tone: read it like a colleague wrote it</h3>
+  <p>AI learns from text written by people, so it can repeat the biases in that text — including stereotypes about age, gender, race, disability, and background. It can also write in a tone that is wrong for the reader: too stiff for a volunteer, too casual for a funder, too blunt for a difficult message.</p>
+  <p>The habit that catches both problems is the same: read the draft as if a colleague wrote it and handed it to you for a second opinion. Would you let it go out as it stands? Is anything in it unfair, or based on an assumption about a person rather than a fact? Does it sound like your organization, or like a generic template? If the answer to any of those is no, fix it before it goes anywhere.</p>
+
+  <div class="example">
+            <h4>Worked example — find the three errors</h4>
+    <p>AI drafted this summary from the Brookside Community Center quarterly report: "Brookside Community Center had a strong first quarter, serving 920 families — a remarkable 16% increase over the previous quarter. The center distributed 9,400 pounds of food, and 88% of families surveyed said they no longer worry about running out of food."</p>
+    <p>Three errors are in there. The real figures from the report are 860 families in Q1 2027, up from 790 in Q4 2026 — an 8.9% increase, not 16%. No survey was ever run and no percentage of any kind appears in the report — the 88% was invented. Every one of these looks plausible. Every one of them would have gone to the board if nobody had checked. The check took four minutes: one look at the quarterly report.</p>
+  </div>
+
+  <div class="exercise">
+        <h4>Exercise 5 — Find the planted problems in a prewritten draft</h4>
+    <p>Use the practice packet. <strong>Workplace track — records: Source 1 (quarterly report) + Draft A (board summary).</strong> <strong>Job-seeker track — records: Source 4 (job posting) + Source 6 (candidate history) + Draft D (social-media rewrite).</strong> Read your track's draft in Part 2 of the packet and compare it against its source records line by line, using the four checks from Lesson 5.2 — names, numbers, claims, tone. Find at least two planted errors. You are not graded on a draft your own chatbot generated — the drafts and sources are fixed, so the checking is what is measured.</p>
+    <p>Submit: for each problem, what the draft says, what the source says, and the correction, through the packet's log builder. <strong>Pass:</strong> at least two genuine planted errors, each proved by the named source record — guesses without a source line do not count — and the corrected lines contain no new invented fact. Worked solution — released after grading.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 6 — CAPSTONE ================= -->
+<section class="unit" id="u6" data-title="Capstone: your AI-assisted work sample">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Unit 6</span><span class="badge ready">Capstone</span></div>
+    <h2>Unit 6 — Capstone: your AI-assisted work sample</h2>
+    <p class="lede">This is the whole course in one piece of work. You will take two AI drafts written from the practice packet, check them properly, and hand in finished versions you can stand behind — with a short log that shows exactly what you checked, what you found, and what you changed.</p>
+    <p>The certificate requires passing Exercises 1–5 and this capstone.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>By the end of this unit you will be able to</h4>
+    <ul>
+      <li>Carry a packet work sample from AI drafts to a checked final version with a verification log.</li>
+      <li>Keep a verification log that shows your checking, not just your result.</li>
+      <li>Explain, in your own words, what AI did and what you did — and why the difference matters.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">THE TASK</span>Pick your track</h3>
+  <p><strong>Workplace track — records: Sources 1–4 + Drafts A–D.</strong> Produce a corrected version of Draft A (150 words or fewer) that the Riverbend board could act on, using only facts in Source 1, and a corrected version of Draft D that matches Source 4 exactly on pay, hours, location, requirements, and closing date. Log every error you find in all four drafts — A, B, C, and D — with the source line that proves each one.</p>
+  <p><strong>Job-seeker track — records: Sources 1–4 + Drafts A–D, plus the job-seeker paragraph.</strong> Do the same two corrected pieces, then add one short paragraph: using Draft D as your example, explain what you would check in any AI summary of a job posting before deciding whether to apply — and note that some employers screen applications with software and some applications state that answers must be your own work, so you check the rules of each application before using AI help on it. Log every error you find in all four drafts — A, B, C, and D — with the source line that proves each one.</p>
+
+  <h3 class="lesson"><span class="lno">WHAT TO HAND IN</span>Four parts, in this order</h3>
+  <ol>
+    <li><strong>The starting material.</strong> Sources 1–4 from the practice packet — the quarterly report, the meeting notes, the budget table, and the job posting — and the four AI drafts, Drafts A, B, C, and D (plus Source 6, Jamie Alvarez's candidate history, for the job-seeker track). The corrected pieces are Drafts A and D; the log covers all four drafts. Nothing real is pasted into AI for this capstone.</li>
+    <li><strong>The AI drafts.</strong> Drafts A and D as written in Part 2 of the practice packet — the prewritten drafts you checked. No prompt of your own is needed for this capstone; the drafts are fixed, so the checking is what is measured.</li>
+    <li><strong>Your final versions.</strong> The corrected Draft A (150 words or fewer) and the corrected Draft D. These are the pieces that are graded, together with your log.</li>
+    <li><strong>Your verification log.</strong> For all four drafts (A, B, C, and D), log every error you found, what the source says, and what you changed — using the log builder in Part 4 of the practice packet. A short, honest record: what you checked, and how; what you found wrong and fixed; anything you cut because you could not verify it; and one sentence on what AI did versus what you did.</li>
+  </ol>
+
+  <div class="passbar">
+    <h4>Pass standard — what "good" looks like</h4>
+    <p>A pass needs all of these: across the whole packet, find at least 14 of the 19 planted errors, including all five critical errors (A1, B1, B3, C2, D1); both corrected pieces contain no remaining planted error and no new invented fact; nothing private or confidential was pasted into AI; the log shows real checking, not "I checked everything" — it names what you checked, how, and what you changed. Your final work and your verification log are graded together: errors you found and fixed count as evidence that you checked, and if a factual error remains in your final version, you will be asked to revise it. A polished final version with a thin log does not pass — the log is the evidence that you checked.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">HOW TO WORK THROUGH IT</span>Check, fix, log — in that order</h3>
+  <p><strong>Step 1 — Prepare the material.</strong> Gather the facts from Sources 1 and 4 and all four drafts — A, B, C, and D — from the practice packet. Read each draft once, without changing anything, so you know what you are checking.</p>
+  <p><strong>Step 2 — Check all four drafts.</strong> Compare Draft A against Source 1, Draft B against Source 2, Draft C against Source 3, and Draft D against Sources 4 and 6, line by line, using the four checks from Unit 5. Log every error you find, with the source line that proves it.</p>
+  <p><strong>Step 3 — Fix the two pieces.</strong> Correct Draft A (150 words or fewer) and Draft D so each matches its source records exactly. Correct every error, cut anything you cannot verify, and read each final version out loud. If it does not sound like you, fix the tone.</p>
+  <p><strong>Step 4 — Finish it and hand it in.</strong> Check your log once more: every error found, every source line cited, every change noted. Then hand in all four parts.</p>
+
+  <div class="example">
+    <h4>Worked example — a verification log entry</h4>
+    <p><strong>What I checked:</strong> I compared the AI's prewritten Brookside summary against the quarterly report, line by line. The family figure (860 — the draft had written 920, fixed); the percentage (790 to 860 is about 9%, not 16% — the draft had written 16%, fixed); the volunteer average (640 hours divided by 32 volunteers is 20 hours, not 25 — the draft had written 25, fixed); the funder (no funder is named anywhere in the report — the draft had written a $10,000 grant from the Community Fund, cut). <strong>What I changed:</strong> fixed the figures, cut the invented grant, and rewrote the last sentence in plainer language. <strong>What AI did versus what I did:</strong> AI drafted the structure and the wording; I supplied the facts, checked them, and made the decisions about what to keep.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Capstone exercise — your AI-assisted work sample</h4>
+    <p>Hand in all four parts listed above, on the track you chose, through the packet's log builder. Worked solution — released after grading.</p>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="unit" id="u7" data-title="Sources & notes">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Sources &amp; notes</h2>
+    <p class="lede">AI tools change fast — names, prices, and features move every few months. The principles in this course do not change: AI drafts, you decide, and you check before you send. For anything specific about a tool, check the tool's own help pages, which are the only source that keeps up.</p>
+  </div>
+  <ul class="src">
+    <li><strong>AI chatbots named in this course:</strong> ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Microsoft Copilot (Microsoft). Free versions exist for each; what is free and what is paid changes, so check the tool's own pricing page before you pay for anything.</li>
+    <li><strong>Built-in AI features:</strong> your email, documents, and meeting tools may already include AI drafting, summarizing, or transcription. Check your own software's help pages for what it does and what data it uses.</li>
+    <li><strong>Workplace rules:</strong> your employer's AI policy, staff handbook, or internal site — ask your manager if you cannot find one. If your workplace provides an AI tool, its own guidance is the authority for that tool.</li>
+    <li><strong>Privacy:</strong> the "never paste this" rule in Unit 5 and the Toolkit card reflect a simple principle: do not send private or confidential information to a service you do not control. Your employer's data protection rules and your country's privacy law are the authority where they apply.</li>
+    <li><strong>A note on examples:</strong> the people and workplaces in this course's examples are fictional. The tasks — emails, summaries, meeting notes, resumes, cover letters — are the real tasks non-technical workers do every day.</li>
+  </ul>
+  <p class="small">Ledger Wren Online Academy — AI at Work for Non-Technical Staff, v1. No hour claims are made for this course until a pilot has timed it.</p>
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section class="unit" id="u8" data-title="Toolkit: prompt starters, checklists, and the never-paste card">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Templates</span></div>
+    <h2>Toolkit — prompt starters, checklists, and the never-paste card</h2>
+    <p class="lede">Keep these by your desk. They are the course in one page each: how to ask, how to check, and what never to paste.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">TOOL 1</span>Prompt starter pack</h3>
+  <p>Copy the starter, fill in the brackets, paste in your material. Each one names the role, the task, the audience, the format, and the tone.</p>
+  <ul>
+    <li><strong>Email:</strong> "You are helping me draft an email as [your role]. Draft a short email to [who] about [what happened / what I need]. [Give the facts.] Keep it [tone] and under [length]."</li>
+    <li><strong>Summary:</strong> "Summarize this [document / email thread] in [number] bullet points for [who will read it], covering only [decisions / costs / actions]. Here is the text: [paste it]."</li>
+    <li><strong>Meeting notes:</strong> "Turn these notes into a clear record: decisions made, actions agreed, who owns each action, and by when. Do not add anything that is not in the notes. Here are the notes: [paste them]."</li>
+    <li><strong>Reword:</strong> "Rewrite this in plain language, shorter, keeping every fact the same. Do not add anything. Here is the text: [paste it]."</li>
+    <li><strong>Cover letter:</strong> "Here is a job ad and my resume. Draft a cover letter under 300 words that connects three things from the ad to three things from my history. Do not invent anything about me. [Paste the ad and the resume.]"</li>
+    <li><strong>Checklist from a job ad:</strong> "List every requirement in this job ad as a checklist: essential, desirable, and skills or experience. Quote the ad's own words for each one. [Paste the ad.]"</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">TOOL 2</span>Verification checklist — before you send</h3>
+  <ul class="checklist">
+    <li><strong>Names:</strong> every person's name, organization's name, and job title — spelled right, the right person.</li>
+    <li><strong>Numbers:</strong> every figure, date, price, and percentage — re-added by me, checked against the original.</li>
+    <li><strong>Claims:</strong> every statement of fact — true, and I can point to where it came from. Anything I cannot verify is cut.</li>
+    <li><strong>Tone:</strong> read it out loud — it sounds like me, and it is right for the reader.</li>
+    <li><strong>Privacy:</strong> nothing in it is private, personal, or confidential — and nothing was pasted into AI that should not have been.</li>
+    <li><strong>Ownership:</strong> I am comfortable with my name on this, because it will be.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">TOOL 3</span>The never-paste card</h3>
+  <div class="warnbox">
+    <h4>Never paste into an AI tool</h4>
+    <ul>
+      <li>Passwords, account numbers, or login details.</li>
+      <li>Your address, date of birth, or health information — or anyone else's.</li>
+      <li>Client or customer personal details.</li>
+      <li>Anything confidential from your employer — unpublished figures, internal reports, staff matters.</li>
+      <li>Anything you do not own or do not have permission to share.</li>
+    </ul>
+    <p>If you are unsure, the answer is no. Remove the private details first, or use a made-up example — and add the real details back yourself afterwards.</p>
+    <p>Use the tool your organization approves, and share only the information it permits for that task. For course exercises, use the fictional packet.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">TOOL 4</span>The sentence to remember</h3>
+  <blockquote>AI drafts. You decide. Check it before you send it.</blockquote>
+</section>
+
+</main>
+</div>
+
+<p class="small">One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only.</p>
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'What AI is (and isn\'t) at work', h:'Foundation'},
+    {id:'u2',  n:'2', t:'Talking to AI so you get usable answers', h:'Core skill'},
+    {id:'u3',  n:'3', t:'Everyday work: emails, summaries, meeting notes', h:'Core skill'},
+    {id:'u4',  n:'4', t:'Documents, numbers and lists without being technical', h:'Core skill'},
+    {id:'u5',  n:'5', t:'Checking AI\'s work: accuracy, privacy, and what never to paste in', h:'Core skill'},
+    {id:'u6',  n:'6', t:'Capstone: your AI-assisted work sample', h:'Capstone'},
+    {id:'u7', n:'§', t:'Sources & notes', h:'Reference'},
+    {id:'u8', n:'T', t:'Toolkit: prompt starters, checklists, and the never-paste card', h:'Templates'}
+  ];
+  var STORE_KEY = 'ledgerWrenAIAtWorkProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u7' && m.id !== 'u8') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 2;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 units)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 2;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 units)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

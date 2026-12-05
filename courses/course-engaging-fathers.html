@@ -1,0 +1,814 @@
+<!doctype html>
+<!-- Engaging Fathers — What Actually Works — Ledger Wren Online Academy, First edition (built 2026-12-03) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Engaging Fathers: What Actually Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  figure.chart{margin:18px 0}
+  figure.chart img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  figure.chart figcaption{font-size:.86rem;color:var(--ink2);margin-top:8px}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Engaging Fathers</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no scored work and no mark to earn. On finishing, you receive a Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">6 modules</span><span class="badge">Self-paced</span><span class="badge">Planned price: $59</span><span class="badge occ">Preview course</span></div>
+    <h2>Engaging Fathers — What Actually Works</h2>
+    <p class="subtitle">How to reach, keep, and work with fathers in family services</p>
+    <p class="lede">Most family services are built, staffed, and scheduled around mothers — and then everyone wonders why fathers do not show up. This course is about closing that gap: referral language that invites a father in, a first session that earns a second one, and what to do when a father is reluctant or angry.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>Please read first: about CEU credit</h4>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Six modules, each with worked examples and exercises.<br>
+    Two fictional composite families carried through the course: the Bennett family in the worked examples, and the Diallo family in the exercises — so no worked example solves an exercise for you.<br>
+    Model answers to every exercise, a glossary, and scripts you can adapt for your own referrals, invitations, and first sessions.<br>
+    A Certificate of completion when you finish.</p>
+  </div>
+
+  <p><em>The Bennett family and the Diallo family are fictional composites created for teaching. They describe no real person or family. Any resemblance to a real family is coincidence.</em></p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. This course is facilitated support and practice, not therapy, and it is not legal, medical, or clinical advice; confirm anything consequential with a qualified professional in your own jurisdiction.</p>
+
+  <h3 class="lesson">Before you start</h3>
+
+  <h4>How to use this course</h4>
+  <p>This is a practice course, not a theory course. Every module ends with something to do: rewrite a referral, plan a first session, or rehearse a hard conversation. The worked examples show the shape of good practice on the Bennett family; the exercises ask you to do the same work on the Diallo family, so you are practicing rather than copying.</p>
+
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Family support workers</strong> who meet fathers at the door, on the phone, or in the waiting room — and want more of them to come back.</li>
+    <li><strong>Case managers</strong> who write referrals and case plans that mention fathers in one line and then never see them.</li>
+    <li><strong>Fatherhood program staff</strong> who run groups, coaching, or one-to-one work with fathers and want a steadier way to hold the hard sessions.</li>
+    <li><strong>Supervisors and team leads</strong> who want their whole team speaking to fathers the same way.</li>
+  </ul>
+
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Write referral language that names the father as a parent in his own right, not as an add-on to the mother&rsquo;s case.</li>
+    <li>Make the first contact — call, letter, or text — in a way a father is likely to answer.</li>
+    <li>Run a first session that sets a clear purpose, earns trust, and ends with a next step the father chose.</li>
+    <li>Tell reluctance apart from risk, and respond to each differently.</li>
+    <li>Stay steady and safe when a father is angry, and know when to end a session.</li>
+    <li>Keep a father engaged across weeks, not just through the first meeting.</li>
+  </ol>
+
+  <h4>How it is built</h4>
+  <p>Six modules. Each opens with the idea, works it through on the Bennett family, and closes with exercises on the Diallo family. Model answers begin on the page marked Answers — work the exercise before you turn to it, because the point is the reasoning and not the wording.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read this overview, then Modules 2, 3, and 5. That covers the invitation, the first session, and the angry father — which is most of what goes wrong in the first month.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for a team training day or a staff induction.</p>
+  </div>
+
+  <h4>A note on the author</h4>
+  <p>This course was written by Georgina Horton, who holds a Doctor of Social Work (DSW) and has experience designing and running a fatherhood program. It is written from that practice experience, not from a clinic: this course is facilitated support and practice, not therapy. Georgina is not a clinician, and nothing here is clinical treatment. If a father you work with needs clinical help, refer him to a qualified clinician — that is good practice, not a failure of yours.</p>
+
+  <h4>A note on safety</h4>
+  <p>Engaging fathers never means putting a mother or a child at risk. Where there is a history of domestic abuse or coercive control, or where a court order limits contact, the safety of the mother and children comes first, and engagement happens only inside the limits your agency, your supervisor, and the law set. Module 4 covers how to tell reluctance apart from risk, and what to do when the answer is risk.</p>
+
+  <h3 class="lesson">The cases</h3>
+
+  <h4>Meet the Bennett family — the worked examples</h4>
+  <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+  <p>Daniel Bennett is 34, the father of two children — Maya, 7, and Leo, 4. He works night shifts at a warehouse and lives apart from the children&rsquo;s mother, Priya, after the couple separated eighteen months ago. The children live with Priya. Daniel sees them most weekends. A family support service has been working with Priya for three months, and Daniel has been mentioned in the file exactly twice: once as an emergency contact, once as &ldquo;father — not engaged.&rdquo; Nobody has ever called him.</p>
+
+  <h4>Meet the Diallo family — the exercises</h4>
+  <p><em>Fictional composite. The Diallo family describes no real person or family.</em></p>
+  <p>Amadou Diallo is 29, the father of one child — Aisha, 3. He lives with Aisha&rsquo;s mother, Fatou, and works days as a delivery driver. Aisha&rsquo;s nursery raised a concern about her speech, and a family support worker has been visiting Fatou at home for a month. Amadou has been at work for every visit. The worker has never met him, and the case notes describe him as &ldquo;father — works days, not seen.&rdquo; Your exercises are about Amadou.</p>
+
+  <div class="outcomes">
+    <h4>The conversation this course exists to settle</h4>
+    <p>A case manager writes in a file: &ldquo;Father not engaged.&rdquo;<br>
+    A supervisor reads it and asks: did anyone actually invite him?<br>
+    Nobody in the room can answer, and the case moves on. By the end of Module 2 you will be able to answer it — and to fix it.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Why fathers go missing">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Why fathers go missing</h2>
+    <p class="lede">Fathers rarely refuse family services. Far more often, the service never actually reaches them — and the file then records the absence as the father&rsquo;s choice.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The file writes the father out first</h3>
+  <p>Read a typical case file and count how the father appears. He is usually an emergency contact, a line in the genogram, or a single sentence: &ldquo;Father — not engaged.&rdquo; The mother is the client. The father is a footnote. Then the service plans around the mother, schedules around the mother, and reports on the mother — and is surprised when the father does not turn up to a plan he was never part of.</p>
+  <p>Daniel Bennett&rsquo;s file is the pattern. Three months of work with Priya, and Daniel mentioned twice. Nobody called him, nobody wrote to him, and nobody asked Priya whether Daniel should be invited. The file still says &ldquo;not engaged,&rdquo; as if he had been asked and had said no.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Services are built for the parent who is home in the day</h3>
+  <p>Appointments run 9 to 5. Home visits happen when the children are home from school. Groups meet on weekday mornings. A father who works nights, like Daniel, or days, like Amadou Diallo, cannot attend any of it without losing pay or sleep — and most will not ask for the exception, because asking means explaining that the service did not think of him in the first place.</p>
+  <p>None of this is anyone&rsquo;s fault in particular, which is exactly why it persists. Every part of the system is reasonable on its own. Added together, they form a door that only opens for one parent.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>Referrers ask for a man, and most agencies have no answer</h3>
+  <p>Families themselves often say it plainly: they want a male worker, or at least a worker who has thought about what a father needs. A mother may say her partner will not talk to &ldquo;another woman telling him how to parent.&rdquo; A father may say he has never once been in a room where another father was present. These are not preferences to argue with. They are information about what the service has to offer before a father will trust it.</p>
+  <p>The honest response is not to promise a male worker you do not have. It is to be able to say what you <em>do</em> offer a father: a named worker, an evening slot, a first session that is about him and his children rather than about what he has done wrong.</p>
+
+  <h3 class="lesson"><span class="lno">4</span>What fathers actually say when they are asked</h3>
+  <p>When fathers who did engage are asked what made the difference, the answers are stubbornly ordinary:</p>
+  <ul>
+    <li>Someone called <strong>him</strong> — directly, by name — instead of leaving a message with the mother.</li>
+    <li>The invitation said what the work was <strong>for</strong>, in plain language, and what would happen in the first meeting.</li>
+    <li>The first meeting was at a time he could actually attend, and short enough to fit around work.</li>
+    <li>Nobody opened with a problem. The first conversation was about his children and what he wanted for them.</li>
+    <li>He was treated as a parent with something to offer, not as a risk to be managed.</li>
+  </ul>
+  <p>None of those requires a new program. All of them require someone to decide that the father is a client, and then to act like it.</p>
+
+  <div class="warnbox">
+    <h4>The sentence worth memorizing</h4>
+    <p>&ldquo;Father not engaged&rdquo; is not a fact about the father. It is a fact about the service — until someone can show the invitation, the call, and the time offered.<br>
+    Write the invitation down. If it does not exist, the father was never engaged, and the file should say so.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5</span>What engaging a father is — and is not</h3>
+  <table>
+    <tr><th>Engaging a father is</th><th>Engaging a father is not</th></tr>
+    <tr><td>Inviting him as a parent in his own right</td><td>Using him as a messenger to the mother</td></tr>
+    <tr><td>Asking what he wants for his children</td><td>Telling him what he has done wrong</td></tr>
+    <tr><td>Offering times he can attend</td><td>Recording him as absent from a meeting he could not attend</td></tr>
+    <tr><td>Working with the mother <em>and</em> the father</td><td>Choosing a side in the parents&rsquo; relationship</td></tr>
+    <tr><td>Keeping the children&rsquo;s safety first, always</td><td>Putting engagement ahead of safety</td></tr>
+  </table>
+
+  <div class="exercise">
+    <h4>Exercise 1</h4>
+    <p><strong>1.1</strong>&nbsp; Look at the Diallo family as described in Start here. List every point at which the service could have reached Amadou Diallo in the past month and did not — the referral, the visits, the case notes. For each one, say what should have happened instead.<br>
+    <strong>1.2</strong>&nbsp; A colleague says, &ldquo;Fathers just don&rsquo;t want to engage. We&rsquo;ve tried.&rdquo; Using this module, write the three-sentence reply that asks for the evidence — the invitation, the call, and the time offered.<br>
+    <strong>1.3</strong>&nbsp; Think of one father on your own current caseload who is recorded as not engaged. Write down, honestly, what invitation he actually received. If the answer is &ldquo;none,&rdquo; write the first step you will take this week.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Referral language that invites a father in">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Referral language that invites a father in</h2>
+    <p class="lede">The referral is the first invitation, and most of them fail it. They describe the mother&rsquo;s needs, list the father as a risk or an absence, and give him no reason to answer the phone.</p>
+  </div>
+
+  <h3 class="lesson">What goes wrong in a referral</h3>
+  <p>A referral usually travels from one worker to another, and the father&rsquo;s name travels with it — but not his voice. Common versions:</p>
+  <ul>
+    <li><strong>The absent father:</strong> &ldquo;Father not involved.&rdquo; Nobody knows whether he was asked.</li>
+    <li><strong>The problem father:</strong> &ldquo;Father has anger issues / is resistant.&rdquo; A label arrives before the man does.</li>
+    <li><strong>The invisible father:</strong> he is not mentioned at all. The referral is about a mother and her children, and he does not exist in it.</li>
+  </ul>
+  <p>Each version does the same damage: the worker who receives it has already decided who this father is before meeting him, and the father, if he ever sees the words, has every reason not to come back.</p>
+
+  <h3 class="lesson">The worked example: inviting Daniel Bennett in</h3>
+  <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+  <p>Daniel Bennett has never been contacted. The service has been working with Priya for three months. Here is the referral the worker writes now — and the call that follows it.</p>
+
+  <div class="example">
+    <h4>Worked example — the referral, rewritten</h4>
+    <p><strong>Before:</strong> &ldquo;Mother engaged, father not engaged. Father works nights, hard to reach.&rdquo;</p>
+    <p><strong>After:</strong> &ldquo;Daniel Bennett, 34, father of Maya (7) and Leo (4). Lives apart from the children&rsquo;s mother, Priya, and sees the children most weekends. Works night shifts at a warehouse, so daytime appointments do not suit him. He has not been contacted yet. Priya says he is a steady weekend presence and wants him involved in the children&rsquo;s routines. Ask: invite Daniel to a first meeting at a time that fits his shifts, to talk about Maya&rsquo;s school mornings and Leo&rsquo;s bedtime routine, which are the two things Priya has raised. Contact: evenings after 6 p.m. are best; he answers texts faster than calls.&rdquo;</p>
+    <p>Notice what changed. The father has a name, an age, a relationship with his children, a schedule, and a reason to be invited. The referral names what the work is <em>for</em>, and it tells the next worker how to reach him. Nothing in it labels him.</p>
+  </div>
+
+  <div class="example">
+    <h4>Worked example — the first call to Daniel Bennett</h4>
+    <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+    <p><strong>Worker:</strong> &ldquo;Hello, is that Daniel Bennett? My name is Sam, I work with the family support service that has been working with Priya. I&rsquo;m calling you directly because you&rsquo;re Maya and Leo&rsquo;s dad, and I&rsquo;d like to hear from you about how they&rsquo;re doing.&rdquo;</p>
+    <p><strong>Daniel:</strong> &ldquo;Is something wrong? Has something happened?&rdquo;</p>
+    <p><strong>Worker:</strong> &ldquo;Nothing has happened. Priya mentioned you&rsquo;re the one who does weekends with them, and Maya&rsquo;s school mornings have been difficult lately. I&rsquo;d like to meet you — twenty minutes, at a time that fits your shifts — to talk about what mornings look like from your side and what might help. Would an evening this week work, or would Saturday morning be better?&rdquo;</p>
+    <p><strong>Daniel:</strong> &ldquo;Saturday morning, I suppose. What do I need to bring?&rdquo;</p>
+    <p><strong>Worker:</strong> &ldquo;Nothing. Just yourself. I&rsquo;ll text you the time and the address so you have it in writing. Thank you for taking the call.&rdquo;</p>
+    <p>Five things make this call work. It names him as the father, not as a problem. It says why <em>he</em> is being called. It answers the fear — &ldquo;nothing has happened&rdquo; — before he has to ask twice. It offers two real choices of time. And it ends with a text, so the arrangement exists in writing and he does not have to remember it after a night shift.</p>
+  </div>
+
+  <h3 class="lesson">The four parts of an invitation that works</h3>
+  <table>
+    <tr><th>Part</th><th>What it sounds like</th></tr>
+    <tr><td><strong>Name him as a parent</strong></td><td>&ldquo;You&rsquo;re Maya and Leo&rsquo;s dad, and I&rsquo;d like to hear from you.&rdquo;</td></tr>
+    <tr><td><strong>Say what it is for</strong></td><td>&ldquo;To talk about school mornings and bedtime — the two things that are difficult right now.&rdquo;</td></tr>
+    <tr><td><strong>Say what will happen</strong></td><td>&ldquo;Twenty minutes. Just a conversation. Nothing to bring.&rdquo;</td></tr>
+    <tr><td><strong>Offer a real choice</strong></td><td>&ldquo;An evening this week, or Saturday morning — which suits your shifts?&rdquo;</td></tr>
+  </table>
+
+  <h3 class="lesson">Letters and texts</h3>
+  <p>Not every father can be reached by phone. A short letter or text follows the same four parts, and it has one advantage a call does not: he can read it twice, show it to someone he trusts, and answer in his own time.</p>
+  <blockquote>&ldquo;Dear Mr. Bennett, I am writing to you as Maya and Leo&rsquo;s father. I work with the family support service that has been working with Priya. I would like to meet you for twenty minutes to talk about Maya&rsquo;s school mornings and Leo&rsquo;s bedtime routine. I can meet on a weekday evening or a Saturday morning — whichever fits your shifts. Please reply to this number, or call me on [number], and we will fix a time. Thank you. Sam [surname], Family Support Worker.&rdquo;</blockquote>
+  <p>Keep it short. One page at most, and one reason to come. A letter that lists every concern the service has about the family is not an invitation; it is a summons.</p>
+
+  <div class="warnbox">
+    <h4>Language to leave out of every referral</h4>
+    <p>&ldquo;Not engaged,&rdquo; &ldquo;resistant,&rdquo; &ldquo;hard to reach,&rdquo; &ldquo;uncooperative,&rdquo; &ldquo;absent father.&rdquo; Each one is a conclusion about a man the writer may never have met. If you have not contacted him, write &ldquo;not yet contacted.&rdquo; If he declined, write what he actually said, and what was offered. The file should record what the service did, not what the service assumed.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2</h4>
+    <p><strong>2.1</strong>&nbsp; Write your own invitation to Amadou Diallo. Amadou is 29, father of Aisha (3), lives with Fatou, works days as a delivery driver, and has never met the family support worker who has been visiting Fatou at home for a month. Aisha&rsquo;s nursery raised a concern about her speech. Write either a short phone script (about ten lines) or a letter of no more than 150 words. Use the four parts from this module: name him as a parent, say what it is for, say what will happen, offer a real choice.<br>
+    <strong>2.2</strong>&nbsp; Rewrite this referral line about Amadou so that a worker receiving it would know who he is and how to reach him: &ldquo;Father works days, not seen.&rdquo;<br>
+    <strong>2.3</strong>&nbsp; Amadou does not answer the first call and does not reply to the text. Write the second attempt — what you would say, when you would try, and what you would do differently from the first attempt.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: The first session">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>The first session</h2>
+    <p class="lede">A father decides in the first ten minutes whether there will be a second session. The first session is not where the work happens — it is where the working relationship is either built or lost.</p>
+  </div>
+
+  <h3 class="lesson">What the first session is for</h3>
+  <p>Three things, and only three. First, the father leaves knowing who you are and what the service does. Second, he leaves having said something about his children that mattered to him — not something he was asked to admit. Third, he leaves with a next step he chose, at a time he agreed. Everything else — assessment, planning, referrals — can wait for session two.</p>
+  <p>The most common mistake is to treat the first session as a data-gathering exercise. A father who spends twenty minutes answering questions about his history, his income, and his relationship will not come back to be asked more questions. He will come back if he felt heard about his children.</p>
+
+  <h3 class="lesson">The worked example: Daniel Bennett&rsquo;s first session</h3>
+  <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+
+  <div class="example">
+    <h4>Worked example — twenty minutes with Daniel Bennett</h4>
+    <p><strong>Minutes 0–3 — Welcome and purpose.</strong> &ldquo;Thank you for coming on a Saturday. I&rsquo;m Sam. I work with the family support service. Priya and I have been working on Maya&rsquo;s school mornings and Leo&rsquo;s bedtime. I wanted to hear from you, because you do the weekends with them and you see a side of their week I don&rsquo;t. Twenty minutes today, and then we&rsquo;ll decide together whether there&rsquo;s anything useful in meeting again.&rdquo;</p>
+    <p><strong>Minutes 3–12 — His view of his children.</strong> &ldquo;Tell me about a good weekend with Maya and Leo. What does a morning look like when it goes well?&rdquo; Daniel describes Saturday breakfast, Maya reading to Leo, the walk to the park. Sam asks what Maya is like when she is worried, and what Leo does when he cannot sleep. Daniel does most of the talking. Sam writes nothing down until Daniel pauses.</p>
+    <p><strong>Minutes 12–17 — One small, shared goal.</strong> &ldquo;Priya mentioned mornings are hard on school days. You said Maya is calmer after a weekend where she knows what is happening next. Would it help if we worked on a simple morning routine — the same steps, in the same order — that works at both houses? You would not have to change anything big, and I can write it down so you and Priya both have the same version.&rdquo; Daniel agrees to try it for two weeks.</p>
+    <p><strong>Minutes 17–20 — The next step, chosen by him.</strong> &ldquo;Shall we meet again in two weeks, same time, and see how the routine went? Or would a phone call suit you better?&rdquo; Daniel chooses the meeting. Sam texts him the time before he leaves the building.</p>
+    <p>What did not happen: no history-taking, no forms, no lecture about attendance, no mention of anything in the file Daniel has not been told about. The session was about his children, in his words, and it ended with something he had agreed to — not something he had been told to do.</p>
+  </div>
+
+  <h3 class="lesson">The room matters</h3>
+  <ul>
+    <li><strong>Time:</strong> offer evenings or Saturdays where you can. A father who has taken time off work to attend is already paying for the session; do not waste it by starting late.</li>
+    <li><strong>Length:</strong> twenty to thirty minutes for a first meeting is enough. A father who expected an hour of questions and got a short, focused conversation is a father who will come back.</li>
+    <li><strong>Seating:</strong> sit beside him, not across a desk. A desk between two people is a barrier, and fathers who have sat across desks from officials before will read it as one.</li>
+    <li><strong>Children:</strong> if the children are present, greet them first. A father watches how you speak to his children, and it tells him more about you than anything you say to him.</li>
+  </ul>
+
+  <h3 class="lesson">Questions that open, questions that close</h3>
+  <table>
+    <tr><th>Opens the conversation</th><th>Closes it down</th></tr>
+    <tr><td>&ldquo;Tell me about a good weekend with them.&rdquo;</td><td>&ldquo;Why weren&rsquo;t you at the last meeting?&rdquo;</td></tr>
+    <tr><td>&ldquo;What does Maya do when she&rsquo;s worried?&rdquo;</td><td>&ldquo;Do you understand why we&rsquo;re involved?&rdquo;</td></tr>
+    <tr><td>&ldquo;What would you like to be different by Christmas?&rdquo;</td><td>&ldquo;Are you going to cooperate with the plan?&rdquo;</td></tr>
+    <tr><td>&ldquo;What works at your house that we should keep?&rdquo;</td><td>&ldquo;Can you explain your living arrangements?&rdquo;</td></tr>
+  </table>
+
+  <div class="warnbox">
+    <h4>Do not ambush him with the file</h4>
+    <p>Never open a first session with information from the file that the father has not been told about — a concern raised by someone else, a note from another agency, a decision already made. If there is something he needs to know, tell him before the meeting, in plain language, and give him time to think. A first session that begins with a surprise is a last session.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3</h4>
+    <p><strong>3.1</strong>&nbsp; Write a first-session plan for Amadou Diallo. Amadou is 29, father of Aisha (3), works days as a delivery driver, and has agreed to meet you for twenty minutes on a Saturday morning. Aisha&rsquo;s nursery raised a concern about her speech. Plan the session in four parts — welcome and purpose, his view of Aisha, one small shared goal, the next step — and write the opening sentence you will actually say.<br>
+    <strong>3.2</strong>&nbsp; Amadou arrives ten minutes late and says he almost did not come because he thought the meeting was &ldquo;about what I&rsquo;m doing wrong.&rdquo; Write the two or three sentences you would say in reply.<br>
+    <strong>3.3</strong>&nbsp; List three questions you would <em>not</em> ask in a first session with Amadou, and say why each one can wait.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: When a father is reluctant">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>When a father is reluctant</h2>
+    <p class="lede">Reluctance is information, not defiance. A father who will not engage is usually telling you something about what he expects from the service — and he is usually right about at least part of it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What reluctance usually means</h3>
+  <p>Before you decide a father is unwilling, check the four most common reasons:</p>
+  <ul>
+    <li><strong>He has been judged before.</strong> A father who has sat in a room where a professional spoke to the mother and about him will assume the next room is the same. He is not being difficult; he is protecting himself.</li>
+    <li><strong>He does not know what is being asked.</strong> &ldquo;Come to a meeting&rdquo; is not an invitation. A father who does not know the purpose, the length, or whether he will be blamed will reasonably stay away.</li>
+    <li><strong>It costs him something.</strong> Lost pay, a shift swapped, a bus fare, childcare for the other children. If the service has not asked what it costs him to attend, it has not really invited him.</li>
+    <li><strong>He does not think it will help his children.</strong> This is the most honest reason, and the one most worth hearing. If he is right, the service should change its offer, not argue with him.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2</span>Reluctance is not risk — but you must be able to tell them apart</h3>
+  <div class="warnbox">
+    <h4>Stop and check: is this reluctance, or is it risk?</h4>
+    <p>Reluctance looks like: missed appointments, short answers, &ldquo;I&rsquo;m busy,&rdquo; a father who comes once and does not return. Respond with patience, a better offer, and a different time.</p>
+    <p>Risk looks like: threats, intimidation, a history of violence or coercive control, a court order limiting contact, or a mother or child who is afraid. Respond with your agency&rsquo;s safeguarding procedure, your supervisor, and the law — not with persistence. <strong>Never press for engagement where there is a risk to a mother or a child.</strong> If you are unsure which one you are looking at, ask your supervisor before you make the next contact. That is not overcautious; it is the job.</p>
+  </div>
+  <p>The distinction matters in both directions. Treating risk as reluctance puts people in danger. Treating reluctance as risk writes a father off who only needed a better invitation.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Daniel Bennett goes quiet</h3>
+  <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+  <p>Daniel Bennett came to the first session and agreed to try the morning routine for two weeks. Then he missed the second meeting, did not answer two texts, and did not return a call. The file is about to say &ldquo;disengaged.&rdquo;</p>
+
+  <div class="example">
+    <h4>Worked example — responding to reluctance, step by step</h4>
+    <p><strong>Step 1 — Check what happened, not what it means.</strong> Sam checks the record: Daniel works nights, and the second meeting was booked for a Saturday morning after a run of night shifts. The texts went out at 9 a.m. on weekdays. No one asked whether the time still suited him.</p>
+    <p><strong>Step 2 — One more attempt, different in kind.</strong> Sam sends a short text in the evening: &ldquo;Hi Daniel, it&rsquo;s Sam. No problem about Saturday — I know the shifts make mornings hard. The routine seemed to be helping Maya, and I&rsquo;d like to hear how it went from your side. Would a phone call on a weekday evening suit you better? Ten minutes is enough. Sam.&rdquo;</p>
+    <p><strong>Step 3 — Name the choice, not the failure.</strong> Daniel replies the next evening: &ldquo;Sorry, work&rsquo;s been mad. Mornings are better actually, just not after nights.&rdquo; Sam does not lecture him about the missed meeting. Sam asks which Saturday suits him and books it.</p>
+    <p><strong>Step 4 — Change the offer.</strong> At the next meeting Sam says: &ldquo;Let&rsquo;s agree the plan differently. You tell me which Saturdays are after a rest day, and I&rsquo;ll book those. And if a shift changes, text me and we move it — no explanation needed.&rdquo; Daniel attends the next three meetings.</p>
+    <p>The lesson is not that persistence wins. It is that the service changed its offer — the time, the channel, and the rule about rearranging — and the reluctance disappeared, because the reluctance had been about the offer all along.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4</span>What to do when a father says no</h3>
+  <ul>
+    <li><strong>Accept it plainly.</strong> &ldquo;That&rsquo;s your choice, and I respect it.&rdquo; A father who is argued with after saying no will not say yes next time.</li>
+    <li><strong>Leave the door open, with a date.</strong> &ldquo;If anything changes, or if you want to talk about Maya and Leo, my number is [number]. I&rsquo;ll check in again in a month, unless you&rsquo;d rather I didn&rsquo;t.&rdquo;</li>
+    <li><strong>Record what was offered and what he said.</strong> &ldquo;Offered Saturday 10 a.m. and weekday evening call. Declined, said work is too busy this month. Will check in again in four weeks.&rdquo; That is a record of the service&rsquo;s work, not a judgment on the father.</li>
+    <li><strong>Ask the mother, once, whether there is a better route.</strong> She may know a time, a place, or a person he will listen to. Ask once, and do not put her in the middle of it.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 4</h4>
+    <p><strong>4.1</strong>&nbsp; Amadou Diallo agreed to a first session, then canceled twice — once because of a delivery shift, once without explanation — and has not replied to your last text. Using the four steps from the Bennett example, write what you would do next: what you would check, what your next message would say, and what you would change about the offer.<br>
+    <strong>4.2</strong>&nbsp; Amadou tells you directly: &ldquo;I don&rsquo;t see the point. The nursery is talking about Aisha&rsquo;s speech, and I don&rsquo;t know what you want me to do about it.&rdquo; Write the reply that names what the work is for, in plain language, without blaming him or the nursery.<br>
+    <strong>4.3</strong>&nbsp; A father on another worker&rsquo;s caseload has a history of intimidation toward his partner, and the mother has said she is afraid when he is angry. Is this reluctance or risk? Say what you would do — and what you would <em>not</em> do — and who you would speak to first.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: When a father is angry">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>When a father is angry</h2>
+    <p class="lede">Anger in a first or second session is usually fear with the volume turned up: fear of being judged, fear of losing his children, fear of being the problem in a room full of professionals. That does not make it safe to ignore — it makes it worth understanding, and worth handling well.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What anger is usually about</h3>
+  <p>Listen past the volume and you will usually hear one of these:</p>
+  <ul>
+    <li><strong>&ldquo;You have already decided about me.&rdquo;</strong> He has read, or been told, something in the file that he has never had a chance to answer.</li>
+    <li><strong>&ldquo;Nobody asked me.&rdquo;</strong> Decisions about his children have been made in rooms he was not invited to, and he has just found out.</li>
+    <li><strong>&ldquo;You are talking to the wrong parent.&rdquo;</strong> He believes the concern sits elsewhere, and nobody has explained why the service is speaking to him.</li>
+    <li><strong>&ldquo;I am afraid of losing them.&rdquo;</strong> The deepest one, and the one least often said out loud.</li>
+  </ul>
+  <p>None of those excuses shouting, threats, or intimidation. All of them explain why a worker who answers only the shouting will miss the point — and why a worker who hears the fear underneath has a chance of keeping the father in the room.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Staying steady: what to do in the room</h3>
+  <ol>
+    <li><strong>Slow down, do not match him.</strong> Lower your voice, not your attention. Sit still. Do not stand over a seated man, and do not crowd him.</li>
+    <li><strong>Name what you see, without labeling him.</strong> &ldquo;I can see this has made you angry, and I want to understand why.&rdquo; Not &ldquo;calm down,&rdquo; which has never calmed anyone down.</li>
+    <li><strong>Give him the floor, briefly.</strong> &ldquo;Tell me what has upset you most about this.&rdquo; Listen until he finishes. Then reflect it back: &ldquo;So the part that feels unfair is that the decision was made before anyone spoke to you. Have I got that right?&rdquo;</li>
+    <li><strong>Separate the feeling from the decision.</strong> &ldquo;Your anger makes sense to me. The decision about contact is a separate matter, and I will explain how it was made and what you can do about it.&rdquo;</li>
+    <li><strong>Offer a pause, not an exit.</strong> &ldquo;Shall we take five minutes? I&rsquo;ll get us both some water, and we can come back to this.&rdquo; A pause is a tool; walking out is a rupture.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Daniel Bennett is angry</h3>
+  <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+  <p>At the third meeting, Daniel Bennett arrives to find that the morning routine — the one he and Sam agreed together — has been changed by another worker after a conversation with Priya. Nobody told Daniel. He raises his voice: &ldquo;So what was the point of me coming? You lot do what you want anyway.&rdquo;</p>
+
+  <div class="example">
+    <h4>Worked example — handling an angry father</h4>
+    <p><strong>Sam:</strong> &ldquo;You&rsquo;re right to be angry about that. The routine was something we agreed together, and it was changed without telling you. I&rsquo;m sorry — that should not have happened.&rdquo;</p>
+    <p><strong>Daniel:</strong> &ldquo;It&rsquo;s always the same. She says something and it changes. I say something and it goes nowhere.&rdquo;</p>
+    <p><strong>Sam:</strong> &ldquo;Tell me what happened from your side this week, with the new routine. I want to hear how it actually went with Maya and Leo before we decide anything.&rdquo;</p>
+    <p><strong>Daniel</strong> (quieter now): &ldquo;Maya was confused. She kept asking which version we were doing. Leo was fine, he doesn&rsquo;t care, but Maya does.&rdquo;</p>
+    <p><strong>Sam:</strong> &ldquo;So the change made mornings harder for Maya, and nobody asked you — the person doing the weekends — whether it worked. Have I got that right? Here is what I will do: I will speak to the other worker today, and we will agree one version, together with you, before the weekend. And from now on, nothing about the routine changes without you knowing first. Is that fair?&rdquo;</p>
+    <p>Three things happened here. Sam apologized for a real mistake, without hedging. Sam gave Daniel the floor and reflected back what he said, so Daniel felt heard rather than managed. And Sam made a specific, checkable promise — one version, agreed together, before the weekend — instead of a vague reassurance. Daniel stayed, and the routine was fixed that week.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4</span>When to end a session</h3>
+  <div class="warnbox">
+    <h4>Safety comes before engagement — always</h4>
+    <p>End the session if a father threatens you or anyone else, blocks the door, throws or breaks something, or moves toward you in a way that frightens you. You do not need to be certain he means it. You need to be safe.</p>
+    <p><strong>How to end it:</strong> stand, keep your voice level, and say, &ldquo;I&rsquo;m going to end our meeting here today, because I don&rsquo;t feel safe continuing. I will call you tomorrow to rearrange, and I will write to you so you have it in writing.&rdquo; Then leave, tell a colleague what happened, and record it the same day. Do not apologize for ending the session, and do not try to finish the conversation on the way out.</p>
+    <p><strong>Afterward:</strong> tell your supervisor the same day, record exactly what was said and done, and agree together what happens next — which may mean a different worker, a different setting, or no further face-to-face meetings. A father who frightened you is not a father you have failed. He is a father whose next contact needs a plan.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5</span>After the anger: repairing the relationship</h3>
+  <p>Most angry sessions can be repaired, and the repair itself builds trust — a father who has been angry with you and been treated fairly afterward has learned something important about the service. Three steps:</p>
+  <ul>
+    <li><strong>Contact him first.</strong> Do not wait for him to come back. A short call or text the next day: &ldquo;I&rsquo;ve been thinking about yesterday. I&rsquo;d like us to get the routine right. Can we talk?&rdquo;</li>
+    <li><strong>Name what changed.</strong> Tell him what you actually did differently as a result — not &ldquo;I&rsquo;ll do better,&rdquo; but &ldquo;I spoke to the other worker and we have agreed one version.&rdquo;</li>
+    <li><strong>Do not hold it against him.</strong> If the next session opens with a reminder of the angry one, the repair is undone. Start clean, and let his behavior in the room be the evidence.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 5</h4>
+    <p><strong>5.1</strong>&nbsp; Amadou Diallo arrives for his first session and is angry before he sits down: &ldquo;The nursery told Fatou I need to be here, but nobody told me what this is about. I took time off work for this.&rdquo; Write the first three things you would say, in order — using the steady steps from this module.<br>
+    <strong>5.2</strong>&nbsp; Amadou calms down and says the real problem: he only found out about the speech concern second-hand, from Fatou, and he feels the nursery went around him. What would you do next, in the room and after the session, to put that right?<br>
+    <strong>5.3</strong>&nbsp; A father in a session stands up, blocks the doorway, and says, &ldquo;You&rsquo;re not leaving until this is sorted.&rdquo; Write exactly what you would say and do, step by step, and say who you would tell afterward and when.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: Keeping fathers in the work">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span></div>
+    <h2>Keeping fathers in the work</h2>
+    <p class="lede">Getting a father through the door once is a beginning, not a result. Most fathers are lost in weeks three to six — when the novelty fades, the sessions feel routine, and nobody has said what the work is building toward.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Why fathers drift away</h3>
+  <ul>
+    <li><strong>No visible progress.</strong> If a father cannot see what has changed for his children, he will reasonably ask what the meetings are for.</li>
+    <li><strong>The work narrows to the mother.</strong> The father attends, and then the conversation drifts back to the mother&rsquo;s case, and he becomes an audience member in his own family&rsquo;s plan.</li>
+    <li><strong>Logistics win.</strong> Shifts change, transport fails, a child is ill. One missed session becomes two, and nobody calls after the second.</li>
+    <li><strong>Nobody asked him to stay.</strong> The simplest reason. He was invited once, and then the service assumed he would keep coming.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2</span>Four habits that keep a father engaged</h3>
+  <table>
+    <tr><th>Habit</th><th>What it looks like in practice</th></tr>
+    <tr><td><strong>A goal he chose</strong></td><td>One clear goal, in his words — &ldquo;Maya&rsquo;s mornings run smoothly at both houses&rdquo; — reviewed together every few weeks.</td></tr>
+    <tr><td><strong>Contact between sessions</strong></td><td>A short text after a session: what was agreed, and the next date. A check-in if he misses one. Not surveillance — a thread.</td></tr>
+    <tr><td><strong>His own slot</strong></td><td>A regular time that fits his shifts, held for him, so he does not have to renegotiate attendance every week.</td></tr>
+    <tr><td><strong>Something to show for it</strong></td><td>A written routine, a photo of a reading chart, a note from the nursery — evidence he can see and show his children.</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: six weeks with Daniel Bennett</h3>
+  <p><em>Fictional composite. The Bennett family describes no real person or family.</em></p>
+
+  <div class="example">
+    <h4>Worked example — what kept Daniel Bennett coming back</h4>
+    <p>Daniel Bennett attended five sessions over six weeks. What kept him coming was not the sessions themselves; it was the structure around them.</p>
+    <p><strong>Week 1:</strong> the morning routine, agreed together, written down in one version both houses use. Daniel takes a copy home.</p>
+    <p><strong>Week 3:</strong> Sam texts Daniel on a Wednesday evening: &ldquo;Maya&rsquo;s teacher says mornings have been calmer this week. That&rsquo;s your routine doing its work. See you Saturday.&rdquo; Daniel replies for the first time without being asked a question.</p>
+    <p><strong>Week 4:</strong> Daniel&rsquo;s shifts change and he misses a Saturday. Sam calls the same evening — not to chase him, but to rebook. &ldquo;No problem. Same time next Saturday, or a weekday evening call if that&rsquo;s easier?&rdquo;</p>
+    <p><strong>Week 6:</strong> Sam and Daniel review the routine together. Maya&rsquo;s mornings are steadier at both houses. Daniel says the part he is proudest of is that Maya now knows what happens next, whichever house she wakes up in. They agree a new goal: reading with Maya twice a week, ten minutes, with a simple chart on the fridge that Maya fills in herself.</p>
+    <p>The pattern is worth naming: a goal he chose, contact between sessions, a slot held for him, and something visible to show for it. Remove any one of those and the drift begins.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4</span>Working with both parents without taking sides</h3>
+  <p>Engaging a father does not mean siding with him against the mother, and it does not mean treating the parents as a single unit when they are not one. Practical rules:</p>
+  <ul>
+    <li>Speak to each parent about their own relationship with the children, not about the other parent.</li>
+    <li>Do not carry messages between parents who are in conflict. If they need to agree something, help them agree it together, in the room, or not at all.</li>
+    <li>If one parent tells you something in confidence that affects the children&rsquo;s safety, follow your safeguarding procedure — and tell them, before they speak, that safety is the limit of confidentiality.</li>
+    <li>When the parents disagree about a routine or a rule, name the disagreement plainly and keep the focus on the children: &ldquo;Maya needs one version, whichever house she is in. Let&rsquo;s build that one version together.&rdquo;</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">5</span>Ending well</h3>
+  <p>Every engagement should end with the father knowing it has ended, why, and what happens next. A father who simply stops hearing from the service will assume he did something wrong — or that he did not matter. Plan the ending from the start: how many sessions, what the goal is, and how you will both know the work is done. In the last session, say what changed, say what he did, and give him the written routine, chart, or plan to keep. Then close the case in the file with the same care you opened it: name what was offered, what he did, and what the outcome was for his children.</p>
+
+  <div class="exercise">
+    <h4>Exercise 6</h4>
+    <p><strong>6.1</strong>&nbsp; Write a six-week keeping-in plan for Amadou Diallo. Amadou is 29, father of Aisha (3), works days as a delivery driver, and has attended one session. Aisha&rsquo;s nursery raised a concern about her speech. Your plan should include: a goal Amadou chooses, a regular slot that fits his shifts, contact between sessions, and something visible to show for the work. Write it as a short plan you could show Amadou himself.<br>
+    <strong>6.2</strong>&nbsp; Amadou misses two sessions in a row after his delivery rounds change. Write the message you would send after the second missed session — and say what you would do if he does not reply.<br>
+    <strong>6.3</strong>&nbsp; Fatou and Amadou disagree about Aisha&rsquo;s bedtime, and each of them has told you separately that the other one is the problem. Write the sentence you would say to bring the disagreement back to Aisha, and say what you would not do.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u7" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Three missed points at least. The referral: it described the nursery&rsquo;s concern and Fatou&rsquo;s situation, and did not name Amadou as a parent to be invited. The home visits: a month of visits while Amadou was at work, with no evening or weekend visit offered and no call made to him directly. The case notes: &ldquo;father — works days, not seen&rdquo; records the service&rsquo;s schedule as if it were a fact about Amadou. What should have happened: the referral should have named him and asked for his contact details; the worker should have called him directly in the evening and offered a time that fit his delivery rounds; and the notes should have said &ldquo;not yet contacted&rdquo; until contact had actually been attempted.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>&ldquo;Can we check what was actually offered? If we can show the invitation, the call, and a time that fit his shifts, then we have tried and he has chosen not to come. If we cannot show those three things, then we have not tried yet — we have assumed. Let&rsquo;s offer them properly and see what happens.&rdquo;</p>
+  </details>
+  <h4>1.3</h4>
+  <p>No model answer — this one is about your own caseload. If the honest answer is &ldquo;none,&rdquo; the first step is a direct call or text to the father, in the evening, naming him as a parent and offering two times. Do it this week, while the course is fresh.</p>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>A workable version, in either form, covers the four parts. Phone script: &ldquo;Hello, is that Amadou Diallo? My name is [name], I work with the family support service that has been visiting Fatou. I&rsquo;m calling you directly because you&rsquo;re Aisha&rsquo;s dad, and I&rsquo;d like to hear from you about how she&rsquo;s doing. Aisha&rsquo;s nursery has raised a question about her speech, and I&rsquo;d like to meet you for twenty minutes to talk about what Aisha is like at home and what might help. I can meet on a weekday evening or a Saturday morning — which fits your delivery rounds better? I&rsquo;ll text you the time so you have it in writing.&rdquo; A letter should carry the same four parts in under 150 words: named as a parent, the purpose stated, twenty minutes, and a choice of evening or Saturday.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>&ldquo;Amadou Diallo, 29, father of Aisha (3). Lives with Fatou and works days as a delivery driver, so daytime home visits miss him. He has not been contacted yet. Ask: invite him to a first meeting on a weekday evening or Saturday morning to talk about Aisha&rsquo;s speech and what she is like at home. Contact: evenings after 6 p.m. are best; he answers texts faster than calls.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>Try again in the evening, when he is home from his rounds, and change the channel: if the first attempt was a call, send a short text. &ldquo;Hi Amadou, it&rsquo;s [name] from the family support service. I tried to reach you earlier — no problem at all. I&rsquo;d like twenty minutes to talk about Aisha and what she&rsquo;s like at home. Would a weekday evening or a Saturday morning suit you better? Reply to this number and I&rsquo;ll fix a time. Thank you.&rdquo; If there is still no reply after two attempts on different days, write to him, and ask Fatou once whether there is a better time or number. Then record the attempts and the date you will try again.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p><strong>Welcome and purpose:</strong> &ldquo;Thank you for coming on a Saturday, Amadou. I&rsquo;m [name]. I work with the family support service, and I&rsquo;ve been visiting Fatou. I wanted to meet you because you&rsquo;re Aisha&rsquo;s dad and you see her every day — I&rsquo;d like to hear what she&rsquo;s like at home. Twenty minutes today, and then we&rsquo;ll decide together whether it&rsquo;s useful to meet again.&rdquo; <strong>His view of Aisha:</strong> &ldquo;Tell me about Aisha at home. What does she love doing? When does she talk most?&rdquo; <strong>One small shared goal:</strong> a simple daily habit — for example, ten minutes of talking together over a picture book each evening, or naming things on the walk home — agreed with Amadou, not assigned to him. <strong>Next step:</strong> a second meeting in two weeks, or a phone call, at a time he chooses, with the time texted to him before he leaves.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>&ldquo;I&rsquo;m glad you came. This isn&rsquo;t about what anyone is doing wrong — it&rsquo;s about Aisha, and about what she&rsquo;s like at home, which only you and Fatou know. Twenty minutes, and if at the end of it you think it wasn&rsquo;t useful, tell me and we&rsquo;ll leave it there.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>Three to hold back: &ldquo;Why weren&rsquo;t you at the home visits?&rdquo; — it accuses him of an absence the service created. &ldquo;Can you explain your work hours and income?&rdquo; — it is data-gathering, not relationship-building, and it can wait. &ldquo;Do you understand why the nursery is concerned?&rdquo; — it tests him rather than inviting him, and it puts the nursery&rsquo;s concern ahead of his own view of his daughter.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p><strong>Check:</strong> what times were offered, and whether they actually fit delivery rounds that change week to week; whether the texts went out in the day, while he was driving. <strong>Next message, in the evening:</strong> &ldquo;Hi Amadou, it&rsquo;s [name]. No problem about the cancellations — I know the rounds make planning hard. I&rsquo;d still like twenty minutes to talk about Aisha. Would a phone call on a weekday evening suit you better than meeting? Ten minutes is enough. Let me know what works and I&rsquo;ll fit around you.&rdquo; <strong>Change the offer:</strong> move from fixed Saturday meetings to a phone call he can take between rounds, and let him pick the week rather than the worker picking it.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>&ldquo;That&rsquo;s a fair question, and I should have made it clearer. The nursery noticed Aisha is using fewer words than other children her age, and they asked us to help. What I&rsquo;m asking from you is small: tell me what Aisha is like at home, and help us find one daily habit — talking over a book, naming things on the walk — that gives her more words to practice with. You know her better than any of us. That&rsquo;s the point of meeting you.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.3</summary>
+    <p>This is risk, not reluctance. Do not press for engagement, do not arrange a joint session, and do not ask the mother to act as a go-between. Do speak to your supervisor first, follow your agency&rsquo;s safeguarding procedure, and record exactly what the mother said. Engagement with this father, if it happens at all, happens only inside the limits your supervisor and the safeguarding procedure set — and the mother&rsquo;s and children&rsquo;s safety comes before any engagement goal.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>First: &ldquo;Thank you for coming, Amadou, and I&rsquo;m sorry nobody explained what this is about before you took time off work. That&rsquo;s on us, not you.&rdquo; Second: &ldquo;This is about Aisha. The nursery raised a question about her speech, and I wanted to hear from you, as her dad, what she&rsquo;s like at home.&rdquo; Third: &ldquo;Twenty minutes, just a conversation — and if you&rsquo;d rather talk another time, we can fix that now.&rdquo; The order matters: the apology first, the purpose second, and a real choice third.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>In the room: acknowledge it directly — &ldquo;You should have heard that from us, not second-hand, and I&rsquo;m sorry that happened&quot; — and then ask him what Aisha is like at home, so the session becomes his account rather than the nursery&rsquo;s. After the session: speak to the nursery, agree that both parents are contacted directly in future, and tell Amadou that you have done so, so he can see the change rather than take your word for it.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.3</summary>
+    <p>Say, in a level voice: &ldquo;I&rsquo;m going to end our meeting here today, because I don&rsquo;t feel safe continuing while the door is blocked. I will call you tomorrow to rearrange, and I will write to you so you have it in writing.&rdquo; Then leave the room, calmly, without trying to finish the conversation on the way out. Tell a colleague immediately, tell your supervisor the same day, and record exactly what was said and done the same day. Do not meet him alone next time, and agree the next steps with your supervisor before any further contact.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for 6.1</summary>
+    <p>A workable plan, written so Amadou could read it himself: <strong>Goal, chosen by Amadou:</strong> ten minutes a day talking with Aisha over a picture book, or naming things on the walk home — his choice of which. <strong>Slot:</strong> Saturday mornings, or a weekday evening call when his rounds run late — his choice, held for him each week. <strong>Contact between sessions:</strong> one short text after each session with what was agreed and the next date, and a check-in if he misses one. <strong>Something visible:</strong> a simple chart on the fridge where Aisha sticks a star each day they read together, so Amadou can see the habit building and Aisha can show it. Review together after four weeks: what worked, what did not, and whether to keep going.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.2</summary>
+    <p>&ldquo;Hi Amadou, it&rsquo;s [name]. I&rsquo;ve missed you the last two weeks and I hope the rounds are going all right. Aisha&rsquo;s chart has two stars on it from the days you read together, and I&rsquo;d like to hear how it&rsquo;s going from your side. Would a phone call on a weekday evening suit you better than Saturdays for now? Reply when you can and I&rsquo;ll fit around you.&rdquo; If he does not reply, try once more a week later, on a different day and by a different channel, then write to him, record the attempts, and ask Fatou once whether there is a better time. Do not keep calling indefinitely, and do not record him as having refused unless he has actually said so.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.3</summary>
+    <p>&ldquo;You both want Aisha to sleep well, and you disagree about the bedtime that gets her there. Let&rsquo;s work out one bedtime that Aisha can rely on, whichever house or room she&rsquo;s in — and we&rsquo;ll try it for two weeks and see what happens.&rdquo; What not to do: do not carry messages between them, do not tell one parent what the other said about them, and do not decide the bedtime yourself and present it as a professional instruction. The parents agree it together, in the room, or it is not agreed.</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u8" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Case plan</strong> — The written plan for work with a family: what the goals are, who is doing what, and how everyone will know the work is done.</p>
+  <p><strong>Coercive control</strong> — A pattern of behavior that controls another person through fear, isolation, and intimidation, rather than through single incidents. A safeguarding matter, not a relationship difficulty.</p>
+  <p><strong>Composite vignette</strong> — A teaching example built from common patterns across many families, describing no real person or family.</p>
+  <p><strong>Engagement</strong> — A father&rsquo;s active involvement in the work: attending, contributing, and staying in contact. Not the same as attendance alone.</p>
+  <p><strong>Facilitated support</strong> — Structured, practical help and guidance from a trained worker. Not therapy and not clinical treatment.</p>
+  <p><strong>First session</strong> — The first meeting with a father, whose purpose is to build the working relationship and agree a next step — not to complete an assessment.</p>
+  <p><strong>Genogram</strong> — A diagram of a family&rsquo;s relationships across generations, used to see who is connected to whom.</p>
+  <p><strong>Referral</strong> — A written request for a service to work with a family, handed from one worker or agency to another.</p>
+  <p><strong>Referrer</strong> — The person or agency that makes a referral.</p>
+  <p><strong>Reluctance</strong> — A father&rsquo;s hesitation or unwillingness to engage, usually because of past experience, unclear expectations, cost, or doubt that the work will help. Different from risk.</p>
+  <p><strong>Risk</strong> — A situation in which a mother or a child may be harmed, including threats, intimidation, violence, or coercive control. Answered through safeguarding procedure, not through persistence.</p>
+  <p><strong>Safeguarding</strong> — The actions an agency takes to protect children and adults from harm, including reporting concerns and following agreed procedures.</p>
+  <p><strong>Working relationship</strong> — The trust and shared purpose between a worker and a father, built in the first sessions and maintained by keeping promises.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u9" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, family support workers, and the supervisors they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+
+
+  <h3 class="lesson">About this course</h3>
+  <p><em>Engaging Fathers — What Actually Works</em> was written by Georgina Horton, who holds a Doctor of Social Work (DSW) and has experience designing and running a fatherhood program. It is written from that practice experience. This course is facilitated support and practice, not therapy. Georgina is not a clinician, and nothing in this course is clinical treatment.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Ethics, Boundaries &amp; Mandatory Reporting</strong> — the Academy&rsquo;s flagship continuing education course for helping professionals.</li>
+    <li><strong>Clean Books for Nonprofits</strong> — for the people who keep the books, rather than the people who read them.</li>
+    <li><strong>Reading the Numbers</strong> — nonprofit finance for executive directors, board treasurers, and board members.</li>
+  </ul>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>The course permits teaching inside the purchasing organization. In practice: run the Start here overview and Modules 2 and 3 as a 90-minute team session, give the exercises as pre-reading, and keep Module 5 for a second session on handling difficult conversations. The scripts and the referral language may be adapted for your own service, with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course requires a clinical background, and none of it is a substitute for clinical help where a family needs it. What it is meant to do is narrower and more useful: make you the worker a father will answer the phone for, and the one he will come back to see — because the first time he met you, you spoke to him as a parent, and you kept your word.</p>
+
+  <p class="small">Engaging Fathers — What Actually Works &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $59</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Why fathers go missing', h:'Module 1'},
+    {id:'u2',  n:'2', t:'Referral language that invites a father in', h:'Module 2'},
+    {id:'u3',  n:'3', t:'The first session', h:'Module 3'},
+    {id:'u4',  n:'4', t:'When a father is reluctant', h:'Module 4'},
+    {id:'u5',  n:'5', t:'When a father is angry', h:'Module 5'},
+    {id:'u6',  n:'6', t:'Keeping fathers in the work', h:'Module 6'},
+    {id:'u7',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u8',  n:'G', t:'Glossary', h:'Reference'},
+    {id:'u9',  n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenEngagingFathersProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u7' && m.id !== 'u8' && m.id !== 'u9') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

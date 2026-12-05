@@ -1,0 +1,666 @@
+<!doctype html>
+<!-- Evidence-Based Practice in Real Agencies — Ledger Wren Online Academy, First edition (built 2026-12-04) -->
+<!-- Learner copy. Self-study course. Certificate of completion only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Evidence-Based Practice in Real Agencies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .warnbox.danger{background:var(--red-soft);border:1px solid var(--red)}
+  .warnbox.danger h4{color:var(--red)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Evidence-Based Practice in Real Agencies</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 9 sections (overview + 8 lessons)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course with a Certificate of completion. Work the exercises first, then check your thinking against the model answers in the Answers section.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course lessons"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first · about 3 hours</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace.<br>
+    Planned price: $59. This is a planned price, not a live price.<br><br>
+    <strong>If you need support for yourself:</strong> talk to your supervisor or your employee assistance program. In an emergency, call 911.
+  </div>
+</aside>
+
+<main id="mainCol">
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Evidence-Based Practice in Real Agencies</h2>
+    <p class="subtitle">What evidence-based practice actually means for frontline workers and supervisors — and how to do it honestly in a real agency</p>
+    <p class="lede">This course is about the gap between a model that works in a study and a model that works on a Tuesday, with your caseload, your staff, and your budget. It teaches you what evidence-based practice actually means, how to choose a model you can keep, how to read your own outcome data without a data team, and how to work across the silos that split one family&rsquo;s care into five separate files.</p>
+  </div>
+
+  <p><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</p>
+
+  <div class="warnbox danger">
+    <h4>Read this first: about this course</h4>
+    <p>This course is about practice, not about your own situation. If you are in immediate danger, call <strong>911</strong>. If you need support for yourself, talk to your supervisor, your employee assistance program, or a trusted person outside work — this course does not replace any of them.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>What this course is — and what it is not</h4>
+    <p>This course is facilitated support and planning, not therapy. It does not diagnose or treat anything, and it does not train you to provide clinical care. Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician, and this course does not claim otherwise.</p>
+    <p>This course draws in general terms on her doctoral work in implementation science — how real agencies take up, adapt, and sustain a model. No specific dissertation finding, title, or result is reproduced here.</p>
+    <p>This course is general information, not legal advice. Agency rules and the law change: check your agency&rsquo;s current policy and the law that applies to the information you hold before you rely on anything in this course, and refer legal questions to a lawyer.</p>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Say what evidence-based practice actually means — the three parts it rests on — and what it is not.</li>
+      <li>Read a study the way a practitioner needs to: who was in it, what was compared, what dropped out, and what the numbers do and do not prove.</li>
+      <li>Choose a model by fit first — population, problem, setting, workforce, and cost — before you worry about fidelity.</li>
+      <li>Tell the difference between keeping a model&rsquo;s core and drifting away from it, and keep a fidelity check that a busy team can actually do.</li>
+      <li>Read your own outcome data without a data team: completion, attendance, pre and post scores, and what a change in a small group does and does not mean.</li>
+      <li>Work across silos — one family, many agencies — with a shared plan, a warm handoff, and clear boundaries about what you share.</li>
+      <li>Supervise a model into everyday practice: coaching, observation, and catching drift early instead of at the annual review.</li>
+      <li>Make the case for a model to a funder or a board — cost per family, cost per completer, and what the numbers leave out — and know when to stop a model.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <p><em>Meadowlark and Cedar Ridge are fictional composites, invented for teaching. They describe no real person or agency. Any resemblance to a real person or agency is coincidence. Every vignette in this course is labeled as a fictional composite.</em></p>
+  <ul>
+    <li><strong>Meadowlark Family Support (worked example)</strong> — a fictional composite team of 6 workers and 72 families adopting a parenting model. You will follow Meadowlark and its team leader, Rosa, through every lesson.</li>
+    <li><strong>Cedar Ridge Youth Program (exercise case)</strong> — a different fictional composite. The exercises use Cedar Ridge, so no worked example solves an exercise for you.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. The eight lessons total exactly 180 minutes — about 3 hours. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles in the Answers section.</p>
+  <table>
+    <tr><th>Lesson</th><th>Title</th><th class="num">Minutes</th></tr>
+    <tr><td>1</td><td>What evidence-based practice actually means</td><td class="num">20</td></tr>
+    <tr><td>2</td><td>Reading the evidence: what counts and how much to trust it</td><td class="num">20</td></tr>
+    <tr><td>3</td><td>Choosing a model: fit before fidelity</td><td class="num">25</td></tr>
+    <tr><td>4</td><td>Fidelity in a real agency: keeping the core, adapting the rest</td><td class="num">20</td></tr>
+    <tr><td>5</td><td>Reading your own outcome data without a data team</td><td class="num">25</td></tr>
+    <tr><td>6</td><td>Working across silos: one family, many agencies</td><td class="num">25</td></tr>
+    <tr><td>7</td><td>Supervision and the team: making it stick</td><td class="num">20</td></tr>
+    <tr><td>8</td><td>Making the case: funding, reporting, and keeping the model alive</td><td class="num">25</td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="num">180</td></tr>
+  </table>
+
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; check your agency&rsquo;s current policy and refer legal questions to a lawyer.</p>
+</section>
+
+<!-- ================= LESSON 1 ================= -->
+<section class="unit" id="u1" data-title="Lesson 1: What evidence-based practice actually means">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 1</span><span class="badge ready">20 minutes</span></div>
+    <h2>What evidence-based practice actually means</h2>
+    <p class="lede">Evidence-based practice is not a brand name, and it is not a shelf of approved programs. It is a way of deciding: the best evidence you can find, your own professional judgment, and what the person in front of you actually wants — held together, in that order, every time.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>The three legs</h3>
+  <p>Evidence-based practice rests on three legs, and it falls over if any one of them is missing. The first leg is the best research evidence you can find — studies that tested the model with people like the people you serve. The second leg is your clinical expertise — your judgment about this family, this worker, this week, built from training and from doing the work. The third leg is the client&rsquo;s values and preferences — what the person in front of you wants, what they will actually do, and what fits their life. A decision made on research alone ignores the person. A decision made on preference alone ignores what is known to work. A decision made on habit alone ignores both.</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>What it is not</h3>
+  <p>Three misunderstandings do most of the damage. First, evidence-based practice is not &ldquo;only randomized trials count.&rdquo; A trial is strong evidence, but a model with good practice-based evidence — careful tracking of real outcomes in real agencies — can be the right choice when no trial fits your population. Second, it is not a cookbook. A model is not a script you read aloud; it is a set of core ideas and steps that you deliver with judgment. Third, it is not a guarantee. &ldquo;Evidence-based&rdquo; means the model has been shown to work, on average, for people like these, under conditions like these. It does not mean it will work for this family, this time.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>Why agencies adopt models they cannot keep</h3>
+  <p>Agencies usually adopt a model for a good reason — a funder asked for it, a supervisor read about it, a team wanted something better. Then the model quietly dies. The training fades, the caseload swallows the sessions, one worker adapts it beyond recognition, and a year later nobody can say what the model even is. The rest of this course is about the unglamorous work that stops that happening: choosing by fit, keeping the core, reading your own numbers, and supervising the model into everyday practice.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: three legs, one decision</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Rosa&rsquo;s team at Meadowlark Family Support is choosing a parenting model for its 72 families. The research leg: a study of a similar model with families like theirs showed real improvement. The expertise leg: Rosa&rsquo;s workers know their families — many are stretched thin, and a model that needs 8 sessions of 90 minutes each is a big ask. The preference leg: when Rosa asks three families what would actually work, two say evenings are impossible and one says she will come if the sessions are in the daytime and her youngest can come too. Rosa does not pick the model with the strongest study and ignore the other two legs. She picks the model whose evidence is good enough and whose shape fits her families — and she writes down why, so the decision can be checked later.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Cedar Ridge: three legs, two models</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise at Cedar Ridge Youth Program has two models to choose between for her 40 young people. Model A has the stronger published evidence. Model B is the one her workers already know how to deliver, and the one the young people say they would actually attend. In writing: (a) name the three legs of evidence-based practice and say which leg each fact belongs to, (b) say which leg is weakest in Denise&rsquo;s decision so far, and why, and (c) write the one question Denise should ask the young people before she decides.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section class="unit" id="u2" data-title="Lesson 2: Reading the evidence — what counts and how much to trust it">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 2</span><span class="badge ready">20 minutes</span></div>
+    <h2>Reading the evidence: what counts and how much to trust it</h2>
+    <p class="lede">You do not need a statistics degree to read a study. You need four questions: who was in it, what was compared, who dropped out, and how big the difference actually was.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>Who was in it</h3>
+  <p>A study&rsquo;s result belongs to the people who were in it. If the study tested a parenting model with two-parent households with one child, its result does not automatically apply to a single parent with four children and a night shift. Read the sample first: how many people, who they were, and where they lived. If your families look nothing like the study&rsquo;s families, the evidence is weaker for you — not worthless, but weaker, and you should say so when you make the case.</p>
+
+  <h3 class="lesson"><span class="lno">2.2</span>What was compared, and who dropped out</h3>
+  <p>A model tested against nothing proves very little. A model tested against what people usually get — the comparison group — proves something real. Look for the comparison: what did the other group receive, and was it a fair comparison? Then look for who dropped out. If 12 of the 60 people in the model group left before the end, that is 20% gone — and the people who leave are rarely the people who were doing best. A result that counts only the people who finished is a result about the people who finished, not about everyone who started.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>How big is the difference</h3>
+  <p>A difference can be real and still be small. &ldquo;80% improved with the model, 50% improved without it&rdquo; is a difference of 30 percentage points — a big difference, worth paying attention to. But always ask what &ldquo;improved&rdquo; meant in the study: a lower score on a questionnaire, a family staying together, a child back in school. A number without a meaning is just a number. And a difference in a study of 120 families is more trustworthy than the same difference in a study of 12.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: reading one study</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Rosa reads a study of a parenting model like the one her team is considering: 120 families, 60 in the model group and 60 in the comparison group. In the model group, 48 of 60 families improved — 80%. In the comparison group, 30 of 60 improved — 50%. That is a difference of 30 percentage points, and &ldquo;improved&rdquo; meant a lower parenting stress score, which is what Rosa cares about. But Rosa also reads the fine print: 12 of the 60 families in the model group dropped out before the end — 20%. The 80% is a result about the 48 who stayed, not about all 60 who started. Rosa writes that down, because her own team&rsquo;s completion rate will be the number that matters in her agency.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Cedar Ridge: reading two studies</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise reads two studies. Study One tested Model A with 120 young people and found a big improvement. Study Two tested Model B with 30 young people and found a small improvement. In writing: (a) name the three things Denise should check in each study before she trusts either one, (b) say which study&rsquo;s result she should trust more, and why, and (c) say what the dropout rate would tell her that the improvement rate alone does not.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section class="unit" id="u3" data-title="Lesson 3: Choosing a model — fit before fidelity">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 3</span><span class="badge ready">25 minutes</span></div>
+    <h2>Choosing a model: fit before fidelity</h2>
+    <p class="lede">The most common mistake in evidence-based practice is choosing the best model in the literature and then discovering it does not fit your agency. Fit comes first. Fidelity comes second. A model you cannot deliver is not evidence-based practice — it is a poster on the wall.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>The fit checklist</h3>
+  <p>Run every candidate model through five questions. Population: was it tested with people like ours? Problem: does it target the problem our families actually have, or a problem next to it? Setting: does it work in a home visit, an office, a school — wherever we actually see people? Workforce: can our workers deliver it, with the training and supervision we can actually provide? Cost: can we afford the training, the materials, and the worker time, this year and next? A model that fails any one of these is not a bad model. It is a bad fit for this agency, right now.</p>
+
+  <h3 class="lesson"><span class="lno">3.2</span>Counting the work before you promise it</h3>
+  <p>A model&rsquo;s cost is mostly worker time, and worker time is the one thing you cannot borrow. Count it before you promise it. Meadowlark&rsquo;s model is 8 sessions per family, and the team has 72 families: 72 &times; 8 = 576 sessions. Spread across 6 workers, that is 96 sessions each over 12 weeks — 8 sessions per worker per week, on top of everything else the worker already does. If that number does not fit the working week, the model does not fit — and no amount of enthusiasm will change the arithmetic. Count the sessions, count the hours, and say the number out loud in the meeting where the decision is made.</p>
+
+  <h3 class="lesson"><span class="lno">3.3</span>Saying no to a good model</h3>
+  <p>Saying no to a model with strong evidence is not anti-evidence. It is evidence-based practice done properly: the evidence says the model works for people like these, under conditions like these — and your conditions are not like these. The honest sentence is, &ldquo;This is a good model, and it is not our model.&rdquo; Write the reason down. A year later, when someone asks why you chose the other one, the note is the answer.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: counting the sessions</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Rosa counts the work before her team promises anything. The model is 8 sessions per family, 90 minutes each, and the team has 72 families: 72 &times; 8 = 576 sessions. Across 6 workers that is 96 sessions each, spread over 12 weeks — 8 sessions per worker per week. Rosa checks the diaries: each worker already spends most of the week on visits, notes, and meetings. Eight extra sessions a week is too many. So Rosa does not adopt the model for all 72 families at once. She starts with 36 families — half the caseload — which is 288 sessions, 48 per worker, 4 per worker per week. The model starts small, the numbers fit the week, and the team can actually deliver what it promised.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Cedar Ridge: counting two models</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise counts the work for both models. Model A is 10 sessions per young person; Model B is 6. Cedar Ridge has 40 young people and 4 workers, and both models would run over 10 weeks. In writing: (a) how many sessions does each model mean in total, and how many per worker per week? (b) Which model fits a working week better, and why is that not the whole decision? (c) What should Denise do if neither model fits the week as it stands?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<section class="unit" id="u4" data-title="Lesson 4: Fidelity in a real agency — keeping the core, adapting the rest">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 4</span><span class="badge ready">20 minutes</span></div>
+    <h2>Fidelity in a real agency: keeping the core, adapting the rest</h2>
+    <p class="lede">Fidelity is not doing the model exactly as the manual says, word for word. Fidelity is delivering the parts that make the model work — the core — and adapting the parts that do not matter, without pretending the two are the same.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>Core and periphery</h3>
+  <p>Every model has a core and a periphery. The core is the handful of things that make the model work: the ideas, the steps, and the sequence that the evidence actually tested. The periphery is everything else: the examples, the handouts, the order of a warm-up, the room you meet in. Changing the periphery is adaptation, and good models expect it. Changing the core is drift, and drift is how a model quietly stops being the model. The skill is knowing which is which — and the manual, the trainer, or the model developer is the place to ask, not your own guess.</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>A fidelity check a busy team can do</h3>
+  <p>A fidelity check that takes an hour per session will never happen. Build one that takes ten minutes: a checklist of 10 items, one line each, covering the core of the model. A worker ticks it after each session, or a supervisor ticks it while observing. Meadowlark&rsquo;s team scored 8 of 10 — 80% — in the first month, and 9 of 10 — 90% — by month three. The number is not a grade. It is a signal: if the score is falling, something is drifting, and the supervisor can ask about it while there is still time to fix it.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>When adaptation is the right call</h3>
+  <p>Sometimes the core itself does not fit. A model built for office sessions does not work for families who will only meet at home. A model that assumes a parent can read does not work for a parent who cannot. In those cases the honest move is not to quietly change the model and keep calling it by the same name. It is to say so, write it down, and either adapt openly with the developer&rsquo;s guidance or choose a different model. A model you have changed in secret is a model you can no longer claim the evidence for.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: the home-practice review</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Meadowlark&rsquo;s model has a core step: every session ends with a home-practice review, where the parent says what they tried at home and what happened. In the first month, 2 of the 6 workers skip it — they are running short of time, and the review feels like the easiest thing to cut. The fidelity checklist catches it: the team scores 8 of 10 — 80% — and the two missing ticks are both the home-practice review. Rosa does not blame the workers. She asks why the review is being skipped, and the answer is time: the sessions are running over. So Rosa shortens the warm-up — a periphery item — and protects the review. By month three the team scores 9 of 10 — 90% — and the review is back in every session.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Cedar Ridge: building the checklist</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise is about to start whichever model she chooses, and she wants a fidelity check her 4 workers will actually use. In writing: (a) how many items should the checklist have, and why that number? (b) Name two things that belong on it and one thing that does not, and say why. (c) What should Denise do when the score falls — and what should she not do?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 5 ================= -->
+<section class="unit" id="u5" data-title="Lesson 5: Reading your own outcome data without a data team">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 5</span><span class="badge ready">25 minutes</span></div>
+    <h2>Reading your own outcome data without a data team</h2>
+    <p class="lede">You do not need a data team to know whether your model is working. You need four numbers, counted the same way every time: who started, who finished, who came, and what changed.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>Who started, who finished, who came</h3>
+  <p>Three numbers tell you whether the model is reaching people. Started: how many families or young people began. Finished: how many completed all the sessions — the completion rate. Came: how many sessions were actually attended, out of how many were planned — the attendance rate. Meadowlark started 72 families; 54 completed all 8 sessions, which is 75%; and 432 of the 576 planned sessions were attended, which is also 75%. Those two numbers matter more than any outcome score, because a model nobody finishes has no outcome to measure.</p>
+
+  <h3 class="lesson"><span class="lno">5.2</span>Pre and post: what changed</h3>
+  <p>The fourth number is change: a score taken before the model starts and again at the end. Meadowlark uses a parenting stress score. The average before was 62; the average after was 48 — a drop of 14 points, about 23%. That is a real change, and it is worth reporting. But say what it is and what it is not: it is the average change for the families who finished, not for all 72 who started, and it is not proof the model caused the change — families change for many reasons. Report the number honestly, with its limits, and it will survive being questioned. Report it as proof, and it will not.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>Small numbers, big claims</h3>
+  <p>Small groups make big claims dangerous. A change in 54 families is worth reporting; a change in 5 families is a story, not a result. And an average can hide the truth: if the average stress score fell by 14 points but 10 families got worse, the average is hiding people who need help. Always look at the spread, not only the average: how many got better, how many stayed the same, how many got worse. A model that helps most people and harms a few is a model that needs a closer look, not a bigger press release.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: four numbers, one page</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Rosa puts the team&rsquo;s results on one page for her supervisor. Started: 72 families. Finished: 54 of 72, which is 75%. Attended: 432 of 576 sessions, which is 75%. Changed: parenting stress averaged 62 before and 48 after — a drop of 14 points, about 23% — for the families who finished. Rosa writes the limits underneath: these are the families who finished, not all 72 who started, and the change is not proof the model caused it. Her supervisor reads the page, asks two questions, and believes the answers — because the limits are written on the page, not discovered later.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Cedar Ridge: comparing two models on numbers</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise now has pilot numbers for both models. Model A: 32 of 40 young people completed, which is 80%; difficulties averaged 18 before and 12 after — a drop of 6 points, about 33%. Model B: 28 of 40 completed, which is 70%; difficulties averaged 18 before and 14 after — a drop of 4 points, about 22%. In writing: (a) which model looks better on completion, and by how much? (b) Which looks better on outcome change, and by how much? (c) What else should Denise check before she calls one model the winner — name two things.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 6 ================= -->
+<section class="unit" id="u6" data-title="Lesson 6: Working across silos — one family, many agencies">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 6</span><span class="badge ready">25 minutes</span></div>
+    <h2>Working across silos: one family, many agencies</h2>
+    <p class="lede">Most families do not have one problem and one worker. They have a housing worker, a school, a health visitor, a benefits adviser — and each one holds a different piece of the family. Evidence-based practice fails when the pieces never meet.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>One plan, not five</h3>
+  <p>The fix is unglamorous: one shared plan for the family, with one named lead, that every agency can see. The plan says who is doing what, by when, and who the family should call first. It is short — one page — and it is reviewed together, not filed separately in five systems. A family should never have to tell their story five times because five agencies never talked to each other. If your agency is the one holding the plan, your job is to keep it current and to call the review. If another agency holds it, your job is to send your part on time.</p>
+
+  <h3 class="lesson"><span class="lno">6.2</span>Warm handoffs, not cold referrals</h3>
+  <p>A referral is a piece of paper. A warm handoff is a person. When you refer a family to another agency, introduce them: a phone call with the family present, a named worker at the other end, and a date for the first appointment before the call ends. Then check that it happened. A referral nobody follows up is not a referral — it is a way of feeling helpful while the family falls through the gap. Keep a simple count: referrals made, referrals that led to a first appointment, referrals that did not. The gap between the first number and the second is where families get lost.</p>
+
+  <h3 class="lesson"><span class="lno">6.3</span>What you share, and what you do not</h3>
+  <p>Sharing information across agencies is where good intentions meet real rules. The rule is simple to state and hard to follow: share what the other agency needs to do its job, with the family&rsquo;s consent where consent is required, and nothing more. Never share a whole file when a paragraph would do. Never share by habit — share by decision, and write the decision down. Check your agency&rsquo;s policy and the law that applies to the information you hold before you share it, and when in doubt, ask before you share. A family that discovers their information traveled without their knowledge will not trust the next worker who asks.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: 18 families, three agencies each</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>At Meadowlark, 18 of the 72 families — 25% — have 3 or more agencies involved. One of them is the Alvarez family: housing, the school, and Meadowlark. Rosa holds the shared plan — one page, one named lead (Rosa), one review a month. When the school raises a concern about the youngest child, the school worker calls Rosa, not the family, and Rosa adds it to the plan. When the family needs a housing form, Rosa makes the introduction herself: a call with the family present, a named housing worker, and an appointment date before the call ends. The family tells its story once, to Rosa, and the plan carries it to the others.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Cedar Ridge: one young person, two agencies</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>At Cedar Ridge, 12 of the 40 young people — 30% — have a second agency involved. One of them is Jay, 15, who is also seeing a mental health worker. In writing: (a) who should hold Jay&rsquo;s shared plan, and why? (b) Write the warm handoff Denise should make if Jay needs a new service — what does she do, in what order? (c) What should Denise not share with the other agency, and why?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 7 ================= -->
+<section class="unit" id="u7" data-title="Lesson 7: Supervision and the team — making it stick">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 7</span><span class="badge ready">20 minutes</span></div>
+    <h2>Supervision and the team: making it stick</h2>
+    <p class="lede">Training is the easy part. The hard part is the six months after training, when the enthusiasm fades, the caseload fills up, and the model quietly becomes whatever each worker remembers of it. That is what supervision is for.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>Coaching, not checking</h3>
+  <p>Supervision of a model is coaching, not inspection. The supervisor watches a session — or listens to part of one — and talks about what worked and what to try next. The question is never &ldquo;Did you follow the manual?&rdquo; It is &ldquo;What did the family need, what did you do, and what would you do differently next time?&rdquo; A supervisor who only checks the paperwork will get perfect paperwork and a model nobody delivers. A supervisor who coaches will get a model that survives contact with real families.</p>
+
+  <h3 class="lesson"><span class="lno">7.2</span>Observation and the fidelity signal</h3>
+  <p>Observation is how a supervisor sees drift before it becomes habit. Meadowlark&rsquo;s supervisor observes each worker twice in the first 3 months — 6 workers, 2 observations each, 12 observations in all — and ticks the same 10-item fidelity checklist the workers use. The checklist score is the signal: 80% in month one, 90% by month three. When the score dips, the supervisor asks why, the way Rosa did in Lesson 4. When it holds, the supervisor says so. Observation without feedback is surveillance. Observation with feedback is how a team gets better.</p>
+
+  <h3 class="lesson"><span class="lno">7.3</span>The supervision rhythm</h3>
+  <p>A model needs a rhythm, not a one-off training day. Meadowlark&rsquo;s rhythm is simple: 1 hour of supervision per worker every two weeks — 6 workers, so 3 hours a week of supervisor time — plus a short team slot once a month where one worker brings a stuck case and the team works it through the model together. The rhythm is written into the diary, not left to goodwill. If supervision only happens when there is a crisis, the model only gets attention when something has already gone wrong.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: three hours a week</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Rosa&rsquo;s supervisor, Elaine, puts the model into the supervision diary: 1 hour per worker every two weeks. Six workers means 3 hours a week of supervisor time, every week, for the first year. Elaine also observes each worker twice in the first 3 months — 12 observations — and ticks the fidelity checklist each time. In month one the team scores 8 of 10, which is 80%; by month three they score 9 of 10, which is 90%. Elaine tells the team both numbers, and she tells them why the score rose: the home-practice review is back in every session. The team knows what good looks like, because someone watched and said so.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Cedar Ridge: supervising four workers</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise has 4 workers and a new model to supervise. In writing: (a) how much supervision time should she book per week if she gives each worker 1 hour every two weeks? (b) How many observations should she plan in the first 3 months if she observes each worker twice? (c) What should she do in the monthly team slot, and what should she not do?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 8 ================= -->
+<section class="unit" id="u8" data-title="Lesson 8: Making the case — funding, reporting, and keeping the model alive">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 8</span><span class="badge ready">25 minutes</span></div>
+    <h2>Making the case: funding, reporting, and keeping the model alive</h2>
+    <p class="lede">A model that cannot be explained to a funder will not be funded. A model that cannot be explained to a board will not survive the next budget. The last skill in evidence-based practice is telling the truth about the numbers — including the parts that do not flatter you.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>Cost per family, cost per completer</h3>
+  <p>Funders ask two cost questions, and they are different questions. Cost per family is the total cost divided by everyone who started. Cost per completer is the total cost divided by everyone who finished — and it is always higher, because not everyone finishes. Meadowlark spent $7,200 in all: $4,800 on training and $2,400 on materials. Cost per family is $7,200 &divide; 72 = $100. Cost per completer is $7,200 &divide; 54 = $133.33. Report both. A funder who only hears the first number will feel misled when they learn the second — and a funder who hears both will trust the rest of the report.</p>
+
+  <h3 class="lesson"><span class="lno">8.2</span>Writing the report a funder can believe</h3>
+  <p>A believable report has four parts: what you did, who it reached, what changed, and what it cost — each with its limits written on the same page. What you did: the model, the sessions, the fidelity score. Who it reached: 72 families started, 54 finished, 75% completion, 432 of 576 sessions attended, 75% attendance. What changed: parenting stress averaged 62 before and 48 after, a drop of 14 points, about 23%, for the families who finished. What it cost: $7,200 in all, $100 per family, $133.33 per completer. Then the limits: these are the families who finished, not all 72; the change is not proof the model caused it; and the cost does not include worker time, which is the biggest cost of all. A report with limits is a report a funder can defend. A report without them is a report a funder cannot.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>When to stop a model</h3>
+  <p>Not every model should survive. Stop a model when the evidence turns against it: completion falls and stays low, the outcome change disappears, the cost per completer climbs past what the result is worth, or a better model appears for the same families. Stopping is not failure. It is evidence-based practice working as intended — the evidence changed, so the decision changed. The failure is keeping a model alive because it is familiar, because the training was expensive, or because nobody wants to be the person who says it is not working. Say it, write down why, and choose what comes next on the same evidence.</p>
+
+  <div class="example">
+    <h4>Worked example — Meadowlark: the one-page case</h4>
+    <p><em>Meadowlark Family Support is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Rosa writes the case for keeping the model on one page. Total cost $7,200: $4,800 training, $2,400 materials. Cost per family $100; cost per completer $133.33. Reach: 72 families started, 54 finished — 75% completion; 432 of 576 sessions attended — 75% attendance. Change: parenting stress averaged 62 before, 48 after — a drop of 14 points, about 23% — for the families who finished. Fidelity: 9 of 10, which is 90%, by month three. Limits, written on the same page: the change is for the families who finished, not all 72; it is not proof the model caused the change; and the $7,200 does not include worker time. Her supervisor takes the page to the funder, and the funder renews the model for another year — because the page tells the truth, including the parts that do not flatter it.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Cedar Ridge: the board paper</h4>
+    <p><em>Cedar Ridge Youth Program is a fictional composite, invented for teaching. It describes no real person or agency.</em></p>
+    <p>Denise has to write a one-page board paper recommending Model A or Model B. The numbers: Model A costs $6,000 to train the team — $150 per young person, $187.50 per completer — with 32 of 40 completing (80%) and difficulties falling from 18 to 12, a drop of 6 points, about 33%. Model B costs $3,500 — $87.50 per young person, $125 per completer — with 28 of 40 completing (70%) and difficulties falling from 18 to 14, a drop of 4 points, about 22%. Model B&rsquo;s cost per completer is $62.50 lower than Model A&rsquo;s. In writing: (a) which model would you recommend, and in one sentence why? (b) Name the two numbers that most weaken your recommendation. (c) What limit must appear on the same page as the recommendation?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u9" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. Each model answer is hidden until you choose to see it.</p>
+  </div>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 1</summary>
+    <p>(a) Best research evidence — Model A has the stronger published evidence. Clinical expertise — Model B is the one her workers already know how to deliver. Client values and preferences — Model B is the one the young people say they would actually attend. (b) The research leg is weakest for Model B and the preference leg is weakest for Model A — but the leg Denise has not tested at all is the preference leg for Model A: she knows the young people say they would attend Model B, and she does not yet know whether they would attend Model A. (c) &ldquo;If we ran Model A, ten sessions, would you come — and if not, what would stop you?&rdquo; The question tests the preference leg for the model with the stronger evidence, before the decision is made.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 2</summary>
+    <p>(a) Who was in it — how many young people, and whether they look like Cedar Ridge&rsquo;s 40; what was compared — what the comparison group received; and who dropped out — how many left before the end. (b) Study One, on the facts given: 120 young people is a bigger group than 30, and a big improvement in a bigger group is more trustworthy than a small improvement in a small one — but only if the young people in Study One look like Cedar Ridge&rsquo;s young people. (c) The dropout rate tells her who the model keeps and who it loses. If the young people who leave are the ones struggling most, the improvement rate is a result about the ones who stayed, not about everyone who started.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 3</summary>
+    <p>(a) Model A: 40 &times; 10 = 400 sessions; 100 per worker over 10 weeks, which is 10 sessions per worker per week. Model B: 40 &times; 6 = 240 sessions; 60 per worker over 10 weeks, which is 6 sessions per worker per week. (b) Model B fits the week better — 6 sessions a week against 10 — but fit is not only about sessions. Model A has the stronger published evidence and the bigger outcome change (Lesson 5), so the decision has to weigh the workload against the result, not the workload alone. (c) Start small, the way Meadowlark did: run the chosen model with half the young people first, or stretch it over more weeks, and say the number out loud in the meeting where the decision is made — do not promise sessions the week cannot hold.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 4</summary>
+    <p>(a) About 10 items, one line each, covering the core of the model — small enough to tick in ten minutes after a session, so it actually gets done. A checklist that takes an hour per session will never happen. (b) On it: the core steps of the model — for example, the opening check-in that sets the session&rsquo;s goal, and the closing step where the young person says what they will try before next time. Not on it: the periphery — the room, the handouts, the examples — because changing those is adaptation, not drift. (c) Ask why the score fell, and fix the cause — usually time, or a step that does not fit the setting — the way Rosa did. Do not blame the workers, and do not quietly change the model and keep calling it by the same name.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 5</summary>
+    <p>(a) Model A looks better on completion: 80% against 70%, a difference of 10 percentage points — 32 completers against 28. (b) Model A looks better on outcome change too: a drop of 6 points, about 33%, against a drop of 4 points, about 22% — a difference of 2 points. (c) Two things: the spread, not only the average — how many young people got better, stayed the same, or got worse under each model; and who dropped out — if the young people who left Model A were the ones struggling most, its 80% is a result about the ones who stayed. Also worth checking: whether the two groups started alike, and whether 40 young people is enough to trust a 2-point difference.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 6</summary>
+    <p>(a) One named lead should hold it — the worker who sees Jay most often, which is usually the Cedar Ridge worker — because one plan with one lead stops Jay telling his story twice and stops two plans contradicting each other. If the mental health worker sees Jay more often, they hold it instead; the point is one lead, not which agency. (b) Call the new service with Jay present, introduce Jay to a named worker, agree the date of the first appointment before the call ends, and then check that Jay went — and write all of it in the plan. (c) She should not share Jay&rsquo;s whole file. Share only what the other agency needs to do its job, with Jay&rsquo;s consent where consent is required, and nothing more — and write down what was shared and why. A whole file shared by habit is a trust problem waiting to happen.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 7</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 7</summary>
+    <p>(a) 4 workers &times; 1 hour every two weeks = 2 hours a week of supervisor time. (b) 4 workers &times; 2 observations = 8 observations in the first 3 months. (c) She should use the slot for one worker to bring a stuck case and the team to work it through the model together — coaching, not checking. She should not use it to read out fidelity scores as a league table, or to blame a worker whose score dipped; a dip is a question — usually about time or fit — not a verdict.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 8</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 8</summary>
+    <p>(a) Model A — because it keeps more young people (80% completion against 70%) and changes more (a drop of 6 points, about 33%, against 4 points, about 22%), and those two advantages are worth the extra $62.50 per completer. (Or Model B, honestly argued: because it costs $62.50 less per completer and fits the working week at 6 sessions a week against 10, and its smaller change is still a real change — either recommendation earns the mark if the numbers are used and the trade-off is named.) (b) The two numbers that most weaken a Model A recommendation are the cost per completer — $187.50 against $125 — and the workload — 10 sessions per worker per week against 6. For a Model B recommendation, the weakening numbers are the completion rate — 70% against 80% — and the outcome change — a drop of 4 points against 6. (c) The limits must appear on the same page: these are pilot numbers from 40 young people, the change is for the young people who finished, not all 40, and the change is not proof the model caused it — and the training cost does not include worker time.</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u10" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Adaptation</strong> — Changing a model&rsquo;s periphery — the examples, handouts, order of a warm-up, or setting — to fit the people and place you serve. Adaptation is expected. Changing the core is not adaptation; it is drift.</p>
+  <p><strong>Clinical expertise</strong> — The second leg of evidence-based practice: the practitioner&rsquo;s judgment about this person, this worker, this week, built from training and from doing the work.</p>
+  <p><strong>Client values and preferences</strong> — The third leg of evidence-based practice: what the person in front of you wants, what they will actually do, and what fits their life.</p>
+  <p><strong>Completion rate</strong> — The share of the people who started a model who finished all its sessions. Meadowlark: 54 of 72 families, 75%.</p>
+  <p><strong>Core components</strong> — The parts of a model that make it work: the ideas, steps, and sequence the evidence actually tested. Keep the core; adapt the periphery.</p>
+  <p><strong>Drift</strong> — Changing a model&rsquo;s core components, quietly, while still calling it by the same name. Drift is how a model stops being the model.</p>
+  <p><strong>Evidence-based practice</strong> — Deciding on the best research evidence, clinical expertise, and the client&rsquo;s values and preferences, held together. Not a brand name, not a cookbook, and not a guarantee.</p>
+  <p><strong>Fidelity</strong> — Delivering a model&rsquo;s core components as designed. Measured, in this course, with a short checklist — Meadowlark&rsquo;s 10-item checklist, scored as a share of items delivered.</p>
+  <p><strong>Fidelity checklist</strong> — A short list — about 10 items, one line each — covering the core of a model, ticked after a session or during an observation. It is a signal, not a grade.</p>
+  <p><strong>Implementation science</strong> — The study of how real agencies take up, adapt, and sustain a model in everyday practice. This course draws on it in general terms.</p>
+  <p><strong>Outcome data</strong> — The numbers a team collects about its own work: who started, who finished, who came, and what changed, measured before and after.</p>
+  <p><strong>Pre and post</strong> — A score taken before a model starts and again at the end, so the change can be described. Meadowlark&rsquo;s parenting stress score: 62 before, 48 after.</p>
+  <p><strong>Warm handoff</strong> — A referral made in person: a call with the family present, a named worker at the other end, and a first-appointment date agreed before the call ends — followed by a check that it happened.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u11" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — frontline workers, bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a lesson and do something differently the same week.</p>
+
+  <h3 class="lesson">About this course</h3>
+  <p><em>Evidence-Based Practice in Real Agencies</em> sits in the Academy&rsquo;s Behavioral Health Continuing Education pillar. It is written for frontline workers and supervisors in helping professions — family support workers, youth workers, case managers, and the supervisors who coach them — who have to choose a model, keep it faithful, and prove it is working, with the staff and budget they actually have. Planned price: $59 — shown as a planned price, not a live price.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician. This course is facilitated support and planning, and it does not present any technique as clinical treatment. The course draws in general terms on her doctoral work in implementation science — how real agencies take up, adapt, and sustain a model. No specific dissertation finding, title, or result is reproduced in this course.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">About the law and agency rules</h3>
+  <p>This course states no statute, penalty, or legal figure. Agency rules and the law change. Check your agency&rsquo;s current policy and the law that applies to the information you hold before you rely on anything in this course, and refer legal questions to a lawyer. This course is general information, not legal advice.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Ethics, Boundaries &amp; Mandatory Reporting</strong> — the Academy&rsquo;s flagship course in this pillar, for helping professionals who need a clear line on boundaries and reporting duties.</li>
+    <li><strong>Trauma-Informed Practice Foundations</strong> — the practitioner&rsquo;s version of trauma-informed work, for the same frontline staff.</li>
+    <li><strong>Domestic Violence</strong> — recognizing it, responding, and safety planning, for the workers who hear it first.</li>
+  </ul>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Teaching inside the purchasing organization is permitted. In practice: run Lessons 1 and 3 as a 90-minute team session when your team is choosing a model, give Exercises 3 and 5 as pre-reading, and keep Lessons 7 and 8 for supervision conversations. The fit checklist in Lesson 3, the fidelity checklist in Lesson 4, and the one-page report in Lesson 8 may be reproduced in your own team materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>The most honest sentence in evidence-based practice is not &ldquo;this model works.&rdquo; It is &ldquo;this model worked, for these people, under these conditions, and here is what it cost.&rdquo; Say that sentence, with the limits written on the same page, and you will be believed — by your team, by your funder, and by the families who trusted you with their time.</p>
+
+  <p class="small">Evidence-Based Practice in Real Agencies &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'What evidence-based practice actually means', h:'Lesson 1 · 20 min'},
+    {id:'u2',  n:'2', t:'Reading the evidence: what counts and how much to trust it', h:'Lesson 2 · 20 min'},
+    {id:'u3',  n:'3', t:'Choosing a model: fit before fidelity', h:'Lesson 3 · 25 min'},
+    {id:'u4',  n:'4', t:'Fidelity in a real agency: keeping the core, adapting the rest', h:'Lesson 4 · 20 min'},
+    {id:'u5',  n:'5', t:'Reading your own outcome data without a data team', h:'Lesson 5 · 25 min'},
+    {id:'u6',  n:'6', t:'Working across silos: one family, many agencies', h:'Lesson 6 · 25 min'},
+    {id:'u7',  n:'7', t:'Supervision and the team: making it stick', h:'Lesson 7 · 20 min'},
+    {id:'u8',  n:'8', t:'Making the case: funding, reporting, and keeping the model alive', h:'Lesson 8 · 25 min'},
+    {id:'u9',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u10', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u11', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-evidence-based-practice-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u9' && m.id !== 'u10' && m.id !== 'u11') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

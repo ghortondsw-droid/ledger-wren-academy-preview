@@ -1,0 +1,655 @@
+<!doctype html>
+<!-- Documentation &amp; Case Notes That Hold Up — Ledger Wren Online Academy, First edition (built 2026-12-04) -->
+<!-- Learner copy. Self-study course. Certificate of completion only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Documentation &amp; Case Notes That Hold Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .warnbox.danger{background:var(--red-soft);border:1px solid var(--red)}
+  .warnbox.danger h4{color:var(--red)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Documentation &amp; Case Notes That Hold Up</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 9 sections (overview + 8 lessons)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course with a Certificate of completion. Work the exercises first, then check your thinking against the model answers in the Answers section.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course lessons"></nav>
+  <div class="side-note">
+    <strong>Self-paced &middot; online, text-first &middot; about 3 hours</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace.<br>
+    Planned price: $59. This is a planned price, not a live price.<br><br>
+    <strong>If you need support for yourself:</strong> talk to your supervisor or your employee assistance program. In an emergency, call 911.
+  </div>
+</aside>
+
+<main id="mainCol">
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Documentation &amp; Case Notes That Hold Up</h2>
+    <p class="subtitle">Writing case notes that survive billing review, court, and audit</p>
+    <p class="lede">A case note is the only proof that the work happened. This course teaches frontline workers to write notes that hold up when a billing auditor reads them, when a judge reads them aloud, and when the worker who wrote them has to stand behind them a year later.</p>
+  </div>
+
+  <p><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</p>
+
+  <div class="warnbox danger">
+    <h4>Read this first: about this course</h4>
+    <p>This course is about your working notes, not about your own situation. If you are in immediate danger, call <strong>911</strong>. If you need support for yourself, talk to your supervisor, your employee assistance program, or a trusted person outside work — this course does not replace any of them.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>What this course is — and what it is not</h4>
+    <p>This course is facilitated support and planning, not therapy. It does not diagnose or treat anything, and it does not train you to provide clinical care. Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician, and this course does not claim otherwise.</p>
+    <p>This course is general information, not legal advice. Billing rules, court rules, and retention rules change: check your agency&rsquo;s current policy and the law that applies to the information you hold before you rely on anything in this course, and refer legal questions to a lawyer.</p>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Say who reads a case note after you write it — and what each reader is looking for.</li>
+      <li>Write a note that supports a billed service, with the seven things a billing note must contain.</li>
+      <li>Write what happened in the client&rsquo;s own words, keeping facts, quotes, and your own judgment in separate places.</li>
+      <li>Write notes on time, and say plainly what a late note costs the worker, the client, and the agency.</li>
+      <li>Correct a mistake in a note without destroying the record — on paper and in an electronic system.</li>
+      <li>Pass a billing audit: know what auditors check, what a claim form alone cannot prove, and what a disallowance costs.</li>
+      <li>Explain how a note becomes evidence in court under Indiana Rule of Evidence 803(6), and what makes a judge trust it or doubt it.</li>
+      <li>Keep records for the right length of time, store them safely, and close a file properly.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <p><em>Nadia Ferreira and the Bennett family, and Jordan Ellis and Sam Whitaker, are fictional composites, invented for teaching. They describe no real person or agency. Any resemblance to a real person or agency is coincidence. Every vignette in this course is labeled as a fictional composite.</em></p>
+  <ul>
+    <li><strong>Nadia Ferreira and the Bennett family (worked example)</strong> — a fictional composite. Nadia is a family-support worker at Juniper Family Support; her notes for the Bennett family go through a billing audit, a correction, and a retention decision. You will follow Nadia through every lesson.</li>
+    <li><strong>Jordan Ellis and Sam Whitaker (exercise case)</strong> — a different fictional composite. Jordan is a youth worker at Elmwood Youth Program, and Sam is 16. The exercises use Jordan and Sam, so no worked example solves an exercise for you.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. The eight lessons total exactly 180 minutes — about 3 hours. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles in the Answers section.</p>
+  <table>
+    <tr><th>Lesson</th><th>Title</th><th class="num">Minutes</th></tr>
+    <tr><td>1</td><td>What a case note is for</td><td class="num">20</td></tr>
+    <tr><td>2</td><td>The seven things every note must contain</td><td class="num">20</td></tr>
+    <tr><td>3</td><td>Writing what happened, in the client&rsquo;s own words</td><td class="num">25</td></tr>
+    <tr><td>4</td><td>Timeliness: the note and the clock</td><td class="num">20</td></tr>
+    <tr><td>5</td><td>Correcting a note without destroying the record</td><td class="num">25</td></tr>
+    <tr><td>6</td><td>The audit: what auditors actually check</td><td class="num">25</td></tr>
+    <tr><td>7</td><td>The courtroom: notes as evidence</td><td class="num">20</td></tr>
+    <tr><td>8</td><td>Keeping records: retention, storage, and the end of a case</td><td class="num">25</td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="num">180</td></tr>
+  </table>
+
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; check your agency&rsquo;s current policy and refer legal questions to a lawyer.</p>
+</section>
+
+<!-- ================= LESSON 1 ================= -->
+<section class="unit" id="u1" data-title="Lesson 1: What a case note is for">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 1</span><span class="badge ready">20 minutes</span></div>
+    <h2>What a case note is for</h2>
+    <p class="lede">A case note is not a diary, and it is not a form you fill in to keep a supervisor quiet. It is the record of the work — the one thing that proves the visit happened, what was said, and what happens next.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>The note outlives the visit</h3>
+  <p>You will forget the visit. The note will not. A month from now, a year from now, someone will read your note and act on it: a supervisor deciding whether the plan is working, a new worker taking over the family, a billing auditor checking whether the service was delivered, a judge asking what was said on a particular Tuesday. The note has to carry the visit to all of them, and it has to carry it accurately. If the note is vague, the work looks vague. If the note is missing, the work looks as if it never happened.</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>The five readers</h3>
+  <p>Five people read your notes, and each one wants something different. The client, or the client&rsquo;s family, wants a fair record of what was said — in their own words, not yours. The supervisor wants to see the plan moving: what was agreed, what happened, what is next. The billing auditor wants proof the service was delivered: who, when, where, for how long, and what was done. The judge wants facts that can be trusted: what was seen and heard, written at or near the time, by someone with knowledge. And the future you — the worker who picks this file up in six months — wants a note clear enough to act on without having to guess. One note serves all five. That is the standard this course holds you to.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>What a note is not</h3>
+  <p>A note is not a place for your feelings about a client, your guess about their motives, or your opinion of their character. It is not a place to settle a disagreement with a colleague, or to record something you heard second-hand as if you saw it yourself. It is not a draft you can tidy later — once it is written and signed, it is the record. And it is not private: assume anyone with a lawful right to the file will read it, including the client. Write every note as if the person it is about will read it — because one day, they may.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: one note, five readers</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Nadia visits Carla Bennett on a Tuesday, 10:00&ndash;11:30 a.m. Carla says the housing application is stuck because she cannot get a copy of her ID, and she asks Nadia to come with her to the housing office on Thursday. Nadia writes the note the same day: who was there, when and where, what Carla said in her own words, what Nadia agreed to do, and what happens next. The note serves all five readers at once. Carla can read it and see her own words. Nadia&rsquo;s supervisor can see the plan moving — the housing application, the Thursday appointment. The billing auditor can see a 90-minute face-to-face visit, dated and signed. A judge, if it ever came to that, can see a note written the same day by the person who was there. And Nadia, six months later, can pick the file up and know exactly where the housing application stood. Nadia&rsquo;s caseload is 18 families, 2 visits a month each — 36 visits, 54 face-to-face hours — plus 18 hours of documentation, 72 hours in all. At $28 an hour, that is $2,016 a month in pay; at the program&rsquo;s billed rate of $45 an hour, the 54 face-to-face hours bill $2,430 a month.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Jordan: who is reading?</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Jordan&rsquo;s supervisor asks for Sam&rsquo;s file. A billing auditor is due next week. Sam&rsquo;s mother has asked to see the notes. In writing: (a) name the five readers of a case note and say in one sentence each what that reader is looking for, and (b) say which reader Jordan&rsquo;s note from last Tuesday has to satisfy first if it is going to be read in court — and why that reader&rsquo;s standard is the strictest.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section class="unit" id="u2" data-title="Lesson 2: The seven things every note must contain">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 2</span><span class="badge ready">20 minutes</span></div>
+    <h2>The seven things every note must contain</h2>
+    <p class="lede">A billing auditor does not read your note the way a supervisor does. The auditor checks it against a list — and if an item on the list is missing, the service is not paid for, however good the work was.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>The Indiana list</h3>
+  <p>Indiana&rsquo;s Medicaid program sets out what a record must contain to support a billed service. Under 405 IAC 1-1.4-2, as the Indiana Health Coverage Programs (IHCP) remind providers in Banner BR202006, a record must include, at a minimum: the identity of the person the service was rendered to; the identity of the provider who rendered the service, including a dated signature or initials; the identity and position of the provider&rsquo;s employee who rendered the service, if applicable; the date on which the service was rendered; a detailed statement describing the services rendered, including the duration; the location at which the services were rendered; and the amount claimed through Medicaid for each specific service. The diagnosis item in the same rule applies to physicians and dentists only. A copy of a claim form submitted for reimbursement is not sufficient documentation by itself — the record must stand on its own, independent of the claim.</p>
+
+  <h3 class="lesson"><span class="lno">2.2</span>Why each item earns its place</h3>
+  <p>Each item answers a question an auditor or a reviewer will ask. Who was served — so the service cannot be billed to the wrong person. Who provided it, signed and dated — so the service is tied to a real worker on a real day. When — so the service can be matched to the claim and to the plan. What was done, and for how long — so the time billed is the time worked, with start and stop times where the service is timed. Where — so the service can be matched to the setting the program is funded for. What the client said and did in response, tied to the plan — so the service is not only delivered but purposeful; one IHCP bulletin on applied behavior analysis requires session notes to show the session-specific skills worked on and the person&rsquo;s response against the treatment plan goals. And the amount claimed — so the money follows the record, not the other way round.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>The seven, as a habit</h3>
+  <p>Seven items is a lot to remember in a busy week, so make it a habit, not a memory test. Write the note from a template that has a place for each item, and check the template before you sign: name, worker and signature, date, what was done and for how long, where, what the client said and did, and the amount or units claimed. If your program is not Medicaid-funded, the same seven still hold — every funder and every contract asks for the same proof in different words, and a note that carries all seven will satisfy any of them. The one item workers most often skip is the duration, and it is the one that costs the most: a note without a duration cannot support a timed service at all.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: the note that carries all seven</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Nadia&rsquo;s Tuesday note for the Bennett family carries all seven. Who: Carla Bennett and her children, ages 6 and 4. Who provided it: Nadia Ferreira, family-support worker, signed and dated the same day. When: Tuesday, 10:00&ndash;11:30 a.m. What and how long: a 90-minute face-to-face home visit — reviewed the housing application, worked on the parenting plan, agreed to accompany Carla to the housing office on Thursday. Where: the Bennett home. What Carla said and did: in her own words, that the application is stuck because she cannot get a copy of her ID, and that she wants Nadia to come with her on Thursday. Amount: 1.5 hours at the program&rsquo;s billed rate of $45 an hour, $67.50 for the visit. An auditor reading that note has nothing to ask for. A note missing any one of the seven would give the auditor a reason to disallow the visit.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Jordan: seven items, one missing</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Jordan&rsquo;s note for a Tuesday session with Sam reads: &ldquo;Saw Sam. Talked about school and his grandmother. He seemed in a better mood. Will see him Thursday.&rdquo; In writing: (a) list the seven items a billing note must contain, (b) say which items Jordan&rsquo;s note has and which it is missing, and (c) rewrite the note in two or three sentences so that it carries the missing items — using the facts you know: the session was Tuesday, 4:00&ndash;5:00 p.m., at the Elmwood Youth Program center, one hour, billed at $40 an hour.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section class="unit" id="u3" data-title="Lesson 3: Writing what happened, in the client's own words">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 3</span><span class="badge ready">25 minutes</span></div>
+    <h2>Writing what happened, in the client&rsquo;s own words</h2>
+    <p class="lede">The strongest sentence in a case note is a quotation. The weakest is a conclusion. A note that says what the person said, in their words, can be trusted. A note that says what the worker thinks it meant cannot.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Facts, quotes, and judgment — in separate places</h3>
+  <p>Every note holds three kinds of writing, and they must not be mixed. Facts are what you saw and heard: who was there, what time, what happened. Quotes are what the person said, in their own words, in quotation marks. Judgment is your professional assessment — what you think it means, what the risk is, what should happen next — and it belongs in its own place in the note, labeled as your assessment, not woven into the facts. A note that reads &ldquo;Carla was uncooperative&rdquo; states a judgment as if it were a fact. A note that reads &ldquo;Carla said, &lsquo;I am not doing that form today,&rsquo; and left the room&rdquo; states a fact, and leaves the judgment to the reader.</p>
+
+  <h3 class="lesson"><span class="lno">3.2</span>Writing in their words</h3>
+  <p>Write down what the person actually said, as close to verbatim as you can. Do not tidy the language, do not translate it into professional terms, and do not summarize a long answer into a short one that loses the meaning. If the person swears, you may write the sense of it rather than the word — but say that you have done so, and do not change what they meant. If you cannot remember the exact words, say so: &ldquo;Carla said, in substance, that the application was stuck.&rdquo; A note that admits the limit of its own memory is more trustworthy than a note that pretends to remember word for word. And never put words in a person&rsquo;s mouth: if they did not say it, do not write that they did.</p>
+
+  <h3 class="lesson"><span class="lno">3.3</span>What not to write</h3>
+  <p>Do not write your feelings about a client, your guess about their motives, or a label — &ldquo;manipulative,&rdquo; &ldquo;difficult,&rdquo; &ldquo;non-compliant&rdquo; — where a fact belongs. Do not write about other clients, other workers, or office disagreements. Do not write anything you would not want the person it is about to read, because one day they may read it. And do not write a conclusion where a fact belongs: &ldquo;she was abused&rdquo; is a conclusion; &ldquo;he put his hands around her neck and she could not breathe&rdquo; is a fact. The facts decide what happened. The worker&rsquo;s job is to record them.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: Carla&rsquo;s words, Nadia&rsquo;s assessment</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Nadia&rsquo;s note for the Tuesday visit keeps the three kinds of writing apart. Facts: &ldquo;Visited the Bennett home, Tuesday 10:00&ndash;11:30 a.m. Carla Bennett and her children, ages 6 and 4, present.&rdquo; Quotes: &ldquo;Carla said, &lsquo;I have been to the housing office twice and they keep asking for ID I do not have. I am tired of being sent away.&rsquo;&rdquo; Assessment, labeled as Nadia&rsquo;s own: &ldquo;Assessment: the housing application is stalled on identification, not on eligibility. Next step: accompany Carla to the housing office on Thursday and ask what alternative identification the office will accept.&rdquo; A reader can see where Carla&rsquo;s words end and Nadia&rsquo;s judgment begins — and can disagree with the judgment without doubting the facts.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Jordan: facts, quotes, and judgment</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Jordan&rsquo;s draft note reads: &ldquo;Sam was difficult today and refused to cooperate. He clearly does not care about school. We talked and he agreed to try harder.&rdquo; In writing: (a) say what is wrong with each of the three sentences, (b) rewrite the note using only facts and Sam&rsquo;s own words — Sam said, &ldquo;School was all right this week, but I hate mornings,&rdquo; and &ldquo;I will try getting up when my alarm goes off, but I am not promising anything&rdquo; — and (c) add one labeled assessment sentence of your own.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<section class="unit" id="u4" data-title="Lesson 4: Timeliness: the note and the clock">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 4</span><span class="badge ready">20 minutes</span></div>
+    <h2>Timeliness: the note and the clock</h2>
+    <p class="lede">A note written the same day is a record. A note written a week later is a memory — and a memory is not a record.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>Why the same day matters</h3>
+  <p>Memory fades fast, and it fades in the direction of what you expect, not what happened. A note written the same day captures what was actually said; a note written three days later captures what you think was said, smoothed by everything that has happened since. The billing rule says the same thing in plainer language: under 405 IAC 1-1.4-2, as IHCP reminds providers in Banner BR202006, records must be documented at the time services are provided, and before the associated claim is submitted. A note written after the claim has gone in is a note written too late. And in court, the timing of the note is the first thing a judge tests — a record made &ldquo;at or near the time&rdquo; is the foundation of the business-records rule (Lesson 7).</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>The cost of a late note</h3>
+  <p>A late note costs three things. It costs accuracy: details drop out, quotes blur, and the note starts to say what usually happens instead of what happened this time. It costs money: a note that cannot support the billed service is a service that is not paid for, and a pattern of late notes is one of the first things an auditor flags. And it costs trust: a supervisor, an auditor, or a judge who sees a note written days after the visit will ask what else was written late, and whether any of it can be relied on. One late note is a mistake. A habit of late notes is a credibility problem.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>Making same-day possible</h3>
+  <p>Same-day notes do not happen by willpower. They happen by design. Write the note before the next visit, not at the end of the day. Block the time: Nadia&rsquo;s 30 minutes of documentation after each 90-minute visit is part of the visit, not an extra. Keep the template open during the visit, so the seven items are filled in as you go. If you cannot finish the note the same day, write what you can — the date, the times, the quotes — and finish it the next morning, labeling it honestly with the date you wrote it. Never backdate a note. A late note labeled late is a problem; a late note backdated to look on time is a false record.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: March, counted</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>In March, Nadia wrote 36 notes: 28 the same day, 5 the next day, and 3 written 3 or more days after the visit. Her same-day rate was 28 out of 36 — about 78%. The three late notes were the three hardest to defend in the audit: one had no duration, because Nadia could not remember whether the visit had run 60 or 90 minutes, and one had a quote she had to mark &ldquo;in substance&rdquo; because the exact words were gone. The lesson Nadia took from March was not to work harder. It was to change the routine: documentation time blocked after every visit, the template open during the visit, and no new visit started until the last note was written. In April, the audit sample found only 1 incomplete note in 12 — down from 6.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Jordan: two late notes</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Of Jordan&rsquo;s 24 notes for Sam, 22 were written the same evening and 2 were written late — one 5 days after the session, one 6 days after. In writing: (a) what is Jordan&rsquo;s same-day rate, as a percentage, (b) say why the two late notes are the weakest notes in the file, giving two reasons, and (c) write the one change Jordan should make to the working routine so the late notes do not happen again.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 5 ================= -->
+<section class="unit" id="u5" data-title="Lesson 5: Correcting a note without destroying the record">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 5</span><span class="badge ready">25 minutes</span></div>
+    <h2>Correcting a note without destroying the record</h2>
+    <p class="lede">Every worker makes a mistake in a note. The mistake is not the problem. Hiding it is. A correction done openly makes the record stronger. A correction done quietly destroys it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>The rule: show the correction</h3>
+  <p>The record is the history of what was written, including the mistakes. When you find an error, do not erase it, do not use correction fluid, and do not rewrite the page. Draw a single line through the wrong words so they can still be read, write the correction beside or above them, and add your initials and the date of the correction. The reader must be able to see what was wrong, what is right, and who changed it and when. A note that shows its own correction is a note a judge can trust. A note that has been silently tidied is a note nobody can trust, because nobody can tell what else was changed.</p>
+
+  <h3 class="lesson"><span class="lno">5.2</span>Late entries and missing facts</h3>
+  <p>Sometimes the mistake is not a wrong word but a missing one — a fact you forgot to write, or a detail you only remembered later. Add it as a late entry: write the new information, label it clearly as a late entry, and date it with the date you are writing it and the date of the visit it belongs to. Do not slip the fact into the original note as if it had been there all along, and do not backdate the entry. In an electronic record, use the system&rsquo;s own correction or amendment function — add a new dated entry that corrects the old one, and never edit the original text silently. If your system does not have a correction function, ask your supervisor what the approved method is, and do not improvise one.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>What never to do</h3>
+  <p>Never backdate a note or a correction. Never erase, white out, or delete an entry so it cannot be read. Never ask someone else to sign or initial a correction they did not make. Never correct a note after you know it has been requested for an audit, a court case, or an investigation — at that point the record is evidence, and any change, however honest, looks like tampering; tell your supervisor instead, and let the process handle it. And never correct a colleague&rsquo;s note: if you spot an error in someone else&rsquo;s note, tell them, and let them correct it.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: thirty minutes, corrected openly</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Nadia wrote a Tuesday note for the Bennett family as 10:00&ndash;11:00 a.m. — 60 minutes. The visit had actually run 10:00&ndash;11:30 a.m. — 90 minutes. She caught the error the next morning. She drew a single line through &ldquo;11:00 a.m.&rdquo; so it could still be read, wrote &ldquo;11:30 a.m.&rdquo; beside it, and added her initials and the date. The correction added 30 minutes — at the program&rsquo;s billed rate of $45 an hour, $22.50 of billed time. The corrected note now supports 1.5 hours, and an auditor reading it can see exactly what was wrong, what is right, and who changed it and when. If Nadia had quietly rewritten the time, the note would have supported the same 1.5 hours — and would have been worth nothing, because nobody could tell whether the time was real.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Jordan: the wrong Tuesday</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Jordan wrote in a note: &ldquo;Sam said he was at school on Tuesday.&rdquo; That is wrong: Sam said he was at his grandmother&rsquo;s on Tuesday. Jordan notices the mistake three days later. In writing: (a) write the correction exactly as it should appear on the paper note, (b) say why the single line, the initials, and the date each matter, and (c) say what Jordan should do instead if the note is in an electronic system.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 6 ================= -->
+<section class="unit" id="u6" data-title="Lesson 6: The audit: what auditors actually check">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 6</span><span class="badge ready">25 minutes</span></div>
+    <h2>The audit: what auditors actually check</h2>
+    <p class="lede">An audit is not a test of whether you are a good worker. It is a test of whether the record proves the work. The auditor reads the note, not your intentions.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>What the auditor pulls</h3>
+  <p>An auditor does not read every note. The auditor pulls a sample — a set of notes from a period — and checks each one against the list. The IHCP rules the auditor works from are the ones in Lesson 2: the record must fully disclose and document the extent of the services rendered, and a copy of a claim form is not sufficient documentation by itself. The auditor checks the seven items, checks that the note was written at the time of service and before the claim was submitted, and checks that the record can be produced when asked — one IHCP bulletin requires applied behavior analysis documentation to be producible within 72 hours of a request. If the note is missing an item, the service it supports is disallowed, and the money comes back.</p>
+
+  <h3 class="lesson"><span class="lno">6.2</span>What a disallowance costs</h3>
+  <p>A disallowance is not a fine. It is the money for the service, taken back, because the record did not prove the service. One incomplete note costs the hours on that note. A pattern of incomplete notes costs the pattern — and it costs the next audit too, because an agency that failed once is sampled more closely the next time. The cost is not only money: a disallowance is a finding, written down, that the agency&rsquo;s records do not support its billing, and that finding follows the agency into its next contract and its next funding review. The worker&rsquo;s note is where the finding starts.</p>
+
+  <h3 class="lesson"><span class="lno">6.3</span>Passing the audit before it happens</h3>
+  <p>You pass an audit in the ordinary week, not in the week the auditor arrives. Write the seven items every time. Write the note the same day. Correct mistakes openly. Keep the file complete — every visit has a note, every note is signed, and the notes match the claims. And do a self-check: once a month, pull three of your own notes at random and check them against the seven items, the way an auditor would. If you find a gap, fix the habit, not the note — and tell your supervisor, before the auditor finds it.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: March and April, counted</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>In March, the auditor pulled 12 of Nadia&rsquo;s 36 notes. Six were incomplete: 3 missing the duration, 2 missing Nadia&rsquo;s signature, 1 missing the location. That is 6 of 12 — 50% incomplete. Each incomplete note could not support its visit, so the disallowance was 6 notes at 1.5 hours each — 9 hours — at $45 an hour: $405 taken back. Nadia changed the routine: the template open during the visit, documentation time blocked after every visit, no new visit until the last note was written. In April, the auditor pulled 12 notes again and found only 1 incomplete. The disallowance fell to 1 note at 1.5 hours — $67.50. The reduction was $405 minus $67.50 — $337.50, about 83% less. The work had not changed. The record had.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Jordan: eight notes, two problems</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>An auditor samples 8 of Jordan&rsquo;s 24 notes for Sam. Two of the 8 are missing the location. Over the eight weeks Jordan billed 24 one-hour sessions — $960 at $40 an hour. In writing: (a) what percentage of the sample is incomplete, (b) how much money is disallowed, at $40 an hour for one-hour sessions, and (c) what should Jordan do now — and what should Jordan not do?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 7 ================= -->
+<section class="unit" id="u7" data-title="Lesson 7: The courtroom: notes as evidence">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 7</span><span class="badge ready">20 minutes</span></div>
+    <h2>The courtroom: notes as evidence</h2>
+    <p class="lede">In court, your note is not your memory aid. It is the evidence. The judge will read it aloud, the other side will test it, and you will be asked to stand behind it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>Hearsay, and the business-records exception</h3>
+  <p>A case note is usually hearsay: a statement made outside court, offered in court to prove the truth of what it says. Hearsay is generally not admitted — unless it fits an exception. The exception that matters for case notes is the business-records exception, Indiana Rule of Evidence 803(6), &ldquo;Records of a Regularly Conducted Activity.&rdquo; Under the rule, a record of an act, event, condition, opinion, or diagnosis is not excluded by the rule against hearsay if: (A) the record was made at or near the time by — or from information transmitted by — someone with knowledge; (B) the record was kept in the course of a regularly conducted activity of a business, organization, occupation, or calling, whether or not for profit; (C) making the record was a regular practice of that activity; (D) all these conditions are shown by the testimony of the custodian or another qualified witness, or by a certification that complies with Rule 902(11) or (12) or with a statute permitting certification; and (E) neither the source of information nor the method or circumstances of preparation indicate a lack of trustworthiness. Every lesson in this course so far has been building one of those five conditions.</p>
+
+  <h3 class="lesson"><span class="lno">7.2</span>What makes a judge trust a note</h3>
+  <p>A judge trusts a note that was written at or near the time, by the person who was there, as part of the ordinary work of the agency, in the same form as every other note, with the facts in the client&rsquo;s own words and the worker&rsquo;s judgment labeled as judgment. A judge doubts a note that was written days later, that mixes fact and opinion, that has been silently corrected, or that says what usually happens instead of what happened that day. The note does not have to be perfect. It has to be honest about its own limits: a note that says &ldquo;in substance&rdquo; where the exact words are gone is more trustworthy than a note that pretends to remember.</p>
+
+  <h3 class="lesson"><span class="lno">7.3</span>Testifying about your note</h3>
+  <p>You may be called to testify about your note — as the custodian, or as another qualified witness, under condition (D). Your job on the stand is narrow: say what you did, say what you wrote, and say when you wrote it. Do not guess, do not fill gaps from memory, and do not defend the note beyond what it says. If the note does not say it, say so: &ldquo;It is not in my note.&rdquo; If you do not remember, say so: &ldquo;I do not remember, and my note does not say.&rdquo; A worker who says &ldquo;I do not know&rdquo; when they do not know is believed. A worker who guesses is not — and a guess on the stand can sink a note that was good on paper.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: the note that would stand up</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Nadia&rsquo;s Tuesday note for the Bennett family would stand up in court, because it meets all five conditions of Rule 803(6). (A) It was made the same day, by Nadia, who was there. (B) It was kept in the course of Juniper Family Support&rsquo;s regularly conducted activity — every visit gets a note. (C) Making the note was the regular practice, not a one-off. (D) Nadia, or the custodian of the records, could testify to those facts, or the record could be certified under Rule 902(11) or (12). (E) Nothing about the source or the method suggests untrustworthiness: the facts are in Carla&rsquo;s own words, the assessment is labeled, and the one correction was made openly, with a single line, initials, and a date. The March notes written 3 or more days after the visit would be the ones a lawyer tested first — because condition (A), &ldquo;at or near the time,&rdquo; is the one they fail.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Jordan: the note on the stand</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Jordan is asked in court about the session note written 6 days after the session with Sam. In writing: (a) which of the five conditions of Rule 803(6) does that note fail, or come closest to failing, and why, (b) what should Jordan say on the stand about that note, and (c) which of Jordan&rsquo;s notes would stand up best, and why?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 8 ================= -->
+<section class="unit" id="u8" data-title="Lesson 8: Keeping records: retention, storage, and the end of a case">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 8</span><span class="badge ready">25 minutes</span></div>
+    <h2>Keeping records: retention, storage, and the end of a case</h2>
+    <p class="lede">A note is not finished when you write it. It is finished when the file is closed, the retention clock has run, and the record has been kept safe the whole way.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>How long to keep a record</h3>
+  <p>There is no single retention period for every record. The period depends on the program, the funder, and the law — and the rule is to keep the longest period that applies. For services billed to Indiana Medicaid, the rule is seven years: under 405 IAC 1-1.4-2, all IHCP providers must maintain medical and other records of services provided to members for 7 years from the date of service, and financial records for at least 3 years after the submission of financial data. Indiana law also requires the health care providers listed in IC 16-39-7-1 to maintain original health records for at least seven years. A different rule applies in a different setting: a child caring institution in Indiana must keep each child&rsquo;s case record for at least five years after the child is discharged (465 IAC 2-10-46). And the Department of Child Services keeps its own records under retention schedules approved by the Indiana Oversight Committee on Public Records, which vary by record series. Your agency&rsquo;s retention schedule and your contract are the documents that decide the period for your files — read them, and follow the longest one that applies.</p>
+
+  <h3 class="lesson"><span class="lno">8.2</span>Storing a record safely</h3>
+  <p>A record must be kept safe from loss, theft, and prying eyes. On paper, that means a locked file, in a locked room, with access limited to the people who need it. In an electronic system, it means a password, a role that limits who can see what, and a backup that actually works. It means never taking a file home, never leaving a note on a shared computer, and never emailing a client&rsquo;s record to a personal address. And it means knowing who has seen the file: a record that anyone could have read is a record nobody can vouch for. Confidentiality is not only a duty to the client. It is part of what makes the record trustworthy.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>Closing a file</h3>
+  <p>When a case ends, the file does not simply stop. Close it properly: a closing note that says when the case ended, why, what was agreed, and where the client was referred if anywhere. Check the file is complete — every visit has a note, every note is signed, and the retention clock is marked. Then store it under the retention schedule, and do not destroy it early. Never destroy a record that is under a hold, an audit, a court request, or an investigation — at that point the record belongs to the process, not to you, and destroying it can be a crime. When the retention period has run and the record is due for destruction, destroy it the way your agency&rsquo;s schedule says: shredded on paper, wiped electronically, and recorded.</p>
+
+  <div class="example">
+    <h4>Worked example — Nadia: the Bennett file, closed and kept</h4>
+    <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>The Bennett file closes in June 2027, when Carla&rsquo;s housing application is settled and the parenting plan is complete. Nadia writes a closing note: the case ended in June 2027, the plan goals were met, and Carla was given the number for the housing office&rsquo;s ongoing support line. The file is complete — every visit has a note, every note is signed and dated. The retention clock starts from the date of service: the Juniper program bills Medicaid, so under 405 IAC 1-1.4-2 the records must be kept for 7 years from the date of service — until June 2034. Nadia marks the file &ldquo;Keep until June 2034&rdquo; and files it in the locked cabinet. Seven years is the longest period that applies, so seven years is the period she follows.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Jordan: closing Sam&rsquo;s file</h4>
+    <p><em>Jordan Ellis and Sam Whitaker are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
+    <p>Sam&rsquo;s eight weeks with Jordan end. The last session is in the file, and the file is complete. In writing: (a) what should Jordan&rsquo;s closing note say, (b) how long should the Elmwood Youth Program keep Sam&rsquo;s records if the program bills Medicaid — and until when, if the last session was in June 2027 — and (c) what should Jordan do if, a month later, the program is told an audit is coming and Sam&rsquo;s file is in the sample?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u9" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. Each model answer is hidden until you choose to see it.</p>
+  </div>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 1</summary>
+    <p>(a) The client or family — a fair record in their own words. The supervisor — whether the plan is moving, what was agreed, what is next. The billing auditor — proof the service was delivered: who, when, where, for how long, what was done. The judge — facts that can be trusted, written at or near the time by someone with knowledge. The future worker — a note clear enough to act on without guessing. (b) The judge. A note that satisfies a judge — written at or near the time, by someone with knowledge, in the regular course of the work — will satisfy the other four readers too, because the court standard is the one that tests whether the note can be trusted at all.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 2</summary>
+    <p>(a) Who the service was for; who provided it, with a dated signature or initials; the date; a detailed statement of what was done, including the duration; the location; what the client said and did in response, tied to the plan; and the amount claimed. (b) The note has the who — Sam — and a rough what — talked about school and his grandmother. It is missing the date, the worker&rsquo;s dated signature, the duration and start and stop times, the location, Sam&rsquo;s own words, and the amount claimed. &ldquo;Seemed in a better mood&rdquo; is the worker&rsquo;s impression, not a fact. (c) &ldquo;Tuesday 4:00&ndash;5:00 p.m., Elmwood Youth Program center. Jordan Ellis, youth worker — one-hour session with Sam Whitaker, 16. Sam said, in his own words, that school &lsquo;went all right this week&rsquo; and that he spent Sunday at his grandmother&rsquo;s. We worked on his plan goal of getting to school on time, and agreed he will try the morning routine we wrote down last week. Billed: 1 hour at $40. Signed, Jordan Ellis, Tuesday.&rdquo; The rewrite carries all seven, and it replaces an impression with Sam&rsquo;s own words.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 3</summary>
+    <p>(a) &ldquo;Sam was difficult today and refused to cooperate&rdquo; is a label and a judgment, not a fact — it does not say what Sam did. &ldquo;He clearly does not care about school&rdquo; is a guess about Sam&rsquo;s motives, stated as a fact. &ldquo;He agreed to try harder&rdquo; is a summary that loses what Sam actually agreed to. (b) &ldquo;Tuesday 4:00&ndash;5:00 p.m., Elmwood Youth Program center. Sam Whitaker, 16, attended. Sam said, &lsquo;School was all right this week, but I hate mornings.&rsquo; Sam said, &lsquo;I will try getting up when my alarm goes off, but I am not promising anything.&rsquo; We worked on his plan goal of getting to school on time.&rdquo; (c) &ldquo;Assessment: Sam is willing to try the morning routine but is not confident it will work; the next step is to check on Thursday whether the alarm routine happened, and to ask what got in the way if it did not.&rdquo; The rewrite keeps facts, quotes, and judgment in separate places, and it records what Sam actually said.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 4</summary>
+    <p>(a) 22 out of 24 is about 92%. (b) First, the details are gone: five and six days later, Jordan cannot reliably remember Sam&rsquo;s exact words, so the notes will say what usually happens instead of what happened that day. Second, the timing itself is the problem: in court, a note written six days after the session is not a record made &ldquo;at or near the time,&rdquo; so it is the note a lawyer will challenge first — and in billing, a note written after the claim has gone in cannot support the claim. (c) Write the note before the next session, not at the end of the week: block the time after each session, keep the template open during the session, and do not start the next session until the last note is written and signed. If a note cannot be finished the same evening, write the date, times, and quotes at once, and finish it the next morning — labeled with the date it was actually written, never backdated.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 5</summary>
+    <p>(a) Draw a single line through &ldquo;at school&rdquo; so it can still be read, write &ldquo;at his grandmother&rsquo;s&rdquo; beside it, and add &ldquo;JE&rdquo; and the date of the correction — for example: &ldquo;Sam said he was at <s>school</s> his grandmother&rsquo;s on Tuesday. JE, [date].&rdquo; (b) The single line matters because the reader must be able to see what was wrong — a correction that hides the error looks like tampering. The initials matter because the reader must know who changed it. The date matters because the reader must know when it was changed — three days after the visit is honest; a correction with no date could have been made at any time. (c) In an electronic system, Jordan should use the system&rsquo;s correction or amendment function: add a new dated entry that corrects the old one, and never edit the original text silently. If the system has no correction function, Jordan should ask the supervisor for the approved method and not improvise one.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 6</summary>
+    <p>(a) 2 of 8 is 25% incomplete. (b) Two notes at one hour each is 2 hours, at $40 an hour is $80 disallowed. (c) Jordan should tell the supervisor, find out why the location was missed — the template, the routine, or the rush — and fix the habit so the next sample is clean. Jordan should not go back and add the location to the two notes now: the audit has begun, the notes are evidence, and any change looks like tampering. Jordan should also not rewrite the notes or ask anyone else to sign them.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 7</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 7</summary>
+    <p>(a) Condition (A): the record was made at or near the time by someone with knowledge. Six days after the session is not at or near the time, and Jordan&rsquo;s memory of Sam&rsquo;s exact words six days later cannot be relied on the way a same-evening note can. The other conditions still hold — the note was kept in the regular course, and making notes was the regular practice — but condition (A) is the one a lawyer will test. (b) Jordan should say plainly what happened: &ldquo;I wrote this note six days after the session. I do not remember Sam&rsquo;s exact words from that day, and the note says what I remember in substance.&rdquo; Jordan should not guess, fill gaps, or defend the note beyond what it says. (c) The notes written the same evening would stand up best: they were made at or near the time by Jordan, who was there; they were kept in the regular course of the Elmwood Youth Program&rsquo;s work; making them was the regular practice; and nothing in them suggests untrustworthiness, because the facts are in Sam&rsquo;s own words and the judgment is labeled.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 8</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 8</summary>
+    <p>(a) The closing note should say when the case ended, why it ended, what was agreed, and where Sam was referred if anywhere — for example, that the eight weeks ended as planned, that Sam met his attendance goal of 21 of 24 sessions — 87.5%, about 88% — and that he was given the number for the program&rsquo;s drop-in sessions. (b) Seven years from the date of service, under 405 IAC 1-1.4-2 — so until June 2034, if the last session was in June 2027. (c) Jordan should do nothing to the file: do not add to it, do not correct it, do not destroy anything. The file is now evidence for the audit, and any change looks like tampering. Jordan should tell the supervisor the file is in the sample, and let the process handle it.</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u10" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>405 IAC 1-1.4-2</strong> — The Indiana Medicaid rule on medical records. It requires IHCP providers to maintain records of services for 7 years from the date of service, documented at the time of service and before the claim is submitted, and lists the minimum contents a record must carry. A claim form alone is not sufficient documentation.</p>
+  <p><strong>Assessment</strong> — The worker&rsquo;s professional judgment about what the facts mean, what the risk is, and what should happen next. It belongs in its own labeled place in the note, not woven into the facts.</p>
+  <p><strong>Business-records exception</strong> — Indiana Rule of Evidence 803(6), &ldquo;Records of a Regularly Conducted Activity.&rdquo; A record that meets its five conditions is not excluded by the rule against hearsay, even though it was made outside court.</p>
+  <p><strong>Closing note</strong> — The note written when a case ends: when it ended, why, what was agreed, and where the client was referred, if anywhere.</p>
+  <p><strong>Disallowance</strong> — Money taken back for a billed service because the record did not prove the service was delivered.</p>
+  <p><strong>Hearsay</strong> — A statement made outside court, offered in court to prove the truth of what it says. Hearsay is generally not admitted unless it fits an exception.</p>
+  <p><strong>Late entry</strong> — Information added to a record after the original note was written, labeled with the date it was added and the date of the event it belongs to. It corrects an omission without rewriting the original note.</p>
+  <p><strong>Retention schedule</strong> — An agency&rsquo;s approved list of how long each kind of record is kept before it may be destroyed. The longest period that applies is the one to follow.</p>
+  <p><strong>Timeliness</strong> — Writing the note at or near the time of the service, and before the claim is submitted. A late note is a memory, not a record.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u11" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>About</h2>
+  </div>
+
+  <h3 class="lesson">About this course</h3>
+  <p>Documentation &amp; Case Notes That Hold Up sits in the Academy&rsquo;s Behavioral Health Continuing Education pillar. It is written for frontline workers and helping professionals who write the record of the work — family-support workers, youth workers, case managers, visitation workers, and anyone whose note is read by a supervisor, an auditor, or a judge. Planned price: $59 — shown as a planned price, not a live price.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician. This course is facilitated support and planning, and it does not present any technique as clinical treatment.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">About the law and agency rules</h3>
+  <p>The billing, court, and retention rules in this course were verified December 4, 2026 against the sources below. Rules change, and your agency&rsquo;s policy and your contract may set stricter requirements than the ones stated here. Check your agency&rsquo;s current policy and the law that applies to the information you hold before you rely on anything in this course, and refer legal questions to a lawyer. This course is general information, not legal advice. Check the rules yearly.</p>
+  <p><strong>Sources for the legal and agency rules:</strong> Indiana Health Coverage Programs (IHCP) Banner BR202006, February 11, 2020 — the requirements to maintain records under 405 IAC 1-1.4-2, including the seven-year retention period, the minimum contents of a record, and the rule that records must be documented at the time of service and before the claim is submitted. IHCP Bulletin BT2024194, November 29, 2024 — applied behavior analysis documentation, including session notes signed by the rendering practitioner with date, time, location, and duration, and documentation producible within 72 hours of a request. Indiana Rules of Evidence, Rule 803(6), &ldquo;Records of a Regularly Conducted Activity,&rdquo; effective January 22, 2019, as published by the Indiana Supreme Court. Indiana Code 16-39-7-1 — health care providers listed in the statute must maintain original health records for at least seven years. Indiana Administrative Code 465 IAC 2-10-46 — a child caring institution must keep each child&rsquo;s case record for at least five years after the child is discharged. Indiana Department of Child Services records retention schedules, approved by the Indiana Oversight Committee on Public Records — retention periods vary by record series.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <p>Ethics, Boundaries &amp; Mandatory Reporting — the Academy&rsquo;s flagship course in this pillar, for helping professionals who need a clear line on boundaries and reporting duties. Supervised Visitation &amp; Transportation Practice — for the workers who do the visits and the supervisors who oversee them, including writing the observation. Evidence-Based Practice in Real Agencies — for the supervisors and teams who need to know what the record proves and what it does not.</p>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Teaching inside the purchasing organization is permitted. In practice: run Lessons 2, 5, and 6 as a 90-minute team session, give Exercises 2 and 6 as pre-reading, and keep Lesson 7 for supervision conversations. The seven-item template in Lesson 2, the correction method in Lesson 5, and the closing checklist in Lesson 8 may be reproduced in your own team materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>The note is the work, after the work is over. Write it the same day, write it in their words, correct it openly, and keep it for as long as the rules require. Do that consistently, and the record will hold up — in billing, in court, and in audit — without you having to defend it.</p>
+
+  <p class="small">Documentation &amp; Case Notes That Hold Up &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'What a case note is for', h:'Lesson 1 · 20 min'},
+    {id:'u2',  n:'2', t:'The seven things every note must contain', h:'Lesson 2 · 20 min'},
+    {id:'u3',  n:'3', t:"Writing what happened, in the client's own words", h:'Lesson 3 · 25 min'},
+    {id:'u4',  n:'4', t:'Timeliness: the note and the clock', h:'Lesson 4 · 20 min'},
+    {id:'u5',  n:'5', t:'Correcting a note without destroying the record', h:'Lesson 5 · 25 min'},
+    {id:'u6',  n:'6', t:'The audit: what auditors actually check', h:'Lesson 6 · 25 min'},
+    {id:'u7',  n:'7', t:'The courtroom: notes as evidence', h:'Lesson 7 · 20 min'},
+    {id:'u8',  n:'8', t:'Keeping records: retention, storage, and the end of a case', h:'Lesson 8 · 25 min'},
+    {id:'u9',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u10', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u11', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-documentation-case-notes-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u9' && m.id !== 'u10' && m.id !== 'u11') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

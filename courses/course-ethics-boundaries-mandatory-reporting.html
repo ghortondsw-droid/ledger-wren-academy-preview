@@ -1,0 +1,821 @@
+<!doctype html>
+<!-- Ethics, Boundaries & Mandatory Reporting — Ledger Wren Online Academy, Learner copy, First edition (built 2026-12-03) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Ethics, Boundaries &amp; Mandatory Reporting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  .template{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 20px;margin:18px 0;box-shadow:var(--shadow)}
+  .template h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .template h4{color:var(--ink)} }
+  .template td:first-child{font-weight:600;width:38%}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Ethics, Boundaries &amp; Mandatory Reporting</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 8 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. Your certificate is earned by completing the post-test and the evaluation survey, as described in the Closing section.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>3 hours of instruction · Self-paced · Text-first</strong><br>
+    No live session, no video to watch. Read the lessons, work the five case scenarios, copy the templates, and take the 15-question post-test at the end, delivered through the course platform.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">6 modules</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge">Planned price: $59</span><span class="badge occ">Preview course</span></div>
+    <h2>Ethics, Boundaries &amp; Mandatory Reporting</h2>
+    <p class="subtitle">A 3-hour asynchronous course for agency staff, supervisors and human-services professionals — with reporting, boundary and documentation templates you can use at work tomorrow.</p>
+    <p class="lede">Welcome. This course is about the decisions that sit between the rulebook and real life: when to report, where the line is, what to write down, and what to do when someone above you says not to report.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>Please read this first — about credit for this course</h4>
+    <p><strong>Certificate of completion. CE credit is not currently available.</strong></p>
+  </div>
+
+  <p>This is a 3-hour asynchronous course. There is no live session and no video to watch. You read the lessons, work through five case scenarios, copy the templates, and take a 15-question post-test at the end, delivered through the course platform. You need 80% to pass (12 of 15). You get one retake. You must also complete the short evaluation survey before your certificate unlocks.</p>
+
+  <p>If you are taking this for your agency, your supervisor will see whether you completed and passed, once the course platform&rsquo;s group reporting is live. Your test answers are not shared with your agency — only whether you completed and passed.</p>
+
+  <div class="warnbox">
+    <h4>A note on scope</h4>
+    <p>This course covers ethics, boundaries, mandatory reporting, documentation and organizational risk. It does not teach clinical psychotherapy interventions, and it does not replace your agency&rsquo;s own policies or legal advice. Where this course and your agency policy differ, follow the stricter standard, and raise the difference with your supervisor in writing.</p>
+    <p>Your instructor, Georgina Horton, holds a Doctor of Social Work (DSW). She does not hold a clinical license, and this course makes no claim to one.</p>
+  </div>
+
+  <h3 class="lesson">What you will be able to do</h3>
+  <p>By the end of this course, you will be able to:</p>
+  <ol>
+    <li>Identify three mandatory reporting triggers under Indiana law, and state who must report, to whom, and within what timeframe.</li>
+    <li>Distinguish a boundary crossing from a boundary violation, using a documented decision framework, and apply it to a case scenario.</li>
+    <li>Recognize dual relationships and conflicts of interest common in small communities and rural practice, and name two safeguards for each.</li>
+    <li>Document a reportable concern, a boundary decision, and a supervisory instruction in a form that survives an internal review and a board audit.</li>
+    <li>Describe what to do when a supervisor, colleague or agency policy appears to conflict with a reporting duty, including the steps to take and the record to keep.</li>
+  </ol>
+
+  <h3 class="lesson">Timed agenda — 180 minutes of instruction</h3>
+  <p>The total below is instruction time only. The post-test (15 questions, about 15–20 minutes) and the evaluation survey are in addition to the 180 minutes and are not counted as instruction time.</p>
+  <table>
+    <tr><th>Time</th><th class="num">Minutes</th><th>Module / lesson</th></tr>
+    <tr><td>0:00–0:05</td><td class="num">5</td><td>Welcome &amp; how to use this course</td></tr>
+    <tr><td>0:05–0:35</td><td class="num">30</td><td>Module 1 — Why ethics is a system, not a feeling</td></tr>
+    <tr><td>0:35–1:05</td><td class="num">30</td><td>Module 2 — Mandatory reporting in Indiana</td></tr>
+    <tr><td>1:05–1:35</td><td class="num">30</td><td>Module 3 — Boundaries: crossings, violations, and the gray middle</td></tr>
+    <tr><td>1:35–2:05</td><td class="num">30</td><td>Module 4 — Dual relationships &amp; conflicts in small communities</td></tr>
+    <tr><td>2:05–2:35</td><td class="num">30</td><td>Module 5 — Documentation that survives an audit</td></tr>
+    <tr><td>2:35–2:55</td><td class="num">20</td><td>Module 6 — When your supervisor says don&rsquo;t report</td></tr>
+    <tr><td>2:55–3:00</td><td class="num">5</td><td>Closing, post-test instructions &amp; evaluation</td></tr>
+    <tr class="total"><td>Total instruction</td><td class="num">180</td><td>3 hours</td></tr>
+  </table>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Each module opens with the idea, works it through on a fictional example, and closes with a case scenario for you to work before you read the model answer. The model answers sit behind reveal toggles — write your own answer first. The point is the reasoning, not the matching.</p>
+  <p>All of the cases in this course are fictional. The worked examples use different fictional people and organizations from the ones the exercises use, so no example solves an exercise for you. Any resemblance to a real person or a real organization is coincidence.</p>
+  <p>The templates are printed in full in the lessons where they belong. Copy them into your own files and fill in your agency&rsquo;s own contacts before you need them — a blank template is not a plan.</p>
+
+  <div class="outcomes">
+    <h4>Your certificate</h4>
+    <p>When you have finished the six modules, take the post-test through the course platform (15 questions, 80% to pass, one retake), then complete the short evaluation survey there. Your Certificate of Completion unlocks after both are done. It shows your name, the course title, the completion date, and the 3 hours of instruction completed.</p>
+  </div>
+
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; confirm anything consequential with your agency&rsquo;s policy and, where needed, a lawyer.</p>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Why ethics is a system, not a feeling">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span><span class="badge">30 minutes</span></div>
+    <h2>Why ethics is a system, not a feeling</h2>
+    <p class="lede">Ethics failures in human services are rarely a single bad decision. They are usually a small crossing, undocumented, then a second one, then a habit, then a crisis. The system that stops that is not willpower. It is a decision log, a second pair of eyes, and a record.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>The question that carries the course</h3>
+  <p>The central question in this course is not &ldquo;Am I a good person?&rdquo; It is: &ldquo;What would a reasonable professional, in my role, with my information, do — and could I show my working?&rdquo;</p>
+
+  <div class="exercise">
+    <h4>Try it in writing, before you move on</h4>
+    <p>Write down, in your own words:</p>
+    <ol>
+      <li>A decision you made at work last month that you would struggle to explain to a board.</li>
+      <li>What information you had at the time, and what you did not have.</li>
+      <li>Who else knew, and what is in writing.</li>
+    </ol>
+    <p>There is no model answer for this one. It is yours. Keep it somewhere private — the point is to notice, now, how much of your working is visible to anyone but you.</p>
+  </div>
+
+  <div class="example">
+    <h4>Worked example: The visit someone else should make</h4>
+    <p><strong>The situation.</strong> Dana Whitfield is a caseworker with Cedar Falls Family Center, a fictional small agency. Her colleague is on leave, and Dana is asked to cover a home visit for a family she knows socially — their children play on the same youth soccer team, and the parents wave to her at games. Dana&rsquo;s first thought is that it would be efficient: she already knows the family, she can fit the visit in on her way home, and nobody else is free.</p>
+    <p><strong>Working it through.</strong> Dana asks the course question: what would a reasonable professional in her role do, and could she show her working? She can already see the problem. If the visit goes well, nothing is in writing about why she was the one to go. If it goes badly — if the family later says she favored them, or judged them, or shared something she learned on the sidelines — there is no record that separates the neighbor from the caseworker. The efficiency is real, and it is the wrong reason to choose her.</p>
+    <p><strong>What she does.</strong> Dana tells her supervisor about the overlap before the visit, in writing. They agree a colleague will make the visit instead, and Dana will cover a different family on that colleague&rsquo;s list. Dana logs the overlap and the decision. The system — the disclosure, the second pair of eyes, the record — did the work that willpower alone would not have done, because willpower would have said yes to the easy afternoon.</p>
+    <p><em>Notice what this example does not do: it does not tell you the family was risky, or that Dana did anything wrong. The system is for the ordinary days, not only the bad ones. That is the whole point of this module.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.2</span>The four lenses</h3>
+  <p>Use four lenses on every hard call, in this order:</p>
+  <ol>
+    <li><strong>The person in front of you</strong> — safety, dignity, and what they asked for.</li>
+    <li><strong>The law</strong> — what Indiana requires you to report, and what it forbids you to disclose.</li>
+    <li><strong>Your code</strong> — the ethics code for your license, and your agency&rsquo;s policy.</li>
+    <li><strong>The record</strong> — what you would write, who would read it, and whether it would hold up in six months.</li>
+  </ol>
+  <p>When the lenses disagree, the law on reporting wins over agency policy, and safety wins over comfort. That ordering is the whole course, in one paragraph.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>Case: The ride home</h3>
+  <p><em>Case scenario.</em> A client you have known for two years misses the bus after a group session. It is raining. You offer a lift home — five minutes out of your way. She thanks you, and asks if you can do the same next week.</p>
+
+  <div class="exercise">
+    <h4>Exercise 1 — The ride home</h4>
+    <p>Answer, in writing, before you read the model answer: Is this a crossing or a violation? What changes your answer — the client&rsquo;s age, your role, whether anyone else knows, whether it happens again?</p>
+    <details class="answer">
+      <summary>Model answer — read after you write yours</summary>
+      <p>A single, documented, time-limited lift, offered openly, is a crossing — it bends a boundary for a practical reason, and it needs a note. A repeated, private, undocumented lift is a violation in the making. The difference is not the car. It is the pattern, the privacy, and the record.</p>
+    </details>
+  </div>
+
+  <div class="template">
+    <h4>Template: Boundary Decision Log</h4>
+    <p>Use one log for every boundary decision. Copy this table and keep it with your case notes.</p>
+    <table>
+      <tr><td>Date and time</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Client (use your agency&rsquo;s identifier, not a name, if your policy requires it)</td><td></td></tr>
+      <tr><td>What happened, in plain words</td><td></td></tr>
+      <tr><td>The boundary involved</td><td></td></tr>
+      <tr><td>Your decision, and the client-centered reason for it</td><td></td></tr>
+      <tr><td>Who else knows, and how they were told</td><td></td></tr>
+      <tr><td>Discussed in supervision? (date, with whom, what was advised)</td><td></td></tr>
+      <tr><td>What happens next, and when you will review it</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Mandatory reporting in Indiana">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span><span class="badge">30 minutes</span></div>
+    <h2>Mandatory reporting in Indiana</h2>
+    <p class="lede">Indiana is a universal-reporting state. Anyone who has reason to believe a child is a victim of abuse or neglect must report — not only certain professionals (IC 31-33-5-1). The same is true for endangered adults: anyone who believes or has reason to believe another person is an endangered adult who is a victim of battery, neglect or exploitation must report (IC 12-10-3-9). Do not wait for proof. The standard is reason to believe, not certainty.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>Who must report, and what triggers it</h3>
+  <p>In this lesson, name, for your role:</p>
+  <ul>
+    <li>The three triggers you are most likely to see in your work.</li>
+    <li>Who you report to — the statewide hotline numbers (printed in this module) and your agency&rsquo;s own contact, by name.</li>
+    <li>What happens if you report in good faith and you are wrong — and what happens if you do not report and you are right.</li>
+  </ul>
+  <p><strong>The law, in full.</strong> For children: report <strong>immediately</strong> (IC 31-33-5-4) — an oral report to the Indiana Department of Child Services or your local law enforcement agency; a written report also satisfies the duty (IC 31-33-5-4). The statewide DCS Child Abuse and Neglect Hotline is <strong>1-800-800-5556</strong>, staffed 24 hours a day; anonymous reports are accepted. Knowingly failing to report is a Class B misdemeanor (IC 31-33-22-1). For endangered adults the same shape holds: report <strong>immediately</strong> to Adult Protective Services, a law enforcement agency, or the statewide APS hotline, <strong>1-800-992-6978</strong> (IC 12-10-3-9, IC 12-10-3-10).</p>
+  <p><strong>Telling your supervisor does not end your duty.</strong> Since July 1, 2025, the old hospital-staff exception is gone: the section that once let hospital staff satisfy the duty by reporting to the person in charge (former IC 31-33-5-2.5) was repealed by HEA 1412 (P.L. 168-2025). Nobody may now meet the duty by reporting only inside the agency. You do not have discretion to decide not to report, unless a report has already been made and documented by the individual in charge (IC 31-33-5-2(a)). You may not hand the duty to someone else, unless that person is part of the child&rsquo;s care team, has personally been involved in the child&rsquo;s care, and you notify them in writing — and they must then report immediately to DCS or law enforcement (IC 31-33-5-2(b)&ndash;(c)). After you make the report, you must tell the individual in charge that the report was made (IC 31-33-5-2(d)). Reporting inside your agency is in addition to reporting to DCS or law enforcement, not instead of it: the law does not relieve you of the obligation to report on your own behalf unless a report has already been made, to the best of your belief (IC 31-33-5-3). The same rule applies for endangered adults (IC 12-10-3-9(c)). No agency policy may restrict or delay your duty to report. Check both hotline numbers at least once a year, and fill in your agency&rsquo;s reporting contact and your supervisor in the template below — a blank template is not a plan.</p>
+
+  <div class="example">
+    <h4>Worked example: What a teenager says after group</h4>
+    <p><strong>The situation.</strong> Marcus Bell runs an after-school program at Riverbend Youth Services, a fictional community program. After group, a 14-year-old stays behind and says an adult at home &ldquo;gets rough&rdquo; when he has been drinking, and that she has started sleeping at a friend&rsquo;s house some nights. She does not want Marcus to tell anyone. She has no bruises Marcus can see, and she will not give details about the last incident.</p>
+    <p><strong>Working it through.</strong> Marcus does not have proof, and he does not need it. The standard is reasonable suspicion, not certainty. A teenager describing rough treatment at home, changing where she sleeps to avoid it, and asking for secrecy is enough to trigger the duty. Her request for secrecy does not remove it — it is part of the picture, and it is the reason the decision cannot be left to the young person alone. Marcus&rsquo;s job is not to investigate, and it is not to decide whether the adult meant harm. His job is to report what he was told, in her words where he can, and to let the agency that receives reports decide what happens next.</p>
+    <p><strong>What he does.</strong> Marcus writes down what she said, in quotes where he remembers her exact words, with the date, time, place, and the fact that no one else was present. He tells his supervisor the same day — and he makes the report himself, the same day, by calling the statewide DCS hotline, 1-800-800-5556. Reporting to his supervisor does not end his duty: the law does not relieve him of the obligation to report on his own behalf unless a report has already been made, to the best of his belief (IC 31-33-5-3). His agency&rsquo;s reporting channel is an extra step, not a substitute. He writes in his Reporting Decision Log that he reported, when, and to whom. He does not promise the teenager that nothing will happen — he tells her, honestly, that he has to pass on what she told him because keeping her safe matters more than keeping the secret.</p>
+    <p><em>Notice the shape of this: the report is specific, dated and behavioral. It says what was said and what was observed. It does not say what Marcus thinks the adult intended, and it does not say what should happen to the adult. That restraint is what makes the report useful.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.2</span>What a good report contains</h3>
+  <p>A report that helps is specific, dated, and behavioral. It says what you saw, what was said (in quotes where you can), when, where, and who else was present. It does not say what you think the person intended, what you think should happen to them, or what you heard from someone who heard it from someone else — unless you label that as second-hand.</p>
+  <p>Use the Reporting Decision Log for every concern, even the ones you decide not to report. The log is your protection if the decision is questioned later: it shows you considered it, when, and why.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>Case: The bruise with an explanation</h3>
+  <p><em>Case scenario.</em> A 9-year-old has a bruise on her arm. She says she fell off her bike. Her mother says the same thing, separately, without prompting. The bruise is the right shape and age for a fall. Two weeks later, the child has a second bruise, different place, same explanation.</p>
+
+  <div class="exercise">
+    <h4>Exercise 2 — The bruise with an explanation</h4>
+    <p>Answer, in writing, before you read the model answer: What do you do at the first bruise? What changes at the second? What do you write down, and who do you tell?</p>
+    <details class="answer">
+      <summary>Model answer — read after you write yours</summary>
+      <p>One plausible injury with a consistent story is a note, not a report — but it is a note, with a date, and a plan to watch. A pattern, even a plausible pattern, is a report. Do not let a good explanation, repeated, become a reason not to look.</p>
+    </details>
+  </div>
+
+  <div class="template">
+    <h4>Template: Reporting Decision Log</h4>
+    <p>Use this log for every concern, even the ones you decide not to report.</p>
+    <table>
+      <tr><td>Date and time of the observation or disclosure</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Child or adult concerned (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
+      <tr><td>What you saw, in plain behavioral words</td><td></td></tr>
+      <tr><td>What was said, in quotes where you can</td><td></td></tr>
+      <tr><td>When and where it happened</td><td></td></tr>
+      <tr><td>Who else was present</td><td></td></tr>
+      <tr><td>Second-hand information? (label it as second-hand, and say who told you)</td><td></td></tr>
+      <tr><td>Your decision: report, or note and watch</td><td></td></tr>
+      <tr><td>Reason for the decision</td><td></td></tr>
+      <tr><td>Who you told, and when</td><td></td></tr>
+      <tr><td>If reported: where you reported, and any reference given</td><td></td></tr>
+      <tr><td>Follow-up planned, and by when</td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="template">
+    <h4>Template: Indiana Reporting Contacts (fill-in sheet)</h4>
+    <p>Fill this in before you finish this module, with your own agency details. The two statewide numbers are printed in this module and do not go in this sheet: the DCS Child Abuse and Neglect Hotline, 1-800-800-5556, and the Adult Protective Services hotline, 1-800-992-6978. Check your agency&rsquo;s numbers with your supervisor and re-check this sheet at least once a year.</p>
+    <table>
+      <tr><td>Your agency&rsquo;s reporting contact (name)</td><td></td></tr>
+      <tr><td>Your agency&rsquo;s reporting contact (phone)</td><td></td></tr>
+      <tr><td>Indiana DCS Child Abuse and Neglect Hotline (statewide) — 1-800-800-5556</td><td></td></tr>
+      <tr><td>Adult Protective Services hotline (statewide) — 1-800-992-6978</td><td></td></tr>
+      <tr><td>Your supervisor (name and phone)</td><td></td></tr>
+      <tr><td>Your agency&rsquo;s after-hours contact (name and phone)</td><td></td></tr>
+      <tr><td>Date this sheet was last checked</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: Boundaries — crossings, violations, and the gray middle">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span><span class="badge">30 minutes</span></div>
+    <h2>Boundaries: crossings, violations, and the gray middle</h2>
+    <p class="lede">A crossing bends a boundary for a clear, client-centered reason, openly, once, and with a record. A violation breaks a boundary for the professional&rsquo;s benefit, in private, repeatedly, or without a record.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Crossings vs violations</h3>
+  <p>Most violations start as crossings that were never documented, never discussed in supervision, and then repeated because they felt helpful. The test is not &ldquo;Did it help this time?&rdquo; It is &ldquo;Could I do this for every client, openly, and defend it in writing?&rdquo;</p>
+
+  <div class="example">
+    <h4>Worked example: The quilt</h4>
+    <p><strong>The situation.</strong> Priya Nair is a family support worker with Hillcrest Community Programs, a fictional agency. A client she has worked with for eight months brings her a handmade quilt at their final session, as a thank-you. It clearly took weeks to make. Priya is moved, and she is unsure whether accepting it is kind or careless.</p>
+    <p><strong>Working it through.</strong> Priya runs the test: could she do this for every client, openly, and defend it in writing? A handmade gift at the end of a long working relationship, given openly, once, is not the same as a gift given mid-case, in private, with a favor attached. But the quilt has real value — of time, if not of money — and accepting a valuable gift from a client sets a pattern the next client may feel they have to match. Priya checks her agency&rsquo;s policy: small tokens are permitted, gifts of significant value are not, and every gift must be logged.</p>
+    <p><strong>What she does.</strong> Priya thanks the client warmly, explains that her agency&rsquo;s policy means she cannot accept a gift of this size, and asks whether the client would like it displayed in the program&rsquo;s waiting room instead, with her name on it if she wishes. She logs the gift, the conversation, and the outcome in her Boundary Decision Log the same day, and she mentions it in supervision. The client&rsquo;s generosity is honored. The boundary is intact. And the next client does not have to wonder what a thank-you is expected to cost.</p>
+    <p><em>Notice the difference the record makes here. If Priya had taken the quilt home without a word, the facts would be identical and the position indefensible. The log is what turns a kind moment into a defensible one.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.2</span>The five boundary areas that fail most often</h3>
+  <ol>
+    <li><strong>Time</strong> — sessions that run over, calls after hours, &ldquo;just one more&rdquo; favors.<br>
+      <em>Red flag:</em> you are the only one who knows the contact happened. <em>Green-light alternative:</em> agree the next contact in advance, inside working hours, and note it. <em>One-line note:</em> &ldquo;Session ran 15 minutes over at client&rsquo;s request; next session time confirmed; supervisor informed.&rdquo;</li>
+    <li><strong>Money and gifts</strong> — small gifts, loans, discounts, barter.<br>
+      <em>Red flag:</em> the gift or favor grows, or it is tied to a decision. <em>Green-light alternative:</em> thank the client, follow your agency&rsquo;s gift policy, and log it. <em>One-line note:</em> &ldquo;Client offered [item]; declined per policy / accepted as a small token per policy; logged.&rdquo;</li>
+    <li><strong>Contact outside the role</strong> — social media, personal phone, meeting outside the office.<br>
+      <em>Red flag:</em> contact moves to a channel no one else can see. <em>Green-light alternative:</em> keep contact on a professional channel, and redirect anything personal back to it. <em>One-line note:</em> &ldquo;Client messaged on personal phone; replied once on the agency channel and redirected future contact there.&rdquo;</li>
+    <li><strong>Self-disclosure</strong> — sharing your own story to help, then sharing it to be helped.<br>
+      <em>Red flag:</em> you leave the conversation feeling looked after by the client. <em>Green-light alternative:</em> share briefly, only where it serves the client, and return the focus to them. <em>One-line note:</em> &ldquo;Shared brief personal example relevant to client&rsquo;s situation; session focus returned to client.&rdquo;</li>
+    <li><strong>Physical contact</strong> — hugs, touch, proximity that the client did not ask for.<br>
+      <em>Red flag:</em> the client stiffens, steps back, or goes quiet. <em>Green-light alternative:</em> let the client set the terms, and never initiate touch. <em>One-line note:</em> &ldquo;Client initiated a brief hug at close of session; no further physical contact.&rdquo;</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">3.3</span>Case: The friend request</h3>
+  <p><em>Case scenario.</em> A former client, discharged six months ago, sends you a friend request. She says she just wants to stay in touch, and she misses the group.</p>
+
+  <div class="exercise">
+    <h4>Exercise 3 — The friend request</h4>
+    <p>Answer, in writing, before you read the model answer: What do you do? Does it matter how long ago discharge was, whether she was a minor, or whether you are the only worker she trusted?</p>
+    <details class="answer">
+      <summary>Model answer — read after you write yours</summary>
+      <p>Do not accept. Acknowledge warmly, in a professional channel, and redirect to the agency. The length of time since discharge does not make a dual relationship safe — it makes it harder to see. Document the request and your response.</p>
+    </details>
+  </div>
+
+  <p><strong>Download:</strong> Boundary Decision Log (reuse — one log, every decision). It is printed in full in Module 1.</p>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: Dual relationships &amp; conflicts in small communities">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span><span class="badge">30 minutes</span></div>
+    <h2>Dual relationships &amp; conflicts in small communities</h2>
+    <p class="lede">In a small town, a rural county, or a tight-knit community, you will know your clients outside work. You will see them at church, at school, at the shop. You cannot avoid dual relationships entirely. You can manage them.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>Why small communities are different</h3>
+  <p>The rule is not &ldquo;never know anyone.&rdquo; It is: name the overlap, decide in advance what you will and will not do, tell your supervisor, and write it down. Secrecy is what turns an unavoidable overlap into a violation.</p>
+
+  <div class="example">
+    <h4>Worked example: Your child&rsquo;s teacher is your client</h4>
+    <p><strong>The situation.</strong> Ruth Adler is a case manager with Prairie View Family Support, a fictional rural agency. At the start of the school year she learns that her daughter&rsquo;s new teacher, Elena Brooks, is also a client on Ruth&rsquo;s caseload, receiving family support after a difficult year. Ruth will see Elena at parent-teacher conferences, at school events, and in the pickup line — and Elena will know that Ruth knows things about her family that no other parent knows.</p>
+    <p><strong>Working it through.</strong> Ruth cannot avoid the overlap, and pretending it does not exist would make it worse: Elena would spend every school event wondering what Ruth might say, and Ruth would spend every case note wondering whether she was being fair to a woman who grades her daughter. The overlap has to be named before it is managed.</p>
+    <p><strong>What she does.</strong> Ruth tells her supervisor the same week, in writing, and they agree two safeguards. First, a second pair of eyes: a colleague reviews Ruth&rsquo;s decisions in Elena&rsquo;s case on a monthly schedule, not only when a problem comes up. Second, a written agreement: Ruth will not discuss the case at school, in the pickup line, or at any school event; Elena will not discuss school matters in case sessions; and if either of them feels the overlap is affecting the work, either of them can ask for the case to be reassigned, without that counting against anyone. Both of them sign it, the supervisor holds a copy, and the arrangement is reviewed at the end of the school term.</p>
+    <p><em>Notice that neither safeguard is dramatic. A monthly review and a one-page agreement are ordinary tools. That is the point: dual relationships in small communities are managed with ordinary tools, used early and in writing — not with heroic avoidance after the fact.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.2</span>Two safeguards for every overlap</h3>
+  <p>For each dual relationship, use two safeguards:</p>
+  <ol>
+    <li><strong>A second pair of eyes</strong> — a supervisor, a colleague, or a case review, on a schedule, not just when there is a problem.</li>
+    <li><strong>A written agreement</strong> — what the boundary is, who knows about it, and what happens if it is crossed.</li>
+  </ol>
+  <p>Other overlaps the same two safeguards cover: a board member&rsquo;s relative on your caseload, and worshipping with a client&rsquo;s family. In each case, the safeguard is the same shape — someone else looks, and the arrangement is written down before it is tested.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>Case: The board member&rsquo;s nephew</h3>
+  <p><em>Case scenario.</em> You are asked to take on a new case. You realize the client is the nephew of a board member who approves your program&rsquo;s funding. The board member has never mentioned it. Your supervisor says, &ldquo;Just treat him like anyone else.&rdquo;</p>
+
+  <div class="exercise">
+    <h4>Exercise 4 — The board member&rsquo;s nephew</h4>
+    <p>Answer, in writing, before you read the model answer: What is the conflict, who has it, and what do you do first?</p>
+    <details class="answer">
+      <summary>Model answer — read after you write yours</summary>
+      <p>&ldquo;Treat him like anyone else&rdquo; is not a safeguard. Name the conflict in writing, ask for a second reviewer on decisions in that case, and keep the board member out of any discussion of that case. If your supervisor will not put that in writing, put your request in writing.</p>
+    </details>
+  </div>
+
+  <div class="template">
+    <h4>Template: Dual Relationship Disclosure Form</h4>
+    <p>Complete one form for each overlap, as soon as you become aware of it. Give a copy to your supervisor and keep a copy in the case file.</p>
+    <table>
+      <tr><td>Date</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Client (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
+      <tr><td>The overlap, in plain words (how you know each other outside work)</td><td></td></tr>
+      <tr><td>What the boundary is (what you will and will not do)</td><td></td></tr>
+      <tr><td>Who knows about the overlap</td><td></td></tr>
+      <tr><td>Safeguard 1 — second pair of eyes (who, and on what schedule)</td><td></td></tr>
+      <tr><td>Safeguard 2 — written agreement (what it says, and where it is kept)</td><td></td></tr>
+      <tr><td>What happens if the boundary is crossed</td><td></td></tr>
+      <tr><td>Supervisor notified (name and date)</td><td></td></tr>
+      <tr><td>Review date</td><td></td></tr>
+      <tr><td>Your signature</td><td></td></tr>
+      <tr><td>Supervisor signature</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: Documentation that survives an audit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span><span class="badge">30 minutes</span></div>
+    <h2>Documentation that survives an audit</h2>
+    <p class="lede">Write every note as if it will be read in six months by someone who was not there, who does not know you, and who has to decide whether you acted properly. That reader is a supervisor, an auditor, a board investigator, or a court.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>Write for the reader who was not there</h3>
+  <p>Use: dates and times, what you observed (not what you inferred), direct quotes where they matter, what you decided, why, who you told, and what happens next. Avoid: adjectives about people, speculation about motives, and abbreviations only your team understands.</p>
+
+  <div class="example">
+    <h4>Worked example: The request not to write it down</h4>
+    <p><strong>The situation.</strong> Sam Ortiz is a home visitor with Lakeshore Mentoring Project, a fictional program. During a visit, a parent tells him the two children were left alone for the evening the night before, then says, &ldquo;Please don&rsquo;t write that down — it was one time, and I don&rsquo;t want it on the record.&rdquo; Sam knows the parent is frightened, and he also knows the request itself is part of the record.</p>
+    <p><strong>A note that would not survive.</strong> &ldquo;Visit went okay. Mom was stressed. Kids fine.&rdquo; It has no date, no time, no quote, no decision, and no next step. Six months later it proves nothing — not that Sam was careful, and not that he was careless. It proves only that he was there.</p>
+    <p><strong>The note Sam writes instead.</strong> &ldquo;October 14, 2:10 p.m. Home visit, 40 minutes. Present: [parent], [child, age 7], [child, age 5]. Parent stated, &lsquo;The kids were on their own last night while I worked a double.&rsquo; When asked how long, parent said about four hours. Children appeared fed and calm; no injuries observed. Parent asked that this not be written down. I explained I must record what I am told about the children&rsquo;s care. Decision: log in Reporting Decision Log and raise with supervisor today. Supervisor informed by phone at 3:30 p.m.; advised to complete the log and hold a follow-up visit within the week. Follow-up visit booked for October 20.&rdquo;</p>
+    <p><em>Notice what the good note does: it separates what was observed from what was said, it quotes the parent, it records the request not to write it down and the answer given, and it ends with a decision, a person told, and a date for what happens next. It does not say what Sam thinks the parent intended, and it does not say what should happen to the parent. A reader who was not there can still follow every step Sam took, and why.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.2</span>The three notes every hard call needs</h3>
+  <ol>
+    <li><strong>The decision note</strong> — what you decided, when, and on what information.</li>
+    <li><strong>The supervision note</strong> — what you raised, what was advised, and whether you followed it.</li>
+    <li><strong>The follow-up note</strong> — what happened next, and whether the plan held.</li>
+  </ol>
+  <p>If a decision has no note, it did not happen, for audit purposes. That is harsh, and it is true.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>Case: The note that saved a license</h3>
+  <p><em>Case scenario.</em> A complaint is filed two years after a case closes. The worker cannot remember the details. The file has three notes: a decision note, a supervision note, and a follow-up note, all dated, all specific.</p>
+
+  <div class="exercise">
+    <h4>Exercise 5 — The note that saved a license</h4>
+    <p>Answer, in writing, before you read the model answer: What would be missing if only the first note existed? What would be missing if none existed?</p>
+    <details class="answer">
+      <summary>Model answer — read after you write yours</summary>
+      <p>The notes do not prove the worker was right. They prove the worker thought, consulted, and followed up. That is what a board looks for.</p>
+    </details>
+  </div>
+
+  <div class="template">
+    <h4>Template: Decision Note</h4>
+    <table>
+      <tr><td>Date and time of the decision</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Client or case (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
+      <tr><td>What you decided</td><td></td></tr>
+      <tr><td>When you decided it</td><td></td></tr>
+      <tr><td>On what information (what you observed, what was said, in quotes where it matters)</td><td></td></tr>
+      <tr><td>Why you decided it</td><td></td></tr>
+      <tr><td>Who you told</td><td></td></tr>
+      <tr><td>What happens next, and by when</td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="template">
+    <h4>Template: Supervision Note</h4>
+    <table>
+      <tr><td>Date and time of the supervision discussion</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Supervisor&rsquo;s name</td><td></td></tr>
+      <tr><td>Client or case (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
+      <tr><td>What you raised</td><td></td></tr>
+      <tr><td>What was advised</td><td></td></tr>
+      <tr><td>Whether you followed the advice (and if not, why not)</td><td></td></tr>
+      <tr><td>What happens next, and by when</td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="template">
+    <h4>Template: Follow-up Note</h4>
+    <table>
+      <tr><td>Date and time of the follow-up</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Client or case (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
+      <tr><td>What happened next</td><td></td></tr>
+      <tr><td>Whether the plan held</td><td></td></tr>
+      <tr><td>What changed, if anything</td><td></td></tr>
+      <tr><td>What happens next, and by when</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: When your supervisor says don't report">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span><span class="badge">20 minutes</span></div>
+    <h2>When your supervisor says don&rsquo;t report</h2>
+    <p class="lede">This is the hardest lesson in the course, and the reason it exists.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>The conflict, named plainly</h3>
+  <p>You have a reporting duty. Your supervisor tells you not to report, to wait, to handle it internally, or to let them deal with it. Your agency policy says something different again.</p>
+  <p>Your reporting duty is yours. It does not transfer to your supervisor because they told you not to, and it does not disappear because the agency has an internal process. An internal process can run alongside a report. It cannot replace it.</p>
+
+  <div class="example">
+    <h4>Worked example: &ldquo;Let&rsquo;s wait until Monday&rdquo;</h4>
+    <p><strong>The situation.</strong> James Okafor is a caseworker with Bluebird After-School Program, a fictional youth program. On a Friday afternoon, a 10-year-old tells him that an older teenager in the household has been hurting him. James raises it with his supervisor, who says, &ldquo;Let&rsquo;s wait until Monday — I want to look into it first, and I don&rsquo;t want to start something on a Friday that we can&rsquo;t follow up.&rdquo;</p>
+    <p><strong>Working it through, step by step.</strong> James does not argue in the moment. He asks, calmly, for the instruction in writing, and for the reason. That evening he writes his own note, the same day: what the child said, in the child&rsquo;s words where he remembers them, what he was told by his supervisor, who told him, and when. He does not wait until Monday to decide whether the duty applies — the duty is his, and an internal look into the matter can run alongside a report, not instead of one. He reports through the proper channel, tells his supervisor in writing that he has reported, and keeps a copy outside the agency file, because his agency&rsquo;s policy allows it.</p>
+    <p><strong>What the example shows.</strong> Every step is small, calm, and written down. None of them required James to accuse anyone or to win an argument. The protection came from the sequence: the instruction requested in writing, the note made the same day, the report made through the proper channel, and the supervisor told in writing afterward. If James faces retaliation for reporting, he documents that the same way, and he seeks advice from his licensing board, his professional association, or an employment adviser — not from the person who told him not to report.</p>
+    <p><em>This lesson is not legal advice. It is a professional framework. If you are in this situation now, get advice specific to your case, today.</em></p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.2</span>What to do, step by step</h3>
+  <ol>
+    <li><strong>Do not argue in the moment.</strong> Ask, calmly, for the instruction in writing, and for the reason.</li>
+    <li><strong>Write your own note, that day.</strong> What you observed, what you were told, who told you, and when.</li>
+    <li><strong>Report through the proper channel</strong> if the duty applies — the hotline / designated agency, not just your supervisor.</li>
+    <li><strong>Tell your supervisor, in writing, that you have reported</strong>, and keep a copy outside the agency file if your agency policy allows it.</li>
+    <li><strong>If you face retaliation, document it the same way</strong>, and seek advice from your licensing board, your professional association, or an employment adviser — not from the person who told you not to report.</li>
+  </ol>
+  <p>This lesson is not legal advice. It is a professional framework. If you are in this situation now, get advice specific to your case, today.</p>
+
+  <div class="template">
+    <h4>Template: Supervisor Instruction Log</h4>
+    <p>Use this log whenever a supervisor instructs you about a reportable concern — including an instruction to wait, to handle it internally, or not to report.</p>
+    <table>
+      <tr><td>Date and time of the instruction</td><td></td></tr>
+      <tr><td>Your name and role</td><td></td></tr>
+      <tr><td>Supervisor&rsquo;s name</td><td></td></tr>
+      <tr><td>What you observed (the concern, in plain words)</td><td></td></tr>
+      <tr><td>What you were told (the instruction, in the supervisor&rsquo;s words where you can)</td><td></td></tr>
+      <tr><td>Who told you, and when</td><td></td></tr>
+      <tr><td>Was the instruction given in writing? (yes / no — if no, when you asked for it in writing)</td><td></td></tr>
+      <tr><td>Reason given for the instruction</td><td></td></tr>
+      <tr><td>Your own note made that day (date and where it is kept)</td><td></td></tr>
+      <tr><td>Did you report through the proper channel? (yes / no, when, and where)</td><td></td></tr>
+      <tr><td>Supervisor told in writing that you reported (date)</td><td></td></tr>
+      <tr><td>Copy kept outside the agency file? (yes / no — only if your agency policy allows it)</td><td></td></tr>
+      <tr><td>Any retaliation, and how you documented it</td><td></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="unit" id="u7" data-title="Closing: post-test, evaluation &amp; certificate">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Closing</span><span class="badge">5 minutes</span></div>
+    <h2>Closing, post-test &amp; evaluation</h2>
+    <p class="lede">You have completed the six modules. Keep your templates — the Boundary Decision Log, the Reporting Decision Log, and the Dual Relationship Disclosure Form are yours to use at work. Use them the next time a decision feels gray. That is when they help most.</p>
+  </div>
+
+  <h3 class="lesson">The post-test</h3>
+  <p>The post-test is delivered through the course platform, not on this page. Its structure is:</p>
+  <ul>
+    <li>15 questions, multiple choice, one correct answer each.</li>
+    <li>80% to pass — that is 12 of 15.</li>
+    <li>One retake allowed.</li>
+    <li>About 15–20 minutes. The post-test is in addition to the 180 minutes of instruction and is not counted as instruction time.</li>
+  </ul>
+  <p>The post-test covers the six modules: the reporting standard, crossings and violations, the five boundary areas, dual relationships and their safeguards, what a good report and a good note contain, and what to do when a supervisor says not to report.</p>
+
+  <h3 class="lesson">The evaluation survey</h3>
+  <p>After the post-test, complete the short evaluation survey, delivered through the course platform. It is required before your certificate unlocks. It has five questions and takes about two minutes:</p>
+  <ol>
+    <li>Overall, how useful was this course for your work? (1–5)</li>
+    <li>The learning objectives were clear and met. (Agree / Neutral / Disagree)</li>
+    <li>The case scenarios reflected situations you face at work. (Agree / Neutral / Disagree)</li>
+    <li>The templates are ones you will use. (Yes / No — which one?)</li>
+    <li>What would you change, add, or remove? (Free text)</li>
+  </ol>
+
+  <h3 class="lesson">Your certificate</h3>
+  <p>Your Certificate of Completion unlocks after the post-test is passed and the evaluation survey is completed. It reads:</p>
+  <blockquote>
+    <strong>Ledger Wren Online Academy — Certificate of Completion</strong><br>
+    This certifies that <strong>[Learner Name]</strong> has completed <strong>Ethics, Boundaries &amp; Mandatory Reporting</strong>, 3 hours of instruction.<br>
+    Completed on: [Date]<br>
+    Certificate ID: [ID]<br>
+    Georgina Horton, DSW — Instructor, Ledger Wren Online Academy<br>
+    Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy
+  </blockquote>
+  <p><strong>Certificate of completion. CE credit is not currently available.</strong></p>
+
+  <h3 class="lesson">Your templates, in one place</h3>
+  <p>All of the templates are printed in full in the lessons where they belong. Copy them into your own files before you need them.</p>
+  <table>
+    <tr><th>Template</th><th>Where it is printed</th></tr>
+    <tr><td>Boundary Decision Log</td><td>Module 1</td></tr>
+    <tr><td>Reporting Decision Log</td><td>Module 2</td></tr>
+    <tr><td>Indiana Reporting Contacts (fill-in sheet)</td><td>Module 2</td></tr>
+    <tr><td>Dual Relationship Disclosure Form</td><td>Module 4</td></tr>
+    <tr><td>Decision Note, Supervision Note, Follow-up Note</td><td>Module 5</td></tr>
+    <tr><td>Supervisor Instruction Log</td><td>Module 6</td></tr>
+  </table>
+  <p>Remember: fill in your agency&rsquo;s reporting contact in the Indiana Reporting Contacts sheet before you finish. The statewide hotlines are printed in Module 2. A blank template is not a plan.</p>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u8" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">The terms this course uses, in the sense this course uses them.</p>
+  </div>
+  <dl>
+    <dt><strong>Boundary crossing</strong></dt>
+    <dd>A boundary bent for a clear, client-centered reason, openly, once, and with a record.</dd>
+    <dt><strong>Boundary violation</strong></dt>
+    <dd>A boundary broken for the professional&rsquo;s benefit, in private, repeatedly, or without a record.</dd>
+    <dt><strong>Dual relationship</strong></dt>
+    <dd>A second relationship with a client outside the professional role — for example, knowing a client as a neighbor, a fellow parent, or a member of the same congregation.</dd>
+    <dt><strong>Conflict of interest</strong></dt>
+    <dd>A situation where a second interest — personal, financial, or organizational — could affect, or appear to affect, a professional decision about a client.</dd>
+    <dt><strong>Mandatory reporting</strong></dt>
+    <dd>The legal duty of any person who has reason to believe a child is a victim of abuse or neglect &mdash; and any person who believes or has reason to believe another person is an endangered adult who is a victim of battery, neglect or exploitation &mdash; to report to the proper authority (IC 31-33-5-1; IC 12-10-3-9).</dd>
+    <dt><strong>Reasonable suspicion</strong></dt>
+    <dd>The standard for making a mandatory report: enough to suspect, not proof. The standard in this course is reasonable suspicion, not certainty.</dd>
+    <dt><strong>Endangered adult</strong></dt>
+    <dd>An adult who, because of age, disability, or circumstance, is at risk of abuse, neglect or exploitation and may need protection.</dd>
+    <dt><strong>Good-faith report</strong></dt>
+    <dd>A report made honestly, on the information the reporter had, without malice — including a report that later turns out to be unfounded.</dd>
+    <dt><strong>Second pair of eyes</strong></dt>
+    <dd>A supervisor, colleague, or case review that looks at decisions in a case on a schedule, not only when a problem comes up. One of the two safeguards for every dual relationship.</dd>
+    <dt><strong>Written agreement</strong></dt>
+    <dd>A written statement of what a boundary is, who knows about it, and what happens if it is crossed. The second of the two safeguards for every dual relationship.</dd>
+    <dt><strong>Decision note</strong></dt>
+    <dd>A note recording what was decided, when, and on what information.</dd>
+    <dt><strong>Supervision note</strong></dt>
+    <dd>A note recording what was raised in supervision, what was advised, and whether the advice was followed.</dd>
+    <dt><strong>Follow-up note</strong></dt>
+    <dd>A note recording what happened next, and whether the plan held.</dd>
+    <dt><strong>Retaliation</strong></dt>
+    <dd>Unfair treatment of a worker because they made a report or raised a concern — to be documented the same way as any other concern, and raised through proper channels.</dd>
+  </dl>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u9" data-title="About this course">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>About this course</h2>
+    <p class="lede">Ethics, Boundaries &amp; Mandatory Reporting — Ledger Wren Online Academy, First edition, built December 2026.</p>
+  </div>
+
+  <h3 class="lesson">About the instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing <em>The Vine and the Ledger</em>.</p>
+  <p>Georgina Horton holds a Doctor of Social Work. She does not hold a clinical license, and this course makes no claim to one.</p>
+
+  <h3 class="lesson">What this course is, and what it is not</h3>
+  <p>This course covers ethics, boundaries, mandatory reporting, documentation and organizational risk. It does not teach clinical psychotherapy interventions, and it does not replace your agency&rsquo;s own policies or legal advice. Where this course and your agency policy differ, follow the stricter standard, and raise the difference with your supervisor in writing.</p>
+
+  <h3 class="lesson">Credit for this course</h3>
+  <p><strong>Certificate of completion. CE credit is not currently available.</strong></p>
+
+  <h3 class="lesson">Planned pricing</h3>
+  <p>Pricing shown here is planned pricing only. Direct enrollment: $59 one-time. Agency seats: 10 seats $450 ($45 per seat); 25 seats $875 ($35 per seat); 50 seats $1,250 ($25 per seat). Agency seats are sold by invoice with a group enrollment link; contact the Academy for organizations and agencies.</p>
+
+  <h3 class="lesson">Who this course is for</h3>
+  <p>Agency staff, supervisors, case managers, school staff, and human-services professionals who need mandatory reporting and boundary training they can actually use — and a record that proves they did it. No prerequisites. Self-paced, asynchronous, text-first: no live session and no video.</p>
+
+  <h3 class="lesson">Provider</h3>
+  <p>Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. Course: Ethics, Boundaries &amp; Mandatory Reporting. 180 minutes of instruction (3 hours), six modules, five case scenarios, eight templates, a 15-question post-test (80% to pass, one retake), and an evaluation survey required before the certificate unlocks. Completion records are retained for six years or more.</p>
+
+  <p class="small">Ethics, Boundaries &amp; Mandatory Reporting &middot; Ledger Wren Online Academy &middot; First edition, learner copy. All cases are fictional. The statewide hotline numbers and the Indiana reporting statutes are printed in Module 2; agency contacts are left as fill-ins for the learner&rsquo;s own agency. Not legal advice — check the statutes at least once a year.</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Why ethics is a system, not a feeling', h:'Module 1 · 30 min'},
+    {id:'u2',  n:'2', t:'Mandatory reporting in Indiana', h:'Module 2 · 30 min'},
+    {id:'u3',  n:'3', t:'Boundaries: crossings, violations, and the gray middle', h:'Module 3 · 30 min'},
+    {id:'u4',  n:'4', t:'Dual relationships & conflicts in small communities', h:'Module 4 · 30 min'},
+    {id:'u5',  n:'5', t:'Documentation that survives an audit', h:'Module 5 · 30 min'},
+    {id:'u6',  n:'6', t:"When your supervisor says don't report", h:'Module 6 · 20 min'},
+    {id:'u7',  n:'✓', t:'Closing: post-test, evaluation & certificate', h:'Closing · 5 min'},
+    {id:'u8',  n:'G', t:'Glossary', h:'Reference'},
+    {id:'u9',  n:'A', t:'About this course', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-ethics-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u8' && m.id !== 'u9') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    updateProgress();
+  }
+  function updateProgress(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 2;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  updateProgress();
+  saveProgress();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

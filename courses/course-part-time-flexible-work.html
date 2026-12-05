@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Part-Time and Flexible Work — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Part-Time and Flexible Work</div>
+  <p class="brand-sub">Finding it and making it pay — what part-time and flexible work really are, where the jobs are, and how the first year adds up.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Part-Time and Flexible Work</h2>
+    <p class="subtitle">Finding it and making it pay — what part-time and flexible work really are, where the jobs are, and how the first year adds up.</p>
+    <p class="lede">Part-time work is not a smaller version of a full-time job. It is a different deal — different hours, different money, different gaps — and it only works when you work it out in numbers before you take it. This course shows you how: what the words on the posting really mean, where these jobs are found, what part-time actually pays, how the schedule fits around a life, and how a part-time start grows into a full-time role.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>The mistake most women make on the way back to paid work is to take the first part-time job that fits the school day and never work out what it pays. The rate looks fine. The hours look fine. And then the month does not add up — because the rate is not the pay, the hours are the pay, and a part-time role that does not cover the budget is a bridge that needs a plan. This course works the whole road in order: the words on the posting, where the jobs are, the money from part-time to full-time, the schedule, the application and the interview, the benefits and the gaps part-time leaves, the move to full-time, and a 90-day plan.</p>
+  <p>You will learn by following one woman through her first year. The worked example follows Ellen Brooks, a fictional composite woman who was out of paid work for eight years caring for her children and her father, and who starts as a part-time office assistant at $19 an hour. The exercises use a different fictional composite woman, Paula Doyle, who was out for six years, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general career information, not legal advice, and it is not a job placement service. It does not promise a job, a wage, or a hiring decision. Pay, hours and budget figures in both fictional cases are invented for teaching; real pay varies by employer, county, and role, and you should confirm the actual pay in the job posting before you apply. Benefits vary by employer — this course works out the value of the benefits in the two fictional cases from their own figures, and does not state any benefit amount or legal rule as a general fact. If a benefit or a working rule matters to your decision, ask the employer what it is and when it starts, and get it in writing. This course is facilitated support and planning, not therapy and not counselling, and it does not diagnose or treat anything. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Tell part-time, flexible, compressed, term-time, job-share and remote work apart — and say what each one costs and gives.</li>
+      <li>Find part-time and flexible jobs, and read a posting for the hours, the pattern, and the pay.</li>
+      <li>Work out the money — weekly, monthly, yearly — and compare two offers by the week, not by the rate.</li>
+      <li>Fit a work schedule around school hours, care, and the rest of life — and price the childcare.</li>
+      <li>Apply and interview for a part-time role, including the question about the gap.</li>
+      <li>Work out what the benefits are worth, and name the gaps part-time leaves.</li>
+      <li>Move from part-time to full-time, with the ask worked out in numbers.</li>
+      <li>Build a 90-day plan from the first shift to a full-time role.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Ellen Brooks (worked example)</strong> — a fictional composite woman who was out of paid work for eight years caring for her children and her father. She starts as a part-time office assistant at $19 an hour, 24 hours a week: $456 a week, $23,712 a year. Her first year totals $32,448.</li>
+    <li><strong>Paula Doyle (exercises)</strong> — a fictional composite woman who was out of paid work for six years caring for her child and her mother. She starts as a part-time library assistant at $18 an hour, 22 hours a week: $396 a week, $20,592 a year. You build her first year yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan. This course is women-focused and open to everyone. It is designed for women, and it is never women-only.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; confirm pay and benefits in the job posting.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — What part-time and flexible work really mean">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>What part-time and flexible work really mean</h2>
+    <p class="lede">The words on the posting are the deal. Learn what each one means before you apply, or you will agree to a pattern you cannot live with.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>Six patterns, in plain words</h3>
+  <ul>
+    <li><strong>Part-time.</strong> Fewer hours than the full-time role in the same workplace — usually under 35 hours a week, often 20 to 28. The pay is hourly, and the hours are fixed. The simplest pattern, and the one this course starts with.</li>
+    <li><strong>Flexible hours.</strong> The hours are counted, but the start and finish times move: you work 24 hours a week, and the days are agreed with your supervisor. The freedom is real, and it is only as good as the agreement — get the pattern in writing.</li>
+    <li><strong>Compressed hours.</strong> The full-time hours, squeezed into fewer days: 36 hours over four days instead of five. Longer days, a day free. It only works if the long days fit the school run.</li>
+    <li><strong>Term-time only.</strong> You work the school term and take the school holidays off, unpaid. The pay is spread across the year, so the monthly figure looks smaller than a year-round role — work it out by the year, not by the month.</li>
+    <li><strong>Job share.</strong> Two people split one full-time role: one works Monday to Wednesday, the other Wednesday to Friday, and Wednesday is the handover day. The pay is half the full-time pay, and the handover is the job — write it down, every week.</li>
+    <li><strong>Remote or hybrid.</strong> Some or all of the work is done from home. The hours are still counted, and the supervision is still real — the difference is the commute, not the work. A remote role that is always on call is not flexible; it is full-time without the office.</li>
+  </ul>
+  <h3 class="lesson"><span class="lno">1.2</span>What the pattern costs, and what it gives</h3>
+  <p>Every pattern trades something. Part-time trades pay for time: fewer hours, less money, and usually no benefits. Flexible hours trade certainty for freedom: the days move, and so does the childcare. Compressed hours trade long days for a free day: the free day is real, and the long days are real too. Term-time trades the summer for the school year: no holiday childcare to pay for, and no summer pay either. Job share trades a full salary for half of one — and gains a partner who covers your sick days. Remote trades the commute for the kitchen table: the hours saved are real, and the boundary between work and home is the thing you have to build yourself. There is no pattern that costs nothing. The question is which cost you can afford, and which gain you actually need.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s pattern</h4>
+    <p>Ellen&rsquo;s free hours are six a day, four days a week, 9:00 a.m. to 3:00 p.m. — the school day. Part-time fits it exactly: 24 hours a week over four days, Monday to Thursday, with Friday free. She does not pick compressed hours — 36 hours over four days would be nine-hour days, and the school run does not allow it. She does not pick a job share — she needs the hours herself, and half a role would not cover her budget. She does not pick remote work — the office assistant role is in the office, and the driving is part of the day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Paula&rsquo;s pattern</h4>
+    <p>Paula&rsquo;s free hours are five and a half a day, four days a week, 9:00 a.m. to 2:30 p.m. — the school day. In writing: (a) the pattern that fits Paula, and why, (b) the pattern Paula does not pick, and why, and (c) the one cost of Paula&rsquo;s pattern, and the one gain.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Part-time — 22 hours a week over four days, Monday to Thursday, 9:00 a.m. to 2:30 p.m., fits the school day exactly, with Friday free. (b) Compressed hours — 38 hours over four days would be nine and a half hour days, and the school run does not allow it; and a job share — half a role would not cover her budget. (c) The cost is the pay: part-time pays less, and it carries no benefits. The gain is the time: four school days worked, Friday free, and no childcare to pay for on the days she works.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My pattern</h4>
+    <table><thead><tr><th>Pattern</th><th>What it means</th><th>Fits my hours (yes / no)</th><th>What it costs me</th><th>What it gives me</th></tr></thead><tbody>
+      <tr><td>Part-time</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Flexible hours</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Compressed hours</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Term-time only</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Job share</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Remote or hybrid</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>The pattern I would start in, and why</td><td colspan="4"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — Where these jobs are found">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>Where these jobs are found</h2>
+    <p class="lede">Part-time and flexible jobs are posted in the same places as every other job — but they are written differently, and the hours are the first thing to read.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>The four places</h3>
+  <ul>
+    <li><strong>Employer websites.</strong> The employers that offer part-time work post on their own careers pages first: schools, libraries, offices, care providers, and local councils. Make a list of five employers in your county and check their pages once a week.</li>
+    <li><strong>State job boards.</strong> The state&rsquo;s workforce site lists part-time and flexible roles alongside everything else, and it is free. Filter for part-time, and read the hours before you read the rate.</li>
+    <li><strong>WorkOne.</strong> The local WorkOne center — the workforce office — lists the same jobs, and its staff can help with the application. It costs nothing to walk in.</li>
+    <li><strong>Job boards.</strong> Indeed and the other boards carry the same postings, often a day later. Set an alert for &ldquo;part-time,&rdquo; &ldquo;flexible,&rdquo; &ldquo;term-time,&rdquo; and the role you want, in your county, and read the new ones every morning.</li>
+  </ul>
+  <h3 class="lesson"><span class="lno">2.2</span>How to read a posting</h3>
+  <p>Read the posting for five things: the role (does it say what the day looks like?), the hours (how many a week, and which days?), the pattern (part-time, flexible, term-time — or just &ldquo;flexible&rdquo; with no detail?), the requirements (license, car, background check — or a degree?), and the pay (is it hourly, and is a number given?). A posting that says &ldquo;flexible&rdquo; without saying which days is not flexible yet — it is a question to ask in the interview. A posting that does not name the pay is not hiding it from you alone — but do not accept a job without knowing the number. Ask in the interview, and ask before you accept.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s search</h4>
+    <p>Ellen listed five employers in her county and checked their careers pages every Monday. She set alerts for &ldquo;part-time office assistant&rdquo; and &ldquo;flexible.&rdquo; The posting she answered said: part-time, 24 hours a week, Monday to Thursday, 9:00 a.m. to 3:00 p.m., $19 an hour, no degree required. It named the pay, the hours, the days, and the requirements — and she applied the same day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Paula&rsquo;s search</h4>
+    <p>Paula finds two postings. One says: &ldquo;Library assistant, part-time, 22 hours a week, Monday to Thursday, 9:00 a.m. to 2:30 p.m., $18 an hour, no degree required.&rdquo; The other says: &ldquo;Library assistant, flexible hours, salary not listed.&rdquo; In writing: (a) which posting Paula should answer first, and why, (b) the two questions Paula asks about the second posting before she applies, and (c) the alert Paula sets.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The first: it names the pay, the hours, the days, and the requirements, and Paula meets all of them — no degree needed, and the hours fit the school day. (b) &ldquo;How many hours a week, and which days?&rdquo; and &ldquo;What is the hourly rate?&rdquo; — &ldquo;flexible&rdquo; without the days or the number is a question, not an offer. (c) Alerts for &ldquo;part-time library assistant&rdquo; and &ldquo;flexible&rdquo; in her county, checked every morning.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My five employers</h4>
+    <table><thead><tr><th>Employer (name)</th><th>Careers page (address)</th><th>Part-time roles it posts</th><th>Last checked</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <p>Alerts set for: part-time, flexible, term-time, and the role I want. Checked every: morning / Monday (circle one).</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — The money: making part-time pay">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">25 minutes</span></div>
+    <h2>The money: making part-time pay</h2>
+    <p class="lede">The rate is not the pay. The hours are the pay. Work every offer out by the week, or you will compare two jobs by the wrong number.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The pay, worked out properly</h3>
+  <p>Pay is quoted by the hour, so work it out by the week, the month, and the year — and always by the same method. A week is the hours times the rate. A year is the week times 52. A month is the year divided by 12. A part-time role at $19 an hour for 24 hours a week is $456 a week, $23,712 a year, and $1,976 a month. At $22 an hour for 36 hours a week, that is $792 a week, $41,184 a year, and $3,432 a month. The rate rose by $3 an hour. The hours rose from 24 to 36 — and the hours were the bigger raise.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>Two offers, compared by the week</h3>
+  <p>Never compare two offers by the rate. Compare them by the week. Offer A: $19 an hour for 24 hours a week is $456 a week. Offer B: $21 an hour for 20 hours a week is $420 a week. Offer A pays $36 a week more, even though its rate is $2 an hour lower — because the hours are worth more than the rate. A higher rate on fewer hours is a smaller pay packet, and it is the easiest mistake in this course to make. Work both offers out in full — weekly, monthly, and yearly — before you choose.</p>
+  <h3 class="lesson"><span class="lno">3.3</span>The budget, against the pay</h3>
+  <p>Work out the household budget first, then hold the pay against it. Ellen&rsquo;s household budget is $2,200 a month. Her part-time step 1 pays $1,976 a month, so she falls short by $224 a month — $1,344 over the six months — and she needs a plan for those six months: savings, a smaller bill, or a second small income, decided before she starts. Her full-time step 2 pays $3,432 a month, so she has $1,232 a month over the budget — and that is the month the savings start. A part-time start that does not cover the budget is not a failure. It is a bridge, and a bridge needs a plan.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s money</h4>
+    <p>Ellen&rsquo;s first six months were part-time as an office assistant: $19 an hour, 24 hours a week, $456 a week, $1,976 a month, $11,856 for the six months. Her second six months were full-time as an office coordinator: $22 an hour, 36 hours a week, $792 a week, $3,432 a month, $20,592 for the six months. Her first year totaled $32,448. Against her $2,200-a-month budget, step 1 fell short by $224 a month and step 2 left $1,232 a month over. Two offers compared: $19 an hour for 24 hours is $456 a week; $21 an hour for 20 hours is $420 a week — the lower rate pays $36 a week more. The rate rose $3 an hour, which at 36 hours is $108 a week; the hours rose 12 a week, which at $19 an hour is $228 a week. The hours were worth more than the rate rise.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Paula&rsquo;s money</h4>
+    <p>Paula&rsquo;s first six months are part-time as a library assistant: $18 an hour, 22 hours a week. Her second six months are full-time as a library services assistant: $21 an hour, 38 hours a week. Her household budget is $2,050 a month. In writing: (a) Paula&rsquo;s weekly, monthly, and six-month figures for step 1, (b) the same for step 2, (c) her year-1 total, (d) the shortfall and the surplus against her budget, (e) the bigger raise — the rate or the hours — and by how much a week, and (f) two offers compared: $18 an hour for 22 hours against $20 an hour for 18 hours — which pays more a week, and by how much.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $18 × 22 = $396 a week; $396 × 52 = $20,592 a year; $20,592 ÷ 12 = $1,716 a month; 26 weeks × $396 = $10,296 for the six months. (b) $21 × 38 = $798 a week; $798 × 52 = $41,496 a year; $41,496 ÷ 12 = $3,458 a month; 26 weeks × $798 = $20,748 for the six months. (c) $10,296 + $20,748 = $31,044. (d) Step 1 falls short by $2,050 − $1,716 = $334 a month, $2,004 over the six months; step 2 leaves $3,458 − $2,050 = $1,408 a month over. (e) The hours: the rate rose $3 an hour, which is $114 a week at 38 hours, but the hours rose from 22 to 38 — 16 more hours a week — which at $18 an hour is $288 a week. The hours were worth more than the rate rise. (f) $18 an hour for 22 hours is $396 a week; $20 an hour for 18 hours is $360 a week — the lower rate pays $36 a week more.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My money</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Step 1 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Step 2 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Year-1 total</td><td></td><td></td></tr>
+      <tr><td>Household budget (a month)</td><td></td><td></td></tr>
+      <tr><td>Shortfall (step 1)</td><td></td><td></td></tr>
+      <tr><td>Surplus (step 2)</td><td></td><td></td></tr>
+      <tr><td>Offer A (rate, hours, weekly)</td><td></td><td></td></tr>
+      <tr><td>Offer B (rate, hours, weekly)</td><td></td><td></td></tr>
+      <tr><td>Which pays more a week, and by how much</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The schedule: fitting work around life">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">20 minutes</span></div>
+    <h2>The schedule: fitting work around life</h2>
+    <p class="lede">The schedule is the whole reason for part-time work. Build it from the school day outwards — and price the hours you cannot cover.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The school-day shape</h3>
+  <p>Start with the hours you actually have. Ellen&rsquo;s children are at school from 9:00 a.m. to 3:00 p.m., so her free hours are six a day. Four days at six hours is 24 hours a week, Monday to Thursday, with Friday free — and Friday is the day for her father&rsquo;s appointments, the shopping, and the house. The shape is the school day, and the job fits inside it. If the job needs an hour the school day does not give you, the job does not fit — no matter how good the rate is.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>Childcare, priced honestly</h3>
+  <p>The hours you cannot cover have a price, and the price comes out of the pay. Ellen&rsquo;s younger child needs after-school care three afternoons a week, at $15 an afternoon: $45 a week, $195 a month. That is $195 a month of her $1,976-a-month part-time pay — nearly a tenth of it — and it is the reason the schedule matters as much as the rate. Price the childcare before you take the job, not after the first bill. If the care costs more than the extra hours earn, the extra hours are not worth taking.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s week</h4>
+    <p>Ellen&rsquo;s week is 24 hours over four days: Monday to Thursday, 9:00 a.m. to 3:00 p.m., 6 hours a day. Friday is free — her father&rsquo;s appointments, the shopping, the house. After-school care is three afternoons a week at $15 an afternoon: $45 a week, $195 a month. Her part-time pay is $456 a week, $1,976 a month, so the care costs her $45 of every $456 week. She does not take the Friday shift when it is offered — it would need a full day of care, and the care would cost more than the shift pays.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Paula&rsquo;s week</h4>
+    <p>Paula&rsquo;s child is at school from 9:00 a.m. to 3:00 p.m. Her part-time role is 22 hours a week over four days, and her child needs after-school care three afternoons a week at $15 an afternoon. In writing: (a) Paula&rsquo;s hours a day and her working day, (b) what her after-school care costs a week and a month, and (c) the one shift Paula does not take, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 22 hours over four days is 5 and a half hours a day, 9:00 a.m. to 2:30 p.m., Monday to Thursday, with Friday free. (b) Three afternoons a week at $15 an afternoon is $45 a week, $195 a month. (c) The Friday shift — it would need a full day of care, and the care would cost more than the shift pays.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My week</h4>
+    <table><thead><tr><th>Day</th><th>Hours I am free</th><th>Hours I work</th><th>Childcare needed (hours and cost)</th><th>Who covers the rest</th></tr></thead><tbody>
+      <tr><td>Monday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Tuesday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Wednesday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Thursday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Friday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Saturday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Sunday</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>The shift I will not take, and why</td><td colspan="4"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The application and the interview">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">20 minutes</span></div>
+    <h2>The application and the interview</h2>
+    <p class="lede">A part-time application is the same as any other — except the employer needs to hear the hours, not just the skills.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>The application: name the hours</h3>
+  <p>A part-time application says three things a full-time one does not have to: the hours you can work, the days you can work them, and the pattern you want. &ldquo;Available Monday to Thursday, 9:00 a.m. to 3:00 p.m., 24 hours a week&rdquo; is a sentence the supervisor can schedule around. &ldquo;Flexible&rdquo; is not — it is a word the supervisor has to guess at, and a guess is a reason to pass. Put the hours on the application, in the same place as the role you are applying for. Then the résumé: one page, the gap in one line — &ldquo;Full-time family carer, 2018–2026&rdquo; — and the proof in four lines, each one a task, a number, and a time.</p>
+  <h3 class="lesson"><span class="lno">5.2</span>The interview: the gap, and the schedule</h3>
+  <p>It will come, and it will come early: &ldquo;What have you been doing for the last few years?&rdquo; Answer it in three sentences, then stop. Sentence one is the line: &ldquo;I was a full-time family carer.&rdquo; Sentence two is the proof: &ldquo;I kept the house running for eight years and drove my father to his appointments.&rdquo; Sentence three is the turn: &ldquo;That is why I am applying — I want part-time work that fits the school day, and I want to do it properly, for pay.&rdquo; Then stop. Expect the schedule question next: &ldquo;Can you work Fridays?&rdquo; Answer with the hours, not a feeling: &ldquo;I work Monday to Thursday, 9:00 a.m. to 3:00 p.m. — 24 hours a week — and I am reliable in those hours.&rdquo; Do not apologize for the hours you cannot work. State them, and let the employer decide.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s interview</h4>
+    <p>Ellen was asked: &ldquo;What have you been doing for the last few years?&rdquo; Her answer: &ldquo;I was a full-time family carer for eight years. I kept the house running and drove my father to his appointments three times a week. That is why I am applying — I want part-time work that fits the school day, and I want to do it properly, for pay.&rdquo; Then she stopped. She was asked next: &ldquo;Can you work Fridays?&rdquo; Her answer: &ldquo;I work Monday to Thursday, 9:00 a.m. to 3:00 p.m. — 24 hours a week — and I am reliable in those hours.&rdquo; She was offered the job the next day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Paula&rsquo;s interview</h4>
+    <p>Paula is asked: &ldquo;What have you been doing for the last few years?&rdquo; Then: &ldquo;Can you work Saturdays?&rdquo; In writing: (a) Paula&rsquo;s three-sentence answer to the gap question, (b) her answer to the schedule question, in two sentences, and (c) the two things Paula must not do in either answer.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I was a full-time family carer for six years. I kept the house running and drove my mother to her appointments twice a week. That is why I am applying — I want part-time work that fits the school day, and I want to do it properly, for pay.&rdquo; (b) &ldquo;I work Monday to Thursday, 9:00 a.m. to 2:30 p.m. — 22 hours a week — and I am reliable in those hours. Saturdays are the day I care for my mother, so I cannot work them.&rdquo; (c) Do not apologize for the gap, and do not apologize for the hours she cannot work — and do not say &ldquo;flexible&rdquo; when she means Monday to Thursday.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My interview answers</h4>
+    <table><thead><tr><th>Question</th><th>What I say</th><th>What I do not say</th></tr></thead><tbody>
+      <tr><td>The gap question (my three sentences)</td><td></td><td></td></tr>
+      <tr><td>The schedule question (my hours, in one sentence)</td><td></td><td></td></tr>
+      <tr><td>The one shift I cannot work, and why</td><td></td><td></td></tr>
+    </tbody></table>
+    <p>Fill this in before the interview.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Benefits and the gaps part-time leaves">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Benefits and the gaps part-time leaves</h2>
+    <p class="lede">Part-time pay is only part of the deal. The other part is what is missing — and what it is worth when it finally arrives.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>What part-time usually leaves out</h3>
+  <p>Part-time roles rarely carry paid time off, and they rarely carry a paid bus pass, a pension contribution, or health cover. That is not a trick. It is the deal: fewer hours, less of everything that comes with the hours. The gap matters because it is money you do not see on the payslip — a week off with no pay is a week with no income, and a bus pass you pay for yourself is $35 a month out of your own pocket. Before you take a part-time role, ask what is missing, and work out what it costs you. Ask the employer what the benefits are, when they start, and what they are worth — and get it in writing.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>The benefits, worked out in money</h3>
+  <p>Full-time roles usually carry paid time off and a paid bus pass — and the value is real money, so work it out. Ellen&rsquo;s full-time role gives her 8 paid days off a year: 8 days is 64 hours, and 64 hours × $22 = $1,408 a year of paid time. The employer also pays for her bus pass, $35 a month = $420 a year. Together, $1,408 + $420 = $1,828 a year beyond her pay. That figure is worked out from Ellen&rsquo;s own case — it is not a general rule, and it is not a promise. Ask every employer what the benefits are, when they start, and what they are worth, and count them when you compare two offers.</p>
+  <h3 class="lesson"><span class="lno">6.3</span>The gaps, and how to close them</h3>
+  <p>Three gaps, and three ways to close them. The time-off gap: part-time gives no paid days, so the holiday is unpaid — close it by saving a little from every pay packet, so the unpaid week is planned, not a shock. The pension gap: part-time rarely carries a pension contribution, so the years you work part-time are years with nothing saved — close it by asking the employer whether a contribution is available, and by keeping a note of what the full-time role will add. The sick-pay gap: part-time rarely pays for sick days, so a week ill is a week unpaid — close it the same way, with a small savings buffer, and by telling your supervisor early when you are ill. None of these gaps is a reason not to take the part-time role. They are reasons to know the full cost of it before you start.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s benefits and gaps</h4>
+    <p>Ellen&rsquo;s part-time role carries no paid time off and no bus pass — her bus fare comes out of her own pocket, and a week off is a week unpaid. Her full-time role gives her 8 paid days off a year, worth $1,408 a year of paid time, and a bus pass worth $420 a year: together, $1,828 a year beyond her pay. Her biggest gap is the time off: she closes it by saving from every pay packet, so the unpaid week in the summer is planned, and by asking, at her day-90 review, when the full-time benefits start.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Paula&rsquo;s benefits and gaps</h4>
+    <p>Paula&rsquo;s part-time role carries no paid time off and no bus pass. Her full-time role gives her 8 paid days off a year and a bus pass the employer pays for. In writing: (a) what Paula&rsquo;s 8 paid days off a year are worth, worked out from her own figures, (b) what her bus pass is worth in a year, (c) the two together, and (d) the gap Paula closes first, and how.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) 8 paid days off a year = 64 hours × $21 = $1,344 a year of paid time. (b) A bus pass at $30 a month = $360 a year. (c) Together, $1,344 + $360 = $1,704 a year beyond her pay. (d) The time-off gap first — she saves a little from every pay packet, so the unpaid week is planned, not a shock, and she asks at her day-90 review when the full-time benefits start.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My benefits and gaps</h4>
+    <table><thead><tr><th>Item</th><th>Your answer</th></tr></thead><tbody>
+      <tr><td>Paid time off (step 1)</td><td></td></tr>
+      <tr><td>Paid time off (step 2, what it is worth in a year)</td><td></td></tr>
+      <tr><td>Bus pass or travel (step 1)</td><td></td></tr>
+      <tr><td>Bus pass or travel (step 2, what it is worth in a year)</td><td></td></tr>
+      <tr><td>Pension contribution (step 1)</td><td></td></tr>
+      <tr><td>Pension contribution (step 2)</td><td></td></tr>
+      <tr><td>Sick pay (step 1)</td><td></td></tr>
+      <tr><td>Sick pay (step 2)</td><td></td></tr>
+      <tr><td>The gap I close first, and how</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Moving from part-time to full-time">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">25 minutes</span></div>
+    <h2>Moving from part-time to full-time</h2>
+    <p class="lede">Part-time is the start, not the destination. The move to full-time is a conversation — and it is won with numbers, not with waiting.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>When to ask</h3>
+  <p>Ask when three things are true: the routine is learned, the notes are on time, and the hours you already work are covered without a problem. For Ellen, that is day 60: she knows the office, the files, and the supervisor&rsquo;s expectations, and her notes have been on time every week. Do not ask in the first month — the employer has not seen enough yet. Do not wait a year — the employer will assume you are happy where you are. Day 60 is the ask for more hours; day 90 is the ask for the full-time role.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>The ask, worked out before you walk in</h3>
+  <p>Do not walk in and ask for &ldquo;more hours.&rdquo; Walk in with the figures: the hours you work now, the hours you want, the rate, and the weekly, annual, and monthly figures for both. Ellen walks in at day 60 with this: &ldquo;I work 24 hours a week at $19 an hour, which is $456 a week. I am asking for 28 hours a week at $20 an hour, which is $560 a week, $29,120 a year, and about $2,427 a month.&rdquo; The supervisor can say yes or no to a number. She cannot say yes or no to a feeling. And at day 90, the full-time ask is the same shape: 36 hours a week at $22 an hour, $792 a week, $41,184 a year, $3,432 a month.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>What if the answer is no</h3>
+  <p>A no is not the end of the plan. It is a question: what would make it a yes, and when? Ask the supervisor what is missing — the hours, the training, or the timing — and write the answer down. If the hours are not there, ask what would have to change: a colleague leaving, a new contract, a busier term. If the training is missing, ask what course to take and who pays for it. If the timing is wrong, ask for a date to ask again. And if the answer is no with no reason and no date, the plan is not dead — the employer is. Start looking for the full-time role somewhere else, with the part-time role still paying the bills while you look.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s move</h4>
+    <p>Ellen&rsquo;s move has three dates. Day 30: office assistant, 24 hours a week, $456 a week, routine learned, notes on time. Day 60: 28 hours a week at $20 an hour = $560 a week, $29,120 a year, about $2,427 a month. Day 90: full-time office coordinator, 36 hours a week at $22 an hour = $792 a week, $41,184 a year, $3,432 a month. That is $336 a week more, $17,472 a year more, $1,456 a month more than where she started — and her notes were on time every week, so the ask was easy to make.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Paula&rsquo;s move</h4>
+    <p>Paula starts as a library assistant, 22 hours a week, $396 a week. In writing: (a) when Paula asks for more hours, and the three things that must be true first, (b) her day-60 ask, worked out: the hours, the rate, and the weekly, annual, and monthly figures, and (c) what Paula does if the answer is no.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Day 60 — when the routine is learned, the notes are on time, and the hours she already works are covered without a problem. (b) 28 hours a week at $19 an hour = $532 a week, $27,664 a year, about $2,305 a month. (c) She asks what would make it a yes, and when — the hours, the training, or the timing — and she writes the answer down. If the answer is no with no reason and no date, she starts looking for the full-time role somewhere else, with the part-time role still paying the bills while she looks.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My move to full-time</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting role and hours</td><td></td></tr>
+      <tr><td>The three things that must be true before I ask</td><td></td></tr>
+      <tr><td>Day 60 ask (hours, rate, weekly, annual, monthly)</td><td></td></tr>
+      <tr><td>Day 90 ask (role, rate, hours, weekly, annual, monthly)</td><td></td></tr>
+      <tr><td>If the answer is no (what I ask, and what I write down)</td><td></td></tr>
+      <tr><td>The date I ask again</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — The 90-day plan">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>The 90-day plan</h2>
+    <p class="lede">The first 90 days are not about being good at the job. They are about being reliable at it — on time, with the notes sent, and the hours growing.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>The three dates</h3>
+  <p>Day 30 is the routine: you know the office or the library, the names, the notes, and the supervisor&rsquo;s expectations — and your notes are on time every week. Day 60 is the hours: you ask for more, and you can say how many and why — because the routine is learned and the notes are on time. Day 90 is the ask: the full-time role, the rate, and the hours, worked out in numbers before you walk in. Each date has a number attached to it, because a plan without numbers is a wish.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>The ask, worked out before you walk in</h3>
+  <p>Do not walk in and ask for &ldquo;more hours.&rdquo; Walk in with the figures: the hours you work now, the hours you want, the rate, and the weekly, annual, and monthly figures for both. Ellen walks in at day 90 with this: &ldquo;I work 24 hours a week at $19 an hour, which is $456 a week. I am asking for the full-time office coordinator role, 36 hours a week at $22 an hour, which is $792 a week, $41,184 a year, and $3,432 a month.&rdquo; The supervisor can say yes or no to a number. She cannot say yes or no to a feeling.</p>
+  <div class="example">
+    <h4>Worked example: Ellen&rsquo;s 90-day plan</h4>
+    <p>Ellen started as an office assistant, 24 hours a week, $456 a week. Day 30: she knew the routine, the files, and the supervisor, and her notes were on time every week. Day 60: 28 hours a week at $20 an hour = $560 a week, $29,120 a year, about $2,427 a month. Day 90: full-time office coordinator, 36 hours a week at $22 an hour = $792 a week, $41,184 a year, $3,432 a month. That is $336 a week more, $17,472 a year more, $1,456 a month more than where she started — and her notes were on time every week, so the ask was easy to make.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Paula&rsquo;s 90-day plan</h4>
+    <p>Paula starts as a library assistant, 22 hours a week, $396 a week. In writing: (a) the three dates and what each one means, (b) her 90-day plan in four dated lines — the start, day 30, day 60, and day 90 — and (c) what Paula asks for at day 90, worked out: the hours, the weekly, annual, and monthly figures, and the gain over her starting pay.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Day 30 is the routine — the office or the library, the names, the notes, on time every week. Day 60 is the hours — ask for more, with the numbers. Day 90 is the ask — the full-time role, the rate, and the hours, worked out before she walks in. (b) Start: library assistant, 22 hours a week, $396 a week. Day 30: she knows the routine, the shelves, and the files, and her notes are on time every week. Day 60: 28 hours a week at $19 an hour = $532 a week, $27,664 a year, about $2,305 a month. Day 90: full-time library services assistant, 38 hours a week at $21 an hour = $798 a week, $41,496 a year, $3,458 a month. (c) That is $402 a week more, $20,904 a year more, $1,742 a month more than her starting pay of $396 a week.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My 90-day plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting role and hours</td><td></td></tr>
+      <tr><td>Date I start</td><td></td></tr>
+      <tr><td>Day 30 (what I will know)</td><td></td></tr>
+      <tr><td>Day 60 (hours, weekly, monthly)</td><td></td></tr>
+      <tr><td>Day 90 review date</td><td></td></tr>
+      <tr><td>What I ask for at day 90 (role, rate, hours, weekly, annual, monthly)</td><td></td></tr>
+      <tr><td>The gain over my starting pay</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>After-school care</dt><dd>care for a child after the school day ends, paid by the hour or the afternoon. Price it before you take the job — it comes out of the pay.</dd>
+    <dt>Benefits</dt><dd>what the employer gives beyond pay, such as paid time off or a paid bus pass. The value varies by employer; work it out from the figures in the job offer.</dd>
+    <dt>Compressed hours</dt><dd>the full-time hours, squeezed into fewer days: 36 hours over four days instead of five. Longer days, a day free.</dd>
+    <dt>Flexible hours</dt><dd>the hours are counted, but the start and finish times move, by agreement with the supervisor. Get the pattern in writing.</dd>
+    <dt>Full-time</dt><dd>the full hours of the role in that workplace — in this course, 36 to 38 hours a week. The hours, not the title, are what make it full-time.</dd>
+    <dt>Job share</dt><dd>two people split one full-time role, with a handover day between them. The pay is half the full-time pay.</dd>
+    <dt>Part-time</dt><dd>fewer hours than the full-time role in the same workplace — usually under 35 hours a week, often 20 to 28.</dd>
+    <dt>Remote or hybrid</dt><dd>some or all of the work done from home. The hours are still counted, and the supervision is still real.</dd>
+    <dt>Term-time only</dt><dd>working the school term and taking the school holidays off, unpaid. Work the pay out by the year, not by the month.</dd>
+    <dt>WorkOne</dt><dd>Indiana&rsquo;s workforce system: the local workforce office, which lists jobs and helps with applications at no cost.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Part-Time and Flexible Work is a course of Ledger Wren Online Academy, under the Women Returning to Work pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own career.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Part-Time and Flexible Work · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-part-time-flexible-work-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — What part-time and flexible work really mean', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — Where these jobs are found', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — The money: making part-time pay', sub:'25 minutes'},
+  {id:'u4', label:'Lesson 4 — The schedule: fitting work around life', sub:'20 minutes'},
+  {id:'u5', label:'Lesson 5 — The application and the interview', sub:'20 minutes'},
+  {id:'u6', label:'Lesson 6 — Benefits and the gaps part-time leaves', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — Moving from part-time to full-time', sub:'25 minutes'},
+  {id:'u8', label:'Lesson 8 — The 90-day plan', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Gentle Sorting Exercise</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef0ea;
+        --paper: #ffffff;
+        --ink: #2b2f2a;
+        --ink-soft: #565c54;
+        --line: #c9cdc2;
+        --rule: #b9bdb0;
+        --accent: #4f6b57;
+        --accent-soft: #e7ede6;
+        --quote-bg: #f4f6f1;
+        --note-bg: #f7f5ee;
+        --shadow: 0 2px 18px rgba(43, 47, 42, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #191c19;
+          --paper: #232723;
+          --ink: #e6e9e2;
+          --ink-soft: #aab0a4;
+          --line: #3c423c;
+          --rule: #4a5149;
+          --accent: #9dbba6;
+          --accent-soft: #2c352d;
+          --quote-bg: #2a2f2a;
+          --note-bg: #2e2c24;
+          --shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .sheet {
+        max-width: 780px;
+        margin: 28px auto 40px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+        border-radius: 4px;
+        padding: 44px 52px 36px;
+      }
+
+      header { text-align: center; margin-bottom: 22px; }
+      h1 {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        margin: 0 0 8px;
+        color: var(--ink);
+      }
+      .subtitle {
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        margin: 0 auto;
+        max-width: 560px;
+      }
+      .header-rule {
+        width: 64px;
+        height: 2px;
+        background: var(--accent);
+        margin: 18px auto 0;
+        border: none;
+      }
+
+      p { margin: 0 0 12px; }
+      .intro { font-size: 16px; margin-bottom: 26px; }
+
+      section { margin-bottom: 26px; }
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        margin: 0 0 10px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      h2 .step-num {
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .step-text { font-size: 15.5px; }
+
+      .write-lines { margin-top: 4px; }
+      .write-line {
+        height: 34px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      table.sort {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+        font-size: 15px;
+      }
+      table.sort th, table.sort td {
+        text-align: left;
+        vertical-align: top;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+      }
+      table.sort th {
+        font-weight: 600;
+        width: 21%;
+        background: var(--accent-soft);
+      }
+      table.sort td.meaning { width: 44%; }
+      table.sort td.ask { font-style: italic; color: var(--ink-soft); }
+      .letter {
+        display: inline-block;
+        font-weight: 700;
+        color: var(--accent);
+        margin-right: 6px;
+      }
+
+      .fields { margin-top: 6px; }
+      .field { margin-bottom: 16px; }
+      .field:last-child { margin-bottom: 0; }
+      .field label {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .field .blank {
+        height: 32px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .field .blank.tall { height: 60px; border-bottom: 1px solid var(--rule); position: relative; }
+      .field .blank.tall::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0;
+        top: 30px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      blockquote.closing-line {
+        margin: 14px 0;
+        padding: 16px 20px;
+        background: var(--quote-bg);
+        border-left: 3px solid var(--accent);
+        font-size: 18px;
+        font-style: italic;
+        text-align: center;
+      }
+
+      .guilt-note {
+        background: var(--note-bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin-bottom: 26px;
+      }
+      .guilt-note h3 {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 8px;
+      }
+      .guilt-note p { font-size: 15px; margin: 0; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      footer p {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      @media (max-width: 600px) {
+        .sheet { padding: 30px 22px 28px; margin: 10px 10px 28px; }
+        h1 { font-size: 25px; }
+        table.sort th, table.sort td { padding: 8px 9px; }
+        table.sort { font-size: 14px; }
+      }
+
+      @page {
+        size: letter;
+        margin: 0.55in 0.6in;
+      }
+      @media print {
+        body { background: #ffffff; color: #22251f; font-size: 11.5pt; }
+        .sheet {
+          box-shadow: none;
+          border-radius: 0;
+          margin: 0;
+          max-width: none;
+          padding: 0;
+          background: #ffffff;
+        }
+        :root {
+          --ink: #22251f;
+          --ink-soft: #4c514a;
+          --line: #c4c8bd;
+          --rule: #a9ada0;
+          --accent: #40584a;
+          --accent-soft: #eef1ec;
+          --quote-bg: #f4f6f1;
+          --note-bg: #f8f6ef;
+        }
+        h1 { font-size: 22pt; }
+        .subtitle { font-size: 10.5pt; }
+        section { margin-bottom: 16px; }
+        .intro { margin-bottom: 16px; }
+        .write-line { height: 26px; }
+        .field .blank { height: 24px; }
+        .field .blank.tall { height: 46px; }
+        .field .blank.tall::after { top: 23px; }
+        blockquote.closing-line { font-size: 13.5pt; padding: 10px 16px; }
+        .guilt-note { margin-bottom: 16px; padding: 10px 14px; }
+        footer p { font-size: 8.5pt; }
+      }
+    </style>
+  </head>
+  <body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="course-sorting-not-solving.html">&larr; Back to the course</a><a class="lw-back lw-ghost" href="../index.html">Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+    <main class="sheet">
+      <header>
+        <h1>The Gentle Sorting Exercise</h1>
+        <p class="subtitle">A 15-minute sorting session — from <em>The Weight of What's Unfinished</em>, Ledger Wren Online Academy. Use it with a client, or use it alone. Print this page or copy it into your notes.</p>
+        <hr class="header-rule" />
+      </header>
+
+      <p class="intro">Take a pen. Find 15 quiet minutes. Write down everything unfinished that is pulling at you right now — every open loop, every half-done thing, every “I should have.” Do not organize yet. Just get it out of your head.</p>
+
+      <section aria-labelledby="step1">
+        <h2 id="step1"><span class="step-num">Step 1</span> List</h2>
+        <div class="write-lines" aria-hidden="true">
+          <div class="write-line"></div>
+          <div class="write-line"></div>
+          <div class="write-line"></div>
+          <div class="write-line"></div>
+          <div class="write-line"></div>
+          <div class="write-line"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="step2">
+        <h2 id="step2"><span class="step-num">Step 2</span> Sort</h2>
+        <p class="step-text">Read the list back. Next to each item, write K, P, or R. Notice your body as you choose — not what you think, what you feel. Relief = exhale, loosening. Obligation = tension, qualifying language.</p>
+        <table class="sort">
+          <tbody>
+            <tr>
+              <th scope="row"><span class="letter">K</span>Keep</th>
+              <td class="meaning">This still feels alive; there is interest, care, or meaning here.</td>
+              <td class="ask">Does this feel like warmth or like weight?</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="letter">P</span>Pause</th>
+              <td class="meaning">This matters, but not right now. It can rest.</td>
+              <td class="ask">What shifts when you take the timeline away?</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="letter">R</span>Release</th>
+              <td class="meaning">This no longer needs my energy. It served a purpose once.</td>
+              <td class="ask">Is the feeling relief? Or resistance?</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="step3">
+        <h2 id="step3"><span class="step-num">Step 3</span> One decision</h2>
+        <p class="step-text">Pick ONE item from your list. Make ONE contained decision about it. A good decision has a time, a place, and a single action. “I'll think about it” does not close the loop.</p>
+        <div class="fields">
+          <div class="field">
+            <label>My one item:</label>
+            <div class="blank" aria-hidden="true"></div>
+          </div>
+          <div class="field">
+            <label>My decision (Keep / Pause / Release):</label>
+            <div class="blank" aria-hidden="true"></div>
+          </div>
+          <div class="field">
+            <label>The one small step, and when I will do it:</label>
+            <div class="blank tall" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="step4">
+        <h2 id="step4"><span class="step-num">Step 4</span> Close</h2>
+        <p class="step-text">Read this aloud, or write it in your own words:</p>
+        <blockquote class="closing-line">“I already addressed this. It has a place now.”</blockquote>
+        <p class="step-text">When the item comes back to you this week, remind yourself: it has a place now. You do not have to carry it again.</p>
+      </section>
+
+      <div class="guilt-note">
+        <h3>A note on guilt</h3>
+        <p>Releasing something does not erase it. It means it has already given you what it needed to give. You are not abandoning it. And stopping is not the same as quitting — quitting comes from discouragement; stopping comes from discernment.</p>
+      </div>
+
+      <footer>
+        <p>From <em>The Weight of What's Unfinished</em> (Ledger Wren Online Academy), adapted from the six-step sorting exercise in <em>Unfinished Things, Settled</em>. This exercise is a facilitated support tool, not therapy. If unfinished business connects to deeper material — unresolved trauma, identity disturbance, complicated grief — bring it to your clinician or supervisor. If you are in crisis, call or text 988 (Suicide and Crisis Lifeline) in the United States.</p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,645 @@
+<!doctype html>
+<!-- Surviving & Preventing Executive Burnout (Without Abandoning the Mission) — Ledger Wren Online Academy, First edition (built 2026-12-04). Learner copy. DRAFT for review. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Surviving &amp; Preventing Executive Burnout (Without Abandoning the Mission)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Executive Burnout</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 6 sections (overview + 5 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.<br><br>
+    <strong>Planned price: $147.</strong>
+  </div>
+</aside>
+
+<main id="mainCol">
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">5 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Surviving &amp; Preventing Executive Burnout (Without Abandoning the Mission)</h2>
+    <p class="subtitle">For executive directors of small and midsize nonprofits — and the board chairs who work with them</p>
+    <p class="lede">Burnout in a lean nonprofit is rarely a personal failing. It is usually a design problem: one person holding too many jobs, with no cover and no end to the week. This course treats it as a design problem, and gives you the tools to redesign the job before the job redesigns you.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Five modules, each with a worked example and exercises.<br>
+    Two fictional organizations carried through the course: Larkspur Family Services for the worked examples, and Cedar Hollow Food Pantry for the exercises — so no worked example solves an exercise for you.<br>
+    A take-home Leadership Load Plan in Module 5: a one-page dependency audit, a weekly hours budget, a coverage plan and a board conversation outline.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Larkspur Family Services and Cedar Hollow Food Pantry are invented. Every person, figure and quotation describing them was made up for teaching. Any resemblance to a real organization is coincidence.</em></p>
+
+  <p>This course is part of the Workplace &amp; Organizational Compliance pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. This course is about workload, role design and governance. It is not medical or mental health advice, and it is not a substitute for care from a qualified professional. If you ever feel hopeless or unsafe, call or text 988 (the US Suicide &amp; Crisis Lifeline) or contact your doctor. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> of nonprofits with roughly 3 to 40 staff, where the director still does a little of everything.</li>
+    <li><strong>Founders and long-tenured leaders</strong> who suspect the organization would stall if they were gone for a month.</li>
+    <li><strong>Board chairs and executive committees</strong> who want to support their director without stepping into management.</li>
+  </ul>
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Tell the difference between a hard season, burnout and moral injury, and say which one you are in.</li>
+    <li>Run a dependency audit that shows which work only you can do, and which work only you <em>are</em> doing.</li>
+    <li>Build a weekly hours budget with a realistic ceiling, and a stop-doing list to fit inside it.</li>
+    <li>Design coverage for a lean team: who acts when you are out for a day, a month or for good.</li>
+    <li>Plan a four-week sabbatical or extended leave and price it.</li>
+    <li>Bring workload and pay to the board as a governance question, with evidence, not as a complaint.</li>
+  </ol>
+  <h4>How it is built</h4>
+  <p>Five modules. Each opens with the idea, works it through on Larkspur Family Services, and closes with exercises on Cedar Hollow Food Pantry. Model answers begin on the page marked Answers. Work the exercise before you turn to it: the point is the reasoning, not the number.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read this overview, then Modules 2, 3 and 5. That gives you the dependency audit, the hours budget and the board conversation — the three things most likely to change your next quarter.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for an executive director and board chair working through it together over two sessions.</p>
+  </div>
+
+  <h4>Why this course exists</h4>
+  <p>Leaders of nonprofits are more worried about their own burnout than they were a year ago. In the Center for Effective Philanthropy&rsquo;s <em>State of Nonprofits 2026</em>, 46% of nonprofit CEOs said their own burnout was &ldquo;very much&rdquo; a concern, up from 29% the year before, and nearly nine in ten reported some level of concern.</p>
+  <p>The usual advice — rest more, set boundaries, practice self-care — is not wrong. It just does not survive contact with a job that has no backup. If you are the only person who can approve payroll, write the big grant, calm the angry partner and cover the evening shift, a weekend off does not change the shape of Monday. This course starts with the shape of the job.</p>
+  <h4>How it fits with other Academy courses</h4>
+  <p>This course sits beside <strong>Secondary Trauma &amp; Burnout — Staying in the Work</strong>, which is written for front-line and clinical staff, and <strong>Working With Your Board</strong>, which covers the ED&ndash;board relationship in general. Where those courses cover the helper&rsquo;s exposure to trauma and the mechanics of the board, this one covers the executive role itself: its load, its single points of failure, and how to change them.</p>
+  <h4>Sources</h4>
+  <ul>
+    <li>Center for Effective Philanthropy, <em>State of Nonprofits 2026: What Funders Need to Know</em> (May 2026) — CEO burnout figures.</li>
+    <li>World Health Organization, ICD-11 description of burn-out as an occupational phenomenon (exhaustion, mental distance from the job, reduced professional efficacy).</li>
+    <li>BoardSource, <em>Leading with Intent</em> (2017 and 2021) — share of organizations with a written executive succession plan (27% and 29%).</li>
+    <li>National Council of Nonprofits, <em>2023 Nonprofit Workforce Survey Results</em> — stress and burnout as a factor in vacancies.</li>
+  </ul>
+
+</section>
+<section class="unit" id="u1" data-title="Module 1: Naming what is happening">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Naming what is happening</h2>
+    <p class="lede">Tired is not a diagnosis. A hard season, burnout and moral injury look alike from the inside, and each one needs a different fix.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Three things that look alike</h3>
+  <p>Most directors describe how they feel with one word: tired. The word covers three different conditions, and each needs a different response. Getting the name right is the first practical step, because the fix for one can make another worse.</p>
+    <table>
+      <tr><th>Condition</th><th>What it is</th><th>How it tends to feel</th><th>What actually helps</th></tr>
+      <tr><td>A hard season</td><td>A heavy stretch with a visible end — an audit, a move, a grant deadline cluster.</td><td>Energy returns when the stretch ends. You still care about the work.</td><td>Plan it, protect recovery time after it, and do not mistake it for the normal year.</td></tr>
+      <tr><td>Burnout</td><td>A response to chronic workplace strain that has not been managed. The World Health Organization describes it with three features: exhaustion, growing mental distance or cynicism about the job, and a falling sense of being effective.</td><td>Rest helps for days, not weeks. You start to resent work you used to love.</td><td>Change the load and the design of the job, not just your habits.</td></tr>
+      <tr><td>Moral injury</td><td>Distress that comes from being unable to do what you believe is right — turning families away, under-paying staff you value, carrying a funder requirement you think harms people.</td><td>Feels like guilt, anger or grief more than tiredness. Rest does not touch it.</td><td>Name the conflict out loud, decide what is yours to fix, and take the rest to the board as a governance question.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Larkspur Family Services</h3>
+
+  <div class="example">
+    <h4>Worked example — Larkspur Family Services</h4>
+    <p>Larkspur is a $640,000 family services nonprofit with nine staff. Its executive director, Dana, has led it for six years. Over the last year she has averaged about 58 hours a week, covered evening shifts when staff called out, and written every grant herself. In March she noticed that she was dreading funder meetings she used to enjoy, and that she had stopped reading program reports closely. She also told her board chair that keeping two Family Advocates at $17.50 an hour &ldquo;feels wrong every payday.&rdquo;</p>
+    <p><strong>Reading it.</strong> Dana has all three features of burnout: exhaustion (58-hour weeks, no recovery), mental distance (dreading meetings, skimming reports) and falling efficacy (she no longer trusts her own judgment on the reports). She also has a thread of moral injury about pay. A vacation would help the exhaustion for a week. It would do nothing about the 58 hours waiting for her, and nothing about the pay. Larkspur needs a job redesign and a board conversation, which is where Modules 2 to 5 take it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Why moral injury needs its own name</h3>
+  <p>Under-paying staff, waiting lists and funder rules that do not fit the families you serve are common sources of moral injury in human services. They are not solved by working harder. They are often not yours alone to solve: pay is a budget decision the board approves, and a funder rule is a negotiation. Moral injury gets worse when a leader carries a governance problem as a private guilt.</p>
+  <p>The practical move is to separate what you control from what the organization must decide. Dana controls how she raises the pay question. The board controls whether the budget answers it.</p>
+
+  <div class="warnbox">
+    <h4>Signs this is past a workload problem</h4>
+    <p>If exhaustion comes with persistent low mood, trouble sleeping most nights, physical symptoms, or thoughts that people would be better off without you, see a doctor or a licensed mental health professional. Job redesign is still worth doing. It is not a substitute for care.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Cedar Hollow Food Pantry</h4>
+    <p>Use these facts: $410,000 budget, six staff, about 40 regular volunteers, one county contract lost in June.<br>
+    <strong>1.1</strong>&nbsp; Cedar Hollow&rsquo;s director, Marcus, works about 55 hours a week. Since the pantry lost a county contract in June he has been &ldquo;flat&rdquo;: he sleeps fine on weekends and feels better on Monday, but by Wednesday he is irritable and skipping the volunteer huddle he used to lead. Which of the three conditions is the best fit, and what is the evidence?<br>
+    <strong>1.2</strong>&nbsp; Marcus also says: &ldquo;We cut Saturday hours to save money, and I think about the families who used to come on Saturdays every week.&rdquo; Name the condition this points to, and say what part of it is his to fix and what part belongs to the board.</p>
+  </div>
+
+</section>
+<section class="unit" id="u2" data-title="Module 2: The dependency audit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>The dependency audit</h2>
+    <p class="lede">Find the work only you can do, and the much longer list of work only you are doing. Then move it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Single-leader dependency</h3>
+  <p>A small nonprofit often runs on one person who holds the passwords, the funder relationships, the payroll approval and the history. That is efficient until it is not. The question for this module is simple: which of your work could only you do, and which work are you doing only because nobody else has been set up to do it?</p>
+  <p>The second list is usually much longer than the first. It is also where most of the hours are.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>How to run the dependency audit</h3>
+  <ol>
+    <li>Track two typical weeks in half-hour blocks. Do not tidy them up.</li>
+    <li>Group the time into eight to ten task families.</li>
+    <li>For each family, ask three questions: Does this legally or practically require the executive director? Could someone already on staff do it with training? Could a contractor, volunteer or vendor do it?</li>
+    <li>Mark each family <strong>Keep</strong>, <strong>Share</strong> or <strong>Transfer</strong>, and write down the hours that would move.</li>
+    <li>Price the moves. Some cost money; some cost a training afternoon.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Larkspur&rsquo;s audit</h3>
+
+  <div class="example">
+    <h4>Worked example — Larkspur&rsquo;s dependency audit (hours per week)</h4>
+        <table>
+      <tr><th>Task family</th><th class="num">Now</th><th>Decision</th><th class="num">After</th><th>How</th></tr>
+      <tr><td>Grant writing and reports</td><td class="num">10</td><td>Share</td><td class="num">6</td><td>Contract grant writer for drafts</td></tr>
+      <tr><td>Finance review and payroll approval</td><td class="num">4</td><td>Share</td><td class="num">2</td><td>Bookkeeper preps; ED approves</td></tr>
+      <tr><td>Supervising program staff</td><td class="num">8</td><td>Transfer</td><td class="num">4</td><td>Program manager supervises advocates</td></tr>
+      <tr><td>Board relations</td><td class="num">4</td><td>Keep</td><td class="num">4</td><td>—</td></tr>
+      <tr><td>Funder and partner meetings</td><td class="num">7</td><td>Keep</td><td class="num">7</td><td>—</td></tr>
+      <tr><td>Covering shifts</td><td class="num">9</td><td>Transfer</td><td class="num">3</td><td>Part-time relief staff</td></tr>
+      <tr><td>IT and facilities</td><td class="num">5</td><td>Transfer</td><td class="num">2</td><td>Managed IT plan; volunteer handyman</td></tr>
+      <tr><td>Hiring and HR</td><td class="num">6</td><td>Share</td><td class="num">5</td><td>Program manager screens candidates</td></tr>
+      <tr><td>Email and admin</td><td class="num">5</td><td>Share</td><td class="num">4</td><td>Shared inbox rules; office manager triage</td></tr>
+      <tr><td>Protected strategy and donor time</td><td class="num">0</td><td>New</td><td class="num">8</td><td>Blocked on the calendar</td></tr>
+      <tr class="total"><td>Total</td><td class="num">58</td><td></td><td class="num">45</td><td></td></tr>
+    </table>
+    <p>Check the walk: 58 hours now. The Share and Transfer moves take out 4 + 2 + 4 + 6 + 3 + 1 + 1 = 21 hours. Protected strategy time adds 8. 58 &minus; 21 + 8 = 45.</p>
+    <p>Only two families are genuine Keeps: board relations and funder meetings. Everything else is work Dana does because the organization was never set up for anyone else to do it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4</span>What the moves cost</h3>
+
+  <div class="example">
+    <h4>Worked example — the annual cost of Larkspur&rsquo;s moves</h4>
+        <table>
+      <tr><th>Move</th><th class="num">Cost a year</th></tr>
+      <tr><td>Contract grant writer, 4 hours a week &times; 50 weeks at $45</td><td class="num">$9,000</td></tr>
+      <tr><td>Part-time relief staff, 6 hours a week &times; 50 weeks at $22</td><td class="num">$6,600</td></tr>
+      <tr><td>Bookkeeper, 2 extra hours a week &times; 50 weeks at $40</td><td class="num">$4,000</td></tr>
+      <tr><td>Managed IT plan, $250 a month</td><td class="num">$3,000</td></tr>
+      <tr><td>Pay increase for the program manager taking on supervision</td><td class="num">$3,000</td></tr>
+      <tr class="total"><td>Total</td><td class="num">$25,600</td></tr>
+    </table>
+    <p>Check: $9,000 + $6,600 + $4,000 + $3,000 + $3,000 = $25,600. That is 4% of Larkspur&rsquo;s $640,000 budget. It is not small. It is also less than the cost of an executive director vacancy, which typically means months of interim cover, a search, and funder relationships put at risk.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>The test for a Keep</h4>
+    <p>A task is a true Keep only if the executive director must do it because of law, a funder agreement, a board resolution, or a relationship that genuinely depends on the director personally. &ldquo;I am faster at it&rdquo; and &ldquo;I like doing it&rdquo; do not make a Keep.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Cedar Hollow Food Pantry</h4>
+    <p><strong>2.1</strong>&nbsp; Marcus&rsquo;s two-week log averages: grants and reports 8; volunteer scheduling 7; driving the pickup route 6; donor calls and thank-yous 5; board 3; finance review 3; county and partner meetings 6; warehouse and building issues 9; email and admin 8. Total those hours and check they come to 55.<br>
+    <strong>2.2</strong>&nbsp; Mark each family Keep, Share or Transfer and give a target figure. Aim for a week of 44 to 46 hours that still includes 6 hours of protected donor and strategy time. Show your walk from 55 to your figure.<br>
+    <strong>2.3</strong>&nbsp; Name the two moves you think would cost the least money and free the most hours.</p>
+  </div>
+
+</section>
+<section class="unit" id="u3" data-title="Module 3: A sustainable pace">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>A sustainable pace</h2>
+    <p class="lede">Scope creep turns a 45-hour job into a 60-hour job without anyone deciding it should. A weekly hours budget makes the decision visible.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Scope creep has a pattern</h3>
+  <p>In a lean organization, the executive director becomes the default owner of anything new: the new funder report, the new software, the community event someone promised. Each item looks small. Together they turn a 45-hour job into a 60-hour job over two or three years, without anyone deciding that they should.</p>
+  <p>The fix is a budget, the same tool you use for money. A weekly hours budget sets a ceiling, assigns hours to the work that matters most, and forces a decision whenever something new arrives.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Building the weekly hours budget</h3>
+  <ul>
+    <li><strong>Set the ceiling first.</strong> Pick a number you could sustain for years, not weeks — for most directors, 45 to 48 hours. Write it down and tell the board chair.</li>
+    <li><strong>Allocate from the audit.</strong> Use the after column from Module 2.</li>
+    <li><strong>Keep a buffer.</strong> Hold 3 to 4 hours unallocated for the week&rsquo;s surprise. If there is no surprise, the buffer becomes strategy time, not new work.</li>
+    <li><strong>Use one-in, one-out.</strong> When something new arrives, name what it replaces, or take it to the board chair as a choice.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Larkspur&rsquo;s weekly budget</h3>
+
+  <div class="example">
+    <h4>Worked example — Dana&rsquo;s weekly hours budget</h4>
+        <table>
+      <tr><th>Allocation</th><th class="num">Hours</th></tr>
+      <tr><td>Funder and partner meetings</td><td class="num">7</td></tr>
+      <tr><td>Protected strategy and donor time</td><td class="num">8</td></tr>
+      <tr><td>Grant writing and reports (review and final drafts)</td><td class="num">6</td></tr>
+      <tr><td>Hiring and HR</td><td class="num">5</td></tr>
+      <tr><td>Board relations</td><td class="num">4</td></tr>
+      <tr><td>Supervising the program manager and office manager</td><td class="num">4</td></tr>
+      <tr><td>Email and admin</td><td class="num">4</td></tr>
+      <tr><td>Covering shifts (emergency only)</td><td class="num">3</td></tr>
+      <tr><td>Finance approval</td><td class="num">2</td></tr>
+      <tr><td>IT and facilities decisions</td><td class="num">2</td></tr>
+      <tr><td>Total allocated</td><td class="num">45</td></tr>
+      <tr><td>Buffer</td><td class="num">3</td></tr>
+      <tr><td>Ceiling</td><td class="num">48</td></tr>
+    </table>
+    <p>Check: 7 + 8 + 6 + 5 + 4 + 4 + 4 + 3 + 2 + 2 = 45 hours allocated, plus a 3-hour buffer, gives the 48-hour ceiling.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4</span>The stop-doing list</h3>
+  <p>An hours budget only works if something stops. Dana&rsquo;s stop-doing list for the next quarter:</p>
+  <ul>
+    <li>Stop attending the two coalition meetings where Larkspur has no decision to make; the program manager goes to one and sends notes.</li>
+    <li>Stop writing the monthly newsletter from scratch; the office manager drafts, Dana edits for 30 minutes.</li>
+    <li>Stop answering staff questions by text after 7 p.m.; the program manager is on call for program questions on weeknights.</li>
+    <li>Stop applying for grants under $5,000 unless a board member brings the funder.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>Why the evening text matters</h4>
+    <p>Lean teams often run on the director&rsquo;s phone. If staff can reach you at any hour, they will, because you are the fastest route to an answer. An on-call rota for program questions protects you and builds the next layer of leaders. Make sure anything involving safety or a crisis still has a clear route to the right person.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Cedar Hollow Food Pantry</h4>
+    <p><strong>3.1</strong>&nbsp; Using your after column from Exercise 2.2, build Marcus a weekly hours budget with a 48-hour ceiling and a buffer of at least 3 hours. Show that the allocations plus the buffer equal the ceiling.<br>
+    <strong>3.2</strong>&nbsp; Write a stop-doing list of four items for Marcus. Each item should name who picks the work up, or why it can simply stop.<br>
+    <strong>3.3</strong>&nbsp; A board member asks Marcus to organize a new holiday food drive with a local church. Using one-in, one-out, write the two-sentence reply Marcus sends.</p>
+  </div>
+
+</section>
+<section class="unit" id="u4" data-title="Module 4: Coverage and sabbaticals for lean teams">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>Coverage and sabbaticals for lean teams</h2>
+    <p class="lede">If the organization cannot run for a month without you, it is not ready for an emergency either. Build the cover first; the rest follows.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Coverage at three distances</h3>
+  <p>A lean organization needs a plan for its director being out for a day, for a month and for good. Only about three in ten nonprofits report a written succession plan in BoardSource&rsquo;s <em>Leading with Intent</em> surveys (27% in 2017, 29% in 2021). The emergency plan is the cheapest and most useful part, and it is the one most often missing.</p>
+    <table>
+      <tr><th>Distance</th><th>The question</th><th>What you need</th></tr>
+      <tr><td>A day to two weeks</td><td>Who signs, who answers funders, who handles a staff or safety issue.</td><td>A one-page delegation list and shared access to the essentials.</td></tr>
+      <tr><td>Two weeks to three months</td><td>An acting director with defined authority, and a board contact.</td><td>A board resolution naming the acting role and its limits, plus a handover binder.</td></tr>
+      <tr><td>Permanent</td><td>How the board will find, hire and introduce the next director.</td><td>A written succession policy, reviewed each year.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">2</span>Two-deep on critical tasks</h3>
+  <p>For every task that could stop the organization, at least two people should know how to do it and have access to do it. At Larkspur the critical list was short: running payroll, paying bills, filing the monthly contract billing, accessing the client database, and calling the insurer. Dana was the only person who could do four of the five.</p>
+
+  <div class="example">
+    <h4>Worked example — Larkspur&rsquo;s two-deep table</h4>
+        <table>
+      <tr><th>Critical task</th><th>Primary</th><th>Backup</th><th>What it took</th></tr>
+      <tr><td>Run payroll</td><td>Dana</td><td>Bookkeeper</td><td>Already trained; needs approval rights</td></tr>
+      <tr><td>Approve and pay bills</td><td>Dana</td><td>Board treasurer</td><td>Second signer added at the bank</td></tr>
+      <tr><td>Submit monthly contract billing</td><td>Dana</td><td>Office manager</td><td>Two training sessions; written steps</td></tr>
+      <tr><td>Client database administration</td><td>Dana</td><td>Program manager</td><td>Admin account created</td></tr>
+      <tr><td>Insurance claims</td><td>Office manager</td><td>Dana</td><td>Already two-deep</td></tr>
+    </table>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Planning a sabbatical</h3>
+  <p>A sabbatical — four to twelve weeks of planned, fully disconnected leave — is the strongest test of a coverage plan. If the organization can run for a month without you, it can survive a crisis without you. Some foundations fund sabbaticals for long-tenured leaders; most small organizations pay for them from the budget.</p>
+
+  <div class="example">
+    <h4>Worked example — pricing Dana&rsquo;s four-week sabbatical</h4>
+        <table>
+      <tr><th>Item</th><th class="num">Cost</th></tr>
+      <tr><td>Acting director stipend: program manager, $800 a week &times; 4</td><td class="num">$3,200</td></tr>
+      <tr><td>Extra relief-staff hours to back-fill the program manager, 15 hours a week &times; 4 at $22</td><td class="num">$1,320</td></tr>
+      <tr><td>Bookkeeper check-ins, 2 hours a week &times; 4 at $40</td><td class="num">$320</td></tr>
+      <tr><td>Board chair contingency (no cost; time only)</td><td class="num">$0</td></tr>
+      <tr class="total"><td>Total</td><td class="num">$4,840</td></tr>
+    </table>
+    <p>Check: $3,200 + $1,320 + $320 = $4,840. Dana&rsquo;s salary continues; the sabbatical cost is the cover, not the leave. The board approves it with three conditions: the two-deep table is complete, the acting director&rsquo;s authority is written down, and Dana is not contacted except under the emergency rule.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>The emergency rule</h4>
+    <p>Write down, before you leave, the short list of events that justify contacting you: a death or serious injury, a funder threatening to end a contract, a data breach, or a legal demand. Everything else waits. If the list is long, the coverage plan is not ready yet.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Cedar Hollow Food Pantry</h4>
+    <p><strong>4.1</strong>&nbsp; Marcus is the only person who can: run payroll, approve purchases over $500, place the regional food bank order, update the pantry&rsquo;s inventory system, and sign the county report. Build a two-deep table naming a likely backup for each and what it would take.<br>
+    <strong>4.2</strong>&nbsp; Price a four-week leave for Marcus. His operations lead would act as director for a $600 weekly stipend, and her warehouse hours (12 a week) would be back-filled at $19 an hour. Show the total.<br>
+    <strong>4.3</strong>&nbsp; Write Cedar Hollow&rsquo;s emergency rule in no more than four lines.</p>
+  </div>
+
+</section>
+<section class="unit" id="u5" data-title="Module 5: The board conversation">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>The board conversation</h2>
+    <p class="lede">The board sets the job, the pay and the evaluation. Bring them the load, the plan and the comparison data — calmly, and in writing.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Workload is a governance question</h3>
+  <p>The board hires the executive director, sets the director&rsquo;s pay, and evaluates the director&rsquo;s performance. That makes the shape of the job a board matter. An evaluation that judges results without asking what the job demanded, or a pay decision made without comparison data, puts the whole weight of the organization&rsquo;s under-resourcing on one person.</p>
+  <p>The goal of this module is a calm, evidence-based conversation, not a complaint. You bring the board three things: what the job demands, what it would take to make it sustainable, and how the job compares with similar roles.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Bringing the evidence</h3>
+  <ul>
+    <li><strong>The load.</strong> Your dependency audit and weekly hours budget from Modules 2 and 3.</li>
+    <li><strong>The plan and its price.</strong> The moves you propose and their annual cost.</li>
+    <li><strong>Comparison pay.</strong> Executive pay for similar organizations appears in Part VII of their Form 990, which is public. Choose five to eight organizations of similar budget, region and type. A sector salary survey from your state nonprofit association is a useful second source.</li>
+    <li><strong>The risk of doing nothing.</strong> A single point of failure, no written succession plan, and the cost and disruption of a vacancy.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Dana&rsquo;s board conversation</h3>
+
+  <div class="example">
+    <h4>Worked example — Dana&rsquo;s one-page summary for the executive committee</h4>
+    <p><strong>What I am asking for.</strong> Approval of $25,600 in the next budget to move 21 hours a week of my current work to others; a four-week sabbatical next summer, cost $4,840; and a workload-aware evaluation and pay review in December.</p>
+    <p><strong>Why.</strong> I average 58 hours a week. Four of five critical tasks depend only on me. We have no written succession plan. The changes bring my week to 45 hours and make every critical task two-deep.</p>
+    <p><strong>Comparison pay.</strong> Six family services organizations in our region with budgets of $500,000 to $900,000 report executive pay of $72,000 to $94,000 on their most recent Form 990s, with a midpoint of $81,000. My pay is $68,000.</p>
+    <p><strong>Pay for front-line staff.</strong> Our Family Advocates earn $17.50 an hour. I would like the finance committee to model $19 for the next budget so we can see the cost before we decide.</p>
+  </div>
+  <p>Notice what the summary does not do. It does not describe how tired Dana is, and it does not threaten to leave. It sets out the facts, the proposal and the price, and it hands the pay decisions to the people whose decision they are.</p>
+
+  <h3 class="lesson"><span class="lno">4</span>Staying, changing or leaving</h3>
+  <p>Sometimes the board says no, or cannot say yes yet. A leader can still decide well. Three honest questions help: Has anything in the job changed in the last six months, or only my effort? Is there a realistic path to a sustainable week within a year? Can I make my peace with the parts that are not mine to fix? Leaving can be the right decision and a responsible one, especially if you leave the organization with a coverage plan and a succession policy it did not have before.</p>
+
+  <div class="keybox">
+    <h4>Take-home: your Leadership Load Plan</h4>
+    <p><strong>1. Dependency audit</strong> — task families, hours now, Keep/Share/Transfer, hours after.<br>
+    <strong>2. Weekly hours budget</strong> — ceiling, allocations, buffer, stop-doing list.<br>
+    <strong>3. Coverage plan</strong> — two-deep table, acting director authority, emergency rule.<br>
+    <strong>4. Board summary</strong> — what you ask for, why, comparison pay, and the cost of each move.<br>
+    Review it with your board chair every six months.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Cedar Hollow Food Pantry</h4>
+    <p><strong>5.1</strong>&nbsp; Marcus earns $61,000. He found five comparable organizations with executive pay of $58,000, $63,000, $66,000, $70,000 and $74,000. What is the midpoint (median), and how should Marcus describe his pay relative to it in one sentence?<br>
+    <strong>5.2</strong>&nbsp; Write Marcus&rsquo;s one-page summary for his board chair, using your answers to Exercises 2 to 4. Keep it to four short paragraphs: the ask, why, comparison pay, and one item he hands to the board to decide.<br>
+    <strong>5.3</strong>&nbsp; The board chair replies that the budget cannot absorb new costs this year. Name two moves from your plan that cost nothing, and say what Marcus should ask the board to commit to instead.</p>
+  </div>
+
+</section>
+<section class="unit" id="u6" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Burnout is the best fit, at an early stage. The evidence: he recovers on weekends but the effect fades by midweek (exhaustion that rest only briefly relieves); he is skipping the volunteer huddle he used to lead (growing distance from the work); and the trigger is a structural change — losing the county contract — rather than a short stretch with an end date. A hard season would have a visible end. His does not.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>Moral injury: he is distressed because the pantry can no longer do what he believes is right for Saturday families. His part is to name the conflict and bring the facts — how many households used Saturday hours and what reopening would cost. Whether to fund Saturday hours is a budget decision that belongs to the board. Carrying it alone as private guilt makes it worse.</p>
+  </details>
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>8 + 7 + 6 + 5 + 3 + 3 + 6 + 9 + 8 = 55 hours.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>One reasonable answer: grants 8 &rarr; 5 (Share, contract drafting); volunteer scheduling 7 &rarr; 1 (Transfer to a volunteer coordinator or scheduling software); pickup route 6 &rarr; 0 (Transfer to volunteer drivers); donor calls 5 &rarr; 5 (Keep); board 3 &rarr; 3 (Keep); finance 3 &rarr; 2 (Share, bookkeeper preps); partner meetings 6 &rarr; 6 (Keep); warehouse and building 9 &rarr; 4 (Transfer to the operations lead); email and admin 8 &rarr; 6 (Share). That is 5 + 1 + 0 + 5 + 3 + 2 + 6 + 4 + 6 = 32 hours, plus 6 hours of new protected donor and strategy time and 7 hours he keeps for growing the volunteer team and recovering the lost contract income = 45 hours. Walk: 55 &minus; 23 moved + 6 protected + 7 rebuilding = 45. Your figures may differ; the test is that true Keeps are few and the walk adds up.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>Volunteer drivers for the pickup route (6 hours, no cost beyond volunteer recruitment and insurance confirmation) and scheduling software or a volunteer coordinator for volunteer scheduling (6 hours, low cost). Both free large blocks for little money.</p>
+  </details>
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Using the 2.2 answer: protected donor and strategy time 6; rebuilding income and volunteer leadership 7; partner meetings 6; email and admin 6; donor calls and thank-yous 5; grants 5; warehouse and building 4; board 3; finance 2; volunteer scheduling 1. Allocated: 6 + 7 + 6 + 6 + 5 + 5 + 4 + 3 + 2 + 1 = 45 hours. Buffer 3. Ceiling 48. If your 2.2 figures differ, the test is the same: allocations plus a 3- to 5-hour buffer equal the ceiling.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>Example list: stop driving the pickup route (volunteer drivers take it); stop building the volunteer schedule by hand (scheduling tool, operations lead monitors); stop attending the regional networking breakfast where no decisions are made (it simply stops); stop handling building repairs directly (operations lead calls the vendor and reports weekly).</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>&ldquo;Thank you — a holiday drive with the church is a good idea, and I would like us to do it well. To take it on in my week I would need to drop the second partner meeting each month; could you or another board member lead the drive with our operations lead instead, with me joining the kickoff?&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>Payroll — backup: bookkeeper (approval rights and a written checklist). Purchases over $500 — backup: board treasurer as second approver (bank and policy change). Regional food bank order — backup: operations lead (account login and two supervised orders). Inventory system — backup: operations lead or a trained volunteer (admin account). County report — backup: board chair to sign, operations lead to prepare (written steps and access to the reporting portal).</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Stipend $600 &times; 4 = $2,400. Back-fill 12 hours &times; 4 weeks &times; $19 = $912. Total $3,312.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.3</summary>
+    <p>&ldquo;Contact Marcus only for: a death or serious injury; a food safety recall affecting stock we have distributed; the county or food bank threatening to end an agreement; a data breach or legal demand. Everything else goes to the acting director and the board chair.&rdquo;</p>
+  </details>
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>Sorted, the five figures are $58,000, $63,000, $66,000, $70,000 and $74,000. The median is the middle value, $66,000. Marcus: &ldquo;My pay of $61,000 is $5,000 below the median of five comparable organizations, and in the lower part of their $58,000&ndash;$74,000 range.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>The ask: move about 23 hours a week of current work to volunteers, staff and tools; approve a four-week leave next year at $3,312; and a workload-aware evaluation with a pay review. Why: 55-hour weeks, five critical tasks that only he can do, no written succession plan. Comparison pay: as in 5.1. Handed to the board: whether and when to fund Saturday hours, with the cost set out.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.3</summary>
+    <p>No-cost moves: volunteer drivers for the pickup route, and adding the treasurer as a second purchase approver. Marcus should ask the board to commit to the evaluation and pay review on a date, to adopt the emergency rule and two-deep table now, and to include the costed moves in the next budget discussion rather than declining them outright.</p>
+  </details>
+</section>
+<section class="unit" id="u7" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">Plain-language definitions of the terms used in this course.</p>
+  </div>
+  <p><strong>Buffer</strong> — Unallocated hours in a weekly budget, held for surprises.</p>
+  <p><strong>Burnout</strong> — A response to chronic workplace strain that has not been managed, marked by exhaustion, mental distance from the job and a falling sense of effectiveness. Described by the World Health Organization as an occupational phenomenon, not a medical condition.</p>
+  <p><strong>Dependency audit</strong> — A review of the executive director&rsquo;s work to separate what only the director can do from what the director is doing because nobody else has been set up to.</p>
+  <p><strong>Emergency rule</strong> — A short written list of events that justify contacting a leader on leave.</p>
+  <p><strong>Moral injury</strong> — Distress caused by being unable to act in line with one&rsquo;s values at work — for example, turning people away or under-paying staff.</p>
+  <p><strong>Single point of failure</strong> — A task or relationship that stops if one person is unavailable.</p>
+  <p><strong>Succession plan</strong> — A board-approved plan for leadership transitions: emergency, planned and long-term.</p>
+  <p><strong>Two-deep</strong> — Having at least two people trained and authorized for each critical task.</p>
+  <p><strong>Weekly hours budget</strong> — A ceiling on working hours, allocated across task families, with a buffer.</p>
+  <p><strong>Workload-aware evaluation</strong> — An executive evaluation that considers what the job demanded and what resources it had, not only results.</p>
+</section>
+<section class="unit" id="u8" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This course sits in the Workplace &amp; Organizational Compliance pillar. It pairs with <strong>Board Governance in High-Pressure Times</strong>, written for the board side of the same relationship: an executive director can buy both, work through this course, and give the board course to the board chair.</p>
+  <h3 class="lesson">Using this course with a board</h3>
+  <p>Purchase includes permission to teach this course inside the purchasing organization. A practical format: the director works Modules 1 to 4 alone, then the director and board chair work Module 5 together in a 60-minute meeting, using the director&rsquo;s Leadership Load Plan as the agenda.</p>
+  <h3 class="lesson">A closing note</h3>
+  <p>The mission does not need you exhausted. It needs you present for years, and it needs an organization that would carry on if you were not. Redesigning the job is not abandoning the mission. It is how you keep it.</p>
+  <p class="small">Surviving &amp; Preventing Executive Burnout (Without Abandoning the Mission) &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0', n:'Start', t:"Start here: how this course works", h:'Overview'},
+    {id:'u1', n:'1', t:"Naming what is happening", h:'Module 1'},
+    {id:'u2', n:'2', t:"The dependency audit", h:'Module 2'},
+    {id:'u3', n:'3', t:"A sustainable pace", h:'Module 3'},
+    {id:'u4', n:'4', t:"Coverage and sabbaticals for lean teams", h:'Module 4'},
+    {id:'u5', n:'5', t:"The board conversation", h:'Module 5'},
+    {id:'u6', n:'§', t:"Answers", h:'Reference'},
+    {id:'u7', n:'G', t:"Glossary", h:'Reference'},
+    {id:'u8', n:'A', t:"About", h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenExecBurnoutProgress';
+  var REF = ["u6", "u7", "u8"];
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {} }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t + '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && REF.indexOf(m.id) < 0) {
+      var actions = document.createElement('div'); actions.className = 'unit-actions';
+      var mark = document.createElement('button'); mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read'; mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark); sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div'); pager.className = 'pager';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : ''; prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button'); next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : ''; next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id; saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id); if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function refresh(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - REF.length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 5 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
+    saveProgress(); refresh();
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id); if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  saveProgress(); refresh();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

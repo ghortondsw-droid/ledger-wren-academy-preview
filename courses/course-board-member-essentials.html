@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Board Member Essentials — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Board Member Essentials</div>
+  <p class="brand-sub">What a new board member actually has to do.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 75 minutes in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    Certificate of completion. No CEU credit.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">About 75 minutes</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Board Member Essentials</h2>
+    <p class="subtitle">What a new board member actually has to do — the duties, the meetings, the money, and the line between the board and the executive director.</p>
+    <p class="lede">You joined the board because you care about the mission. The job is not the mission, though — the job is the watching. You watch the money, you watch the direction, and you watch the person who runs the organization day to day. This course is the onboarding you wish someone had handed you on the first night: what the job is, what the law asks of you, how a meeting works, how to read the numbers, and what your first year looks like.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>Most new board members learn the job by sitting quietly for a year and hoping nobody asks them anything. This course is the shorter route. You will follow one fictional new board member — Nina Kowalski of Lakeshore Community Services — through her first year on a board of seven, from the orientation to the first budget vote. The exercises use a different fictional nonprofit, Meadowlark Family Center, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page. The last lesson gives a brief overview of the executive director&rsquo;s evaluation and succession planning, and points to the companion course, Evaluating and Supporting Your Executive Director, where the full evaluation toolkit lives.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general information about nonprofit governance, not legal advice. The Indiana law in it was verified against the Indiana Code (IC 23-17, the Indiana Nonprofit Corporation Act of 1991) in December 2026, and the course cites the sections it relies on — but the law changes, your articles and bylaws may say something different, and a lawyer is the person to ask when a decision carries real risk. Check the citations yearly. The figures in both fictional cases are invented for teaching; they are not any real organization&rsquo;s numbers. Certificate of completion. No CEU credit. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Explain what a board is for — governance, not management — and the board&rsquo;s four jobs.</li>
+      <li>State the three duties of a director, and what Indiana law asks of you.</li>
+      <li>Work out a quorum, and read a motion and a minute.</li>
+      <li>Read the board&rsquo;s financials: the budget against actual, the bank, and the reserve in months.</li>
+      <li>Draw the line between the board&rsquo;s decisions and the executive director&rsquo;s decisions.</li>
+      <li>Spot a conflict of interest, and handle it in the open.</li>
+      <li>Plan your first year: orientation, buddy, committee, and giving.</li>
+      <li>Describe, in brief, how the board evaluates the executive director and plans for succession — and know where the full toolkit lives.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Lakeshore Community Services (worked example)</strong> — a fictional small nonprofit, new board member Nina Kowalski, ED Megan O&rsquo;Connell, board of 7, income $180,000, expenses $176,000, reserve of about 3 months.</li>
+    <li><strong>Meadowlark Family Center (exercises)</strong> — a fictional small nonprofit, new board member Andre Baptiste, ED Robert Sandoval, board of 9, income $240,000, expenses $236,000, reserve of about 3 months. You build its first year yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan.</p>
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; follow your organization&rsquo;s articles and bylaws, and check the Indiana citations yearly.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>&larr; Previous</button><button data-next>Next: Lesson 1 &rarr;</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — The job: what a board member is">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">10 minutes</span></div>
+    <h2>The job: what a board member is</h2>
+    <p class="lede">A board governs. It does not manage. The difference is the whole job — and it is the first thing a new member has to learn.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>Governance, not management</h3>
+  <p>The board holds the mission, sets the direction, hires and evaluates the executive director, and answers for the money. The executive director runs the organization day to day: hires the staff, spends the budget the board approved, and brings the board the information it needs to decide. When the board starts managing — choosing the copier, interviewing a case aide — it has stopped governing. When the executive director starts deciding the direction alone, the board has stopped governing too.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>The board&rsquo;s four jobs</h3>
+  <p>Four jobs, and they are all the board&rsquo;s: the mission (is the work still the work the organization exists to do?), the money (is the budget honest, and is the reserve real?), the executive director (is the right person in the job, and are they supported?), and the direction (where is the organization going next, and what will it stop doing?). Everything else — the packet, the meeting, the committee — is the way the four jobs get done.</p>
+  <div class="example">
+    <h4>Worked example: Nina&rsquo;s first meeting</h4>
+    <p>Nina joined the Lakeshore board of 7. The board meets 5 times a year: 4 regular meetings and 1 annual meeting. A quorum is a majority of 7, which is 4 members: if fewer than 4 show up, the board cannot vote. At her first meeting the board approved the $176,000 budget, and Megan, the ED, brought the packet. Nina&rsquo;s job that night was not to run anything. It was to read the packet, ask one question about the reserve, and vote.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Andre&rsquo;s board</h4>
+    <p>Meadowlark has 9 directors. In writing: (a) the quorum, (b) the minimum board size under Indiana law, and (c) one sentence that draws the line between the board&rsquo;s job and Robert&rsquo;s job.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) A majority of 9 is 5 members — if fewer than 5 show up, the board cannot vote. (b) Indiana requires at least 3 directors (IC 23-17-12-3(a)); Meadowlark&rsquo;s 9 is above the minimum. (c) &ldquo;The board sets the direction and holds the money; Robert runs the organization day to day and brings the board the information it needs to decide.&rdquo;</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The board at a glance</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Number of directors (bylaws)</td><td></td></tr>
+      <tr><td>Minimum under Indiana law (IC 23-17-12-3(a)): 3</td><td></td></tr>
+      <tr><td>Quorum (majority)</td><td></td></tr>
+      <tr><td>Meetings a year</td><td></td></tr>
+      <tr><td>The board&rsquo;s four jobs (mission, money, ED, direction)</td><td></td></tr>
+      <tr><td>What the executive director decides</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Overview</button><button data-next>Next: Lesson 2 &rarr;</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — The three duties">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">10 minutes</span></div>
+    <h2>The three duties</h2>
+    <p class="lede">Every director carries three duties, and they are the same in every nonprofit. Learn them before the first vote, because the first vote is when they start to count.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>Care, loyalty, obedience</h3>
+  <p>The duty of care: act with the care an ordinarily prudent person would exercise. The duty of loyalty: put the nonprofit&rsquo;s interests ahead of your own, and disclose a conflict when you have one. The duty of obedience: follow the mission, the articles of incorporation, and the bylaws — the board does not get to rewrite the mission by accident.</p>
+  <h3 class="lesson"><span class="lno">2.2</span>The Indiana law</h3>
+  <p>Indiana&rsquo;s rule is the Indiana Nonprofit Corporation Act of 1991 (IC 23-17). IC 23-17-13-1(a) says a director shall discharge duties (1) in good faith, (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and (3) in a manner the director reasonably believes to be in the best interests of the corporation. IC 23-17-13-1(b) adds that a director may rely on information, opinions, reports, or statements — including financial statements and other financial data — prepared or presented by an officer or employee the director reasonably believes to be reliable and competent, by legal counsel, certified public accountants, or other persons as to matters within their professional or expert competence, or by a committee of the board of which the director is not a member if the director reasonably believes the committee merits confidence. IC 23-17-13-1(d) adds that a director is not liable for an action taken as a director, or failure to take an action, unless the director has breached or failed to perform the duties of the office in compliance with this section and the breach or failure constitutes willful misconduct or recklessness. Check these citations yearly — the law changes, and your articles and bylaws may say something different.</p>
+  <div class="example">
+    <h4>Worked example: Nina reads the packet</h4>
+    <p>Nina&rsquo;s first packet was 8 pages, sent 7 days before the meeting. She read it the night it arrived, and she asked one question: the reserve was at about 3 months, and she wanted to know what it had been a year ago. That is the duty of care in practice — not knowing the answer, but asking the question before the vote. A director who votes on numbers they have not read has not done the job.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Andre&rsquo;s vote</h4>
+    <p>Andre is asked to approve Meadowlark&rsquo;s budget at his first meeting. He has not read the packet — it arrived 5 days before the meeting and he has not opened it. In writing: (a) which duty is at stake, (b) what Andre does, and (c) the one sentence he says in the meeting.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The duty of care — a director acts with the care an ordinarily prudent person would exercise, and that means reading the numbers before voting on them. (b) He asks the board to hold the budget vote until he has read the packet, or he abstains and says why — he does not vote on numbers he has not read. (c) &ldquo;I have not read the packet yet, so I am not ready to vote on the budget — I will read it tonight and vote at the next meeting.&rdquo;</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The three duties</h4>
+    <table><thead><tr><th>Duty</th><th>What it asks of me</th></tr></thead><tbody>
+      <tr><td>Duty of care (IC 23-17-13-1(a))</td><td></td></tr>
+      <tr><td>Duty of loyalty (IC 23-17-13-1(a))</td><td></td></tr>
+      <tr><td>Duty of obedience (IC 23-17-13-1(a))</td><td></td></tr>
+      <tr><td>What I may rely on (IC 23-17-13-1(b))</td><td></td></tr>
+      <tr><td>When a director is liable (IC 23-17-13-1(d))</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 1</button><button data-next>Next: Lesson 3 &rarr;</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Meetings, quorum, and minutes">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">10 minutes</span></div>
+    <h2>Meetings, quorum, and minutes</h2>
+    <p class="lede">A board meeting is two hours, and the decisions are the meeting. The quorum is what makes the decisions count.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>Quorum</h3>
+  <p>Indiana&rsquo;s rule (IC 23-17-15-5) is that, unless the article, the articles of incorporation, or the bylaws say otherwise, a quorum of a board of directors consists of a majority of the directors in office immediately before a meeting begins — and the articles or bylaws may not authorize a quorum of fewer than the greater of one-third of the directors in office or two directors. If a quorum is present, the affirmative vote of a majority of directors present is the act of the board, unless a greater vote is required. A majority of 7 is 4. A majority of 9 is 5. If fewer than that show up, the board cannot vote — it can talk, but it cannot decide.</p>
+  <h3 class="lesson"><span class="lno">3.2</span>The motion and the minutes</h3>
+  <p>A decision is a motion, moved and seconded and voted on. &ldquo;I move that the board approve the $176,000 budget for the year.&rdquo; Not &ldquo;shall we approve the budget?&rdquo; — a question is not a motion, and a meeting that decides by nodding has not decided anything. The minutes say what was decided, who moved it, who seconded it, and how the vote went — and nothing else. They are not a transcript. They are not a record of who said what.</p>
+  <h3 class="lesson"><span class="lno">3.3</span>Terms</h3>
+  <p>Indiana&rsquo;s rule (IC 23-17-12-5) is that the articles of incorporation or bylaws must specify the terms of directors; except for designated or appointed directors, the term of a director may not exceed five years; and if no term is specified, the term is one year. Lakeshore&rsquo;s bylaws set 3-year terms. Meadowlark&rsquo;s bylaws set 3-year terms. Both are inside the 5-year maximum.</p>
+  <div class="example">
+    <h4>Worked example: Lakeshore&rsquo;s meeting</h4>
+    <p>Lakeshore&rsquo;s meeting had 5 members present — more than the quorum of 4 — so the board could vote. The budget motion — &ldquo;I move that the board approve the $176,000 budget&rdquo; — was moved, seconded, and voted on: 5 in favor, 0 against. The minutes record the motion, the mover, the seconder, and the vote. The meeting ended on time, and the board had decided something.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Meadowlark&rsquo;s meeting</h4>
+    <p>Meadowlark&rsquo;s meeting has 6 members present. The budget motion is &ldquo;I move that the board approve the $236,000 budget for the year.&rdquo; It passes 5 in favor, 1 abstention. In writing: (a) is there a quorum, and why, (b) the minute that records the budget vote, and (c) Andre&rsquo;s term is 3 years — is that inside Indiana&rsquo;s limit, and what is the limit?</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Yes — the quorum is a majority of 9, which is 5, and 6 members are present. (b) &ldquo;The board approved the $236,000 budget, moved by Baptiste, seconded by Sandoval, 5 in favor, 1 abstention.&rdquo; The motion, the mover, the seconder, and the vote — and nothing else. (c) Yes — Indiana sets the maximum term at 5 years (IC 23-17-12-5); 3 years is inside it.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The meeting</h4>
+    <ul class="checklist">
+      <li>Quorum (majority of directors in office, IC 23-17-15-5)</li>
+      <li>Motion — one sentence, moved and seconded and voted on</li>
+      <li>Minutes — what was decided, who moved it, who seconded it, how the vote went</li>
+      <li>Term (bylaws; Indiana maximum 5 years, IC 23-17-12-5)</li>
+    </ul>
+    <p>A meeting that decides by nodding has not decided anything.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 2</button><button data-next>Next: Lesson 4 &rarr;</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — Reading the finances">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">10 minutes</span></div>
+    <h2>Reading the finances</h2>
+    <p class="lede">The board answers for the money. That is not a figure of speech. It is the board&rsquo;s job, and the first skill a new member needs is reading the three numbers.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The three numbers, every meeting</h3>
+  <p>Every meeting, the board sees the same three things: the budget against actual (what we said we would spend, what we spent), the bank balance, and the reserve in months. The reserve is the bank balance divided by one month of expenses — it says how long the organization could keep going if the income stopped. A reserve of 3 months is a cushion. A reserve of 3 weeks is a warning.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>The reserve, worked out</h3>
+  <p>Monthly expenses are the year&rsquo;s expenses divided by 12. Months of reserve are the bank balance divided by monthly expenses. Lakeshore: expenses $176,000 a year, so about $14,667 a month; bank $44,000; $44,000 &divide; about $14,667 = about 3 months. The board sees the number every meeting, so the number never surprises anyone.</p>
+  <div class="example">
+    <h4>Worked example: Lakeshore&rsquo;s money</h4>
+    <p>Lakeshore&rsquo;s financials, in the packet: income $180,000, expenses $176,000, net +$4,000. Bank $44,000. Monthly expenses about $14,667. Reserve about 3 months. When the reserve fell from 4 months to 3, the board saw it in the packet, not in a crisis — because the number was in the packet every month.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Meadowlark&rsquo;s money</h4>
+    <p>Meadowlark&rsquo;s financials: income $240,000, expenses $236,000, net +$4,000, bank $59,000. In writing: (a) the monthly expenses, (b) the reserve in months, and (c) the one sentence Andre writes in the packet about the reserve.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $236,000 &divide; 12 = about $19,667 a month. (b) $59,000 &divide; about $19,667 = about 3 months. (c) &ldquo;The reserve is at about 3 months — $59,000 in the bank against about $19,667 a month of expenses. It has held at about 3 months for two quarters.&rdquo; The number, the arithmetic, and the trend — in one sentence.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The money, every meeting</h4>
+    <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody>
+      <tr><td>Income (year to date)</td><td></td></tr>
+      <tr><td>Expenses (year to date)</td><td></td></tr>
+      <tr><td>Net</td><td></td></tr>
+      <tr><td>Bank balance</td><td></td></tr>
+      <tr><td>Monthly expenses</td><td></td></tr>
+      <tr><td>Reserve in months</td><td></td></tr>
+      <tr><td>990 reviewed this year (yes/no)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 3</button><button data-next>Next: Lesson 5 &rarr;</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The board and the ED: the line">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">10 minutes</span></div>
+    <h2>The board and the ED: the line</h2>
+    <p class="lede">The executive director works for the board, and the board works through the executive director. Both halves matter, and neither works without the other.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>Who decides what</h3>
+  <p>The board decides the direction, the budget, the executive director&rsquo;s hiring and pay, and the big risks. The executive director decides how the work gets done, who is hired, and how the approved budget is spent. The line is not always sharp — a $20,000 roof repair is a board decision if it is not in the budget, and an executive director decision if it is — but the question is always the same: is this the direction, or is this the doing?</p>
+  <h3 class="lesson"><span class="lno">5.2</span>One voice</h3>
+  <p>The executive director reports to the board as a body, not to individual board members. A board member who calls the executive director on Tuesday with an instruction is not the board — the board speaks in the meeting, by vote. If a member asks for something outside the meeting, the executive director&rsquo;s answer is the same every time: &ldquo;Bring it to the board, and I will bring the information.&rdquo; A new board member&rsquo;s hardest habit to learn is not giving instructions between meetings.</p>
+  <h3 class="lesson"><span class="lno">5.3</span>The chair</h3>
+  <p>The board chair is the executive director&rsquo;s closest working relationship on the board. The chair sets the agenda with the executive director, chairs the meeting, and speaks for the board between meetings. A good chair does two things: keeps the board out of management, and keeps the executive director honest about the numbers.</p>
+  <div class="example">
+    <h4>Worked example: Nina and the phone call</h4>
+    <p>In Nina&rsquo;s second month, a fellow board member called Megan, the ED, and told her to stop a program. Megan&rsquo;s answer was: &ldquo;Bring it to the board, and I will bring the information.&rdquo; At the next meeting the member brought it to the board, Megan brought the program&rsquo;s numbers — the cost, the people it serves, and what stopping it would save and lose — and the board decided with the facts in front of it. The program stayed. The line held, because Megan held it and the board backed her.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Andre and the phone call</h4>
+    <p>A Meadowlark board member calls Robert, the ED, on a Wednesday and tells him to hire her nephew. In writing: (a) what Robert says, (b) what Andre, as a board member, does not do, and (c) what Robert brings to the next meeting.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I take direction from the board as a body, not from one member. Bring it to the board, and I will bring the information.&rdquo; (b) Andre does not call Robert himself to press the hire, and he does not argue the case outside the meeting — a single member is not the board, and a phone call is not a vote. (c) He brings the hiring numbers — the role, the pay, and the candidates — so the board can decide with the facts in front of it.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The ED–board line</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>The board decides (direction, budget, ED hiring and pay, big risks)</td><td></td></tr>
+      <tr><td>The ED decides (how the work gets done, hiring, spending the approved budget)</td><td></td></tr>
+      <tr><td>One member is not the board</td><td></td></tr>
+      <tr><td>The chair sets the agenda with the ED and speaks for the board between meetings</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 4</button><button data-next>Next: Lesson 6 &rarr;</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Conflicts of interest">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">10 minutes</span></div>
+    <h2>Conflicts of interest</h2>
+    <p class="lede">A conflict of interest is not a scandal. It is a situation — and a board that handles it in the open keeps both the decision and the member.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>What a conflict is</h3>
+  <p>A conflict of interest is when a director could gain personally from a decision — the board is voting on a contract with a company the director owns, or a hire who is the director&rsquo;s relative. The conflict is not the problem. Hiding it is.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>The Indiana rule</h3>
+  <p>Indiana&rsquo;s rule (IC 23-17-13-2.5) is that a contract or transaction in which a member, director, officer, or member of a designated body has an interest is not void or voidable solely because of the relationship or interest, solely because the interested person is present at or participates in the meeting that authorizes it, or solely because their vote is counted — if one of three things is true: the material facts about the relationship or interest and the contract or transaction are disclosed or known to the board, and the board in good faith authorizes it by the affirmative votes of a majority of the disinterested directors; or the material facts are disclosed or known to the voting members, and they in good faith authorize it; or the contract or transaction is fair to the corporation. The practice is simpler: the director discloses the interest, leaves the room for the discussion and the vote, and the minutes record the disclosure and the absence. A conflict disclosed is a conflict managed. A conflict hidden is a conflict that ends a board. The former IC 23-17-13-2 was repealed by P.L.110-2008, SEC.13; the live conflict-of-interest rule is IC 23-17-13-2.5.</p>
+  <div class="example">
+    <h4>Worked example: Lakeshore&rsquo;s printing contract</h4>
+    <p>A Lakeshore director owns the printing company the organization uses. When the printing contract came up for renewal, the director disclosed the interest, left the room for the discussion and the vote, and the minutes recorded the disclosure and the absence. The disinterested directors approved the contract in good faith, because the price was fair. The conflict was disclosed, the deal was protected, and the board kept its member — because the member did the right thing, in the open.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Andre&rsquo;s sister</h4>
+    <p>Andre&rsquo;s sister applies for a job at Meadowlark, and the board will vote on the hire. In writing: (a) the conflict, in one sentence, (b) what Andre does, and (c) what the minutes record.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Andre&rsquo;s sister is a candidate for a job the board is voting on, so Andre could gain personally — through his family — from the decision. (b) He discloses the interest before the discussion, leaves the room for the discussion and the vote, and does not vote. (c) The minutes record the disclosure, the absence, and that the disinterested directors decided — the conflict, the handling, and the vote, in the open.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Conflicts</h4>
+    <ul class="checklist">
+      <li>Conflict — name it, in one sentence</li>
+      <li>Disclose — before the discussion</li>
+      <li>Leave the room — for the discussion and the vote</li>
+      <li>Minutes — record the disclosure and the absence</li>
+      <li>The deal stands if the disinterested directors approve it in good faith, the voting members approve it, or it is fair to the corporation (IC 23-17-13-2.5)</li>
+    </ul>
+    <p>A conflict disclosed is a conflict managed.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 5</button><button data-next>Next: Lesson 7 &rarr;</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Your first year: onboarding, committees, giving">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">10 minutes</span></div>
+    <h2>Your first year: onboarding, committees, giving</h2>
+    <p class="lede">A board is only as good as its next member — and a new member is only as good as their first year. Plan the year before it happens to you.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>Before you join: what the job asks</h3>
+  <p>Before you join, the board should tell you the job: the meetings (5 a year at Lakeshore), the packet (8 pages, 7 days before), the giving (every board member gives — at Lakeshore, $250 a year), and the committees. If the job sounds like too much, it is better to hear that before you join than to disappear after the first meeting. And before you say yes, ask for the bylaws, the last two board packets, and the last 990 — a board that will not show you those three things is a board you do not join.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>The first year</h3>
+  <p>Nina&rsquo;s first year: orientation before the first meeting, a buddy — an existing member who sits with her, answers the questions, and tells her what the acronyms mean — reads the packet every time, and joins the finance committee in the first year. The committee is where a new member learns the work — and where the board learns the member. A new member who is left alone in the first year is a member who leaves in the second.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>Leaving, and being asked to leave</h3>
+  <p>A director may resign at any time by delivering written notice to the board of directors, the president, or the secretary (IC 23-17-12-7). A director the members elected may be removed by the members, with or without cause, unless the articles of incorporation provide otherwise (IC 23-17-12-8). A director the board elected may be removed, with or without cause, by the vote of a majority of the directors then in office, unless a greater number is set forth in the articles or bylaws (IC 23-17-12-9). The answer to a member who will not leave is in the bylaws, written before the problem: term limits, attendance rules, and a removal process. The rule is written when everyone is friendly, so it can be used when someone is not.</p>
+  <div class="example">
+    <h4>Worked example: Nina&rsquo;s first year</h4>
+    <p>Nina&rsquo;s first year at Lakeshore: orientation before her first meeting, a buddy for the year, the packet read every time, and the finance committee in her first year. She gave $250, like every member. By the fourth meeting she asked the question about the reserve without being prompted. She is still on the board, three years later — one full term, inside Indiana&rsquo;s 5-year maximum.</p>
+    <p>Lakeshore&rsquo;s board giving: 7 members &times; $250 = $1,750 a year under the &ldquo;every board member gives&rdquo; policy.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Andre&rsquo;s first year</h4>
+    <p>Andre joins the Meadowlark board. In writing: (a) the three things Andre asks to see before he says yes, (b) what Andre is told the job is, before he joins, and (c) his first year, in three lines.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The bylaws, the last two board packets, and the last 990. (b) 6 meetings a year, a 10-page packet 5 days before, $300 a year in giving, and a committee — the job, before he joins. (c) Orientation before the first meeting, a buddy for the year, and the finance committee in the first year — with the packet read every time.</p>
+      <p>Meadowlark&rsquo;s board giving: 9 members &times; $300 = $2,700 a year.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: The new member</h4>
+    <ul class="checklist">
+      <li>Bylaws, last two packets, and last 990 seen before joining</li>
+      <li>Job told before joining (meetings, packet, giving, committees)</li>
+      <li>Orientation before the first meeting</li>
+      <li>Buddy assigned</li>
+      <li>Packet read every time</li>
+      <li>Join a committee in the first year</li>
+      <li>Giving — every board member gives</li>
+    </ul>
+    <p>A new member who is left alone in the first year is a member who leaves in the second.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 6</button><button data-next>Next: Lesson 8 &rarr;</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — The ED evaluation and succession: a brief overview">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">5 minutes</span></div>
+    <h2>The ED evaluation and succession: a brief overview</h2>
+    <p class="lede">The board&rsquo;s most important decision is who runs the organization. This lesson is the overview — the full toolkit lives in the companion course.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>The evaluation, in brief</h3>
+  <p>Once a year, the board evaluates the executive director — in writing, against the goals the board set, with the executive director present for the conversation. It is not a surprise, and it is not a verdict. It is a conversation, once a year, about the work: the mission, the money, the staff, the board, and the community. The full toolkit — the evaluation form, the rating process, the salary conversation, and the written record — is in the companion course, Evaluating and Supporting Your Executive Director, built for board chairs and governance committees. This course does not build that toolkit; it names it, so you know where it lives.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>Succession, in brief</h3>
+  <p>Succession planning is two plans, not one. The emergency plan says who steps in if the executive director leaves suddenly — the name, the authority, and the first thirty days. The longer plan grows the next leader over time, inside the organization or outside it. Both plans are built in full in the companion course, Evaluating and Supporting Your Executive Director. Here, the point is only this: a board with no succession plan is a board one resignation away from a crisis.</p>
+  <h3 class="lesson"><span class="lno">8.3</span>Your first-year plan</h3>
+  <p>Four things, with dates on them: read the packet before every meeting; ask one question a meeting; join a committee in the first year; and know the date of the ED evaluation, so you are in the room for it — not learning about it afterwards. A plan that lives in your head is a wish. A plan with dates is a first year.</p>
+  <div class="example">
+    <h4>Worked example: Nina&rsquo;s first-year plan</h4>
+    <p>Nina&rsquo;s first year at Lakeshore: she read the 8-page packet before every one of the 5 meetings, asked one question a meeting, joined the finance committee, and was in the room for the ED evaluation — in writing, against the goals the board set, with Megan present for the conversation. Her first year totaled 5 meetings, and her plan had the dates on it before the first day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Andre&rsquo;s first-year plan</h4>
+    <p>Andre joins the Meadowlark board. In writing: (a) his first year in four dated lines — the start, the first packet, the committee, and the evaluation — and (b) the one thing Andre does not do in his first year.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Start: orientation before the first meeting. First packet: 10 pages, 5 days before the meeting, read before the meeting. Committee: joins the finance committee in the first year. Evaluation: in the room for the ED evaluation, once a year, in writing, against the goals the board set. (b) He does not give instructions to the ED between meetings, and he does not vote on numbers he has not read — a single member is not the board.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My first year</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting date</td><td></td></tr>
+      <tr><td>Packet (pages, days before, read before the meeting)</td><td></td></tr>
+      <tr><td>My one question a meeting</td><td></td></tr>
+      <tr><td>Committee I join in the first year</td><td></td></tr>
+      <tr><td>Date of the ED evaluation</td><td></td></tr>
+      <tr><td>What I ask for at the end of year one</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 7</button><button data-next>Next: Glossary + About &rarr;</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Annual meeting</dt><dd>the one meeting a year at which the board elects officers and directors and handles the year&rsquo;s formal business.</dd>
+    <dt>Bylaws</dt><dd>the organization&rsquo;s internal rules: how directors are elected and removed, what officers it has, how meetings are called, and what counts as a quorum.</dd>
+    <dt>Conflict of interest</dt><dd>a situation in which a director could gain personally from a decision the board is making.</dd>
+    <dt>Duty of care</dt><dd>a director&rsquo;s duty to act with the care an ordinarily prudent person would exercise (IC 23-17-13-1(a)).</dd>
+    <dt>Duty of loyalty</dt><dd>a director&rsquo;s duty to put the nonprofit&rsquo;s interests ahead of their own, and to disclose a conflict.</dd>
+    <dt>Duty of obedience</dt><dd>a director&rsquo;s duty to follow the mission, the articles of incorporation, and the bylaws.</dd>
+    <dt>Motion</dt><dd>a proposal put to the board for a vote, moved and seconded.</dd>
+    <dt>Quorum</dt><dd>the number of directors who must be present for the board to vote; under Indiana law, a majority of the directors in office unless the articles or bylaws say otherwise (IC 23-17-15-5).</dd>
+    <dt>Reserve</dt><dd>the bank balance divided by one month of expenses, stated in months.</dd>
+    <dt>Succession plan</dt><dd>the board&rsquo;s plan for who runs the organization if the executive director leaves, suddenly or over time; built in full in the companion course, Evaluating and Supporting Your Executive Director.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Board Member Essentials is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own board.</p>
+  <h3 class="lesson">Sources for the legal rules</h3>
+  <p>Indiana Nonprofit Corporation Act of 1991 (IC 23-17), verified Dec 4, 2026 against the Indiana Code (Justia, 2025 Indiana Code): IC 23-17-13-1(a), (b), and (d) — the standard of conduct, reliance, and conditions for liability; IC 23-17-12-3(a) — at least three directors; IC 23-17-12-5 — director terms, five-year maximum, one-year default; IC 23-17-12-7 — resignation by written notice; IC 23-17-12-8 and IC 23-17-12-9 — removal of directors; IC 23-17-15-5 — quorum and the act of the board; IC 23-17-13-2.5 — contracts and transactions in which a director has an interest. Check these citations yearly — the law changes, and your articles and bylaws may say something different.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Board Member Essentials &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $59 &middot; Certificate of completion only. All cases are fictional. Not legal advice; follow your organization&rsquo;s articles and bylaws, and check the Indiana citations yearly.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>&larr; Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-board-member-essentials-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — The job: what a board member is', sub:'10 minutes'},
+  {id:'u2', label:'Lesson 2 — The three duties', sub:'10 minutes'},
+  {id:'u3', label:'Lesson 3 — Meetings, quorum, and minutes', sub:'10 minutes'},
+  {id:'u4', label:'Lesson 4 — Reading the finances', sub:'10 minutes'},
+  {id:'u5', label:'Lesson 5 — The board and the ED: the line', sub:'10 minutes'},
+  {id:'u6', label:'Lesson 6 — Conflicts of interest', sub:'10 minutes'},
+  {id:'u7', label:'Lesson 7 — Your first year: onboarding, committees, giving', sub:'10 minutes'},
+  {id:'u8', label:'Lesson 8 — The ED evaluation and succession: a brief overview', sub:'5 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

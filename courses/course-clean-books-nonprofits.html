@@ -1,0 +1,1094 @@
+<!doctype html>
+<!-- Clean Books for Nonprofits — v4 (reader-verified correction round, 2026-11-27) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Clean Books for Nonprofits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:block;width:104px;height:104px;border-radius:22px;background:#f7f5f0;padding:10px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;position:relative;animation:logo-float 6s ease-in-out infinite}
+  .brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(154,107,31,.28) 50%,transparent 70%);transform:translateX(-120%);animation:logo-shine 6s ease-in-out infinite}
+  @keyframes logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes logo-shine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+  @media (prefers-reduced-motion: reduce){ .brand-logo,.brand-logo::after{animation:none} }
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding-left:28px;position:relative;margin-bottom:8px}
+  .checklist li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:2px solid var(--green);border-radius:4px}
+  .passbar{background:var(--navy);color:var(--navy-ink);border-radius:12px;padding:16px 20px;margin:22px 0}
+  .passbar h4{color:#fff;margin:0 0 6px}
+  .passbar p{margin:0;color:#d7dce8}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  .src{font-size:.85rem}
+  .src li{margin-bottom:7px;word-break:break-word}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAIAAACxN37FAACFjElEQVR42u39d7xlRbE2jldVr7XzyZPzMIHJAwwMGSQnUUBQEDFhBFEv6lUxY7rmgIqKOV0TiKjkDEOawDBDmJzzzJkTd15d9fuje4W99j4HHN/35/3ed7d+/Izn7LP2Wr2qu6ueeuopPOXU06E5muN/y6DmFDRH06CbozmaBt0czdE06OZojqZBN0fToJujOZoG3RzN0TTo5miOpkE3R3M0Dbo5mgbdHM3RNOjmaI6mQTdHczQNujmao2nQzdE06OZojqZBN0dzNA26OZqjadDN0RxNg26OpkE3R3M0Dbo5mqNp0M3RHE2Dbo7maBp0czQNujmao2nQzdEcTYNujuZoGnRzNEfToJujadDN0RxNg26O5mgadHM0R9Ogm6M5mgbdHE2Dbo7maBp0czRH06CbozmaBt0cTYNujuZoGnRzNEfToJujOZoG3RzN0TTo5mgadHM0R9Ogm6M5mgbdHM3RNOjmaI6mQTdH06CbozmaBt0czdE06OZojqZBN0dzNA26OZoG3RzN0TTo5miOpkE3R3M0Dbo5mqNp0M3RNOjmaI6mQTdHczQNujmao2nQzdEcTYNujv/Fwxnmd8xi/oGIACAS/l8RQBRCMD9HJEBkFiJCEAAxH0YkAWTzb3sdAQD/SvbK0eH/ITJz/S2JACEgCpj/RK8QvZaQYM01RYSIEIFZEDF4ltj3iggiECIgIIIwAJCgIGDs9kSEmYkIABBBxP6tfxcIAGYq7P+1fyIiEtyp+UP/f2vuChERgZntpcz/j9wnEQKg1hoQCQFB7PyK/Qp7QUQEYGZEFKDIPLH47wUARdh/rfEJR6y90dhMB88HwIzRl2ImJGJF9jf+XCGRnSlzzwAg9koQmFBkNlAEJWJF/7RBRy9X9xNAACIUQQBGBPNNohkQAP3XhoACACAIBIiI9Ysk9qr8OZLYlxr7Rv9PAIHwnz5egm+vN2X7bzuh/nsx9xx5kcHUR6fF/MD8hsi+DwJEslYtCCJmfYp5VvOO/NcMkZUQMyaKzX/k3ygihMi+6ZgnCdaGnSgRNv8GMBbrP6h/B/ayFNxM7EWLCPiLUMLFimaR2GUoZqsBBJS6HYYomDfxjdO/w8i3Ys0UYOzV2FWD/sMeskEHBhd//Uhs7occZraTKyKABORvxSgiKHa/il4zahkx8zK/DfeY6G/9Xd9/pf7CMP9BBP93WPsILFo0oCLwt6vGDwsADOa7rSFa444sKkSz38duu+ZWWRjszo6AAmaPF0UgAmxfCQ4z7dGNvH75EZFmBhEFBMgICOIbHJrlEZgQmsUo5sAAAWVsGwCl8Zut80sFAmP2Dx3/9hDJniTm1K57xXZJRGZJKeW/PrJvMdyDzZIkAAQxRkUS/AT/NZcjuIngRUaXnflH1DhYxFpMzBwxPAejj0pEDSdxqCUU/XNzPkpoFBgasv04xw+Z0EGqOROCB7Ffh2J9GgAUNDuumYTo5+MrLWZ/hMxMiPYZEUGYmZVSIozGATMvE8PVEl3nwWPG7jOcdjBnlIAwC6AxO+PxYXTGUMCamn32Rg5ebK+pccPMMmfx10v4fmuMwWwmoecWd1Ojr89uBwLMTBC+GvvX5hUiApBEj5Xaix+6y9HQ4GJGGTl/pX7HihnoMDYR2/mGsunIloqBIxbs1hhOQeD4gd1Iau8zuBoRxXZuEREQsy6G8fVjjnXs4mYehIVQovsrQM0BHnu06Pp/uZdhfAmyX+gvdUTj/BBrgZjlAYS+4BCngX2/wfT6HrDU+oXxvwLj1ki9PxnsFzW7lf+6hQGAg6+qPavje+ih79DRN9Rw10S77kMXMHAYhtpuo8/WcO+p37Ox/n1g1Cez+2qNtSFEPVSwJz4gmetjvQkiojkKg13CPhQi+ZtKvZ0F9xP1RupNMzqfsaDLeDTRAy26GOrnJOp9CjJaPxul1oMxjxn6ypF7ZmZFyjhCDSMla4JmY/dvMeblY81RGVm9kesopaIHTuw20PcPJXBshImCO49Ea/4kRDY7+T+0Q0c2IHN7CAIUOK5DBpS1oT2+nNPWwJt8udUpiL4HFzlzxbivgIjEflj2sktXRBAZABWRH05ZxCAw3+gtxZZ9MPW14SaC7yLZM9TGgyDcaLer3RfiboDduNCHBmoCf3sgBREX+pGpb8QCUj8PkW9EFkY0cwDCJuIEtkiRWZbmABNBE8hg7Hqx1x3YYnAMmu9iszJFiCLbVoDy1LwRbDgz/5xBxzYbEhAAZh2uHQpO9saHcvSsiW7hsd0uWMpRxzrY+eo/2cDEw2iVETEa9pv5j3xEagLtBhMU7N8MIMyAgGiM23890ZPU/G/wzhquPTNTIsI+EGYgOf9K9hmD9x3d0qI36eOPxrmyPySsPRB8ZAsBkQSDDRutu4qBH1a/YBjF7lI2zFQKRZiFgglEJAQWFt/bBWZrkfgKjvqaA4fMPMaiHQqgvTon06LG/ycSK2I2BgaU8L9Db6vRAzT6YqLRlfm51jqwe/PbYZZg4Gf7fx4YOgswiwYQZi3MwiJsz3ODmlkcrtYZiHkF9uQx6wFYhIkQUER08EVDRTwNN4K6txxd56K1rseYo+5BbEIafTXE93LfrCNPh1G4puH0BrdkvH4Lw2DMjzD3z77bQYCEjfC+ekuot84AChzmhdcbg9b60FGOOJhv9qsGQA/G9tTYG8UhQrHhXYshtk+oTTSwiIHH7KsNvsEYcSzWrA9VXxa6iqOhSHX+CQ4N2GM0SdTwkyZBM1QMHdvYGi0SbHjWi++N2sQI+/GzPREawIbMDEIWiA8TZxDES2ZXs+cy+MgR2n02mGqzCGMWHExFYCHhKWcg7JoFh/XbxCtBOYbboesRK3+3k/rTud5KhvnW+m0y9qvgVG18qWCmQAjNCxMEZEFAMmdHcP/RxTbUVlq7H7A5zA0aQKSEQRhB6GVtvSGS0xD2iUEZsZdUd2JgFJxpmENtCBbVv4HA2Rvqby2Q7dvoUB6UAGDEePyTJIrWU0Mgq6HvYaMxEURURGaFNAQhXhbrGHaHFgYRlNj+GgSbiKTsagpu3XxWOBIn0lB5x/gj+V/REJ/2H8lsCwxi3S/7fawBFdTATCTCGMkm+tcURIHholgCYIubCAJQ4PNDHSocvXj0toN/D58/CqIitEkcH3z03XciMk6WQRqC1En07BoySeQ70gIggkA1i8H8Npr/EwAWUcR+Ttr/uQVVTIZGkEgM7BGyHNikSBEErD+GCFoYBaQevan3mmrRFfF9HQ5mss6UDykojBzeMVjMv2Rt6B2cIBSBfqXWi2q46OuNIwoJ1/4tithZE446dyahACGHRCTqG0Qw4GgMGX8qFkZBNHERCADVW2NDlKYeeYx5I42YCfH8M/lnSoBUWNP34RVmxsjZ1RDiDAAWP8CoyXUTWY8CGkHd/v81sQdA5IhGtKapNStyAGPfjhGjEERhRkSiITg50eOLiEyygFCJMDOD3VNqAKVXiIn904mVGmzFJsUCygiIiCJldrgY2N4wwzKMMz0U1it2z5daM0XNQYKpNsUT8qKCYyGgS9lcGgv7FBkQEAd8dpL/8muYDIjDZ6cDZ7E+21c/DxSZzzAxBIio/NyO1ExGZON82d0hTOLWUmgC6lWQO5QYEkXhnNfSEAxDSKKMEYPVGOja+H5ggT7zIFi/QwUupf1GZvKPTXMoSYSSNfxB9E/t0FibQI6FInZRcgyzq+NCDXMmDhMjNrQYC5MhkG+LAWct9q0YB89DMIRZaj08NpNpUmsgUq1UkchNJq3fZdFbimJdNVkJcxqADAVZ1gV2tSkx35YJyTKu0MyrIcKwgDbnpONQAN8OtS9Ej/iGAbr4OUDA+ukKjDtcyZEFiQhkph4aHTgUwvbEEbpcFHuOMiaCsJ6wxkmznmUjb+1l92nn5bIo6BPEIEIWxdCh9vePaE6Uaq1JmFkYoQZqqHcz6tGroTJzBrgkQYn4NIGh+H/iA08SDZCjMxKcIRKkz4mkWi5OmDC2WCjs2t/dkmtHQBax+yiRT5oDECDwswmCAgx1Xkc0vVKb5TLPpQAASYjI0+x5XqlaZU8He55yHNdNJBIJANLaExQBNkgyIYgEp3k4Q/Xk21jc6c8DswipOLSCoIwvYbw5EgEEpZTFYRgNghjwZutDdt8V5KFczcD6fe9IsHbBR72R4GMx1/EQ2XaGQYsgIBoh5siD78E2YJYCiImkjBdgvcA6ZyO22sw0DZUQirunhs8bOchiJF0fSUUih8NYzRw7tTQxPzlEior9va+/7NXv/8C7ysXC735/+89+/ls3kUPlsngALkRYfjUbNAIMEYDXrh8KEQJgQCakcrFaLpXaWrNTJ4+dNGnM6JEdmWwOUQ0O5nfs3LV1646dO3dXq5BIZx1XCbMlMYIQIYEKAoGGW5dSKoraRl+f9QjiL48lCOJNQOfzaEUsjypmCQFIF74jjCduokmomk+yRgTBkEcXuHasG6LDoZd/iAbtB1xmaUYRM6pP3YWgT4SxZAj1sSg1lg6EhsFFHQJYsxmISGQLjAPYHImLZTh/JnInosvVXCZ91ZWX/uOuO7r3d7/j3R+aOmXiJz/9Zcdpc9yECANzHewLIUm+8b4hdZixAgBSXCnnS8XynBmTXnvhuSedfNzIro5yudTd21culRVhOpVpbW9Fwq1bd9x910N33vlgfrCYbW3VnjAzGrY1MiKy8FBEg8ZJ+LD2wlYJNCZdIWC479hUU6NSj5ppbJhNG4rhaGhkAVPSUAgN6koUImdRlIP/FZcDw7iKwvQY1LA2GzAbRUAoUoJg+MVUz/eIcXrAz1IHGEm9A1pXChDnJdt7gACcUha4Qja83mFgeUFApapcrXrV2/52z65d+U98+sZ8ofTZz3y9rWsM+m4kih+eG78Zh4+hg6Sj+EvLU0rlByvZdPK6a97++kte3d194KGHH33iqWc3b9k50DfoVauE4DpuZ0f71KnjT33V8e9979ve9KbXf/d7t9z/wJJsSwcA2TOdDFfYMMFNGCYw9CkRwyXEgoSmGiVOMgsSDEO5rTEDjfIUYq9sKOoloQIR1kIUsH8xSHoHtSzRVarQwItDTriaPGXq0AYtkTwR+q46i43IMbr4YttwACOooIKDCH0+IpItXYlxKiJGABIpbQhy3UNtAzHUzOcB23IfP76J5yyjBDpBIEX9/f3HHn3k1KkTCp4sXbFq946Nb3nbNeD1PfrkM5lMi1gSiwWFmS13LobD+ABZMGfoR3pERErhwEDv9KkTb7rpW0ctmPuNb33/q1//wf0PPrlrz8Gqh6BcdFwg1wMaGCxv3rL3gYcfu+uee0aNHvGe912XTKhHlyxRTiLpOCSIDCiIgmQeENDy/LEmnRRL09QQB8R4TyghyoLRMMnwEwP6RD1zuj4vFjtLiSj6jbWvAFjCigy0FK6402z+LxuOlK0cw0Mz6FrOccgaqzff+E7pe8O2CimkXWBYbicghFRHSoTaH9hLNaheiRh0wAKrKSPwPXcMUTGJ3XzIISGtiCoVzwF9/tmvWrN+3dhJ41auXOlI5Y1veeeGtavWr9uYyWY9zYYza+0HG6TQYyQTf6MjEFCK+np6j1p4+Pd/8LV9+3Z/8IMfXvL0UpV0s+nWdCKjEA2jHQz1jNBNJhOpzOBA+b77Hjqwd/v7PnDd6K5Rjzz0UKVSASYGBkRCVzkOoGjWioIgtwHoEdxnMKWBt+ST9mLuB0c5X8Pz1OvJ8cOkZu0iAbG+jCX5Y6QSDIM3G7mm4NA38/IGbTdJIiJVnxYZnnYdPIk/dXWOZ2S9htu8eSTDGkBqSO2IrfXorEUXVSR5a7PkRASosPZ7Q76DAKFylbtzy/oLzz+9tSP3/PqNk6ZOf/zxx8aOHvmG171uySP3H+gZcBMpczGfSwqxRRUcvkERISAKojA45BQGD86fPfl73/vG008t+ehHP9tf4LaWLmASICEChayhWvV0VcqlokPMXtmrVjPplmy2ffmzKzduWPO+D77npOPmD/b1IorWXqVSKZT6CoW+UqnsOAlCEggyfRDDFoKYOxJ8R+yv1oszrCwKc+8UIwDWEwr8woLhWYfYYMZql19A3oy9WUIgRcOFhAB4yqmnD2fQZgVR6B6FcCNiw5RYDJtEi7PHjidCQAaJbyGWWllTKzEULN3Q5YgiryHeKQDIRCqA66PIoMlSGWAGofTx6987e8b4bFfq7w8t2bKrW6S6d8u+L376U9u3rL3mfTe4qQ4Q47kG1bzB68FI3KGDRCoRac0qQeV8eVxX+qe/+P7aNeuuv/5TiUSHSiQ8r0joMks+PwAgbW2Z1rY2ZGxvS77v2rd5nveVr39/z95BN5ECoP3d+48/Yeb7r3nHuFFj2CuXytzbM9DdvW9fd/euffm77n6oVKiAIp9VCrGkcRQDJqIAAImR9IM4MlplI0ANnPLwxEURtiWf4Z4K0WxurGavYTBT/wYDLJxZTMJG/DzmP71D2yJdwqFJIRIBJHAI9qo0SAr60W0Mm4yUATdAqYei4zVkbIZbSIilY2M0UBiQFTmF/MBRR8285v1vv+rN73YxfclFF6xctRxVihlXLVt26RVvqBTyzyxdkU3ntI0j2ERWYRrR1gsGG7/NabquWy7l0y7cdNPXK+XqdR/8OGNGJdwqV0i5xWKRq31nnbH4/dde/Za3XX7hq8866/STLrno3IkTR46bOlUhPvTIY4lUKkEwe/bkzvbRe3bvKBQOjOjITZgxadS4MZMnThg9eqxykk89s7RULitFAjXJgeipPRQdqmEWTGwVMgFSw12WQqYtoz2NLaqobIpGQJDQlNnGUSkEMf8lP0ADYZ+uYwgOQAYyDJIMgA1Sd6889R0lZw3BujK5WTXU7JjDt97nQBtlS5xnM0Q5dCzOqL+lYTloGM3eRT0T88YBPBHNHmeSKV3xsu3t3/zOTxYff8x5Z5z8578+MGpc+85NO2//y1/ec+07ly5btXbtjnQ2UxWNvpBA6ICajI7WZss28I7rUn5gMJVwv/71z3R0dbz3XR8slSiVcZnLLiVKg/lpk8ff8MnrRo/peOrJlff89JEd27f19/aPHzv++g9eM3ZSZt267YlkW6XMx5505FvecgXq/pGdHZ3jJ1cHe556ePmKFS+uWLl6x87dA/lSIpNxE8oUEZpX7jiKuabqtiF9aviKyYa/in3AVK9FXwFb9QRBIHsMDvGOzOuI4V0NfVob6w+L3A3rcviMp6hB1G6QDMDge9pSy8sL6CwhpyP0PWpKA4aKG+p36CjcMVTd9fCbUJxdzoHgALFXGdmV/dXPvvXEsic/84Xvt6Wzv/nVt59Z9exTK1e3tY3auXXTdW9/W7Ws33r1+yjRpogAmNAFFIlOt2abV0JiAK9cKRYGZk6f/KUvfnrcuK73vu/6l9bsyGZbNHuKVKlUmTlt7He+87V77r3vpz/7zYHuvJtMuK6jyKlUqxPHjOpsy724YYOjUiAICvP9BxYtnHjj57/40tpNP7nll5s2ba9oVE4ymUiSIhZh9tA/E81B11CKJNgpa/mc5JcLWNjOzzhJXRwW5ewHmXuo9/dClnIM44Mg4RvhxkC8kKvOuNEU6YjwIQWFBioYIhb08TXCwO1tVM0KobxAeLsCKCxhgI0YJZy/7FE4FP89Rj5uyMmOlXayLQ4AEXZdZ3/33kkTu049+ejegdLKVZtWLHv2HVe/aX/3/u6DvZlc+8plKy6++EIQWfLU8myuDYQQlVF6QXAEEdFDAEQXEPKF3nKxd9LEkW99y+Wf+tRHevp6PvLhG9Zt2JFrafd01WftcCabefbZVb/+zZ8R07nW1kQi6ZCDRMlEcmBgcPfevYlU0qSQioW+6dPGf+8HNz/x5NJPfvKLB3uLqUyLm8woxwXwca5IXTZE6PkND7QYdmQIRr7AQI0ETAh12d1fEJCQEOLEhyHyvghBQGUPL4hCc/7HCCTGX2hINhkuLBzOoMnCbRQhCtdnEiP2Gre5WJ7PEmbsQrM4TSiYhY2QoxgWFjs960+oerS/3tuO8gT8988+DIpbt+y+5LXnZzNuFWDp8lW7tu266s2Xbd68nsnp7e0b7Ot541VvWfb00zt3700msjaDTQqBgAWESDnFYqFcyi9etOA/P3TN+9/3ronjx/78p7/82jd+sO9gMZ3OaV0NwErHcbp7ejZv3tHePpKUEvBMIRkCMLBCchIJ40BqYakWvva1z/UP5K+//mNuqi2VznpafHavjREQIwcUiI/sNiiSqGWZBtGOMGtT8RizGrQMSjZ27wshhGdmHU2XImC/v5lbFxihLuVn1XBM0iAQYwqWksn7kKEI8qHi0OES91mHdZFfdAbr7akuTSVEKtR7QAn5BBGuWkM9g5elgsQ0PWI+99B7v8+tFxGWZDKxZ+/+arVyyesv3b93d2tr5/33P1rI569442Xr176YyGRfXLPu8KlTTjnphLvuvBsEiRw/uvWIREQNDhycNWvc52+8/q1vvbyvv/8nt/zyu9/60dLlLziJXCKZMiWP0QlUpJKphLAACqI24bLJZvsV2kCI+cGB0085/rI3XnLDxz6/Z9+BVCrD9k9sIGWlmcRS5HwGj8GlG6QP605aCST2wqJaqNGRiU9bbeVRQ5c3AAyNNg1ZWmpDDp3NErNJNRveNgBb77SGZDuME/3yBg11GjkNEbrafErjjZawJu9gtNsQKcRNBWLnYBSoHir1Gkv+BcbdsGy4wTrxKZuEhCipVOrZ51ZPnjD27LNP27x57chxY++86/5UMvnq885+ad065aZeWv38BRec297W8vDDj6bTLSLAwERQLpVABq+++rLPfOaGfbt7Pv+Fb97ysz+s37hLuZlcro0Uinh2byNAQuU4hESG/mXjjdh2ID42L+VS/j/ef/VAX/ctP/lzLtcW1I6DQECQNyQWiSbEBCw8GmFiDMettA5FTXFAwN1pSFWNHcvxCQ8oIUEhI3CAPtcm4zBMqFjUmaKLivy8gv/sh2TQfnpGgA3+ElcnaYg9N6zsqNVuIAQCQl8407wHBITY2qgvDm14dA7jW9cHK/H1EFmJZoMDgieffPLUk487atHcjVs2jB4z/rZb/9qR6zj9Va/aun17f6Gwd/f2S1//hq0bNz2/dlM6k0agvr6+yeNHfvPrXzjl5OO/+l83fe3rP+w+OJhtaU8lsx7LQGGwUBiolEva85g9Ya9cLhbyefYklU4yGFaORMvV/NkiQixXua3Nfd+7rvzjrfc898L6dDJltrEajy8gQiDVVBJFKHIgfkEGNoCBghRtWGIn/jJgsZJcRsK1kQVHca3whyEih/4VaxDYGvUzv4zLaAIhEAiYWIsCwSffAzl02C4kpvlCl41qvBqYToxjJcxEQcmxBOCOzXr6flYQTDSks7zCOoB6dKke1Y+7LhIuJ9dJl4qFj3/sczf/8KuvPvfM2/5611nnnHHLr36XLxSOWbxo+apnX9qwYfnyJ/7jw9c9v/b6/QcLxcLgSScs/OIXP75l87bLX3/N1p0727tGiVB/b7/2il1d2aMWT5922NSpU6eMHT2mpS3nKOofyK9ft2nJkqeWrVyDjus4LosQQRRlCyj2pVJx9uGTU5nsiy+tc1yXgw8FnBu2ona2OMgXg7SosK99ag51AYVgOXpENmERCbqCnIutFGYGIgzAEhapl92tVzATEfClPDDCHhZoQDKzGKLYa5sLaiP84etXiWVQCVJcVOSVoxxRiScxwYoMW9cd+2EtDTxaCuXHBmHWVRABBZHwZfGNYVLiMIQw3Ms4HoCKyKfeAzMlE+ment6lTy973WsvnTRxwvad20aNG3frn/+ca8mNmzhOSJ5//vnjFx296MgFt99266WvO+/zX/zivXc++LH//PxggdO5VO/BfpTKcYvnvvfdb/rg+9994QXnT5s+VZgP7N+7bevW3bv3gvD8BXMue+Olh02duvSZpeVyRSm3ZvnZsAuJYHBw4KxXHTt/3tyf/fKPlQqTCiuUIJTmwAhoULsLSOB9mhwnBwvYsn2xnoQT330jvJga/GNoJjBaCqDP5EGSqEZMQyaqmOgcKbZvhoBJKMJwKKlvCZR9QxNBNQwBf6hQN4iU7U6pfdFdq2HNEeTblgoPX9EYK2ypZ4HV1agacgLVY/vG81aEpiaAbYU0uQk12N9z+GETv/ntLx7s33/Pgw9u39P9xJNLzjrnrM7OjlK+0JFIv+kNb3hx3eqFRxz9i5/98Ye3/CaZzA0M9KQTyQsuOP3yKy48bMbUNS9suP/+J5Y9u2rn7j2Dg4Nae8AAmhAllXZPOum4z33mY8uXr7j+I59JZ9u00RQN8AcBBiDi3t6ez3/yfdNnzHzruz+aSGRAPKtnF04yCoREKyITKdJwkj1C0aS9sDZGE52foBwQAJCUkZ8zxDdFw6n9WtkxX6opKAg32pexVF0EuQorMaCRmmFtAuRQduhorV5g0DQMmyJG+fNjbYmGqBCwgwUiZa0Yk53EKF1g2JxLvWBpICVag0mJaM0NTxWjS4vk53htfC2pdHrHrh3Lnnnm4osvnjh+xK4DB8ZPOSyZSCjERCY3WCx0Zdx5i075wfdvueWW/1auQ1A+++yTvvzlT736orNWr3r+a1+5+Uc/+c2yFc8N9JVQKJnMplOZdMr8T1ap5MpVq/fu3fSmt1717LLnNm/dmUwm4+in+V/tveXKS3buOXDXPY+mU5nQf/BFDgIIOgBTBRBqxLJrOJJhbV1IEgprIyRa3RFWHkffcogoxyi7PlRt3VzC+Glfu69HWE11tzpU9mN4HJpexprDgiVABIyAjjEmdKyuJFAbsbotoU62+NRgAWHy4UkWc2iG+XBL5DaMJQnB45g6XhTN8OGnms/YK4AggjOEIrV598wGM0IBNCSDatXLtY54cf3Oj370s+PHTTrt2MUK2HUdQM4XBmfOmDL7yAU//cFPb/npH4D00QsP/+XPv3PjFz+3ceOmt1x5zUc/+uUVq9YlU22dnaNT6YzxfZlFC7BoT1dYpLNrxBPPrOzZt3PBvDme5ylS6DPc7YMSAFBLNjd61Kjt2/ZQJDAyZbUsoI0bEYk9DNXcaJBbuRJfVyOiYWegSmER1hwJJ0jYBEugPWaTNbIxVFifEn0FoQ6RmMJRhUSEpHyRFtGeeXaOZL58rU+TjSARFCCjLVYPYgyvrfOKg0Irnm0WD5kgVYZYH0NoD5iUU9wzIUKr5yICPsguEIc2hy8Pi9UgBiGUiATF6mGRiTmahVh7DStz65+CmVGg6nmZTGbTpi27t++ZMemw04/rf+TZZZ4kRmTT5532qn/c8dB3vnvL6HEd73rn5ZddccWLz714zTvet/zZ1clkW0vbSAHWmk2ARdZVQ7CSlx6gKFSikTVnMik/mJDaVDN51eqokS1tnW1bt25Do3Aec7oiotchyhnB4diUUEnjTWuIqlDDugKJSjjUftjn3XNkl43gY0YmXaKdXBqUCIUUtliB6T8jXfDKUQ4MwwF7AGFUeKwhfBbrJhHg9FgHhVq3hJkiULndVH08PZYTiZ5Expqj1JbIN0aSPgEka77UFy1uKK5eI/BsQ2EPEUvlSqlY+ettf5WEHHfk4uXLVpx/xhnr1mz6zGe+cvKJ8z/56f9s7+j63Ke/eM89jwomWjvGEBKLx5GGDCLiOI6tiGYBRKUoXxicM3tK56jxB7p7iJRItNpUWDSAWymXp0ydTa6zfftO102IcBhHSzybXSN5Ecvz+2pM9odm8iEs04/ww+JpMiKCWlzIwPdadI1kTNgLI7ik36gkItzqvy/fRfHbJEQjovpSyBir7FBcjuhGHbBdh/qQL8KH0VkIXKvhdPl9QkgwkdgoW1sHUCCZjEKghArkSyXVc6klVrI6tO4rBsvM2B4KkUoUCtX167fMmT3va9+65e6/3H/KEYvbcqM+/uHPvOGK133/pz/cs6/7qje/77a/PAhOzkmk+/v7e3v3edUqiANaibbazH19feVq2ThFRG65Uk1m3HPOOwPBW7tmfSKRFNHGMWD2mDU5AMieV503b26hf3DHjt2umxDLcMThkVbDgKvJldawAChSDwIhv1igoVhhdJPyr0/MgqAQlPHFlaK6WTV/QohKLEtUgRAIEShCFTS8stu8RFTJGmmbvBLxJBr+WLcFYUQsyAHQVn9IiSAwAIN4waEZ7Bb2f2tZ5FGVWNMhzuD4hKAIiBAIgVDQ+CV+Dbnv9YF4YNxRYAE2ujGIhFbhLrIMDGIEpG12YCi5JgZge/GIrDyIEg3kJB5/+pn5ixfNnz1v6VNL586d+9Of/OytV7/5Ix/92I9u+uF73vPhjdt2do7szLWnRoxKn//qk//rC58aO6qj6uWBtOOQp8uFfM973nPVvHkzSqUyoRos5d2sc9wJC44/du6WzdvWbdqcSDgsbHhInlcdPbbrggvPUg4mHTxm0YI167b2DuaVEwgSyZCJz1p8nYgsnixMhEqpIIdk6a+EgKgFNIuWwNFghBp/LBD2DZaHed+mRsUPptmIXgBoFs3CLGi00a3+OtngBBQFTY6CPRtRCIUQiMD+wyYaTXksKbLRwCG7HFGSReNmIvFsU1T8z4f3JWwrhg3l2AK+UDTVZKROgk0j0v0vyDhKw4OyvskVR0iwkbQa1AW4phITaxkLLMLpTGbZ8lXde3a/7Y2XotLVSt9pZ5542LS517//uvsffKJrTNfMiWPmzJm2YN5hRxwxt7Nl9KMPLhs42MclrqalWCy2Z50bv/ixWbPm3Xfvg57nVVjGj++adeThx8yZPH78pC9//juFfCnbmmQ2iTTSHk6ePKWto31woDBp/NiZs6d999s/9Tzxm181TJSGeFCD8zCCcAuIBLK5YbWsdWRt1X140L1MjaAvom6cHA5rVXyXO9jSY4JggaMcybPoqI8anDMcpGcMwiuH6kPX+7tRQcRhzrtAaCuq0GX0h2JxWD3NKAKng98yJib4F1Fjs66hQB0dZritC2qoVgGtUdcG+z43mAXAUcmDBw/+/vd/vfZD76r27nZbRyd7nNddfFXPQP8pZx47d/70YxctnDF1WrlQufe+R2697d5tu/ZMmz6j67DUvv3bjj3m8A/9x/s3bNx6xZVXedqZOmPy6AkjR49p7cy6555xxjOPrbjrzgczmZw21fzArLVS7vp1m7Zs3TI4kD/h4vM9XX18yVPpVI45NLIA9hpKLD2sWjWy77YwHAiVILDl6NVgU/77kkhOrbZEJXBtG4pQEoEFtWq20Xrp5Ibk3iGAbb/zp9HOYwQ89MRKtH4R6vtcROOnMIpGZI6RmsLI3TdRiAmf1bfSCgIbQ4izIhgsFnb1S30EolVgFOwEdZq8EqdJYCTSJwjAsmAKfVKBCBAIEYpXHrzpphuPOPqoe+968LNfvGnKtImXX3bO4iNnt2ezmzdv//s9Dy95YnnRK0+fNWPCpLEM2nXVSYsXz5067Re/+cPf7nn4sMOnTJo8tiXTmtellgRcddElpUF517Uf6+0tugmXARAdheJxFQC1ZtZVkMrvfvWjbdu3X//hz7W1j2bWjFYUynSEDAS1xHchoLYqzmA1gatgWyYI11GWaxSBjTBWkKYOiP/BWqpJQUCNfLXxJk0BhMTiLgFoxAf2G2s0ku+obQpsJDkY+JB2aHM2+eyn4TJDEfMwiHvoNoRsZ5/QLxAgrTFdjkZSkz4YbpwxBL8DlEHj4p8PKkBrXCMRC14hGgSthmLly8tGZ9o+iZichSKHSoXeqZPGdo2YeOsfbv/r326/4YarzzrltMLg4FPPLL37oUfWrN3Y0tE+c9GcrlGtqL3WjHPE7IXTJk1dtmLV9T/8JSVS577mDJV2q5VKX/+B8Z2jLrv0ksJA8UMf/dz+g/3ZTAtrbY4az9Po6LPPOXvZM89t2bT51FMWTpo+/abv/QyUC6BNXwxEBOvnm0S9xYrDZIjhFvtBuqkqCmaTmSXSZaYht1YArWZGRFgy+HIi1JqjTmbU3wsUrQI6SnQT5lrHsq76rgY9DBQ4aqoWDtnlABAELXWfCZyh6PaL/lexMACZll4mgDXhWiSqs/zjWBz9CpwfFGQYGlRtmBu32oMoYZJy6C6APteRTbgsyCBEDpTyByeMaf/ON288sGdHzpWf/fC7+WL+9r/e/uDjz/SVKiNHjzjxzFNSWUchTxw5dsGMWe3trS+sWf/Vb998sL/n8Hkz2jo6+iuFwb4qepVj5s0+74xzX3hxy6c/+1879vTmsi3a82xrRYRiafDs8091ErR3796Eg1e//ao1L6564umns9m2qtYgRv0TkJDIDXVtAAmJIyBa7XYjRvfL5FKQEAG11ibibwiH2R0zVi5Q1yPUqMDWdG8PQg8RRgbhQP8gUIqLNWmP5GgY6zvs1hdmDWvTwzavF2m4L8d1ygwlo+ZOMH4qmc7j0ZIyjPOKhpGSifyh9ayDnbghHG5ektY67NPUQN9IonzfqH+OSCDKJHyUUqXi4IiOzJe+9OkRY9pas9g6uv0Pd/593abNpXJ17NQJM1vSyTSNbG+fPnHquFFjBnsKzzy19KlnnyuwnnL49GlHzC/mBw729iLo6eMmnnb8iZ0jO3/5mz/84ld/8Spua7pVe+ZwryI6hWJ5/tFzx08ec8dt9/b39l1+2blzFi74yH98hDURKkENYZvVGuUnXw7MlnVFZW58RjUChIK/0UxqfTdB8w/P8xp5gDV4qwgIMyiMKnMH4RYiAqogRAla4dTn44Iuy3Etrtp+CxF7ONSg8BXJptfq54IAx7kjwqwjwdzwxwb6azLeQkZ8qrihuAzlAsUy5A3dvgh/IAwy6mpBUSkqFQodueQ3vvrF6bNnbtu49uHHH1++enUyl+saM3p8W+vojo7Jo0ePHdlZKVe3btn+p0eWbNi+x23JTlwwLZdNl0uVwZ4D6VRy1pyZRy1YMLJ91COPPvnLG/740rot6Ux7IqlAV4AY0AHGfKFv1tzpxxx/xIP3PrJr+4HDJo/+4Ife+9C99z7x5IpsbqT26/trKRASy8OF2s+2MaLgy21tsZCjEXUuDPKCzIF/zrHtYFxb0GUlkcQ2FDdlyFAnjBjpCxotXLQ+KmtBJFQktXnvQ6/6Fqlnk8R7uZqwqVaX0nJn/aUGgUJnfTPJhjVRfjuEmsZwAspvqgJ+jzaKSm3ESgbNYWqaqpsitjjB1Z6qQSAlbInkQggoChHL5YFcSn31vz4/c87kRx65Z9WGjelUdsqESYdNmtKey4HD+XJlx54DL760YffuXQBeJteSzbUAsgJub8uNGT1yxqTJY0eMyucrzz6//k9/uePZZ1Yl3JZEJsPCzB4BImDFq5Z06aij5x151LzHHn76+efW5hJ08w++PmbcmLdffe3AgCblCnDgIQjUKM0xs91TUIaKt4wWmdX5G6I/S50esY4KnqMYcojtNCEGoTPSQIQNlcntJmQRKxFr1+HnCWstCsh0FA+RQ4Ih9qxDCgqjm3+AILJpQykRIak63zooQg6+Oxp5DNXruwG5zsZzIezcUFAsKpEYUxcnImEhBEAaguCC8V3IIozCuppM8Be+8In5C6etX/NcZ1frRTPPRVQD+eLu/XtWr+3p6e0vFAvKVS25tvlzZrW0pLOZZC6T6eps7+hoSzmpUqHy0tpNv//D3U8/tWLnjr3KcbPZkQzIrAEESVU95qrXNSJz3MknZVta7737sc1rt2dc+dKXPzZ73tz3vOu6AwcHs5kOj71aN9KechGJgujcDNlPgSN/UK+R2XALDJMDNduEz7lEX+J2iHQVEgmzMNvyx5puiTV3ZxKzYabY52MGUMwrTH2/jC5HEG9GiyRs0TJKpJtCJFcpYRbGr9msaYdTv+ubgiJFxBL06TGpxwiKGa5WO71m5TTMjYeEAQFg8cnDtR657WPiI00BQAOCCIqcYqH/c5+5/sxzXg2FXZByCv29e/cdKBZLiECum0il27ItKSdZrVTAUQnHrZZL+ULxYG9x85btm7bu2LRh86bNW/Z392mhdDKdcAlYKlWt2agJaeVK16jOWfNmTpwwcdv6HSueWbVv34FxEzq/8PlPLFi44MP/ccOTT69saWvVVUCFAhojUgJm2mzkCoCW4BGLtGogJmHQEe37hntKYDq+qxYtiyEMXysgsS8obArEZahOihJkH60jRDWKnRHXUaDGCwjWSX3l6KEqJ/n4edSafSFFgSHJcTGxPRq+vbYAmE1cAxhVSFscbg44/xXGdhBf0i/eMxjq2hoJCiLV54MEw1mWqGiIlaTiRCL51NPLuvftTrkJx1HKdclNEKKuVkvlUrFYPnDg4OSJEy+87IolD935ve/fXMjrShkKxWqpUhwslhLJVFtLazbTRqQ0i9YCWE1mwEm56Vx21IiuMWNGtbbl+noO3n/3w5vW72KtTz35mE9++sOum33/tR9ZvuKllrYurT2bigszd3EtLBwikAgr8ayfCw4qX0WyIcJjPIoaAmOI3ElkS8W6djaW/WxQuWHkbv+JzsVRPybGEZdDzRSKX7MY+mRUE5BIyPeI0BGjCh6BfJPErbmWr4gAMeU1UiCm4g3rdhTbJKrh+Rgy+k1HEgQWDfWVPwIMvlohQe1mbzwC5+93Pmz2PmPyxsMDFC2iRUA0cnXD1h3XXPPOdwp99zs/2rVjWyaTI9Lz5k343Of+69kVz333299ra+vSIEqhIM6aM7trbLvHXmmwunnLnh1bd+3f3a11cdasye9591vPPPuCRx9+5Gtf/VZPT6G9s73qeVZqwzpXBBGdDQDlM++sXE4U1Gex/TfMmtfm4AYmDBLOsUphi41YDWzbTTna39tS1dHy6Ey7SEBgjHqn4teYR/o9iICEhmOKs6R+PSKwj6MzBAXo8ffCLAxIh+JykAUlCCKlOAQIyIFgVFRs2OcbmXYzMkwNXzwp6DcAizDpauVDX657cf1ZoTDotofRGIKG4PhLZO7IpiZBKUQgFvaJ80K2sBSZRaAqrAv9vUcvmv/hD39w6uTxDzz82K23/x0BPvWpG3p6Bv7rq9/cuGlHKpllAUVo9IK0V66WysViwfMq2Vxu1qwpF7/mnPPOPqN3YPCHP/753Xc9SCqdTrV4uhpWWUhgeRhRpUC/ahkCib0AdvclItBUSWCIJdh8i2+s4teVcB0cZiO6WDVdTe7XrASzohrXmJqAK2CBgwU+sO4EiDvxlnjPcYPWUmvl/7RBm8XvO5k+gwXBdHggEWPREpl9lig/Bhv6PbUdvih4eVQrCzZU8VV9Hh7CrBhZkMTUn1hc2dSzYURb0SyYSFyPAcVKYrWjiMha+8KM4q9cMdW1+f7+hAPnnXvqGy9/3eRp0wB0z4ED3/z2N1eu3lAoedUKe1XRAISUcJ1UMjWys/WwyWOPXLRg8bGLxk8ctXXrrj//+R/3PPBY30CxtaWVGIWFKdyrwt3UtMEKdIj88x2jfRwtvyVg1HCQyPOf3bZ+DU5vgiA9wn6upKYQq2HXsrC3r7DU0n1r2smRE7CA0E9y1ld/Wk02qBM0ZBRb0R744r6M3D9v0GSPHoSoQQeq1OAXtfkwiPWntNTQuxpuqzXycyHR3BclreM0x2jW0ijRGNgqAIamihDWm2Os7xYIW2E9IcvL9HtMUb3cRJRHb1x98wIUEgLn873pVGLO4dOuvfbqmTMmFEqDlGjv6+sp50vFfFmDkKJcKqGI00m3pbVzb2//syuX3X/fU6tWry9VvEy2RTmOMKMfFNcQ6v1Mt+lWQ0Qg2nf84zLb/qZOEZgCjIRkEFOHyJAAIlugzECXQL6Y5nAGHewgrLVRH60prwqNNRYmNs4Q+/uurfcCv6MkCAVpjiA7wYecKTS7QpjPi1BN2BArDDQhkSMqbPNRo1lXg6fHW/cFwH5Q8aYFqFb3Nv7a6uE5q50GAj57209ZQYBu1mC0gKgABTjgrxoBetEBTBktFI/lLMPu3wQgKtc6kgEeeuJZLT+5+Uff/slNt6xes33q1CntuWw6lVAOel4pkVBvedubb/3dn376y1u1yg0M9CNSKpNrTSkRDcLGTaL6UzhCtQ1M3BfADPOyQbPdIBKQsIe1+OVzZEWsTV2diqYVlXDA+WIi5VOWESKc0jCxYps7xquKavtg1FR2AQxZXxcxbg7LmzAE+sJCokOuKYxX2EZ8ASSK0LvYJqWtoNXLVBnEliZCQ+dhKFC9QdWJZlYxQR0citoaHIimhXO0/d5w3WigVncdQAA1+rCMIHjMAjhm7LjnVr/03IqVZ59/wS9/f+3zL20EMbllD4lLhcHdB0sf/MC1z63ddv8DT3V0jKp4BYaqya2GuNiwsQdG05+NIg2/DkTbMtBaHniY8BJhYRKKdlINuuIIGPcArSMeJCCDz/k6pcOUlkbfhE2aRDIbQ+SdkWoISRYGFtOxR14meT28FJi/OfmVrX6lVNhdxM8XRtLvWKNCEvGJ61wICTtdQaTxj+VpBJy3Rpnt2s43QaYao90SoK7zEiJZtciwB2YjIRuQGDQbq2L06ViKAjEVq5TAhKrieTu2bn/bu962c+v2TZs3t3eNTCXTmUw6mUi1tXU+++zqcjH/8Rs+vHP75ueefzGVzomGQIgsJuoe60s7jJZc9CeEylciBYjUGWHgyGJURUAs+dfmlkKLp9q9ttYNi3MTo1yaeknYWFhfLxkQSX1belB9jobCfsmHqG2HIf3IKOFiA4dV6ulK2Ag+DDfisIsY+ucbxc+pGkuNyHYwDFEfgBE9wIAxENX58VnYGKm1s8tTwgClpsJn+LpG3zmXqCSfgCSS6c1btx8+bdyZp7/qb3fcyeKAALDHopkhlc4+9fTSarH/Izdcv2nDpjVrNmWzWZ+RIbHAt2EfmRrNikYbFkJUzTVMNfvCKkY/wJRg2qUayLYHJef+s0mDtKOg30WupuHCMF3eGt0jxVqpBKJ1vqsRtqwGABWBpw5RfdRusX77i1otr3C9RQswQy54napB0IMi8kJ8vZI6IYHIRNhWMZEa2rhQnXloFXQEs04/hH/o18kBCBEEsZE5jInIwKS2PXjEaBzHGabaMixjxjjFRQtv37bjLVe/cfu23aueX59Kpdg/vllLKpV76skVyRR9+EPvWrVq5ZYtOzKpVq0ZKN7mi4iCWtcYGT8s9fMhqZiODPovLaCzRw9YkGhpt/hBoRCp6CupXTKCoSFAtH9VTC32ZeApI/ZVc02jsGT9EJvoFdviJ1CiiHDuDq2tG4TMlOBMGqJspkYxGhqoBdfoRpryKgjAhIgmRbx8LUwkBN16KehnEnZ0tE0+yZaoixBS0JgoSAsTERKKDmuMg/DcCLzE9pV62cih6oVqBD2Ek8nk3p37JoxtufDVr/n7HXd74jmOY/QZgD0ATmZaHn/0yVEdHR/88HXLnl62ffvObDaloxnZOsZ7Q5iSI4S7aBO0wEoQLY4eK6NEoOgPIZhPP2dhsDGsbQwYtN4z8xZZOQ06WDdOPpi2wgZGtCB10Gq3YdwSkqQjTZ3hXzBov1M785B6wGYfEL8qMtphNyiLsM61nTg0SqT1XQMx0hvB780Y7WlHYbRsVITNz8k2TEJfHJcIOdS1p5o9NeiQzgHdkZFCbzPqrdYXKfpdYoPMlxBS4GKa/VkQK6X8cyuWvuENl6Dwgw8+JKRIOY5SfsRVUejec9eDMw6bcOWbXvfEkkd27NwrgqSUsRU/GkGoaxYaZbRgzR5h/cya7o+kInF8ZAdHiu6yiECKiCiAn82VrMGh7d9uRcvDC2FURTHaqTHy2+AC5j1RoNlBCAHYb8x0KI1Cf+eCCMx7CAYtQpEco//CongHBv4whJxuaFTgjSBhCbHNXZHVfTK1zj4eZvhx5GtPhRMC9qiyX2qmyESqVNOl02+0iQrNf61Vk1HgRL+/EaETkPYIlamuIJOICc5woKDPmO+RogAKMwQL1abiTDIQkaBUKp500tGXv+HSMaM6Tzjx2NZctqUl071/f39/PpFME6lSoTpp4pj3XnfV6K7WGbNmLZo/q6OjddTI0du2bal47CaSBEigjEKEuQ0AUaR8GN6odSMDIyGiInQIFZJpvQVBo01mUGSkHVAhkXk0yzTCiPRyUAcUtPP1jV38GcLgkDNdJvx0tr2WeRu+0BZhPWc9EDqLHCm1QVYjuXu/hSoa3T0e1uUYvkiWCRWSAWprqRcmIwhUs16CfEPjvi/hMWrKgAikUBxAEQS/aAJDPxlqs/3Wb7MZ7aDsyyZDDGWDUDQH9AY/aEFTKoOW+WQu4GnjRBOAjqF1gkAKhJAYBQnIP6CYLcve50EiR4g7xiFXAFgqD86aOfEHN31j3Usv7t6xfeaMw2bOnQtAW7bu+MnP/vDIw08gAxL/+Edfb2tLrlu7jpAWzJvV2tUBHi5f9vzXvvuTrTt2uY4rVlzY4t2EBD5X09SUiWgAJjSKeDrItAmosAsKIaNBt01iJdKhwtKUMBTlRGAtfoYr7AEAaBlqwSFhGwhGZDhN9kEzK1KZTFaHMnZ1uRjxQ8vomSNkCkaDWqT6/nFs7wGH4UMPZ9C+1AgFfx+gPGbpa4agbUw0C0/YQL4/+hlCcsiplPPvv+6di46aU8oPGgwfg3qBSBY0UMwWMSwLCHRX0equ+saNIGx7hVhiEpIAs/bAGgQgkfivMsxL1uKgQMQgyGL0KUV85RCTogoSDD4ByEJgVgrU0V5l1KiW9lGjtq7ZVK2UurpaOzo7K5Vqon20lAY3rN/kYCqTzYyeMubA1g29hVIylR47qh11FRhUx9idm7fs3XMgl86yPakiJC9EJL8bSqDgLyGqYek0QU5OTLrXAgYUSaVCgC0jRDpsA2sORQrCoAi16EAHK5Lx40gzWRHAVDK7bPlLP7zlF0hJFhHw4oVbdb1EYgbdkAVUW6EzHBb9SnQ5YngFWYKL0QiHRjcX/cqIcEjolRqwj9SOnbvSaVUqFch2CRPtadtlwzdbmxUjMi0EIk2GUHySu2nfbBg2hhnOngADKUVknXJmX6PAuna2JK6WrmTbGrPVrsLoA4pfPh2+0SjF0Z8fQnjxxXK1yqlUKxKUV68bP27MnLmz/vDjn77mogsAYfWatZ7myqP5VCpFblIAysXeE489ujA4+NL9j7/mkks2b9y2bctOX1wriP3NNKA2BHuyXXqNPJFEDk+fuAKI6MvlhRgv1ArVBIERC4vR2vE/H2jVBftKzURJ4JTbNjEskkxkt+/cqbVWJGHldgSijmFZ9U0Qa3IRtft05MOHaNAgUl8pYA5xMv6BKUQNY95aQC/0F4SDtm2+xTA6zm9+fxtrj8DxmSvIwqHqq99KECCOTFs8AUI1REKoMXjbOCGIWlAiwE/QsUOYJdq53W71xAxk3MGQpxOwUtHkJsPTl8hoMCKwQwkBRkEgqHieAhzo7znz9FM+O/+Ib97043kLF69dt/7GL32js2uk1poZQbRS2Nfb/Yuf3rxvz8H/+urPJkyc+41v/nTb7n2JZIKFI6WVfo5N2CT0DNvOclopZCb7zYdM+pC0QQzNdIgwSwSaUFFwJpgoYz9m3dt+3aFArJ8ERyuyaxErmw1nRZTJZgW0X20Y65LaUCoXKSi2iOQiGgrTHHrq238qBVFGLCCAL0wmgiiKrGydRPSra7YsNLViIJF+L2YKsrl2sr6AYES/NMrc0JobiyyKnycNtIl9VTHzpaI57IcQzA4CImmLYQtEEu8RbhoFPMyw/Myn3wUETmzACRAkMoQlQBDQhKgcdeY55+3Z3++mcj/+2a/L5eqYsRMTiaSVQRIG5Ewm15fXjz/zLDvJj9zweUJnxMix0YPOAj7ih9SBWjGYwj7x6SVGuJ8lKrvoc0t9Op6F3gMLJUK/ijngrwel4+LT2cX+3JJYwG/RhkFfTUAR0cyitSazD1rlb/CTOGG6x6hZBIcGiw6agEXFvyOV7RIB++EQg0KbR436FWTE0QzHkpnFz3ZiA01fBKptjFC/yFCAVIy/UgPm+wZd3+Ax1KCPZBSD0t0gy4UxQRNEaCjlX3d7dicKSjxeSU2bn6khGzaD6Gp1/oLZAwODGzZsMLeYSKSD3JiIAGrDMKlWK46TMAuGSIVUmch2ZaGaRty3epQ6SPSajdZYrU+3ogiFpqZEDeq0a+ubLaHveQtjRB+PwxbfobtNEFAoMRYgShCQIiL7Bh2kV2pU3GukYPgQfehohiZM89jTx4ocm1gpqi8aR0xraUP1TJqabbdWoTTgYDQi6zTuQB54t47jGNn4WP1VAD/XM1GjvIUI71HVR9wNm2MYgwsKScwW6TjuiuWrHMdJJXPWXEAMT0aE/XJ0UkoROSJekOqHSG+NyDcCYmOR8/pjOooXRSgchiAeqwyX+t6QcUuoEafzIfhQa9NXLwiwYt/4ECzMF+sYZM80w62X8IZjrcgDvZtXon8+rEGbGL7WCYkQaTFaaDacZ4MRHlkkAWF3AkBmkygxCjJhBhER6zwnjJ7wwY/Yv09TkGs+r7X2gdR4TWK0Cd1QJJb6Ypk6enstq0TCioHgnDTnYzqTM9qmproR4z6lrZMXy7bHCMYfa5GOAUQYFVcOWSlDMATr8tLysjzM+uuEXAPjqYFPQAjL8iVs4ha2nQ7aydVX7kd6v0Nc0i3CzXqlfR1e1odGS0sLFOJsGVmo/8lSc8wFpQqx0zmw46g0owT7hymK0aFUVGBq8QeQCHUdhIVDNdjQpwzJ3GGblSG4MtHr1/fIkrhsfS1lDFAZwXCD+tiWA4b0zjWFyv4TCWuo3eqIFAD61EqTxyRmAVFG9TZS9w4EBL5SbYTojDYA98mxUX5mdPuomcxAk8t30GMsmnrTiTSCsvkEO10UJmVqOveJrfkQU0jEjIQSoVRZBjyq2IYY3arDORd4GVm7V2DQFmQIk1NCCASh6G8YTQ/fzLhhjYnfWTJGWQhVNBtsnCYGqmneGREHqRVGi1TZ4DC7V3TDHup7Y9pChq0GGLbCsNGltYuA/h7XIDRN0WJ9JCJwe9ARFgVDRRK/lQQwa5+kVtOR0U9kSUTIWIbikfu/0hI9eP1SoKi7XN9KMIpf+W+Eg6AZkMLe7cIma2iolAwMKEHE5e/fMX+zEf3DQqXCJm4TjBYN/NM+tA2wIjVt4jPaIPI/seVlZsfIAUJtk9m4Qx3/Sq6nHTZobOzrl4Z2SWG9XD3y3rCVW32hQI38ZISCXOfF+pp/UaHhSHQVpVkH4iyRotDGBWmWamArzmtaqATwvdYeQI2sbbCkCeOt0GKeVQjr1kt6DsGSq4eB0WJWNYFQpMgfI4BgbQmZqa4TY9w10xsstujxGD3hiXzI0b8rZn1oO7SOVk2Hz+x3DzdZ7ECwzPLyxJSsGSHfOJgQxJTWpTLxmX3HPFRNTszpCGpHw/BFBJB86V2zMXAtPbhhFQvU6xQOUTnXqAYj+lC2z5UI6BofRhsapER2XxAYrgCJI+1sMFJeaX0tO3u21QOGlX0hWl8fQmFw9oufE6ij+JqQIzobDVubCkik+oKjx6lV+RV717GO1CIsjJ54GOvGIjVOUIi9WM1gMsq9QcUhHHJLCqxtqBgWKgYEUTSzb2IZsh2WEEjIFNZHYATB8Jps4RgAIn9TBYlpLUTrguI69VAj1YEQKARGHzfSUpEhkNNFIAGrMtjwYAk2WIiLPkbPDdur0zqyBKwFUYCEUEX2YyTD8bWcqmj+ovGyiSJugY5ZpCaUxPSyQURBZfvuSazlSuxSAUclEC8CFgj1hSWKpUCjvi1xL9yW4dYsTGY29HG7D0ekL0IXyGdl2j3YYNTi9xIgv/KTJZYMCelxL1eDNWyRLDMpMuyIYHVSWBtKIEJgM6I2VgktiaLVyBioSoaFYgJhMYB5JaHcbWA6WsSofEQ6oQoEQbFZXwhkurFTtA90UMElvq6JTfD6Aj81261ES11sPoF8ATmpT7aycNRhtHK1YekXWRuyHhBgbf1w7Hr1fWGglvUVhAeRVRjpi+qLjZrDKVpmYv7NDCC6tk7ZpvoQKNipAn/JFiJFQImYEpfUNhbjiJGAVdOkoapIw2275kNhs3L0FRZYatLcw8s0vjIfmmMqOyIQ0Antog8UiAM8AYmiB5+/YyEwG1nYQA7doo8Yf+zacCeM+Uw3d3tNqUEALO0h5FFFM3/2rZqdTUuQNRAQ0xrblJSCMNu6b7sVBHASYcRXNkpvRq7Eb2cdOUYN7YSh5ogwCWfTXlU4KiYVldGPHghBTVTgswhrP4CxZCzb+8cecxpAGWwVSRltcwlVvsVPD1k9KrSyUgKWbcYRENk4CFivSWhTlWK3Eb9oKd5KglkHnkm4xxsJuXAD1gxkNGiC/KZhAotJIflyC+jbystKPL9MFyxfY6oGvfG14AgJWIc9RBEti58lLqDGwoZEDsFmLNFSa1sTUA8MY9Dlx5ByIosLCSXSiUHqArvQfTayLbZQwkRzFMgtGwzbcKNFmIVJMODPAaGAstBbGIqJAkIGUuRH/RItl/R9AJOCIwD2QwyMxT3DN/2VEJMGiXuDfg0P+FXo5rwERlLMNmFJoaaELd/U2kCoZBa471KbqXNAWIBRIkrTYc1fJN1vtWgweGj/iLUpbZOHN5wzP2HpMGsIDSN4LrauhjIiIcpsWnZlIoufr4i850PcoRVG4gxfpiNQlhKTngUUs78wg2YhAtC2AZ5fhMLK4KuE4vM2QPlUAYVgtelr1p+VzAvENmxtnGdTD6jAR76FLaUD0a6cSOBW81LIENxZtOcFwoSOi4gkGrXWYPuZB3AeOeRag0ZhXUUfZ0QKOu1ZElQgHGyqypVt4CmIgAoUWWhWGDWHXOr6nmARsMIwwGwqkVlAKbRUR8AQ9DUxjPJEk7VgIEJhIRRFygYZgqK1Ni1cDb3JoAfgQyvIaC1TsaGFCkZ05CxEa6oqEIg1WFE4FltJZ0gdHEaofriPyvD9ydDd7Olr2tiFAAYotAUTtobWE2EBZVohRrYs1oeU+gYM2LjBvNvERqlUqngFhYToAgprDcCJdDKdTotEilD9cLDsVYr5AoEgIIvYitHQ5SJCVEqlUmnlKAFGpGKxWKlUgrDXly4XEPN4QAQJN5lIJkk5hkCgwqUvMUfVVBAN5gc8r5JOOa0tuaSb0R6XSuXBgbynIZFIJxKuT9wwriQNFgY8XUVwEUHE46qOpj4FSTngOE42k0NUZiX2DQ541Sr5UuqeVxEQAEUKCclx3FQqAwjROCF2jJo9WylVrXrFwiCLhwpAiJmEOZFw05k0+BrdJCCOUywMiGg3mbbcIfvsPDg4KJrZscqVDqlsNqtFD+T7tecBKuM4aq3FllcygnLcdDqdJQIRzQyEfncsEvb0wMAAs3YoLSxVXRTQfrkQmZodFFCOk86kA0UEAB7sHxRdISeRymYDvNcUDgSS+NqrFosF1hr9M9xxE8l0ylbS4XDY1ysj+Aeq1rWs/0qlePSio446Yq6SYqVUQRRKJJWbeeGldUueWJ5IJCWkHAgBlKqF+fNmnXDcYiXlYqHIgulUIpVMsIiwh0gISkDaOzoefvjph5cszeSypVLh5BOPX7hgTrU8WCkXATGZTGZSKULlJBwALOQH9+7dv3HT9udfXNM7WEhnWpLJhFm4dvaZgDSDCJNSqpDvdwiOXrTg9NNPnn7YxEQqKYDCoEB6D/Y9+9zqp5cuW7N2I2MqmcgwM6AGkLPOOn3KlAlc6fe8KiJmsy1IxJqJkEUrcFyH3GTy57/8y97uXlephEsXvPqckZ0txfwge2VyMZfLuW4CxKl6xV0796/fuP35F9YUil46k2HQGJY2YQxALJfLs2ZOP/WU45gHy4NFQEXkYtLZvbvvwQceAUWASKwdTAzk+y6//MK16zc+8fTq9pZWFg9QAXMiiWefffboES3lUj8hplJd+w/0/+2uf2QyqfPOOauzPVvK97PWjqvS2YwClUykSpXytm07Xnxp/dp126oM6WxW2ApAIzieV+0c0XbuOaenE1TO5xnZUU42nQbUtrJLQHvaTakD+w7+7rZ/KJUxLFOtK6+98Nz5c2Y+88yyO+68v6Wly9MeojJNvMzzViqVKZMmnHraCaTZq/SnM1l0Mhs3bX3o4SXkOCA1UakeWgtsuJpCapheYyCSKlfL+cHLLjnntPOPO/KYhQl0/vr3e3bu3FMsVYkcg0wxWyyYEMvVykD/gdecd8Y5rzl30aL5mZTT2z+QzeVS6UQ6k25ryyxYMPeo4497ftUzK1etTSaTiMSsB3p7LnrNWWde8KqjFs1LKWfztm0DA/n+/j5B7hrRuXjx0W94w2vOOv2Ejtbsjs07+voGE8mUpeDZ0jCNQIrUYH/3/MOnfPoTH37ru95SLQzcfef9f7n97jvvuv+xR594YfWLrsMXXXT+ZZdeeNSCOfm+wqYt2x3HNYdpqVh2yXv7Va875rhFR8w9vHvPfq5wLpVKuU5rS2rcuBEnn3zMtOlTbrv9nv6BgqNIQCqV/Ij23NveeukRi+fMnT1jx879/b0Fz6tOmDDqotdecP6FZx575JwDB7o3bNqcSmbYL9+LFhkEYa6wHujrOffs0y+45KxFC6cvnD/3/geWPLdqTbFUAhQABcYJr5Zv+Mh7Ro0acf/9j2bSGe3HuUg8WCiMGdX6rnddOWf24Q8/8sTK51cPDPYC8ODg4KgRube97fIjFs0+fPphGzZu7usbKJcrY0aPvviisy+6+JwjF87ev2fXjh07HDclIJZbhCjIfX09s6dNuurqixYtmjFj8uR9ew8kUsl0Op1MJ1Npd+Lk8aefe3qK5I47H1ZOApEcpQr5/Py509/45ktPPnbhgX37Vq56KZ1tCTt0GU45EAIMDPYcPn3am9/51pGd7X/92z82btyaL1YQsAHR8pCCwhA/Ft/tF2AkPNjdv+aFNdkkfO5THwDUv/rlrQ89tGzEqE6lSESb2Np4tebQ6e8vPLJxE2nvW1/5FCXpz7fd+ZOf39bR0WlcXlIVR7lf+9on0EmIWLL/9h17lq9Y0ZpLfuKG61Drn//i1j//7b721i4Rz4Qm6VRy7txp173niquveef5553+tW/+8NEnV7a1jvBLpbShjecHul97wcnXf/gaB50bb/jkP+59ikUlUglTPLt5y75Hn1z9m9/f/f53XXH+6y/bvXv/Q48scdKpqggAbt++a8WKZ2YcNvZ1l17Qd6D7K9/68dbtB1LpNIMmEvDgiCOmf+LT/ynAiBpQacYXXlq/cvmKBbMOW3Ts/M0b93zuxu+VSuy6SA6PHzfmU/953cJj5nz5ix/5zGe+9tBjz6Va2pirqq76X0QUUU/fwKbNO7Zu3f/Tmz/e2Z7ZvHX3HX+9BxPpRCJhO6A7qlTtmzZlwuiuXEpNnji6oyev0XFANCBUq7Ju7eYdW1664nUX/fzXf/nZr27r7BjhuImKB2vWbHth5eqjF8ybf8SszZt3fekrPy5XkRQqksMmjPr0DR9aeOwR/zVj8kc//sWlqzenM62oy0ICJMVC9fnVa3Zs3HDiMXPHTBr9/PNr/vNTX1GJHLA2olTVSunKy1977pknK0oqZUjF6LqZpU8vK+zenEg5H/rgOw8c7Hv0qdVtrR1aV31dD1BKDQ6Wnn32xTXPv3jaq47+9W//cMffHxg5aoyiBJC8AppdJPswrEHX/xsRUCmnta1DMxAgkSRTyVxLxnGV6SsTMCjA71zlktPW2sXoGGHPTCbX3tHZ3tHZ3tnZ1tHV0TmqVJWHHnracbNilbcllUi2tXQqx1VKyIFMJtvZ1dXR2d7e2d7e0d7e0e4kUytXrXvvdZ+8+/Y7xk6d9MUbP3LaSUcO9h9ERGbNzEQ40H/gzFcd8/GPX0+Y/PgNX/rr3Y+2dHS1dbalUslE0k0k3XQ21d7VXmL54te+s2LJY24yBQTazzImkqlsS4enhZRCJ9Ha0drZ1d7e0d7Z3t7W1trW2fHc8y+9uGZDOtMStBPPpFsymRbWTA64LnR0tnWO7GjtyrW1d27bsfem7/04333QdfXVV1+eyyRYa4O0aK1rUqH2hJRRYzv37N/z7HMvqmRq4rjx8+fP9EvxTWIVy6XSMUfPTaTdESPbj1wwr1wqKSRgzSxEjkI8YsF8lXCefGrpyFGjEinHeI2pTDqdadHaI6UdFzq6OrpGdHWNGNExYvSmHXu++b2bBvbvTaborW++QtkEHzIwsCakXEtrIpWpVpmUC67b0tXZ0dHZ2dnV0dnZ1tbZ1t712JJl+w4MJlIJO4vCSqmKFk/IcTMolU/ecN2caeOK+T4VLcoCIcLW1k7HTZbKJdbS2tqZTKRCoaNGpKB/0qCtSkVNmYARI1FEINp1HcPedpwEAAIovwJZAIC1QRGNSLhoriYSCYP5au2Z98i6ylzVVW7JtTy7cu1jjy/L5LLMNhwV0cpxIehN6FVZV1lrI9KJILlsC1HHV79+y+pnnknn6FMf/8DUKWNKhYKBT4qF/PhxIz5w7TuQ9O1/uv2Rx1aMGDlFWLOuiAiIZtbCwp6nKOlR5je/uzWZyoLjctAiUmsQSSYcACYkFmAG0VaHFwRz2a5bb/1Hd3e3UuQ3GtUg7LiusUztITOyhmql2tbauW7L9pfWbxaW8eNGTJg4UldLsTYahgPm8xkVMJKiZcteAi3JTMtJJyysVIpGRVWQmXVSOcefcCQII+lTTlmMSkCqJmhVpLxy6aQTjt2wZeuuXbsVivbKYAt+PRZWygFRwGiRIs1cqbS1jdqy9cCObbtEeNq0qZMnTqhUSmLxFjIEKVSQSCCIp1mLx2icS2FkTpJbKssf/vQPUgrQQSQA1qIZoOzRC2u2AlB7lm789IdGdbSVSuVImamwaCN46bpu0k2gaL9XMAfcaBhayPMVGLREWLkRjRUg5TdCI0DDOxMiFVB9ISIwZbykqLitwcQAwKB1BsV3XXd/d/+OHfsSjhvGpASsPRACYLYODwrooO7Q8yqu6xSqlR//4k/lQrW1I/v2K19XqVRMa+5Ssfim1180YvyIvn29f/n7A6lclrkCAIiO0bvwK55RezqRbF2zYfvzL67LZFpskhkNbmzxWgRxHATUgraIVlAUpTas35HPD7oqGVY6GhhHHBQSZD8/qgChpPXeA90I5AKlcgm2rYAM29hP8Amy+DrwDKlky4rnXzzY0w/oHX/MotZcxtOCgARQKA0eNnnSpPHj9+zeD6IXzJ0+uqujWikbRLSiq7lM7phjj37oocfKVYZISwgQxUFi1zT9QS0IgApEVSt8sKcXkZIJyrbkql4VERCUgBEAMYVVCIAuA6GDKpDmAEVKRK3ZuI01+uWJRoZNUumWn/z8N/c/uAQcZ9Kkrk/ccJ1LrD3PlkNaDiMbaW+tRaz0f03DSqMlcYgGLYBaC2sBIAEio2ZisoBGi9rIhRMhomYttTpDfr2aJSWCIHuCQgCkSBEpFCJQhK4IlkoF14VEMmHZIr6SlWFOAoBmbTZVm2X1Ef2KriYy2RWr1qxZv0WYT1h81JSJYyvVYsXT48aMPPWEY4R507ZdO3fvdd2k1p6JwIiQCJXRCkJE8BziUsX701/uCLSnrOCdoG3uDCRaIbiGc6Uo6VW9QmnASTiknCBNYGqQfGwaEdhQ5GyWHjCTTgt4HutSURwniTW1PCHlQSkHCQQ5kXD37j/43PPrQOHE8WOmTB5bKpcBCVGV8tVjFh+1dcf+P996L7jpzpGtRx05q1TygABBVas8ccLobC6zfNmzqWSaWUQUs7EJv0wTGYHR1FGZVtwIgpBMuAJS1dV8ftBxHEu18Csn/LVHCVAOOQREbCVQCl6JRacSiaDGQgJVRBFyM1/46o9XrdwI2lt01LT//ODVXiUPCCwUZr4DicbQKQg0N5FQyb/gQxtxIwxy9gxiScOh7j4MQ3qu5WcqX7fE6nUCERIx61zGveD8M0WqpsSbFEJtM3A7i3VtYU2pA6JTKvOaNZsQMNeWnjtnWsWrlKrV2bNndI5oReb167dWKh4SQX0n6SDWBhYg09g8aIMkwTMKAiOb04hAJShfHJw7+7ATTzx6cHAwoi+FhERI7DdxVoSOIhBFpEqlUntLZsa0qegkNm3bt2PbvmQiCaZTQuRU9DNKAW1Xa+08+cxq8DjRkjr26Pml4gALaPYU6sWLFzyz/Ln7H36mPFAAR5184lEiHgg6SKXC4OLjFu7du3/b1n3JRFIYhQ1T20ylMRxCUAgOgkIhwmS5VG1pTU+cOA4dd8Om7dt37Ei6iaA+OFy34VsWJtFE5KhCMX/qSceNGz2yWi7bk5hQAuqAaMdxKlV14xe+vWN3r5TL5553ytuuunigdx8R+MI0ps7IkBFMi0PzX2ZmNuIgIP9KUFhbSlBbgBTSyiBo3REyuM2LMWatlFLKEiIAUXuV/p4Dhf6D5WL/YO/eY48+/NQTj/EqFddxSYFISOexhANqzOQ086QAhGnvnm4QAccbN2GMaBTmiRPHYUKByL59B5jJL8tvQHNTjkOOq5RSpJTZt30VSb+8QhB0Md8z2N+dH+grF3vLhf2vPvvE6VPHeWXNgn7tjK2asRuBcKlUKBQHS+V8T++BwcHut7/l0gnTx1eq9NOf/6lYKtpCUgo4nxQhdRiUFkQ4kcg+u/L5gwd7AfCYo+dnkyQgpbKeNnnMlCnjnnpy6fZd+55bsx6Y5s2eMW5cZ7XCIqyUnHjiomXPrKqUhRwy/HubSdbaJ+6Kp71iuVyqlPKlfN9ATzG/7/WXnjF66iTtJX71m79Wq6hIoWgBDWEHW6NhIxrK/T37Bg7uKw/2Dh7c15LEiy44I6kCkh0HxDzTeFZXK6lEat/Byme/8N3eAnilgbe86eLXnH1yf88+cpyg1xFAVECaTJ01s9+U6l/hctSTOW3AJDV8Ul/RggC1reSLUdnsbifokC4WLrn4vOOOO045KAIu4RFHznn4kacgbC0CvvJrLSVOMN7agnyih1IDA4PAAI5kWzOIisBrb2s1H+7vHxAIcq3RexNErFRKlWqVwCEgJI1EmiGZdFVAYEIBYCeBn/309fm8p9AhBW1tLYfPnfW1L33ddcg2tgj5gkiCIOAqddiUCflSRSkYPXLEhReee+qZp+7dsemmH/z2iaefa2nJaku+FZ9tG/CVDFlFmZ5Pruvs2dfzwppNJ49qO3zmYVMPG79xS0+pVD35pFMP7O/bsHErJdz7Hnr8mCPnjxg98rhjF95++2OYholjR0+aNO6m7//ScZM+z4rjhGyBVMaddfjkQrnkEo4eNfLss04+49xTt23d+9Mf/2Hp8hcz2RZhTSAaLQtJa2EhhQil8pTDJt/07a8qZCTUWk+YOCrXkh0Y7KOgIahoROWzI0WAKsLtuY6X1mz92jdu/tynr4Nq/iPXv2fPgYNLV25oaWnX7BEGfSglAoCQYcKxraw5xNbIHCo5BxRvw2BAFMueNBVZ2mzPIbUrwmgxQoPCDMzCTK7asmX7o4+vSKYSIsBeOZFUyk177DFoq7MltvZBax10HCXlROqpgi4FNoFq8/uCilCRAhDXuLYIygHDLxcNfvbcaoNVq5UZM6ePHj2i1N9fKZdUgpLJVCo7YuO69bt373bTGUWEqIzqzNNLV+zZ0+04CQFMJ5OjRo9JpzIInt+KT+wBBKhAoFpq62j52Ef/I53JdI1IJF1V7C98+TM3PrV07d7u/lxLi+d5oIyP4esCE0Rr9fxGA6iUFkw+uuSZk0+cm86mTjhu0YaNdyeTcPJpxy9btrpUhWxb7ulnVnd394wYN/LUkxbf+Y/HCsXyBWefVC1XNm3dmcgkOUqEEPabPjB43NHaet173tnWnpk4biQpGOzv+fwnP//k8s3dPaVcJq25qohYrFokAJujVhgAE/lidckTTyNpRAfYm7J3wqmnnopuAqhg2IkMQobCAYa5oBC4qkvpXNsDjywdd8vv3nfNW6hS+vQNH7j2g5/dua8/lc6INgQ4n2hYqz9PL4dIO8PqS2Cj0sWAzgy+bL4hK1vuao3wgZUyCtuQCwAlk88+98Jvf/fXjq4uECmXBjZt3nzlm69Wboq5lgcc9XfRLyONdzE1Qqw615Ix/dwG+gtGV7p/MG/+sKurE0L2f3xKMun0pAnjXnXiebOmTxKUA72F3/zubvbVIG0XP0Rhuu++J9Zt2JFKpZRyDx7Y25bL5Vo7tQZCEjL60hKKUCg1MNDzqU99vm+weM17rrjgrJOIoLOzY9eu/e0jx3hehdAuqqg2gAjXi1JrLYmEu+K5F7r3D3aNSZ964nG/++Od48ePmTJp6s3f+3UymXGd1N69B5Y9+8K5E05fMOvwiRM6Vq/ec9Kpx6xYuTo/UOrsynraC081IkDQhlntUPeBgx//2I2A3of+452nn3ms67ptmfZ9u/d2jprgeSVAAiS7tUWdPgFwaP++A3/4052O6xIAKal4g52jxra3d+zafRASACiEBEatwVecBEBB1ppzrV3//ce7Ro4Y9YY3vHpEl/ryjR95/4c/ly9Vkiph/Nna1iDQoGb8n0Y5Ag2HGrkMw0gjRCRFVmc9SsBmCWqeIyQFISKlrMhcIpVo72xvbW9vbW8fMWrs3gP5x5YsSyaztex2YdZKKfDLFAKZ2ChKjmRqX/So0V2gEDRs3rzTSOzu3L3XEAMnTZpggGzEeKlVIpFYvXrtj3/48x//8BavlAeAv99x189/9st9ew+4rgqb/LGIYEuupbOtrb21LZfNjR497smnVz7//NpUOstaQyhMaqZdATiehwN5r6+fv/ntX6xZuz2ZTL/73W8766wTe3v2A5HfcAiDOvCG5eXmBlzX3bu/f+WLmwF5+mGTO9tSC+dO37v7wAsvrk9nssKC5D66ZIUuc7Yzt2jRvGwGZ8w87NHHlyYTSYkIagZ+qE81QwanIm5vnr/+nZ9s2rgnmUy9731vP/7YWX19u5VyyRcwMRkG8Ft4iNF5I27paGnramvpbMt1dKWzHfc98ES+UFFKWbUqiyyQOb7Jb0JiWmLk2kb+8Kd/eOyJ55RyZkwf+6mPXwdcRL+tK9T2NhF4ReSkl0E5GjTADOSOrG/MflaQYo3btNbMulIp+dxlsTAcM2vUjMKatQg7hRLfe99DYPMS1RpKPwjU6BAChsUbVh9Aa51IOtOmzxBUPQf61ry40XFdUu6aNRv6e/tFy+xZs1tbW7XnmS9gCwXaVpPJZKKtfWSh4GnNCFipetmWjHLRF4+1W7uha7OwCLIGN5HesnXnimdXJ5JpZtGag3Za4ktJCoGQk8jmSozf+/GvylXUlfwH3veW8WPbvUoFwQ0bwdTqtTYkSYtWjy9ZLl45mUsdd/SRrzr5hKeffKZc1kgkLOlUatXza3bt3AsOHHP0kSecOEcEVz+/KZVO1O4vFHSS8AEe1gDJbOvBfu+7P/h9taIRCtd/4D0drTntVQnJqMlazRP0swmkDU2SWTQzC2pGN5V9fMnTu3btTSQSrDWzJiTLMbbHtdGeMFR6j6WCTubzX7rpudXrQVdPOP6ID3/gXcVCr6nOC3uK+v7CKxGaoZeTF6lLNqIAMoiH4AIKSBWgKgwiyMAC7PP3SZhEqpPGj1FoCpqtYiCwgMfKCG8DA2kkSSVSKIBSzaQc67YiKqUYAMQDJrQHl/HFSFCJkCfC4BUG8lMnjZs7exo6+MgzK3bt2e8oN5lIbtu+65nlz6PjTpg44rhjFhaLeXIUAaAQsxFT08LA2itVSlVLV5dkIgWgkFwQsh0ExIBImhEYkRFACZKQk3STWQRG1C2tWV/sHoRQ23hSKWTR5ZZs+7PPrf37nfeqVHL0mJZr3nWlVy0gJUwBsu3KJWiqqevLsA2clUgmVr+woW+gANXBKy47/7CpEx9ZsjydaxHRiiiRpO6egaUrVgPLnGmT3/Xuq5Yvf66nt89x3GCFIKIiRQRKKSI3qJVwEETrXK7tqaWr7r7vMXSSUw+beM073lwp9ltRV7u1o4jJbZk0AwmbFI8DIiAeCqeSCVLArFMJJ5tK+BpuhEgoIKwJkZQy24TWRKQGi4XPfP6m3d1FXR54zYWnvefqK7VXUo5fKIqEqGzEhkOUOr9yg26IdbDNMjGiNp0dQBjQQxEShUzgAYlTKhUnTxp/zTXvLpXLCCpCdNJ+pS2K8QS0KEGtvWTSve66ax0lwiyIjObsBkAG1ICmCs3EdVrYI8CKULlcfNvlr2npzB3Y1fer3/zVTZviMCQn+ftb/17Kl0Eqb77y4mwqXa2AGLRR7IOYRzGtArSBaTUjKEQEIm0ROwE0rhUjMAGjaEIWqCJJsTBw5MJZl7/+dYP5ApErhotvoXZlthVmncq0//LXt27dvFdX8eyzTr/g7JP6e3cphSGJERlAG68gGFEHLJlM7d3Xs+r59QAw9bDJe/bsXbdhSzKVQttnVCGpx59aLmVpzSUPnzP3scef1qZwL+6Haj8iAaAgwwJIkM5kb/nFn3buGdSVyqsvPOOE44/o7+tOKBQuEzKzp7W2mjrW2oyFm5tnEGRNDiUGB/pe/4aL582bUy6WjSX7xB42Trlf7aJYe+l0ate+nhu/8O2S51ZLxTe87sKx48doYb8aKA7UIeC/ZNC1glzG+SEiVynH0x4IA5DjukQJchxUCA6JAg3lwkD35a+/ZPOWjYP5PKBSyq1WK9YtVw46CVKuchJILmMSXdV7cO85Z5+aTKmD3d1EhEDW+EAAhJTjKNdxkuQkUbmgFCMUi4XB7n3veOtFZ77mzGJf4ctf+f6e3X3JZFJEs3Ay3bJ6zaYf/uhXqNwZsye8/9qrysVezxPHdZDYdGshEnRcEfKqVQaNijKZDIAWE2yjqxynqqsghKKQHMdNOm5SOWmkpHLcKuuKLl188bk7tq0D0IBI4ACQrlYBwWPNAqQUiygnfbCv8r3v/1wwVS0OXvuuK6dN6srnB5RjCA9Bj2mL30cb/gX6T55XefKJZwFdAHxm6SqtRSm7NsFTmVTupRc3bNu8y81kDmzfve6ljclEmlnXCFkhADqKEoigGQBVlbUAErki4rjO3oP5H9zyO5XMiJf/j+vePqarpVwoJBMZtKliIlLCwtoDUhqISAESoAJyBBUqd7B/cOK4kSecuGjTxvVEShgcRShkCr4UOYTKCCEya2Ytgm3t7StWrv/Gt37uJDPVah4VmjDSAEBoIslhRUf/CYMOevKRD/YAQqVSHujtbW9vYQdZ0NOVngP7+rq7D3Z3Hzyw/+DBvYXB7je/6aIzTzv54QcfTiddr1rs6zmQyyWBFDNWKsWB3u7+nv39B/f39x/sGzxwsGfnCccvuPqdb33mmacNaOKVS/m+g22taWZmIYfUQP/Bvr69vX17+3r39R7cWyoNTJ829jtf/8Q1H/jA1k27Pv6Jrz/+5PJMS044SUSkkAVaW7v+fPs93/veL6tF76I3XPifH3kHSOng/v2lfNEr60qxUhgodB/YB1Q574Izc6PHD/YVX1y7yXVTpqCuXC5US4MdHe1cFWEu5Pv7erv7+7v7+w/09uwf7Osp53vedOXr5s6fvXzls6lUkkUPDPZWisVsNqcrFcdRXqWQ7+8B1sw629L2xNPP/frXf3BzuY7O3Cc/fn1Lxu3tOVCtlIUNpEUNdxNfdc1LppMrVq7t68tXqtWnl65yEylhDaKFmVkrUr29+UeXrIDMyFXPvbR37/5UMg1cq9WJiIiFfJ/WhZZshsvskqpWBgf6D7LHwtza2v7AQ4/+5fZ/qGzr2LGjP/bRD6KU+/t6K9Wq2d4HBvpchelsTlc1sC709wz07OvvOTDQs3+gb29fz66WLHz0ox/s7+3Ztn2nm3Aq5XJPz95EgjJt7dnWXP/AgWq1ZOEWR5FCEKdareZau/5x98M3//gX6Y4RzCygw9J+IRHQwkY5GOXQpcDAdkAO9exAWGnWI0e0nHzCvHdefSVl2kDL1W96/QnHHKNQsWhBSbg4dfKEibMX7tm6ZeuW7QnHHdnVsvjo2de+901OWw505crLLzrumGNstxAAx1HtrbnDF8wBSr344non6XpecezYUeeesfjNV15BqTSIXPe+t59xxvGVfKlULghia0v7mDFjxk8Yt2f/7m9/43v33vdIb2+xrX1EVVeJCIUEQKGIhnRL1+/+cM+69Vve/OaLLr7sdcceu/jOf9y9etULvb39iURi9KjRs+fMPPHUk0aMaP/LrXfcdus/tm7dl8y0MVcAcNKEUaee9Npzzz4LFOZGuF/85If37zuolGOEY1VCjR83euLMIzatW31gf4EwQ8hz50w7/eTjFixaBLp/3NQpH3j/e++6+4HtO/b3DBQ8VLnWrl/95jblqCtef+HsRcf88PtfuvmWX27Ztqe/t1gqVUk10KELVWMEXDe1bfv+F9duHTt25IZN2xLpdhZT5uiYKEYlkg8/seyqd77l2Rde0AioCFhRmC5GZp3NJmcdPvG0UxYfPn82VKtTZ8/80Ieuue/Bx7Zs3p0frABAJt36/Zt/yYyvufDcY0858fvf+8LPf/G7rbu7D/T0ZjK5WYfPe/0l54+eOhUqxaOPWnjzd/+rWikxA4AnwOl0csaM6bmRM3/0/a9VqpwSb9SoruNPnHP5616baOl45zve7iTS6zft2LZtFwIJMhCCKEIBlpaWzl/99i+jR0543RvfanqBBqKFIX70ckWyw5VgEaEWRgAV9JgSEFblav7kkxctmDdTKpVqtep52k0kUum030xHHEXsVatab96y574Hl2iW445ZtGDhXAVVXS0zCzkqmUz6SC8qclgqlWq1p698+x33eCzVqnfS8ccunD/bK/V7XgkBEulUOpWxtbvk5AuFXbt2r1u/4aX1mwoFncu2KdexmimaARSqUEyECMrFAVfhwvmzTjpp8dy5s9xEUuuqUsqr6l27d69YuerxJ5bu2n3AdTLJREZAAD0RPvfsMyZNHFcuDrCuEkAynXZcR5HfH1O4Uql4gus3bn34oaddN+M4cN45p43saikWewGEQaVSOa7iAw8t2bJju5tMoZCwzud7jpo/+7TTT5458zCgxMYtO//0p79u27HbcRPkt4SI0kp9bRNCpP6+nosvOmtEV9stP/vv1rYRWnNUdIuItPZu/PSHf/2bX6/dsD2ZzJnd2d/rnKpXGTGq7ZyzTs0kVLlQBGEtnErnUCXuf+DRrVt2O4mEiCBXy6XBIxfNX7x44czph4mG9Vt2//r3fxozevS5Z53hSNUrDTAIIyRSKduzWAsCKMRSucxA99736IbNO1DRnNmzjzv2CORSpVRyU1nlZrbv2HvffQ85yhXw4X6rEsSmsPDGGz+z5Iklf/3bva2tXToQD7SQMYtRhDg0g2ZfNjUqZCbCpVJJV6vkN63TWotoBLHEJREkclDIddOZFmGplKulUpmQHYcQlMfseTqUxSFWyvAHKZPOGdpBpVzU1YIiZWrKtdYSiGSJ1W1wHcdxkkgKjDYS+aXjpieEEQQCJDRV0FgplavVsptwsi3ZVNL1PF3IFwcHC0CUSqWSySQwawZUAKBFpFQoeh4rnx7JApGidPSV34mUm05ljRhFqTjA7KFyrIoag0KVSiYp4TAzCBhKS7FYZGGNgiTAlHQyjnKYtQdefftKIr9C3hRwswfEiG4g5+hDJaCUyyyO0swa0PHL6DhMQoHSWheK/cCa0LHNvUQAVC6Xcx1V1cIghKAAy8WSxxoVADGB6yQymnWpkAetSRESMovWXqCBYpiMDiEzJ9NZVI6IVKvVSqmEKERkDnDXTaRSGdGK2fNV/IwOCCuHQNjzPNdxWBDAMenTiP6WoV7KoRi0IqxveWv8PEEgVORDk4FavVUvNpXpSCKaxTPxhHF/0AQELMIa/EbxDIKoTBWd+AI/ZPvMI6ATrFE0GX1/IbCAx9qQDUy+x29LSgGd1Zd79Q8ZQxjXBr0XIkVIbBtn+ZCAaZQlTOQgOLbRBAKxr9eLCCAe+BpFAqI1CgOiaS0sQOIr1BOi1tqK/5pdRkgRAgqzJ1psO0oQAdYclzcI6sMt7omOkQazmibIZiEZ1FaRI4waNCIptG0zfW0Xy7RCAiMyJhISfREQRANozSIhJcVRqACEoQps2lGYaNX0RyUjaxJ0Bbdd/iwpXGvWfk9QBYZ0hkwEgKw1g1YGZ/JbFtkaHEKHWVhrRSKoxO+IhFbATQCQD62msF6xD2yHDkAAzdq2X7UgfdALwigYgGgr68SgWbTtISVe0BYrquHPWqMiADZd4USARbMXkTcUXxY54EmjL6ZHtr2YryAIwkJWnMn202MQZm2kJwJNdKUUgLBUxW9BAIzRVBRrz9BKUWtLroqKZhhk1uj72mlgzbaLhfjNPhlEIirb5nnYsDlBTB6UQRvpjwCO8CefI62OzK+YCEWb7reBzhiaNgOaPUQi087RlJKRA4SAItrUnYiIPe6Cpl5WJCsgkEDQSFyzLeLwNcKEtWZfiVoCuV8jUYlie3QjCPmcOUAU9NjzjNo1qkAAzOTDrSZiwM0xgDeS0qaOwLfmIYQyD5VtFxGfDUR1wt4rfp94EmGDThqDQ6JAutW0rvGZAIS1spOIjKIRQTNriaqpiqW4oJWExICTYbX2ICqFGFGElIg+mBZgQgJwhLUIkFKm76ERoycrFCyCNuFn3XsCjohyUeiMIgIDiuntIMjRxjmhKIsP2EaEzgCFlX+8+KI51jJIqIbsKyAMFKTnLNyhfcYL+fSviIKR4YvZnByIGEUHRjBqUCZJGtVA8nsChcTQoGeFEGgIO0VJnXhTOE8mAWVJPX5VqG1EZjQlCK38IftNtpDJCOj43Gy/9bWp3MNA+RsjPdj/JQX/einlQKs4KvSFCOyfwxJkcYUifa+CE1+idaBh9aGtaWC/Aibsb2J1csOmBwyR5q1Y08Xa6uiJWIUes5Fre6ihhNCN9v0iX5zcyuL4NZS2KgP8clRpIDSNICKKECQwetsQ2xc9YqvNhlaDNJQQD+/eKO9AVETZPgVE9U7B172P6DBiTRtYmwhUZFRjTAMcq06oAr1MAtChziUEPGwf0TLtmH02sEjI/kMfKbfqcBTVKBYkEmbNOpKgNjuvORhRAnErQQYrhyO2TR5Eux4apydgwyvTLDsSGv6rOHTDZE2NNmGkIpcivcyHqhqvl4YH1CbPBECIylb4WOExYo0iGOvNGMhlN5Q0D8k34TcrM3um1b1JbjIDsMXXTSENQY1SVExyyubJaihU2JDxYtBTFGxYp1kDjPrzFO31iCIktlmLubtIeiw2qWLYp4ROIJYppgeXVE0j1zrg1m+DJwSBuLd5y8xk6V6CYU7OLwA1/wUPUGNAIwYEsGq8SqHhJ5g4B0N5pJgVxV9fUKqntVaKKDIVbKXGo2K+eIg7tKd9YTsgg5dErRdD4pVgjRS0RQP8n2NE41HqNTaN5qeN90SCvRMJkDWbSRcmVaPpH1N2tK0qWMAqphpZTT/IYwRUaK2VEEwzVt+Vs/pZbHUGzX4biJsKDbEOEU2pqTEgrBFsZ6vILoRKBIS9gIEkYYsgMWLJ0R5ftukGoALFQBoi5VmGzuJ3EABRgOH+TKaOVUx4zaFGOjAbdTYE1hKqzVHQYJN878w2bTIpOfNLYbEwAAOachdQYYEH+txl2+Y07AHOWgd9DoJmVn4buzrSnHlqCogVsQ9wREKY5NAFzzG+98Tk2OoV2RrqAddfwfRnxMBpM3lRMLQH9tEPsbQ4q7SKgThyA9aVAAiaHqlGN8+nLvpHKhrlAWVV4ShQ+Q/VplkYNCi0p7YhlNdOLtYqrHmmYRlSTSdoEWMTQRVqqDUaaO5H7tyxpEFT/oBW8FQDojCSH4ObwAOZWYuAwV4CGgYAM1cBKegha/lACEgaBP3YBk3AhXW6/D5P2Eq8muZ0vocNIijMyvrBgn6mPkh5+CahrS627zO8wkZb5k7rkibo9yQgiG6nw0qQvlzToHBFRXI14T4KjbqFxAT2LbKv7fYkYRM425I60DA255/hBgmLtiKwyD5S47dStQVFGAaHASmNrbStx2FFLNs+1nbvMKGaEdY3mq1AgRAsen5NMws7Cll0KF1rOoCbbq1gtPU9LVaRC1D5HGAEEL93MpFl/HNExYr92RMQFqPBzmLa+YloAtLikWmPJWS+zrcwYhErSSqG6kwm1GJmSzU2rUyEjd6wQXl9vDVaF0qBmCxY/M007mMb2thZZgEBpYNOGSiahciWKGrwWXHC2nQt8LRHaO4ToCbalFogxepVmxMROFZkHdpJoBAd8oYPAYdujpePLl6+hOIQP1zHQYChyMAiL8dA+7/1QP/6k/2fH07TKP+Vgf/XPhyrWDnk3/7ffKB//cn+zw9qGmVz/G8aTYNujqZBN0dzNA26OZqjadDN0RxNg26O/4fH/wjYzlB/q55GAMdx6gX5iILELA/1k+CHPkIv9d9CNhMb+yvCkI8U/UnDj9Vcc/gug5GvNn2/h+TxGuKA52lEcBxlk/ONPmZ72zb4FYai9IbNV3eF6GcaPkJAVdC1JBZCy7uKqiyQn6m2tQWmDuOVTcj/ZoMmolKp7Gk9orNdALq7ex1HpVLJ6EQXCuVqteq6biaTNK+zUChVPa0UpVPJIH+bL5SMTaRSSddxYtq+Vc8rlcoi4DgqnUoGv8oXitWql0wm0qmEuXg+X/S0dpRKpZIBty+fL3haB5QaESGkdDr5SqxZa+7vz2dzmYbSbEQ0mC84jupsb9WaD/b0a+ZcNl2/IAcG8+au6pdrvlDyPM/UEGnNhJjLZaA2+Rz9DPiZ0UwmFVy/UqmWyxUByWUzUeJXqVwplSuu45gJQYRKpVoslQkxmUwkEq7WnC/kmSWbSUWov/+OzfHfmykkonyhOP2wiZe+5oxypUqIruv88S/3bd66K7BdEXjtBadOmzHliSXLH3p0WUtLxvP0xa8+bdLEsX19A7f+7cG+vkHHUSLyutecMX7cSGa5+/4nXlizKTBQIiyVKnNmHXbumScQ0s7d+2694wHzRl3HueQ1p0+cOPae+5Y8s+KFXDaNSJe99ozRo7r2HTh46x0PlssVAEgk3MsuOmtkV3uhWNKaRSSVSmzfuff2vz/sus4wjAVE9KpeR0fbFZee87s/3d3b1+/UrjRjzSced8RpJy0azBcTrtvV1fbU0tV33bckahmEWCiW33jZuXv2dj/wyNPZbDq2T7/uNWdMGD+6WCxVqx4Lr12/9ZEly13H9Xtl1HzG8zwRTCScgz19f/zL/eYAKZbKJyxecMLxR5ZL5V//99/zhSIpRYiFQvGYRfPOPvOE3bv2/vmvD1Qq1UqlevziBaefckyxVH5m+fMPP7Z88qSxF53/qlQ6+cfb7t2xe1/CdV8hi+N/lQ+NiKVSeea0SZ//xHsfe3Ll9378h+/+6PdLn33xS5953+RJY0ulqk8TxYceXTp90tiv3PjB6dMmFgolx1GPPrFi1MiOp5e/MDCQD97Zg48uPfHYhQcP9q3dsDWZSASvnFkSicS69Vu7D/aeeOzCBx9dGtyAZn7w0aVHLZj1lRs/MGZUV7lSZebHnlo5elTX40+urFQq5mytVLxHHl9+xqnHbNux5y9/f+gf9zz+2BPPLlo4+2VJukRYLJePO2b+G9/yxmOPnlsslqmWMzkwmD/7tOPe+/ZL//vWe37wkz996+bfPvn0qmuuviwRuX9ErHq6s6P13W+75I2vP5dC2d1wPPjo0hMWL+jvz992x4Mrnlt7/tknfelT77MdvP1vNJ8ZGMj/+Y4H7r5/yb0PPrlw3sxEwjG+RCqZeHbV2r7e/ivf8sYzTl2cL5QUETM7jnPtOy475biFDz66tFqtAkAymVjx3JrBfPHV55y8bsO2VCqxa8+Brq721S+s3723O3Y2/r9l0JVK9bp3X750xYt33vt4Mukmk+5tdzz4wppN17zjsnK57JcrSvfBvmefW7PkqZVf+tS1iWTC8/Sevd179nXv3LXP87zghe3avf/Awb6du/YNDhZiXdeJcDBf2LlrX3dP367d+6MeZPfBviVPPrtm3ZYvfupa1szMu3bv37u/e+fu/VEq485d+w729G3ZtmvN+i1btu9a/eKGH/z0T46jhn9Grbm1JXfYlHF33/GPC8891Zwkkd/qbCZ97Ttf/+s//GP1CxtSqYSj1B13P/pf3/o5RSjQRFgolk458ai//P2hEZ3t8+ZMK/rtdoKxa/f+Awd7d+/Zv3nbzmeWP3/9Dd+cMnnc1VddFJ2KXbv3dx/s3bZjz5p1Wzdu2bF+4/bv/vC/PU/7NYvY09u/c9fex+5/8OJXn9bZ3srM+ULx5BOO7D7Yt3nLzl17DgQTUq163/z+b3bu2nfpa8/YvffAsYvm7di597a/PaTo3wwz0L/RmqtVb+TIjulTJ6547qXW1qwh4ba0ZJavfGnOzKnt7a1VbY3VcZ2WXOar3/6lZv7Eh94+MFhIJhMJx0kk3FopUddRKpFwGrpxRJRIOI5SiYQb/Xki4SYS7me//MNxY0de967L+/oH06mk4zj1HyOlJk0YM3XK+FNOPOpNbzh/0+adw/uLRFgolBbMnVEqVW75xW1zZk09fMaUYrlsLIwIS+XKzOmTctnM2vVb29tyWjMiplPJBx9dVq5Ugr1ca85mUkfOP/wXv/vbnr3d5515Yrlcia1Y8+yu6yQSifa2Fma+/e8Pn3Hq4kwmbS5rH4Fo3NhRMw6beMxRc9/9tku27tgDtf5PR3vbXfc/XqlUX3P+qb19Ax3trQvmzrjvoadaW3Kuv3pFJJl0ReRbN//usovOOvXERSceu+Bvdz/a2pr9t9M6/p3riZnTqZTjqlKpEq1QKxZKqVQylXQl2CBZHKW09j722ZvOetVxl110Zk9vv1IqdrQFZbxR17P2AwB1JF1mTiYTvX2DN9z4/SsvP/+MUxf39g3ELm6Jp8zHHT3/wnNOPueMEyZPHOs4anheDgIy8xHzZzzxzKplK19c/cKG8886sVSq+IsQmbkll2XmSqUauZS0tmSjMVmxVJo3e/ruvQdWv7jhtr89eMKxCzs7Wquerm+vAb54qVLU3dObyaSymVQUsvC0PnLh4Reed8p5Z54w/bCJrqNqO7SKUlQolH/357uvuPQcRDjxuCM2b921Z193LFTQmltymSefWfX3ux/7ztf+84lnVu3asz/573Od/ycYtChF+UKhWvUymZRlHCOISC6XLpbKxVIZI+UamjmbSa9Zv+Ur3/nFx/7jbbMPP2ygzq+oH8VS+RUtLa1bW7JPLV3945/f9vlPvHfc2FHFYolivXgFFNGtdzzw7Zt/963v/ebeB59UarjeCABQ9bxRIzvnzZkxoqv93DNO2LPvwKknLWpva/E87c+A6u0bIKJkMhGYrwgc7O2PCoBUK/qk449wXefVZ59MRCO6OhYvmlcslmq6DdWefsKSy2YqlWopspeLSMJx7rp3yTe//5tv/uC3t//9YVMjGFveLbnMnfc+7nn6qjdcMHPapIceW5rNpOtBQBFxlLr/4acG+gdXPb8uk07xv9ua/50GLQKO4+w/0PvCS5uOP2ZBX/+gUVkeGMwfv3jh8pUv9fYOur7HaZDpqud1tLX8+a/3P/Dw01/53HUtuYxtWBGZYh8WtRLrsw+fGtuBmKV+X2cRT+v29txPfvmXl9Zu/tKnr3WU4ojSQvC3qWSio721UCo//uTKllxmmDdIRPl8cdERsw4c6M1l07NmTnlp7ZZsJn3MUXPy+RIRmaut27D1YG//EfNndvf0EWGxVCai66+9MpfLGFfBOGZjRo/Yu+/gnFmHKUWrXlh//lknxlDt6KOVSuViqXz2acctX/li/0DeiUyjZkkm3LbWFhB4+PHl6XQq5oszCykaGCz86vd/v/4/3719594dO/e5rsNBz7m6xVMuV+tPy/8XXQ4RSaeS3/nh72ZOn/Sm15+nFDmOevtVF40d1fWDn/wxkw1XvFIqlUw4jsMi2Uz6S9/8OSGdcOzCfKEU3aSVUpl0MpFwlVKEmM2m33LFq8lqrQMiJhJuJp2MlqMCgKNUOplwiBDQdZ3PfPlHY8eMWDB3RmyTdhyVySSVowBAIY0a1XXNO1/vDP0iRSSdSZ1w7BE//+1ff/vHu377p7t+/MvbVjz30uWXnKOUrbkgokql+o2bfn3Jhae/6sRFINDemvvwdVd1dbZ1H+xzHIWIhWLptJOPXrt+y80//dNv/3TXb/94189+ffsJxy6cNXNKuRx4L+Gzu44a0dn+6Y++qyWX+f4tf8pkUkEkZz7jug4CKKXa2nLXvuP1Zl/wK5sxmUg4SmWz6YcfW37Lzb997IkVmUxSKZVOpxzVIAJ2XTebTSv1PyXlrCZPmfpv/HrXdXp6Bp5auvqEYxccu2jeoiNnJxOJ7/zwvw/29Jmww1jG6y8+e8rkcePHjlq/YWul4hVKpXUbth595Jy77ltSqXhBZHbFped2tLfmcpkjFxx+9JFzFi+a19s/8PSy55VSpVJ5wdwZ555xgtY8oqv9+Zc2BDj0FZeeO37sqDGjR7y4dhMiGBhk3pxpf7/nMVMqp1mSSffKy85PpZKd7W2LFs5adOTsxUfN0ZqfeGZ1Q1l5k4y48NyT5yyYVRjI7957wHWdubOmzZ8zo601m0onX3hpo9nVksnEpq07123Ydtbpxx61YNaxR8/fvHXnzT/9c8J1iKhcrkybMuF1rz2TEHfs2scs7e2tp5+6OJ1MTJ40bs26LYP5ojGmKy49t7O9NZfLLJw38+gj5xzs6f/6Tb/uH8hHIeGa+Tli9jFHzUkm3Meffo6ZFalCsXT84gUnn3DkmFFdB7p7d+zat+zZF4ql8uyZU1973imep0eN7HxhzSatbReYSqU6ZfK4Sy483fO8saNHvrh2U6VSpX83yvHvL8EyKG+xVG5tyYrIwGDB7CLRxAEReZ7nOEr8IvNq1evsbMvnC54XtOoCRVSuVB1HGUkkEKhUq8F+TITM4nleMpHQtTntqhFT82XuPU93drT2D+RjGZBypeI6jrm4CFSq1YabVk1WRevgyoTIIpWql0omYkn1YrGkNbe0ZCoVr1AsteQy0YtorRUR+HXHRFQqlxOuG61Ejj57qVwuFkq5XCbmCcTnB8CYYLAmich05TNXVoqM22P8vWQiUV8KbS6STCb43530/p9i0BCIYJi3HpFDiB7fvhBMTSpbkYpF+rE/J4pTF8wXxRzrOjEdrFa9GMb8Si7+Ch82dgNgC0XRGJPRmHzZi9RPUXB7pm9ow2gh9ghxPZOhUZuGt/2yv/r///gfQU6KTnHDdxkKCEX+pD4jFbzmmu4kdd9V12MKY6/W9Lo8hIu/woetf/dGSyVQHXklFxnKxM0/tJZhlsFQxof/5G2/7K/+3woK//Vl8P/RizdH06CbozmaBt0cTYNujuZoGnRzNEfToJujOZoG3RzN0TTo5mgadHM0R9Ogm6M5mgbdHM3RNOjmaI6mQTdH06CbozmaBt0czdE06OZojqZBN0dzNA26OZoG3RzN0TTo5miOpkE3R3M0Dbo5mqNp0M3RNOjmaI6mQTdHczQNujmao2nQzdEcTYNujqZBN0dzNA26OZqjadDN0RxNg26OpkE3R3M0Dbo5mqNp0M3RHE2Dbo7maBp0czQNujmao2nQzdEcTYNujuZoGnRzNEfToJujadDN0Rz/3x3/Pz+4WPS/nLkQAAAAAElFTkSuQmCC" alt="Ledger Wren Online Academy logo" /></span><small>Ledger Wren Online Academy</small>Clean Books for Nonprofits</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 units)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a unit as read records your reading only. It is not graded completion and it earns no certificate — graded completion is separate. See “How grading works” in the overview.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course units"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. The advertised course hours will be set after the pilot.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Program overview</span><span class="badge">6 units</span><span class="badge">Self-paced</span><span class="badge">$147</span><span class="badge occ">Preview course</span></div>
+    <h2>Start here: how this course works</h2>
+    <p class="subtitle">Read your nonprofit’s financial reports, spot what needs attention, and brief your board with confidence.</p>
+    <p class="lede">This course trains you to read, check, and explain a small nonprofit’s monthly books and board reports — so your board can make decisions on numbers it can trust.</p>
+    <p><strong>Price: $147</strong> for individual enrollment.</p>
+  </div>
+
+  <p>This course is for a <strong>new nonprofit treasurer or staff member</strong> at a small nonprofit that <strong>already has a bookkeeper</strong>. You are learning to read the books, check them, and explain them to a board. You are <strong>not</strong> learning to become the bookkeeper. Your bookkeeper closes the books; your job is to know whether the close is right, what the reports are saying, and what the board needs to hear.</p>
+
+  <p>You will learn by reading, working examples by hand, and then doing the same work on a real-feeling set of books. There are no video lectures to half-watch. Everything you need is on the page, in order, and every unit ends with exercises that are graded against a written standard.</p>
+
+  <div class="outcomes">
+    <h4>The three questions, every month, in this order</h4>
+    <ol>
+      <li><strong>Can we cover payroll?</strong></li>
+      <li><strong>What grant money is still available?</strong></li>
+      <li><strong>What does the board need to see before it makes a decision?</strong></li>
+    </ol>
+    <p>Every unit in this course serves one of those three questions. If a report does not help answer one of them, it does not belong in the board pack.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you leave with</h4>
+    <ul>
+      <li><strong>A board pack you built yourself:</strong> Harbor Light Community Arts’ April board pack and one-page summary, with a plain-language walk-through script you can use at a real board meeting (Unit 6, the capstone). March is the worked example you learn from; April is the month you build yourself.</li>
+      <li><strong>A treasurer’s checklist</strong> for the monthly close: what to ask your bookkeeper, what to check yourself, and what to flag before the packet goes out.</li>
+      <li><strong>A Ledger Wren certificate of completion</strong> when all six units’ exercises are passed and the capstone is passed — reading progress alone earns nothing.</li>
+    </ul>
+  </div>
+
+  <div class="warnbox">
+    <h4>Read this first — what this course is not</h4>
+    <p><strong>Ledger Wren does not offer payroll.</strong> If your organization has staff, it keeps its own payroll processor (for example Gusto, ADP, or QuickBooks Payroll) or its CPA for payroll. Your bookkeeper records the payroll summary to the books from the processor’s reports as part of the monthly close — that is bookkeeping, not running payroll. This course does not teach you to run a pay run, file payroll taxes, or prepare W-2s or 1099s.</p>
+    <p>This course is not tax advice, legal advice, or audit advice, and it does not prepare or file a Form 990. If a question needs a CPA, a tax adviser, or a lawyer, the right answer is to say so and refer it — not to guess. It does not teach grant writing: Ledger Wren tracks grants; it does not write them. And completing this course does not promise you a job at Ledger Wren Financial Services, and it does not include a free review of your organization’s books.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>Your running case — Harbor Light Community Arts</h4>
+    <p>Every unit works from the same fictional organization: <strong>Harbor Light Community Arts</strong>, a small nonprofit arts organization in Indiana. All Harbor Light numbers are <strong>fictional</strong>. They are not a real client, and they are not any real organization. The case covers the month ended <strong>March 31, 2027</strong>, with January–March 2027 as the year to date. The capstone covers April 2027, and its source packet is in Unit 6.</p>
+    <p>Here are the figures you will work with all course. You do not need to memorize them — they are repeated in every unit where they matter — but you do need to know where each one comes from:</p>
+    <table>
+      <tr><th>Item</th><th class="num">Amount</th><th>Where it comes from</th></tr>
+      <tr><td>Operating checking, reconciled</td><td class="num">$18,420</td><td>March bank statement; reconciled, $0 difference; one $500 check outstanding</td></tr>
+      <tr><td>Credit card balance</td><td class="num">$1,240</td><td>March card statement; due April 15</td></tr>
+      <tr><td>Cash available for general operations</td><td class="num">$12,300</td><td>$18,420 total cash, minus donor-restricted $4,120, minus board-designated reserve $2,000</td></tr>
+      <tr><td>Next payroll</td><td class="num">$6,800</td><td>Due April 15</td></tr>
+      <tr><td>Cash after payroll and card payment</td><td class="num">$4,260</td><td>$12,300 − $6,800 − $1,240</td></tr>
+      <tr><td>Average monthly operating expenses</td><td class="num">$8,400</td><td>Year-to-date expenses $25,200 ÷ 3 months</td></tr>
+      <tr><td>Months of operating cash</td><td class="num">1.5</td><td>$12,300 ÷ $8,400</td></tr>
+      <tr><td>Year-to-date revenue vs budget</td><td class="num">$28,900 vs $30,700</td><td>$1,800 behind — ticket, donation and fee receipts landed in April, not March (timing, not a shortfall)</td></tr>
+      <tr><td>Year-to-date expenses vs budget</td><td class="num">$25,200 vs $26,300</td><td>$1,100 under budget</td></tr>
+      <tr><td>Net, year to date vs budget</td><td class="num">$3,700 vs $4,400</td><td>Revenue $28,900 − expenses $25,200</td></tr>
+      <tr><td>City Arts Fund (reimbursement grant)</td><td class="num">$10,000 award</td><td>$7,500 spent, $2,500 remaining, period 75% elapsed, report due May 1</td></tr>
+      <tr><td>Workshop grant (straightforward)</td><td class="num">$5,000 award</td><td>$2,100 spent, $2,900 remaining, period 37% elapsed, 42% spent — on pace</td></tr>
+    </table>
+    <p class="small">A note on the numbers: $12,300 − $6,800 − $1,240 = $4,260. $12,300 ÷ $8,400 = 1.46, which we state as 1.5 months. $2,100 ÷ $5,000 = 42%. Check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+    <p><strong>Accounting basis.</strong> Harbor Light reports on a cash basis for revenue: money counts as revenue when it is received. Expenses are recorded when they are incurred or charged. You will see what that means in Unit 6, Lesson 6.5 — with the City Arts reimbursement. Most audited nonprofits use the accrual basis, under which a reimbursement grant is a receivable. Harbor Light’s cash-basis revenue is unusual — find out which basis your own organization uses, and say it out loud before you present any pack.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>How to submit your exercises</h4>
+    <p>Every unit ends with exercises graded against a written standard. Submit one message per unit, using the template below, so your work is easy to find and grade.</p>
+    <table>
+      <tr><th>Unit</th><th>Submit as</th><th>What to send</th></tr>
+      <tr><td class="num">1</td><td>Text</td><td>Your net-asset classifications, your answer to “why the P&amp;L alone misleads,” and your three-questions check.</td></tr>
+      <tr><td class="num">2</td><td>Text</td><td>Your reading of Harbor Light’s statement of financial position, your “ours to spend” calculation, and your outstanding-items list.</td></tr>
+      <tr><td class="num">3</td><td>Text</td><td>Your variance table with written explanations for every line past threshold, and your timing-vs-shortfall call.</td></tr>
+      <tr><td class="num">4</td><td>Text</td><td>Your cash-available calculation, your three-month trend, and your forward projection.</td></tr>
+      <tr><td class="num">5</td><td>Text</td><td>Your grant tracker for both grants, your pace calls, and your tier decisions.</td></tr>
+      <tr><td class="num">6</td><td>Text + file</td><td>Your April board pack and one-page summary as a file, plus your walk-through script as text.</td></tr>
+    </table>
+    <p class="small">Name files by content and date, e.g. 2027-04-board-pack-harbor-light.docx. Do not send passwords — never share your organization’s bank or accounting logins. <strong>All assessed work in this course uses the fictional Harbor Light records only.</strong> You never need to share your own organization’s reports or books with your grader, and you should not.</p>
+    <p><strong>Pilot submission route:</strong> during the pilot, send your submission by email to <a href="mailto:hello@ledgerwren.com?subject=Clean%20Books%20Pilot%20%E2%80%94%20%5BYour%20name%5D%20%E2%80%94%20Unit%20%5Bn%5D&amp;body=Unit%3A%20%0AExercise(s)%3A%20%0AFiles%20attached%3A%20%0AMy%20answers%3A%0A%0AQuestions%20for%20my%20instructor%3A%0A">hello@ledgerwren.com</a> — the link opens a message with the subject line “Clean Books Pilot — [Your name] — Unit [n]” and the submission template in the body. Replace the brackets with your name and the unit number, paste in your answers, and attach your file if the unit asks for one. This email route is the pilot submission route.</p>
+    <h4>Copy this template for each unit you submit</h4>
+    <pre>Unit: ___
+Exercise(s): ___
+Files attached: ___
+My answers:
+___
+Questions for my instructor:
+___</pre>
+  </div>
+
+  <div class="outcomes">
+    <h4>How grading works</h4>
+    <p>Reading and grading are two different things in this course. <strong>Reading progress</strong> is what you mark yourself in the sidebar — “Mark as read” records that you have read a unit. It is not graded, and it earns no certificate. <strong>Graded completion</strong> is separate: it is earned only by passing the exercises.</p>
+    <ul>
+      <li><strong>Figures and source ties are checked by rules.</strong> Every figure you submit must agree with the case records and with every other figure in your work, and each figure must be tied to its source record. A figure with no source is not graded as correct.</li>
+      <li><strong>The board summary and walk-through script are graded against the rubric.</strong> The rubric is printed at the bottom of Unit 6. It judges plain language, the three questions in order, and whether the summary says what needs a decision and what does not.</li>
+      <li><strong>Ambiguous cases go to a designated reviewer.</strong> Where the rules and the rubric do not settle a submission, a designated reviewer decides. The reviewer is named before the pilot opens.</li>
+      <li><strong>Certificate eligibility:</strong> the Ledger Wren certificate of completion requires all six units’ exercises passed plus the capstone passed. Reading progress alone earns nothing.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">THE MAP</span>Six units, self-paced</h3>
+  <table>
+    <tr><th>Unit</th><th>Title</th><th>Pace</th><th>Answers which question</th></tr>
+    <tr><td class="num">1</td><td>How nonprofit books differ</td><td>Self-paced</td><td>All three — the foundation</td></tr>
+    <tr><td class="num">2</td><td>Reading the statement of financial position</td><td>Self-paced</td><td>What is ours to spend?</td></tr>
+    <tr><td class="num">3</td><td>Reading the statement of activities against budget</td><td>Self-paced</td><td>Are we on plan?</td></tr>
+    <tr><td class="num">4</td><td>Cash and months of operating cash</td><td>Self-paced</td><td>Can we cover payroll?</td></tr>
+    <tr><td class="num">5</td><td>Grants: tracking award, spent, remaining, and pace</td><td>Self-paced</td><td>What grant money is still available?</td></tr>
+    <tr><td class="num">6</td><td>The board pack and the one-page summary</td><td>Self-paced</td><td>What does the board need to decide?</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">THE RULES</span>How you pass</h3>
+  <ul>
+    <li><strong>Every unit</strong> ends with a passing standard, printed at the bottom of the unit. Meet it on the exercises to complete the unit.</li>
+    <li><strong>The capstone (Unit 6)</strong> must be passed against its rubric — a complete April board pack and one-page summary built from the Harbor Light April source packet in Unit 6, with figures that agree with each other and a walk-through script a board could follow.</li>
+    <li><strong>Show your work.</strong> In nonprofit finance, an unsupported number is a wrong number. Exercises ask for the document, account, or calculation behind each answer.</li>
+    <li><strong>Plain language is part of the grade.</strong> A treasurer who cannot explain a number in words a board member understands has not finished the job. Jargon without an explanation does not pass.</li>
+  </ul>
+</section>
+
+<!-- ================= UNIT 1 ================= -->
+<section class="unit" id="u1" data-title="How nonprofit books differ">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Foundation</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 1 — How nonprofit books differ</h2>
+    <p class="lede">A nonprofit’s books answer a different question than a business’s books. A business asks “did we make money?” A nonprofit asks “did we use the money we were given for the purpose it was given for — and can we keep going?”</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Explain, in plain language, how nonprofit books differ from business books.</li>
+      <li>Sort money into net assets with donor restrictions and net assets without donor restrictions, and say why the split matters.</li>
+      <li>Explain why a profit-and-loss statement alone misleads a board.</li>
+      <li>Use the three questions — payroll, grants, board decisions — as a check on any report.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.1</span>Nonprofit books vs business books</h3>
+  <p>A business exists to earn a profit for its owners. Its books are built to answer one question: how much did we make? A nonprofit exists to carry out a mission with money other people gave it for that mission. Its books are built to answer a different question: <strong>did we use the money as the giver intended, and do we have enough to keep doing the work?</strong></p>
+  <p>That difference changes what you look for. In a business, a growing bank balance is usually good news. In a nonprofit, a growing bank balance can mean the opposite of good news — it can mean grant money has arrived that you are <em>not allowed to spend yet</em>, or money that must be spent on one specific program and cannot be used for payroll. A treasurer who reports “we have $18,420 in the bank” without saying how much of it the organization is free to spend has not told the board anything useful. Harbor Light’s checking account holds $18,420, but only $12,300 of it is available for general operations. The other $6,120 is spoken for. That is the first thing this course teaches you to see, and the last thing you should ever forget.</p>
+  <p>The second difference is who the reports are for. A business reports to its owners. A nonprofit reports to its board, its donors, its funders, and the public — and each of them is entitled to know that money was used for its stated purpose. That is why nonprofit reports split things a business would lump together, and why “the books balance” is never a complete answer. The books can balance and still be wrong for the board’s purposes, if restricted money is treated as free money.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.2</span>Net assets: with and without donor restrictions</h3>
+  <p>Everything a nonprofit owns, minus everything it owes, is its <strong>net assets</strong>. Net assets come in two classes, and the split between them is the single most important line on a nonprofit’s balance sheet:</p>
+  <ul>
+    <li><strong>Net assets without donor restrictions</strong> — money the organization can spend on anything its mission requires: payroll, rent, supplies, the electric bill. The board may <em>choose</em> to set some of it aside — a board-designated reserve, for example — but a board designation is the board’s own decision, and the board can change it. It is not a donor’s restriction.</li>
+    <li><strong>Net assets with donor restrictions</strong> — money a donor gave for a specific purpose, or for a specific time. The organization does not get to choose. Harbor Light holds $4,120 that is donor-restricted. It cannot be used for general operations, however tight the month is. Spending it on payroll would break the donor’s terms, and a board that does so knowingly is failing its duty of obedience to the donor’s intent.</li>
+  </ul>
+  <p>Work the Harbor Light numbers yourself, the way a treasurer should:</p>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th></tr>
+    <tr><td>Operating checking (total cash)</td><td class="num">$18,420</td></tr>
+    <tr><td>Less: donor-restricted</td><td class="num">− $4,120</td></tr>
+    <tr><td>Less: board-designated reserve</td><td class="num">− $2,000</td></tr>
+    <tr class="total"><td>Cash available for general operations</td><td class="num">$12,300</td></tr>
+  </table>
+  <p>Notice what the board-designated reserve is: $2,000 the board set aside itself. It is still the organization’s money, and the board <em>could</em> vote to release it in an emergency — but that is a board decision, made on the record, not a quiet reclassification by the treasurer. Until the board votes, treat it as unavailable. And notice what the restricted $4,120 is not: it is not a cushion. It is not “money in the bank.” It is money held in trust for a purpose, and the treasurer’s job is to make sure the board never mistakes it for spending money.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.3</span>Why the profit-and-loss statement alone misleads a board</h3>
+  <p>Harbor Light’s year-to-date statement of activities shows revenue of $28,900 and expenses of $25,200 — a net of $3,700. A board member reading only that page would say the year is going fine: income is ahead of spending. That reading is wrong in two ways, and both of them matter.</p>
+  <p>First, the statement of activities does not say <strong>when</strong> money arrives. Harbor Light’s revenue is $1,800 behind budget ($28,900 against a budget of $30,700) — not because money was lost, but because $1,800 of ticket, donation and fee receipts budgeted for January–March landed in April, not March. The receipts arrived in April — $3,000 in gala ticket sales, $2,200 in donations and $1,000 in program fees, $1,800 more than April’s budget — and the year-to-date gap closes on its own. The City Arts reimbursement is a separate cash story: $7,500 of eligible spending was incurred in January through March and paid from general cash while the organization waited for reimbursement. That ties up cash; it does not explain the revenue variance. On the statement of activities, March looks behind plan. In reality, it is a timing difference. A treasurer who cannot tell the board “this is timing, not a shortfall” will watch a board panic over a healthy organization.</p>
+  <p>Second, the statement of activities does not say <strong>what the money can be spent on</strong>. Revenue includes restricted grants. A $10,000 grant that must be spent on one program shows up as revenue the same way an unrestricted donation does — but it cannot pay the rent. A board that approves spending on the strength of the top line alone is spending money it does not have. That is why the board pack has six reports, not one, and why the one-page summary always starts with cash available for general operations, not with revenue.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 1.4</span>The three questions as a habit</h3>
+  <p>From now on, every report you read in this course — and every report you read at your own organization — gets the same three-question check, in order:</p>
+  <ol>
+    <li><strong>Can we cover payroll?</strong> Look at cash available for general operations, not total cash. Then look at what is due before the next money comes in.</li>
+    <li><strong>What grant money is still available?</strong> For each grant: award, spent, remaining, period elapsed, and whether spending is on pace.</li>
+    <li><strong>What does the board need to see before it makes a decision?</strong> What is the decision, what is the variance, what is the cause, what is the action, and who owns it?</li>
+  </ol>
+  <p>If a report cannot answer one of those questions, the report is incomplete — or you are reading the wrong report. That check is the whole job, and it is the standard every exercise in this course is graded against.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 1</h4>
+    <ol>
+      <li><strong>Sort the money.</strong> Harbor Light holds $18,420 in its operating checking account. $4,120 is donor-restricted and $2,000 is a board-designated reserve. (a) How much cash is available for general operations? Show the calculation. (b) In two sentences, explain to a board member why the board-designated reserve is treated as unavailable even though the board could vote to release it.</li>
+      <li><strong>Why the P&amp;L alone misleads.</strong> Harbor Light’s year-to-date net is $3,700 (revenue $28,900, expenses $25,200). Write three sentences a treasurer could say at a board meeting explaining why that $3,700 does not mean the organization has $3,700 free to spend.</li>
+      <li><strong>The three-questions check.</strong> Take Harbor Light’s March one-page summary in Unit 6, Lesson 6.2. For each of the three questions, write whether the summary answers it, and quote the line that answers it — or write what is missing. Use the Harbor Light records only; do not use your own organization’s reports for assessed work.</li>
+    </ol>
+<p class="small"><strong>Worked solution — released after grading.</strong> Submit your first attempt using the submission template in the overview. Your grader will release the worked solution for this exercise once the assessed submission is complete.</p>
+  </div>
+
+  <div class="passbar"><h4>Passing standard — Unit 1</h4>
+    <p>Cash available for general operations calculated correctly with the restriction and designation shown separately; the P&amp;L explanation names both the timing problem and the restriction problem in plain language; the three-questions check names what the report answers and what it is missing.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 2 ================= -->
+<section class="unit" id="u2" data-title="Reading the statement of financial position">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Foundation</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 2 — Reading the statement of financial position</h2>
+    <p class="lede">The statement of financial position — the balance sheet — is a photograph taken on one day. It answers three questions: what do we hold, what do we owe, and what is ours to spend?</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Read a statement of financial position and explain each section in plain language.</li>
+      <li>Work out what is actually available to spend, separating restricted, designated, and free money.</li>
+      <li>Spot the items that need a question before the board meets: outstanding checks, amounts owed, and payables that have grown without explanation.</li>
+      <li>Check a reconciliation and say, in one sentence, whether it agrees and what is still outstanding.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.1</span>What we hold, what we owe, what is ours</h3>
+  <p>The statement of financial position has three parts, and the equation that holds them together is simple: <strong>assets = liabilities + net assets</strong>. Assets are what the organization holds — cash, amounts owed to it, equipment, prepaid expenses. Liabilities are what it owes — bills not yet paid, credit card balances, payroll amounts due. Net assets are what is left: the organization’s own stake, split into with and without donor restrictions, exactly as Unit 1 described.</p>
+  <p>Read it in that order. First, what do we hold — and how much of it is cash we can actually reach? Harbor Light’s operating checking holds $18,420, and that figure is <strong>reconciled</strong>: the bank statement and the books agree to the dollar, a $0 difference. A reconciled balance is a checked balance. An unreconciled balance is a guess, and a treasurer should never present a guess to a board as a fact.</p>
+  <p>Second, what do we owe — and when is it due? Harbor Light’s credit card balance is $1,240, due April 15, the same day as the next payroll of $6,800. Two obligations landing on the same day is exactly the kind of thing a board needs to see in advance, not discover when the money leaves the account.</p>
+  <p>Third, what is ours to spend? That is the Unit 1 calculation, and it belongs on every board pack: $18,420 total cash, minus $4,120 donor-restricted, minus $2,000 board-designated, leaves <strong>$12,300 available for general operations</strong>.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.2</span>Reconciliation: what “agrees” actually means</h3>
+  <p>A bank reconciliation compares two records of the same money — the bank’s statement and the organization’s books — and explains every difference between them. When it is done properly, the two sides agree and every difference has a named reason. Harbor Light’s March reconciliation agrees at $18,420 with a $0 difference, and there is one item still to explain: <strong>one $500 check outstanding</strong>, recorded in the books but not yet cleared at the bank.</p>
+  <p>An outstanding check is a timing item, not missing money. The organization has already recorded the payment; the bank simply has not processed it yet. It will clear, and when it does, the difference disappears on its own. What a treasurer must never do is “fix” a reconciliation with a made-up adjustment to force the two sides to agree. A forced adjustment hides a real difference and makes the next month harder. If a reconciliation does not agree, the right response is to find the difference — a missing deposit, a check recorded twice, a fee not yet entered — and correct the underlying entry, not the reconciliation.</p>
+  <p>Your check as treasurer is short: is the account reconciled, is the difference $0, and is every outstanding item named with its amount and its reason? If the answer to any of those is no, the packet is not ready for the board.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.3</span>Current, and why it matters</h3>
+  <p>Assets and liabilities are split into <strong>current</strong> — due within the next twelve months — and everything else. For a small nonprofit, the current section is where the board’s attention belongs, because it is where the next few months live. Cash, amounts owed to the organization, and prepaid expenses sit on the current asset side. Bills, the credit card balance, and payroll amounts owed sit on the current liability side.</p>
+  <p>Two habits follow from this. First, compare current assets with current liabilities and ask whether the organization can meet what is coming due. A large cash balance means little if an equal amount is due next week. Second, watch for movement without explanation: payables that grow month after month, a credit card balance that never falls, an amount owed to the organization that has sat unpaid for months. Each one is a question for the bookkeeper before the board meets, not a surprise during it.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 2.4</span>Reading Harbor Light’s position, March 31, 2027</h3>
+  <p>Put the unit together on Harbor Light’s March figures:</p>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th><th>What it means</th></tr>
+    <tr><td>Operating checking, reconciled</td><td class="num">$18,420</td><td>Agrees to the bank statement; $0 difference</td></tr>
+    <tr><td>Credit card balance</td><td class="num">$1,240</td><td>Due April 15</td></tr>
+    <tr><td>One check outstanding</td><td class="num">$500</td><td>Recorded, not yet cleared — timing, not missing money</td></tr>
+    <tr><td>Donor-restricted cash</td><td class="num">$4,120</td><td>Cannot be used for general operations</td></tr>
+    <tr><td>Board-designated reserve</td><td class="num">$2,000</td><td>Set aside by the board; releasable only by a board vote</td></tr>
+    <tr><td>Next payroll</td><td class="num">$6,800</td><td>Due April 15 — the same day as the card payment</td></tr>
+    <tr class="total"><td>Cash available for general operations</td><td class="num">$12,300</td><td>$18,420 − $4,120 − $2,000</td></tr>
+  </table>
+  <p>The $4,120 restricted is not one lump: $2,900 is the Workshop grant’s unspent balance and $1,220 is other donor-restricted gifts. The rule to carry into every month is that spending restricted money releases the restriction — when the organization spends Workshop grant money, restricted cash falls by the same amount; when a donor gives money for a restricted purpose, restricted cash rises by that amount. Restricted cash is a running balance, not a fixed number.</p>
+  <p>A treasurer reading this page should be able to say, in one minute, without notes: we hold $18,420, we owe $1,240 on the card and $6,800 in payroll on April 15, one $500 check is still outstanding, and $12,300 of the cash is actually ours to spend. If you cannot say that from your own organization’s statement of financial position, that is the gap this course is closing.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 2</h4>
+    <ol>
+      <li><strong>Read the position.</strong> Using Harbor Light’s March 31, 2027 figures above, write a four-sentence plain-language summary for a board member: what we hold, what we owe, what is ours to spend, and what is due on April 15.</li>
+      <li><strong>“Ours to spend.”</strong> A board member says, “We have $18,420 in the bank, so we can afford the $6,800 payroll and still have plenty left.” Write your reply in three sentences, using the restricted and designated figures.</li>
+      <li><strong>Outstanding items.</strong> List every item on Harbor Light’s March statement of financial position that is still outstanding or not yet cleared, with its amount and whether it is a timing item or a question for the bookkeeper. Then write the one question you would ask your bookkeeper before the board meets.</li>
+    </ol>
+<p class="small"><strong>Worked solution — released after grading.</strong> Submit your first attempt using the submission template in the overview. Your grader will release the worked solution for this exercise once the assessed submission is complete.</p>
+  </div>
+
+  <div class="passbar"><h4>Passing standard — Unit 2</h4>
+    <p>The four-sentence summary names the reconciled balance, the card and payroll due April 15, the $500 outstanding check as a timing item, and $12,300 as the cash available for general operations; the reply to the board member correctly separates restricted and designated money; the outstanding-items list is complete and each item is classified correctly.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 3 ================= -->
+<section class="unit" id="u3" data-title="Reading the statement of activities against budget">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Core skill</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 3 — Reading the statement of activities against budget</h2>
+    <p class="lede">A budget is a plan the board approved. The statement of activities against budget shows whether the organization is on that plan — and if it is not, whether management knows why.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Read a statement of activities beside its budget, month and year to date, and work out each variance.</li>
+      <li>Tell a timing difference from a real shortfall — and explain the difference to a board.</li>
+      <li>Apply a variance threshold and write a plain-language explanation for every line past it.</li>
+      <li>Set a variance threshold a board can actually use.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.1</span>Actual, budget, variance — and what a variance is</h3>
+  <p>Every line on the statement of activities appears three times: <strong>actual</strong> (what happened), <strong>budget</strong> (what the board approved), and <strong>variance</strong> (the difference). A variance is not good or bad by itself. Spending less than budget can mean careful management — or it can mean work that was supposed to happen did not happen. Revenue behind budget can mean a real shortfall — or it can mean money that will arrive next month instead of this one. The number tells you where to look. The explanation tells you what it means.</p>
+  <p>Harbor Light’s year-to-date figures, January through March 2027:</p>
+  <table>
+    <tr><th></th><th class="num">Actual</th><th class="num">Budget</th><th class="num">Variance</th></tr>
+    <tr><td>Revenue</td><td class="num">$28,900</td><td class="num">$30,700</td><td class="num">− $1,800</td></tr>
+    <tr><td>Expenses</td><td class="num">$25,200</td><td class="num">$26,300</td><td class="num">− $1,100</td></tr>
+    <tr class="total"><td>Net</td><td class="num">$3,700</td><td class="num">$4,400</td><td class="num">− $700</td></tr>
+  </table>
+  <p>Work the net yourself: $28,900 − $25,200 = $3,700, and $30,700 − $26,300 = $4,400. The net variance is $3,700 − $4,400 = −$700. A treasurer who cannot re-add the page should not present it.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.2</span>Timing vs shortfall: the $1,800 that is not a problem</h3>
+  <p>Harbor Light’s revenue is $1,800 behind budget. That is the largest variance on the page, and it is the one a board will ask about first. The answer is timing. $1,800 of ticket, donation and fee receipts budgeted for January–March landed in April, not March: gala ticket sales of $3,000, donations of $2,200 and program fees of $1,000 arrived in April, $1,800 more than April’s budget. March revenue is behind budget because the receipts crossed the month boundary — not because the money was lost, not because a funder withdrew, and not because a program failed. The City Arts reimbursement is a different matter: the organization incurred $7,500 of eligible spending in January through March and paid it from general cash while waiting for reimbursement, which ties up cash. It was never budgeted in January–March, so it cannot explain a March budget variance.</p>
+  <p>Here is how to tell timing from a shortfall, every time:</p>
+  <ul>
+    <li><strong>Timing</strong> has a named date when the money arrives, and a named reason it is late. “The gala ticket money arrived April 19” is timing. The variance disappears next month on its own.</li>
+    <li><strong>A shortfall</strong> has no arrival date. A grant that was not awarded, ticket sales that did not happen, a donor who did not renew — those do not fix themselves next month, and they need a decision: cut spending, find other revenue, or revise the budget.</li>
+  </ul>
+  <p>Never let a board treat a timing difference as a crisis, and never let it treat a shortfall as timing. The treasurer’s sentence for Harbor Light is: “Revenue is $1,800 behind budget because receipts budgeted for January–March landed in April — $800 of ticket sales, $800 of donations and $200 of program fees above April’s budget. The money is in. Next month’s report will show it.” One sentence, with a date and a cause. That is the standard.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.3</span>Expenses $1,100 under: good news, with a question attached</h3>
+  <p>Harbor Light’s expenses are $1,100 under budget ($25,200 against $26,300), because contractor fees came in lower than planned. Underspending is not automatically good news. Ask the question the variance is hiding: did we spend less because we worked efficiently, or because work that was planned did not happen? If a contractor was not hired, a workshop was not held, or a repair was postponed, the “saving” is a delay, and the cost will arrive later — or the mission work will not get done.</p>
+  <p>For Harbor Light, the answer is in the grant tracker: the Workshop grant has spent $2,100 of its $5,000 award, 42% against 37% of the period elapsed — on pace. The work is happening. The lower contractor fees are a genuine saving, not a postponed program. That cross-check — expenses against the grant tracker — is what separates a treasurer who reads one report from one who reads the pack.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 3.4</span>Variance thresholds and the written explanation</h3>
+  <p>A board cannot discuss every line. It needs a <strong>variance threshold</strong>: a rule that says which lines get a written explanation. A workable threshold for a small nonprofit is the smaller of $500 or 10% of the line’s budget, but never under $100 — whichever the board sets, it should be written down, applied the same way every month, and printed on the report so the board can see what was and was not explained. Apply the threshold to every line the packet gives you figures for: for the month, each revenue and expense line in the statement of activities; for year-to-date, the three totals — revenue, expenses, net — because the packet gives no per-line year-to-date figures. The month’s totals and net are the sums of the month’s lines, so their variances are explained through the line explanations and are not separate narrative rows.</p>
+  <p>For Harbor Light’s March figures: the revenue threshold is the smaller of $500 or 10% of $30,700 ($3,070) — $500 — so the $1,800 variance needs an explanation. The expenses threshold is $500, so the $1,100 variance needs one. The net threshold is the smaller of $500 or 10% of $4,400 ($440) — $440 — so the $700 variance needs one. All three March lines are past threshold. The $100 floor changes nothing here: all three thresholds are above $100.</p>
+  <p>Every line past the threshold gets a written explanation with four parts — the same four parts the board pack’s variance narrative uses in Unit 6:</p>
+  <ol>
+    <li><strong>Named variance</strong> — the line, the amount, and the direction (“Revenue $1,800 behind budget”).</li>
+    <li><strong>Named cause</strong> — why it happened, in one sentence (“$1,800 of ticket, donation and fee receipts budgeted for January–March landed in April”).</li>
+    <li><strong>Named action</strong> — what is being done about it, or that nothing needs doing (“No action — timing; the receipts have arrived”).</li>
+    <li><strong>Named owner</strong> — who is responsible for the action (“Executive director to confirm receipt”).</li>
+  </ol>
+  <p>A variance with no cause is a number, not an explanation. A cause with no owner is a hope, not a plan. If your bookkeeper’s report lists variances without explanations, the report is not finished — send it back before the board sees it.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 3</h4>
+    <ol>
+      <li><strong>Work the variances.</strong> Using Harbor Light’s year-to-date figures, build a variance table with four columns — line, actual, budget, variance — for revenue, expenses, and net. Show every calculation. Then write, for the revenue line, a four-part explanation: named variance, named cause, named action, named owner.</li>
+      <li><strong>Timing or shortfall?</strong> A board member says, “Revenue is $1,800 behind budget — we have a funding problem.” Write your reply in four sentences: what the $1,800 is, why it is timing and not a shortfall, what evidence proves it, and what the board should do about it (if anything).</li>
+      <li><strong>Set a threshold.</strong> Your board has never had a variance threshold. Write a one-paragraph proposal: the threshold you would set, why you chose it, and what a line past the threshold must carry. Use the course threshold — the smaller of $500 or 10% of the line’s budget, but never under $100, applied per line on year-to-date figures — and apply it to Harbor Light’s March figures, listing which lines would need a written explanation.</li>
+    </ol>
+<p class="small"><strong>Worked solution — released after grading.</strong> Submit your first attempt using the submission template in the overview. Your grader will release the worked solution for this exercise once the assessed submission is complete.</p>
+  </div>
+
+  <div class="passbar"><h4>Passing standard — Unit 3</h4>
+    <p>Variance table correct, with the net re-added from revenue and expenses; the revenue explanation has all four parts (variance, cause, action, owner) and correctly calls the $1,800 timing, with the April receipts as evidence; the threshold proposal uses the smaller-of rule with the $100 floor, is written down and justified, and is applied consistently to the March figures, with all three March lines (revenue $1,800, expenses $1,100, net $700) past threshold.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 4 ================= -->
+<section class="unit" id="u4" data-title="Cash and months of operating cash">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Core skill</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 4 — Cash and months of operating cash</h2>
+    <p class="lede">Profit is an opinion. Cash is a fact. This unit is about the fact: how much cash the organization can actually spend, how long it lasts, and what happens next.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Work out cash available for general operations from total cash, donor-restricted amounts, and board-designated amounts.</li>
+      <li>Work out months of operating cash on hand and explain what the number means — and what it does not mean.</li>
+      <li>Build a three-month trend and a short forward projection, and say what changes the answer.</li>
+      <li>Answer the first question — can we cover payroll? — with a figure and a date.</li>
+      <li>Spot the signs that a pack is not ready for the board — and say what to ask the bookkeeper.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.1</span>Cash available for general operations</h3>
+  <p>Total cash is the wrong number for a board decision. The right number is <strong>cash available for general operations</strong>: total cash, minus donor-restricted amounts, minus board-designated amounts. Harbor Light:</p>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th></tr>
+    <tr><td>Total cash (operating checking)</td><td class="num">$18,420</td></tr>
+    <tr><td>Less: donor-restricted</td><td class="num">− $4,120</td></tr>
+    <tr><td>Less: board-designated reserve</td><td class="num">− $2,000</td></tr>
+    <tr class="total"><td>Cash available for general operations</td><td class="num">$12,300</td></tr>
+  </table>
+  <p>Every month, in that order, and in writing. A treasurer who quotes $18,420 to a board has overstated the organization’s spending power by $6,120 — nearly half of what is actually available. The two subtractions are not footnotes. They are the difference between a board that knows what it can spend and a board that approves spending it does not have.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.2</span>Months of operating cash: 1.5 months, and what it means</h3>
+  <p>Months of operating cash answers one question: if no more money came in, how long could we keep operating at our current pace? The calculation is:</p>
+  <p><strong>Months of cash = cash available for general operations ÷ average monthly operating expenses.</strong></p>
+  <p>Harbor Light’s average monthly operating expenses are $8,400 — year-to-date expenses of $25,200 divided by 3 months (January through March). So $12,300 ÷ $8,400 = 1.46, stated as <strong>1.5 months</strong> of operating cash.</p>
+  <p>What 1.5 months means: the organization can cover about six weeks of operations from the cash it can actually spend, if nothing else arrives. What it does not mean: that the organization is in trouble. Money <em>is</em> coming in — the City Arts Fund reimbursement arrived in April, and regular revenue continues. Months of cash is a measure of cushion, not a prediction of failure. But it does mean the board should know the number, and it means the treasurer should be able to say what would change it: a delayed reimbursement, a lost grant, a big repair. A common target for a small nonprofit is three to six months of operating cash. At 1.5 months, Harbor Light’s cushion is thin — worth naming to the board, worth watching, and worth a plan to build, not worth panic.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.3</span>The forward projection: $12,300 becomes $4,260</h3>
+  <p>A balance is a photograph. A board needs the next frame. Harbor Light’s forward projection for April is short, and it is the most important paragraph in the March board pack:</p>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th></tr>
+    <tr><td>Cash available for general operations, March 31</td><td class="num">$12,300</td></tr>
+    <tr><td>Less: payroll, April 15</td><td class="num">− $6,800</td></tr>
+    <tr><td>Less: credit card payment, April 15</td><td class="num">− $1,240</td></tr>
+    <tr class="total"><td>Cash available after payroll and card payment</td><td class="num">$4,260</td></tr>
+  </table>
+  <p>$12,300 − $6,800 − $1,240 = $4,260. That is before other April bills and before incoming funds — and the projection must say so, in those words. A projection that hides its assumptions is worse than no projection: it lets a board believe $4,260 is the final answer, when it is the answer <em>before</em> everything else in April happens.</p>
+  <p>Two dates matter here, and the treasurer should name them both: payroll and the card payment both fall on <strong>April 15</strong>. The next payroll is covered — $12,300 covers $6,800 and $1,240 with $4,260 left. Say that plainly. “Covered” is a complete answer to the first question, and it is the sentence the board is waiting for. What follows it is the follow-up: confirm the timing of expected receipts and review the remaining April bills, because $4,260 is not a lot of room if a receipt slips.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.4</span>The three-month trend</h3>
+  <p>One month of cash is a snapshot. Three months is a trend, and a trend is what a board should watch. Each month, the cash report shows cash available for general operations, months of cash, and the same two figures for the previous two months, side by side. Three questions to ask of the trend:</p>
+  <ul>
+    <li><strong>Which direction?</strong> Is months of cash rising, falling, or flat? A falling trend over three months is a conversation, even if this month’s number looks fine.</li>
+    <li><strong>Why?</strong> A falling trend has a cause — a delayed reimbursement, a grant ending, expenses growing faster than revenue. Name it.</li>
+    <li><strong>What changes it?</strong> Name the one or two receipts or decisions that would move the number next month, with dates.</li>
+  </ul>
+  <p>Harbor Light’s trend runs January, February and March in the April source packet, with the cash-available figures there — January and February set the baseline, March shows 1.5 months — and April is the month you add yourself, from the packet’s April figures. The treasurer’s job is to keep the three months visible and to say, every month, which direction the cushion is moving and why.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 4.5</span>What went wrong: a pack that should not go to the board</h3>
+  <p>Clean books teach you the shape of a good pack. Messy books teach you to spot trouble. This case is a different, fictional organization — <strong>Riverbend Youth Theatre</strong> — not Harbor Light. Its treasurer has a pack ready for tonight’s board meeting, and three things in it should stop the packet going out:</p>
+  <ul>
+    <li><strong>The reconciliation does not agree.</strong> The books say the checking balance is $9,410. The bank statement says $9,860. The difference is $450, and the pack gives no reason for it.</li>
+    <li><strong>Payables jumped without explanation.</strong> Amounts owed to suppliers were $800 last month and are $3,400 this month — up $2,600 — and the pack does not say what arrived or whether it was approved or budgeted.</li>
+    <li><strong>Restricted money was spent on payroll.</strong> A donor gave $1,200 for costumes. That $1,200 was used to cover payroll, and the pack reports payroll as paid with no mention of the restriction.</li>
+  </ul>
+  <p>None of the three is a rounding error, and none of them is fixed by presenting the pack anyway. A pack with an unexplained reconciliation difference is not ready. A payables jump with no explanation is a question, not a fact. And restricted money spent on payroll breaks the donor’s terms — it must be named to the executive director before the board meets, not discovered by the board during it.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 4</h4>
+    <ol>
+      <li><strong>Cash available.</strong> Harbor Light holds $18,420 in its operating checking account, with $4,120 donor-restricted and a $2,000 board-designated reserve. Work out cash available for general operations and show the calculation. Then, in two sentences, explain why total cash is the wrong number to give the board.</li>
+      <li><strong>Months of cash.</strong> Year-to-date expenses are $25,200 over 3 months. (a) Work out average monthly operating expenses. (b) Work out months of operating cash from $12,300 available. (c) In three sentences, explain what 1.5 months means and what it does not mean.</li>
+      <li><strong>Forward projection.</strong> Payroll of $6,800 and a card payment of $1,240 both fall on April 15. Build the forward projection from $12,300 and state the result. Then write the one-sentence answer to “Can we cover payroll?” and the one-sentence follow-up the board should hear.</li>
+      <li><strong>What went wrong.</strong> Take the Riverbend Youth Theatre case in Lesson 4.5. Name the three things that need attention, and write the question you would ask the bookkeeper about each one before the packet goes to the board.</li>
+    </ol>
+<p class="small"><strong>Worked solution — released after grading.</strong> Submit your first attempt using the submission template in the overview. Your grader will release the worked solution for this exercise once the assessed submission is complete.</p>
+  </div>
+
+  <div class="passbar"><h4>Passing standard — Unit 4</h4>
+    <p>Cash available worked out as $12,300 with both subtractions shown; average monthly expenses and months of cash (1.5) calculated correctly; the forward projection lands on $4,260 with the “before other bills and incoming funds” qualification stated; the payroll answer is a clear yes with the April 15 date; the Riverbend case names all three problems and the question for the bookkeeper on each one.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 5 ================= -->
+<section class="unit" id="u5" data-title="Grants: tracking award, spent, remaining, and pace">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Core skill</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 5 — Grants: tracking award, spent, remaining, and pace</h2>
+    <p class="lede">Some grants are easy to track. Some are hard — and the hard ones are the ones that get a treasurer into trouble. This unit starts with what makes a grant hard to track, then teaches you to track every grant the way a funder tracks it: award, spent, remaining, period elapsed — and whether spending is on pace. One rule to hold throughout: in this course, grant money counts as revenue when it is received. For a reimbursement grant, the spending and the revenue can fall in different months — and the tracker must show both.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Maintain a grant tracker that answers, for every grant: award, spent to date, remaining, period elapsed, reporting deadline, and pace.</li>
+      <li>Work out whether a grant is on pace, trailing, or at risk of overspend — and say what each one means.</li>
+      <li>Tell a reimbursement grant from a straightforward grant, and explain why the difference changes the cash picture.</li>
+      <li>Use the Toolkit’s “Working with a bookkeeper” box to decide which tier a grant belongs in, and what to do when grant work goes beyond the base package.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.1</span>What makes a grant hard to track</h3>
+  <p>Some grants are easy to track. Some are hard — and the hard ones are the ones that get a treasurer into trouble. Before the mechanics, learn the warning signs. A grant is hard to track when any of these is true:</p>
+  <ul>
+    <li><strong>Reimbursement.</strong> The organization spends first and the funder pays afterward. The money is out of general cash for weeks or months, and the revenue arrives in a different month from the spending. A treasurer who treats the award as cash in hand will overstate what the organization can spend.</li>
+    <li><strong>Matching requirements.</strong> The funder only pays if the organization raises or spends a matching amount first. Until the match is met, the grant is conditional — and the tracker must show what is still needed to unlock it.</li>
+    <li><strong>Multi-year awards.</strong> The period runs across fiscal years, so a single year’s figures never tell the whole story. Spending that looks behind in year one may be exactly on pace across the full period — or the reverse.</li>
+    <li><strong>Multiple programs.</strong> One grant funds more than one program, so every dollar of spending must be split between programs. A tracker that shows only the total hides which program is overspent and which is behind.</li>
+    <li><strong>Restricted purpose, with a deadline.</strong> The money must be spent on one purpose, inside one period, with a report due on a fixed date. Miss the purpose, the period, or the deadline, and the money may lapse — or have to go back, if it was paid in advance.</li>
+  </ul>
+  <p>Harbor Light has both kinds in this course. The Workshop grant is straightforward: one award, one program, one period. The City Arts Fund is hard: a reimbursement grant, where the organization spent $7,500 from general cash in January–March and waited until April for the money to come back. If a grant in your tracker has any of the five features above, it needs closer watching — and it is the grant to check first every month.</p>
+  <p>The tiers are in the Toolkit, in the “Working with a bookkeeper” box — which grants are included, which are an add-on, and which are quoted separately. If you work with a different bookkeeper, ask them the same question.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.2</span>The five numbers every grant needs</h3>
+  <p>Every grant, every month, needs the same five numbers. If any one of them is missing, the grant is not being tracked — it is being guessed at:</p>
+  <table>
+    <tr><th>Number</th><th>What it is</th><th>Harbor Light — City Arts Fund</th><th>Harbor Light — Workshop grant</th></tr>
+    <tr><td>Award</td><td>The total the funder agreed</td><td class="num">$10,000</td><td class="num">$5,000</td></tr>
+    <tr><td>Spent to date</td><td>Eligible spending incurred so far</td><td class="num">$7,500</td><td class="num">$2,100</td></tr>
+    <tr><td>Remaining</td><td>Award minus spent</td><td class="num">$2,500</td><td class="num">$2,900</td></tr>
+    <tr><td>Period elapsed</td><td>How much of the grant period has passed</td><td class="num">75%</td><td class="num">37%</td></tr>
+    <tr><td>Reporting deadline</td><td>When the funder needs its report</td><td class="num">May 1</td><td class="num">—</td></tr>
+  </table>
+  <p>Work the remaining figures yourself: $10,000 − $7,500 = $2,500, and $5,000 − $2,100 = $2,900. A grant tracker that does not show “remaining” is not a tracker. Remaining is the number the board actually needs, because remaining is the money still available to spend — and the money the organization is obliged to spend properly, inside the period and the terms.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.3</span>On pace: comparing spent against elapsed</h3>
+  <p>Pace is a comparison: how much of the money is spent, against how much of the period has passed. If the two percentages are close, the grant is on pace. If spending is far ahead of the period, the grant may run out early. If spending is far behind, the work may not get done — or the unspent money may lapse or have to go back, depending on the terms.</p>
+  <p>Harbor Light’s Workshop grant: $2,100 spent of a $5,000 award is $2,100 ÷ $5,000 = <strong>42%</strong> spent, against <strong>37%</strong> of the period elapsed. 42% against 37% is on pace — not underspending, not overspending. A board member who sees “only $2,100 of $5,000 spent” and worries the grant is underspent is reading the award, not the pace. The treasurer’s sentence is: “The workshop grant has used 42% of its budget against 37% of its period — it is on pace, and no action is needed this month.”</p>
+  <p>The City Arts Fund: $7,500 spent of $10,000 is 75% spent, against 75% of the period elapsed — on pace, with $2,500 remaining and a report due May 1. Two grants, both on pace, for different reasons. That is what “no grant is overspent” means, and it is a sentence worth saying out loud at the board meeting, because it is the answer to the second question.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.4</span>Reimbursement grants change the cash picture</h3>
+  <p>The City Arts Fund is a <strong>reimbursement grant</strong>: Harbor Light spends first, from its own cash, and the funder pays afterward. That changes everything about cash. The $7,500 of eligible spending was incurred in January through March and paid from general cash while the organization waited for the reimbursement. While the money was out, general cash was $7,500 lower than it would otherwise have been. That is a cash problem, not a budget problem: March revenue was $1,800 behind budget for a different reason — ticket, donation and fee receipts landed in April, not March.</p>
+  <p>Three things a treasurer must do with a reimbursement grant that a straightforward grant never requires:</p>
+  <ul>
+    <li><strong>Track the claim, not just the spending.</strong> Spending is not the same as claiming. The claim was submitted, and the payment arrived in April. Until it arrives, the money is out of general cash.</li>
+    <li><strong>Warn the board about the timing gap.</strong> A reimbursement grant makes the organization the funder’s bank for a while. The board should know how long that while is, and how much cash it ties up.</li>
+    <li><strong>Never treat the award as cash in hand.</strong> A $10,000 reimbursement award is not $10,000 in the bank. It is $10,000 the organization will receive <em>after</em> it spends and claims. The cash report must show the gap.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">LESSON 5.5</span>Reporting deadlines and what to do when a grant trails</h3>
+  <p>A grant period ends on a fixed date, and the final report is due on a fixed date. Those dates do not move because the spending is behind. When a grant trails — spending behind the period, with the period ending — the treasurer has four jobs, in order:</p>
+  <ol>
+    <li><strong>Confirm the unspent balance.</strong> Award minus spent, from the tracker. Do not guess it.</li>
+    <li><strong>Read the grant terms.</strong> The terms say what happens to unspent money at period end — returned, carried forward with permission, or lapsing, where the funder pays only for eligible spending. Do not assume any one of them.</li>
+    <li><strong>Make sure the final report is filed on time.</strong> A late report is a separate problem from unspent money, and it is the one that damages the next application.</li>
+    <li><strong>Tell the board what happens to the money.</strong> The board decides nothing in the dark: name the amount, the date, and what the terms say happens to it.</li>
+  </ol>
+  <p>Harbor Light’s City Arts Fund is the case in this course. Its period ended April 30, 2027, with $7,500 spent of a $10,000 award — 75% spent against 100% of the period elapsed. It is trailing, not on pace. The grant terms in the April source packet say any unspent balance lapses; the funder pays only for eligible spending. The final report is due May 1. The treasurer’s job is to confirm the final report is filed and no further claim is due, and to tell the board — before the board meets, not after.</p>
+  <p>One hard line, for every grant: <strong>Ledger Wren tracks grants; it does not write them.</strong> Fundraising, grant writing, and grant applications are not part of this work, and no one in this course should promise them to a board or a funder.</p>
+
+  <div class="exercise"><h4>Exercises — Unit 5</h4>
+    <ol>
+      <li><strong>Build the tracker.</strong> Build a grant tracker table for Harbor Light’s two grants with five columns: award, spent to date, remaining, period elapsed, reporting deadline. Show the remaining calculation for each grant. Then, for each grant, write one sentence on pace: the spent percentage, the elapsed percentage, and your call.</li>
+      <li><strong>The 42% question.</strong> A board member says the Workshop grant is underspent because only $2,100 of $5,000 has been used. Write your reply in three sentences, using the 42% and 37% figures, and state whether any action is needed this month.</li>
+      <li><strong>Sort the tiers.</strong> Your organization has three grants: (a) a $4,000 straightforward grant for one program, one year; (b) a $12,000 reimbursement grant over two years; (c) a $6,000 grant with a matching requirement. For each one, name its tier, say whether it is included, an add-on, or quoted separately, and give one reason for your call. Use the “Working with a bookkeeper” box in the Toolkit for the tier definitions.</li>
+    </ol>
+<p class="small"><strong>Worked solution — released after grading.</strong> Submit your first attempt using the submission template in the overview. Your grader will release the worked solution for this exercise once the assessed submission is complete.</p>
+  </div>
+
+  <div class="passbar"><h4>Passing standard — Unit 5</h4>
+    <p>Grant tracker complete for both grants with remaining calculated correctly ($2,500 and $2,900); both pace calls correct, with the Workshop grant correctly called on pace at 42% against 37% elapsed; the reimbursement grant’s cash effect explained; all three tier decisions correct with reasons, using the Toolkit box.</p>
+  </div>
+</section>
+
+<!-- ================= UNIT 6 ================= -->
+<section class="unit" id="u6" data-title="The board pack and the one-page summary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge occ">Capstone</span><span class="badge">Self-paced</span></div>
+    <h2>Unit 6 — The board pack and the one-page summary</h2>
+    <p class="lede">A board pack is not a performance review of the finance team. It is the evidence a board needs to carry out duties it already holds — and the one-page summary is the page the board actually discusses.</p>
+  </div>
+
+  <div class="outcomes"><h4>By the end of this unit you can</h4>
+    <ul>
+      <li>Name the six reports in a monthly board pack and the one oversight question each one answers.</li>
+      <li>Build a one-page board summary that answers the three questions in order.</li>
+      <li>Write a variance narrative with a named variance, named cause, named action, and named owner.</li>
+      <li>Walk a board through the pack in plain language, in under ten minutes.</li>
+    </ul>
+  </div>
+
+  <h3 class="lesson"><span class="lno">LESSON 6.1</span>The six reports, and the question each one answers</h3>
+  <table>
+    <tr><th>Report</th><th>The question it answers</th><th>What a good answer looks like</th></tr>
+    <tr><td>Statement of financial position</td><td>Can we meet our obligations, and how much of what we hold is ours to spend on general operations?</td><td>Net assets split with and without donor restrictions; current assets covering current liabilities; no unexplained growth in payables</td></tr>
+    <tr><td>Statement of activities against budget</td><td>Are we on the plan this board approved, and if we are not, does management know why?</td><td>Year-to-date actual beside year-to-date budget, with every line past the variance threshold carrying a written explanation</td></tr>
+    <tr><td>Cash and months of operating cash on hand</td><td>Can we make payroll and cover the next months without touching restricted money?</td><td>Cash excluding donor-restricted and board-designated amounts, trended across three months, plus a short forward projection</td></tr>
+    <tr><td>Restricted grant balances</td><td>Are we spending each grant inside its stated purpose and inside its period?</td><td>Award, spent to date, remaining, and period elapsed for every grant, with any grant trailing its period flagged</td></tr>
+    <tr><td>Functional expense split</td><td>Can we show donors, funders, and the IRS how their support was actually used?</td><td>Program services, management and general, and fundraising, year to date, in categories that map to Form 990 Part IX</td></tr>
+    <tr><td>One-page variance narrative</td><td>What should this board discuss and decide this month?</td><td>Named variance, named cause, named action, named owner — reviewed by the treasurer before the packet goes out</td></tr>
+  </table>
+  <p>The functional expense split deserves a sentence of its own: it shows how spending divides between program services, management and general, and fundraising, year to date, in categories that map to Form 990 Part IX — so the organization can show donors, funders, and the IRS how support was actually used. It is part of the monthly board pack, not an add-on. And to be clear: the split is a report. Preparing or filing the Form 990 itself is not part of this work — that belongs to the organization’s CPA or tax adviser.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 6.2</span>The one-page summary: the treasurer’s page</h3>
+  <p>A nonprofit treasurer’s report should fit on one page and answer five questions: how much cash you hold and where, how the year is tracking against the approved budget, how much of the cash belongs to restricted funds, what bills are coming due, and what cash will be left after the next payroll and card payment — plus a short calculation of cash actually available for general operations.</p>
+  <p>Harbor Light’s March one-page summary, in the order the board should read it:</p>
+  <table>
+    <tr><th>Section</th><th>What it says — March 2027</th></tr>
+    <tr><td><strong>Cash — can we cover payroll?</strong></td><td>Operating checking (reconciled) $18,420. Credit card $1,240 due April 15. <strong>Cash available for general operations: $12,300</strong> — total cash $18,420, minus donor-restricted $4,120, minus board-designated reserve $2,000. <strong>$12,300 falls to $4,260 after the upcoming payroll ($6,800) and card payment ($1,240), before other bills or incoming funds.</strong> Months of cash: $12,300 ÷ $8,400 average monthly operating expenses (year-to-date expenses $25,200 ÷ 3 months, January–March) = <strong>1.5 months</strong> of operating cash. Next payroll April 15: $6,800 — covered.</td></tr>
+    <tr><td><strong>Budget — are we on plan?</strong></td><td>Year-to-date revenue $28,900 vs budget $30,700 — $1,800 behind, because $1,800 of ticket, donation and fee receipts budgeted for January–March landed in April, not March (timing, not a shortfall). Year-to-date expenses $25,200 vs budget $26,300 — $1,100 under, contractor fees lower than planned. Net year to date: $3,700 vs budget $4,400.</td></tr>
+    <tr><td><strong>Grants — what money is still available?</strong></td><td>City Arts Fund (reimbursement grant): award $10,000, spent $7,500, <strong>remaining $2,500</strong>, period 75% elapsed — on pace, report due May 1. The $7,500 was eligible spending incurred January–March and paid from general cash pending reimbursement; the reimbursement claim was submitted and the payment arrived in April. That ties up general cash — it is not the reason March revenue is behind budget. Workshop grant (straightforward): award $5,000, spent $2,100, <strong>remaining $2,900</strong>, period 37% elapsed — the workshop has used 42% of its budget ($2,100 ÷ $5,000) against the 37% period benchmark, so it is <strong>on pace, not underspending</strong>. No grant is overspent.</td></tr>
+    <tr><td><strong>What needs a decision this month?</strong></td><td>(1) Management follow-up: “Confirm the timing of expected receipts and review remaining April bills. Cash available for general operations is projected to be $4,260 after the next payroll and card payment.” (2) Note the Workshop grant is on pace at 42% spent against 37% elapsed — no action needed this month. (3) Nothing else needs a board vote this month.</td></tr>
+    <tr><td><strong>Reconciliation</strong></td><td>Bank reconciled to $18,420, $0 difference. One $500 check outstanding, not yet cleared — timing, not missing money.</td></tr>
+  </table>
+  <p>That page is the product. The full statements sit behind it, for the treasurer. The board discusses the page.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 6.3</span>The variance narrative: four names, every time</h3>
+  <p>Every variance the board needs to discuss gets four names, in this order: <strong>named variance, named cause, named action, named owner</strong>. Harbor Light’s March narrative has three items past the threshold, and one grant note that needs noting and nothing more:</p>
+  <ul>
+    <li><strong>Revenue $1,800 behind budget.</strong> Cause: $1,800 of ticket, donation and fee receipts budgeted for January–March landed in April — timing, not a shortfall. Action: none needed; the receipts have arrived. Owner: executive director to confirm receipt.</li>
+    <li><strong>Expenses $1,100 under budget.</strong> Cause: contractor fees lower than planned; the work happened — the Workshop grant is on pace. Action: none needed this month. Owner: program lead.</li>
+    <li><strong>Net $700 behind budget.</strong> Cause: the $1,800 revenue timing gap, partly offset by $1,100 lower expenses. Action: none needed; the receipts have arrived. Owner: executive director.</li>
+    <li><strong>Workshop grant at 42% spent against 37% elapsed.</strong> Cause: normal program spending. Action: none needed this month. Owner: program lead to keep spending on pace.</li>
+  </ul>
+  <p>And the item that looks like a decision but is not one: cash available falls to $4,260 after payroll and the card payment. That is a <strong>management follow-up</strong>, not a board vote: confirm the timing of expected receipts and review the remaining April bills. A treasurer who brings a management follow-up to the board as if it needed a vote wastes the board’s time. A treasurer who hides it wastes the board’s trust. Name it for what it is.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 6.4</span>The walk-through: ten minutes, plain language</h3>
+  <p>Your board walk-through should run under ten minutes. The script below is the shape to follow — your capstone asks you to write your own version for Harbor Light’s April pack:</p>
+  <blockquote>“Good evening. Three things tonight, in order. First, payroll: we can cover it. We hold $18,420 in checking, and $12,300 of that is ours to spend after setting aside restricted money and the board’s reserve. Payroll on April 15 is $6,800 and the card is $1,240, both due that day, which leaves us $4,260 before other April bills and incoming funds. Second, grants: the City Arts Fund has $2,500 remaining and is on pace, with its report due May 1; the Workshop grant has $2,900 remaining and is on pace at 42% spent against 37% of its period. No grant is overspent. Third, the budget: revenue is $1,800 behind, but that is timing — ticket, donation and fee receipts landed in April — and expenses are $1,100 under. Nothing needs a board vote tonight. The one follow-up is for management: confirm the timing of expected receipts and review the remaining April bills. I’m happy to take questions.”</blockquote>
+  <p>Notice what the script does: it answers the three questions in order, it gives figures with their reasons, it says what needs a decision and what does not, and it ends by inviting questions instead of hiding from them. That is the whole job, in ten minutes.</p>
+
+  <h3 class="lesson"><span class="lno">LESSON 6.5</span>Accounting basis: why March and April look the way they do</h3>
+  <p>Harbor Light reports on a <strong>cash basis for revenue</strong>: grant and donation revenue counts when the money is received. Expenses are recorded when they are incurred or charged — when the check is written, the card is charged, or the payroll is run. Say the basis out loud before you present any pack, because it decides what the numbers mean.</p>
+  <p>Here is what that basis does to the City Arts Fund’s $7,500 reimbursement:</p>
+  <ul>
+    <li><strong>In the March reports:</strong> the $7,500 of eligible spending was incurred and paid in January–March, so it appears in March expenses. The reimbursement does <em>not</em> appear in March revenue, because the cash had not arrived. March revenue is $1,800 behind budget because ticket, donation and fee receipts landed in April, not March — and the March pack says so. The claim was submitted and the payment arrived April 5. The $7,500 is not shown on the March statement of financial position as a receivable; on a cash basis there is no receivable to show.</li>
+    <li><strong>In the April reports:</strong> the $7,500 cash arrived on April 5, so it appears as April revenue. The March timing gap reverses for a different reason: the ticket, donation and fee receipts that were late in March landed in April, $1,800 over April’s budget, so year-to-date revenue returns to budget. The reimbursement’s arrival is a cash event, not the reason the gap closed.</li>
+  </ul>
+  <p>That is the whole point of stating the basis. A board that does not know the basis will read the March shortfall as a funding problem and the April surplus as a windfall. A board that knows it will read both months correctly: the money was spent in March, and it came back in April.</p>
+  <p>One caution before you present any pack: most audited nonprofits report on the <strong>accrual basis</strong>, under which a reimbursement grant is a receivable — the revenue is counted when the spending is incurred, and the amount owed shows on the balance sheet. Harbor Light’s mix — cash-basis revenue with expenses recorded when incurred — is unusual. Find out which basis your own organization uses, and say it out loud before you present its numbers. A CPA reading this course would ask the same question.</p>
+
+  <h3 class="lesson"><span class="lno">CAPSTONE SOURCE PACKET</span>April 2027 — the records you build from</h3>
+  <p>This packet is the only source for the capstone. Every figure in your April pack must trace to a record below. Do not use March figures where an April figure is needed, and do not invent a figure the packet does not give you.</p>
+  <p><a href="clean-books-april-2027-source-packet.html">Download the source packet (print-friendly)</a> — the same packet as a separate file, so you can keep it open beside your own work while you build the pack.</p>
+  <h4>Opening balances — April 1, 2027 (from the March 31 close)</h4>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th><th>Note</th></tr>
+    <tr><td>Operating checking (book balance)</td><td class="num">$18,420</td><td>Reconciled, $0 difference</td></tr>
+    <tr><td>Credit card balance</td><td class="num">$1,240</td><td>March card statement; due April 15</td></tr>
+    <tr><td>Donor-restricted cash</td><td class="num">$4,120</td><td>Inside the checking balance — $2,900 unspent Workshop grant money plus $1,220 in other donor-restricted gifts</td></tr>
+    <tr><td>Board-designated reserve</td><td class="num">$2,000</td><td>Inside the checking balance</td></tr>
+    <tr><td>Cash available for general operations</td><td class="num">$12,300</td><td>$18,420 − $4,120 − $2,000</td></tr>
+    <tr><td>Outstanding check (March)</td><td class="num">$500</td><td>Already recorded in the books in March; cleared at the bank April 10</td></tr>
+  </table>
+  <p><strong>Restricted cash rule.</strong> Spending restricted money releases the restriction. April Workshop spending of $600 (A12) reduces restricted cash by $600, and the $500 new restricted donation in A6 adds $500. Work restricted cash from the March $4,120 with those two movements — do not guess it.</p>
+  <h4>April transactions</h4>
+  <table>
+    <tr><th>Ref</th><th>Date</th><th>What happened</th><th class="num">Amount</th><th>How it was paid</th></tr>
+    <tr><td>A1</td><td>April 5</td><td>City Arts Fund reimbursement received</td><td class="num">$7,500</td><td>Bank deposit</td></tr>
+    <tr><td>A2</td><td>April 10</td><td>March $500 check cleared at the bank</td><td class="num">$500</td><td>Bank clearing only — already in the books</td></tr>
+    <tr><td>A3</td><td>April 15</td><td>Payroll, April</td><td class="num">$6,800</td><td>Paid from checking</td></tr>
+    <tr><td>A4</td><td>April 15</td><td>Credit card payment (March balance, paid in full)</td><td class="num">$1,240</td><td>Paid from checking</td></tr>
+    <tr><td>A5</td><td>April 19</td><td>Spring gala ticket sales received</td><td class="num">$3,000</td><td>Bank deposit</td></tr>
+    <tr><td>A6</td><td>April 22</td><td>Donations received, of which $500 is donor-restricted for the summer program</td><td class="num">$2,200</td><td>Bank deposit</td></tr>
+    <tr><td>A7</td><td>April 25</td><td>Workshop program fees received</td><td class="num">$1,000</td><td>Bank deposit</td></tr>
+    <tr><td>A8</td><td>April 1</td><td>Rent, April</td><td class="num">$1,200</td><td>Paid by check</td></tr>
+    <tr><td>A9</td><td>April 12</td><td>Contractor fees</td><td class="num">$1,900</td><td>Paid by check</td></tr>
+    <tr><td>A10</td><td>April 20</td><td>Utilities</td><td class="num">$320</td><td>Paid by check</td></tr>
+    <tr><td>A11</td><td>April 24</td><td>Supplies</td><td class="num">$410</td><td>Charged to the credit card</td></tr>
+    <tr><td>A12</td><td>April 28</td><td>Workshop program materials (eligible Workshop grant spending)</td><td class="num">$600</td><td>Paid by check</td></tr>
+  </table>
+  <h4>April budget (approved by the board in March)</h4>
+  <table>
+    <tr><th>Line</th><th class="num">Budget</th></tr>
+    <tr><td>Revenue — City Arts reimbursement</td><td class="num">$7,500</td></tr>
+    <tr><td>Revenue — ticket sales</td><td class="num">$2,200</td></tr>
+    <tr><td>Revenue — donations</td><td class="num">$1,400</td></tr>
+    <tr><td>Revenue — program fees</td><td class="num">$800</td></tr>
+    <tr><td><strong>Total revenue budget</strong></td><td class="num"><strong>$11,900</strong></td></tr>
+    <tr><td>Expenses — payroll</td><td class="num">$6,800</td></tr>
+    <tr><td>Expenses — rent</td><td class="num">$1,200</td></tr>
+    <tr><td>Expenses — contractor fees</td><td class="num">$2,200</td></tr>
+    <tr><td>Expenses — utilities</td><td class="num">$350</td></tr>
+    <tr><td>Expenses — supplies</td><td class="num">$500</td></tr>
+    <tr><td>Expenses — program materials</td><td class="num">$750</td></tr>
+    <tr><td><strong>Total expenses budget</strong></td><td class="num"><strong>$11,800</strong></td></tr>
+  </table>
+  <h4>Grants — April activity</h4>
+  <table>
+    <tr><th>Grant</th><th>April activity</th><th>Period</th><th>Reporting deadline</th></tr>
+    <tr><td>City Arts Fund</td><td>No new eligible spending in April. Reimbursement of $7,500 received April 5 (A1). Grant period ended April 30.</td><td>January 1 – April 30, 2027</td><td>May 1</td></tr>
+    <tr><td>Workshop grant</td><td>Eligible spending in April: $600 (A12, program materials).</td><td>January 1 – August 31, 2027</td><td>—</td></tr>
+  </table>
+  <p><strong>City Arts Fund terms.</strong> Any unspent balance lapses; the funder pays only for eligible spending. The final report is due May 1. The period ended April 30, 2027 — confirm the final report is filed and no further claim is due.</p>
+  <h4>Functional split — April expenses by purpose</h4>
+  <table>
+    <tr><th>April expense</th><th>Program services</th><th>Management and general</th><th>Fundraising</th></tr>
+    <tr><td>Payroll $6,800</td><td class="num">$4,200</td><td class="num">$1,900</td><td class="num">$700</td></tr>
+    <tr><td>Rent $1,200</td><td class="num">—</td><td class="num">$1,200</td><td class="num">—</td></tr>
+    <tr><td>Contractor fees $1,900</td><td class="num">$1,900</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>Utilities $320</td><td class="num">—</td><td class="num">$320</td><td class="num">—</td></tr>
+    <tr><td>Supplies $410</td><td class="num">$250</td><td class="num">—</td><td class="num">$160</td></tr>
+    <tr><td>Workshop program materials $600</td><td class="num">$600</td><td class="num">—</td><td class="num">—</td></tr>
+  </table>
+  <h4>Reconciliation and next bills — April 30</h4>
+  <ul>
+    <li>April 30 bank statement: $20,060. Book balance: $20,060. Difference: $0. The March $500 check cleared April 10; no checks are outstanding at April 30.</li>
+    <li>Credit card balance at April 30: $410 (April supplies, A11), due May 15.</li>
+    <li>Next payroll: $6,800, due May 15.</li>
+    <li>Year-to-date budget (January–April): revenue $42,600; expenses $38,100; net $4,500.</li>
+    <li>March year-to-date figures to carry forward: revenue $28,900; expenses $25,200; net $3,700; functional split year to date — program services $18,700, management and general $4,800, fundraising $1,700.</li>
+  </ul>
+  <h4>Cash trend — cash available for general operations</h4>
+  <table>
+    <tr><th>Month</th><th class="num">Cash available</th><th class="num">Months of cash</th></tr>
+    <tr><td>January 2027</td><td class="num">$14,800</td><td class="num">—</td></tr>
+    <tr><td>February 2027</td><td class="num">$13,950</td><td class="num">—</td></tr>
+    <tr><td>March 2027</td><td class="num">$12,300</td><td class="num">1.5</td></tr>
+  </table>
+  <p class="small">January and February months of cash are not in the packet. Trend the cash available figures for January to March, then add April yourself: work April’s cash available and months of cash from the packet’s April figures and extend the trend by one month.</p>
+
+  <h3 class="lesson"><span class="lno">TEMPLATE</span>Blank board-pack template — April 2027</h3>
+  <p>Use these tables for your capstone. Copy them into your own document or spreadsheet and fill them in from the source packet above. Do not change the row labels. Every amount you write must trace to a record in the packet.</p>
+  <h4>1. Statement of financial position — April 30, 2027</h4>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th></tr>
+    <tr><td>Operating checking</td><td class="num">___</td></tr>
+    <tr><td>Total assets</td><td class="num">___</td></tr>
+    <tr><td>Credit card balance</td><td class="num">___</td></tr>
+    <tr><td>Total liabilities</td><td class="num">___</td></tr>
+    <tr><td>Net assets with donor restrictions</td><td class="num">___</td></tr>
+    <tr><td>Net assets without donor restrictions</td><td class="num">___</td></tr>
+    <tr><td>Total net assets</td><td class="num">___</td></tr>
+  </table>
+  <h4>2. Statement of activities against budget — April 2027 and year to date</h4>
+  <p>Year-to-date figures are given in the packet only as totals. Fill the April columns for every line below; fill the year-to-date columns only in the totals table — the per-line year-to-date figures are not in the packet.</p>
+  <h4>April 2027 by line</h4>
+  <table>
+    <tr><th>Line</th><th class="num">April actual</th><th class="num">April budget</th><th class="num">April variance</th></tr>
+    <tr><td>Revenue — City Arts reimbursement</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Revenue — ticket sales</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Revenue — donations</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Revenue — program fees</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td><strong>Total revenue</strong></td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Expenses — payroll</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Expenses — rent</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Expenses — contractor fees</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Expenses — utilities</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Expenses — supplies</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Expenses — program materials</td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td><strong>Total expenses</strong></td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td><strong>Net</strong></td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+  </table>
+  <h4>Year to date — totals only</h4>
+  <table>
+    <tr><th>Line</th><th class="num">Year-to-date actual</th><th class="num">Year-to-date budget</th><th class="num">Year-to-date variance</th></tr>
+    <tr><td><strong>Total revenue</strong></td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td><strong>Total expenses</strong></td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td><strong>Net</strong></td><td class="num">___</td><td class="num">___</td><td class="num">___</td></tr>
+  </table>
+  <h4>3. Cash and months of operating cash — April 30, 2027</h4>
+  <table>
+    <tr><th>Item</th><th class="num">Amount</th></tr>
+    <tr><td>Total cash</td><td class="num">___</td></tr>
+    <tr><td>Less: donor-restricted cash</td><td class="num">___</td></tr>
+    <tr><td>Less: board-designated reserve</td><td class="num">___</td></tr>
+    <tr><td>Cash available for general operations</td><td class="num">___</td></tr>
+    <tr><td>Average monthly operating expenses</td><td class="num">___</td></tr>
+    <tr><td>Months of operating cash</td><td class="num">___</td></tr>
+    <tr><td>Next payroll (amount and date)</td><td class="num">___</td></tr>
+    <tr><td>Next card payment (amount and date)</td><td class="num">___</td></tr>
+    <tr><td>Cash after payroll and card payment</td><td class="num">___</td></tr>
+  </table>
+  <h4>4. Restricted grant balances — April 30, 2027</h4>
+  <table>
+    <tr><th>Grant</th><th class="num">Award</th><th class="num">Spent to date</th><th class="num">Remaining</th><th class="num">Period elapsed</th><th>Pace</th><th>Reporting deadline</th></tr>
+    <tr><td>City Arts Fund</td><td class="num">___</td><td class="num">___</td><td class="num">___</td><td class="num">___</td><td>___</td><td>___</td></tr>
+    <tr><td>Workshop grant</td><td class="num">___</td><td class="num">___</td><td class="num">___</td><td class="num">___</td><td>___</td><td>___</td></tr>
+  </table>
+  <h4>5. Functional expense split — April 2027 and year to date</h4>
+  <table>
+    <tr><th>Category</th><th class="num">April</th><th class="num">Year to date</th></tr>
+    <tr><td>Program services</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Management and general</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td>Fundraising</td><td class="num">___</td><td class="num">___</td></tr>
+    <tr><td><strong>Total</strong></td><td class="num">___</td><td class="num">___</td></tr>
+  </table>
+  <h4>6. One-page variance narrative — April 2027</h4>
+  <p>Fill only the rows past the variance threshold. The threshold is the smaller of $500 or 10% of the line’s budget, but never under $100. For April, the threshold applies per revenue and expense line; for year-to-date, it applies to the three totals only, because the packet gives no per-line year-to-date figures.</p>
+  <table>
+    <tr><th>Line</th><th>Variance</th><th>Cause</th><th>Action</th><th>Owner</th></tr>
+    <tr><td>Revenue — City Arts reimbursement</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Revenue — ticket sales</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Revenue — donations</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Revenue — program fees</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Expenses — payroll</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Expenses — rent</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Expenses — contractor fees</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Expenses — utilities</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Expenses — supplies</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td>Expenses — program materials</td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td><strong>Year-to-date total revenue</strong></td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td><strong>Year-to-date total expenses</strong></td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+    <tr><td><strong>Year-to-date net</strong></td><td>___</td><td>___</td><td>___</td><td>___</td></tr>
+  </table>
+  <h4>One-page summary template</h4>
+  <table>
+    <tr><th>Section</th><th>What it says — April 2027</th></tr>
+    <tr><td><strong>Cash — can we cover payroll?</strong></td><td>___</td></tr>
+    <tr><td><strong>Budget — are we on plan?</strong></td><td>___</td></tr>
+    <tr><td><strong>Grants — what money is still available?</strong></td><td>___</td></tr>
+    <tr><td><strong>What needs a decision this month?</strong></td><td>___</td></tr>
+    <tr><td><strong>Reconciliation</strong></td><td>___</td></tr>
+  </table>
+
+  <div class="exercise"><h4>Capstone — build Harbor Light’s April board pack</h4>
+    <p><strong>Your capstone is the April board pack for Harbor Light Community Arts, month ended April 30, 2027.</strong> Build it from the Capstone source packet above — April 2027 — plus the March closing balances it gives you. March is the worked example in Lessons 6.1–6.4; April is the month you build yourself. Submit it as a file (a document or a spreadsheet, your choice), plus your walk-through script as text.</p>
+    <ol>
+      <li><strong>The six reports.</strong> Build all six: (a) statement of financial position at April 30, (b) statement of activities against budget, month and year to date, (c) cash and months of operating cash, trended, with a forward projection, (d) restricted grant balances for both grants, (e) functional expense split, April and year to date, in program / management and general / fundraising, (f) one-page variance narrative.</li>
+      <li><strong>The one-page summary.</strong> Build the treasurer’s page: cash and payroll, budget against plan, grants and remaining money, what needs a decision, and reconciliation. It must fit on one page and answer the three questions in order.</li>
+      <li><strong>The walk-through script.</strong> Write a plain-language script, under ten minutes spoken, for presenting the April pack to the board. Use the Lesson 6.4 script as your shape, not your text — write it in your own words.</li>
+      <li><strong>The treasurer’s check.</strong> Before you submit, write the checks you ran and the result of each: does the bank reconciliation agree at $0 difference? Does cash available work out from total cash minus donor-restricted minus board-designated amounts? Does the forward projection use the next payroll and card payment? Does each grant’s remaining figure agree with award minus spent? Does the statement of financial position balance? Does year-to-date net agree with revenue minus expenses?</li>
+    </ol>
+    <p><strong>Capstone rubric.</strong> Your pack passes when: every figure traces to a record in the April source packet and agrees with every other figure in the pack; the statement of financial position balances, with restricted and designated money shown separately; cash available is worked out from total cash minus donor-restricted minus board-designated amounts; the forward projection uses the next payroll and card payment and carries the “before other bills and incoming funds” qualification; both grants show award, spent, remaining, period elapsed, and pace, with the City Arts Fund’s unspent balance and May 1 report addressed — including what happens to the $2,500 unspent balance under the grant terms — and the Workshop grant’s pace called correctly; the functional expense split adds to total year-to-date expenses; every row in the variance narrative past the variance threshold carries a four-part written explanation; the one-page summary fits on one page and answers the three questions in order; and the walk-through script is plain language a board could follow.</p>
+    <p class="small"><strong>Check your numbers — released after grading.</strong> After your capstone is graded, your grader will release a check-your-numbers table for the April pack: checking, net assets, cash available, cash after the next payroll and card payment, months of cash, and both grants’ pace calls. Compare every figure in your pack against it before you move on. The variance explanations are graded against the seven items the threshold rule requires: five April lines and the two year-to-date totals.</p>
+<p class="small"><strong>Worked solution — released after grading.</strong> Submit your first attempt using the submission template in the overview. Your grader will release the worked solution for this exercise once the assessed submission is complete.</p>
+  </div>
+
+  <div class="passbar"><h4>Passing standard — Unit 6 and the course</h4>
+    <p>Complete April board pack with all six reports; one-page summary that fits on one page and answers the three questions in order; walk-through script in plain language under ten minutes; treasurer’s check listing every verification and its result. All six units’ exercises passed and the capstone passed against its rubric earns the Ledger Wren certificate of completion.</p>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="unit" id="u7" data-title="Sources & notes">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Sources &amp; notes</h2>
+    <p class="lede">Where the program’s factual claims come from, and what is fictional. Harbor Light Community Arts is a fictional organization and every Harbor Light figure in this course is fictional. No real client’s numbers are used anywhere in this course.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">CASE</span>Harbor Light Community Arts — fictional</h3>
+  <ul class="src">
+    <li>Harbor Light Community Arts, Indiana, month ended March 31, 2027, year to date January–March 2027. All figures are fictional and were set by Ledger Wren for teaching: operating checking $18,420 reconciled ($0 difference, one $500 check outstanding); credit card $1,240 due April 15; cash available for general operations $12,300 ($18,420 − donor-restricted $4,120 − board-designated reserve $2,000); next payroll $6,800 due April 15; cash after payroll and card payment $4,260; average monthly operating expenses $8,400 (year-to-date expenses $25,200 ÷ 3 months); months of operating cash 1.5; year-to-date revenue $28,900 vs budget $30,700; year-to-date expenses $25,200 vs budget $26,300; net year to date $3,700 vs budget $4,400.</li>
+    <li>City Arts Fund: award $10,000, spent $7,500, remaining $2,500, period 75% elapsed, report due May 1. Grant period January 1 – April 30, 2027; any unspent balance lapses; the funder pays only for eligible spending. The final report is due May 1. Reimbursement grant: eligible spending incurred January–March was paid from general cash pending reimbursement; the claim was submitted and the payment arrived in April.</li>
+    <li><strong>Accounting basis:</strong> Harbor Light reports on a cash basis for revenue — grant and donation revenue counts when the money is received — and records expenses when they are incurred or charged. That is why the City Arts Fund’s $7,500 reimbursement is April revenue (cash arrived April 5), not March revenue, even though the spending happened in January–March.</li>
+    <li>Workshop grant: award $5,000, spent $2,100, remaining $2,900, period 37% elapsed, 42% spent ($2,100 ÷ $5,000) — on pace, not underspending.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">REPORTING</span>Nonprofit financial reporting</h3>
+  <ul class="src">
+    <li>Net assets with and without donor restrictions, and the statement of financial position and statement of activities as the nonprofit financial statements: FASB Accounting Standards Update 2016-14, Not-for-Profit Entities (Topic 958) — the standard that established the two net-asset classes used in this course.</li>
+    <li>Functional expense split — program services, management and general, and fundraising — in categories that map to Form 990, Part IX. This course teaches the split as a report. It does not prepare or file a Form 990; that belongs to the organization’s CPA or tax adviser.</li>
+    <li>Board duties of care and obedience, and the board’s responsibility for donor-restricted funds: the standard duties of nonprofit directors as described in state nonprofit corporation law and the IRS’s governance guidance for exempt organizations.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">SCOPE</span>What this course does not do</h3>
+  <ul class="src">
+    <li><strong>Payroll:</strong> Ledger Wren does not offer payroll. Organizations keep their own payroll processor (for example Gusto, ADP, or QuickBooks Payroll) or their CPA for payroll. A bookkeeper records the payroll summary from the processor’s reports as part of the monthly close — that is bookkeeping, not running payroll. This course does not teach pay runs, payroll tax filings, or W-2 and 1099 preparation.</li>
+    <li><strong>Tax, legal, and audit advice:</strong> this course is not tax advice, legal advice, or audit advice. Questions that need a CPA, tax adviser, or lawyer should be referred, not guessed at.</li>
+    <li><strong>Grant writing and Form 990 filing:</strong> Ledger Wren tracks grants; it does not write them. The books are prepared so they are ready for a Form 990; Ledger Wren does not file it.</li>
+    <li><strong>Jobs and free reviews:</strong> completing this course does not promise a job at Ledger Wren Financial Services, and it does not include a free review of your organization’s books.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">ABOUT</span>Ledger Wren Online Academy</h3>
+  <p>Clean Books for Nonprofits is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and submit one message per unit using the template in the overview.</p>
+</section>
+
+<!-- ================= TOOLKIT ================= -->
+<section class="unit" id="u8" data-title="Toolkit: templates to use at your nonprofit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Templates</span></div>
+    <h2>Toolkit — templates to use at your nonprofit</h2>
+    <p class="lede">Three templates and one reference box from this course, ready to copy into your own work. The templates carry no Harbor Light figures — fill them in from your own books.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">A</span>Monthly treasurer review checklist</h3>
+  <p>Run this checklist every month before the packet goes out. Put a name and a date on every open item — a check with no owner is a check that does not happen.</p>
+  <table>
+    <tr><th>Check</th><th>What to look for</th><th>Who follows up</th><th>By when</th></tr>
+    <tr><td>Bank reconciliation</td><td>Agrees at $0 difference; every outstanding item named</td><td></td><td></td></tr>
+    <tr><td>Cash available</td><td>Worked out from total cash minus donor-restricted minus board-designated amounts</td><td></td><td></td></tr>
+    <tr><td>Months of cash</td><td>Trended against last month; a falling trend named in the summary</td><td></td><td></td></tr>
+    <tr><td>Revenue against budget</td><td>Every line past the variance threshold explained — timing or shortfall, named</td><td></td><td></td></tr>
+    <tr><td>Expenses against budget</td><td>Every line past the variance threshold explained, with a cause and an owner</td><td></td><td></td></tr>
+    <tr><td>Grant tracker</td><td>Award, spent, remaining, period elapsed, and pace current for every grant; reporting deadlines checked</td><td></td><td></td></tr>
+    <tr><td>Restricted money</td><td>No restricted money spent on general operations; new restrictions recorded</td><td></td><td></td></tr>
+    <tr><td>Board-designated amounts</td><td>Any change to the reserve voted and recorded in the minutes</td><td></td><td></td></tr>
+    <tr><td>Variance narrative</td><td>Every item has a named variance, cause, action, and owner</td><td></td><td></td></tr>
+    <tr><td>One-page summary</td><td>Fits on one page; answers the three questions in order; says what needs a decision</td><td></td><td></td></tr>
+    <tr><td>Treasurer’s review</td><td>Treasurer has read the packet before it goes to the board</td><td></td><td></td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">B</span>Cash forecast and grant tracker</h3>
+  <p>A three-month cash forecast, beside a grant tracker. The forecast tells the board whether payroll is covered; the tracker tells the board what grant money is still available.</p>
+  <h4>Three-month cash forecast</h4>
+  <table>
+    <tr><th>Line</th><th class="num">Month 1</th><th class="num">Month 2</th><th class="num">Month 3</th></tr>
+    <tr><td>Opening cash available</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Receipts expected</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Payroll</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Card payment</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Other bills</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Closing cash available</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Months of operating cash</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+  </table>
+  <h4>Grant tracker</h4>
+  <table>
+    <tr><th>Grant</th><th class="num">Award</th><th class="num">Spent to date</th><th class="num">Remaining</th><th class="num">Period elapsed</th><th>Pace</th><th>Reporting deadline</th></tr>
+    <tr><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td></td><td></td></tr>
+    <tr><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td></td><td></td></tr>
+    <tr><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td><td></td><td></td></tr>
+  </table>
+  <p class="small">Pace means: compare the percentage spent against the percentage of the period elapsed. Close together is on pace; spending far ahead of the period risks running out early; spending far behind risks work undone or money lapsing.</p>
+
+  <h3 class="lesson"><span class="lno">C</span>One-page board summary template</h3>
+  <p>The treasurer’s page, blank. Answer the three questions in order, in plain language, and say what needs a decision and what does not.</p>
+  <table>
+    <tr><th>Section</th><th>What it says</th></tr>
+    <tr><td><strong>Cash — can we cover payroll?</strong></td><td>Operating checking (reconciled) $______. Credit card $______ due ______. Cash available for general operations: $______ — total cash $______, minus donor-restricted $______, minus board-designated reserve $______. Cash after the next payroll ($______) and card payment ($______): $______, before other bills or incoming funds. Months of cash: ______.</td></tr>
+    <tr><td><strong>Budget — are we on plan?</strong></td><td>Year-to-date revenue $______ vs budget $______ — ______. Year-to-date expenses $______ vs budget $______ — ______. Net year to date: $______ vs budget $______.</td></tr>
+    <tr><td><strong>Grants — what money is still available?</strong></td><td>Grant 1: award $______, spent $______, remaining $______, period ______% elapsed — pace: ______. Grant 2: award $______, spent $______, remaining $______, period ______% elapsed — pace: ______. No grant is overspent / the following grant needs attention: ______.</td></tr>
+    <tr><td><strong>What needs a decision this month?</strong></td><td>(1) ______. (2) ______. (3) Nothing else needs a board vote this month.</td></tr>
+    <tr><td><strong>Reconciliation</strong></td><td>Bank reconciled to $______, $0 difference. Outstanding items: ______.</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">D</span>Working with a bookkeeper</h3>
+  <p>When a bookkeeping service tracks grants for you, ask which tier each grant falls in. Ledger Wren’s tiers:</p>
+  <table>
+    <tr><th>Tier</th><th>What it is</th><th>How it is covered</th></tr>
+    <tr><td><strong>Tier 1</strong></td><td>One straightforward grant: one award, one period, one report. Not a reimbursement grant.</td><td>Included in the base monthly package</td></tr>
+    <tr><td><strong>Tier 2</strong></td><td>Two or three straightforward grants, each tracked by award, spent, remaining, period elapsed, and deadline.</td><td>Add-on, priced per grant</td></tr>
+    <tr><td><strong>Tier 3</strong></td><td>Four or more grants, or complex awards: reimbursement grants, multi-year awards, matching requirements, or grants funding more than one program.</td><td>Quoted separately</td></tr>
+  </table>
+  <p>Harbor Light has one of each kind in this course: the Workshop grant is the one straightforward grant included in the base package (Tier 1). The City Arts Fund is a reimbursement grant — Tier 3, quoted separately, not included in the base. The functional expense split is included in the base package. If you work with a different bookkeeper, ask them the same question: which of my grants are included, which are an add-on, and which are quoted separately?</p>
+  <p>One hard line, for every tier: <strong>Ledger Wren tracks grants; it does not write them.</strong> Fundraising, grant writing, and grant applications are not part of this work.</p>
+</section>
+
+</main>
+</div>
+
+<p class="small">One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only.</p>
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'How nonprofit books differ', h:'Foundation'},
+    {id:'u2',  n:'2', t:'Reading the statement of financial position', h:'Foundation'},
+    {id:'u3',  n:'3', t:'Reading the statement of activities against budget', h:'Core skill'},
+    {id:'u4',  n:'4', t:'Cash and months of operating cash', h:'Core skill'},
+    {id:'u5',  n:'5', t:'Grants: tracking award, spent, remaining, and pace', h:'Core skill'},
+    {id:'u6',  n:'6', t:'The board pack and the one-page summary', h:'Capstone'},
+    {id:'u7', n:'§', t:'Sources & notes', h:'Reference'},
+    {id:'u8', n:'T', t:'Toolkit: templates to use at your nonprofit', h:'Templates'}
+  ];
+  var STORE_KEY = 'ledgerWrenCleanBooksProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u7' && m.id !== 'u8') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 2;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 units)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 2;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 units)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

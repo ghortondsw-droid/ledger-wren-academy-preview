@@ -1,0 +1,613 @@
+<!doctype html>
+<!-- AI Governance, Data Privacy & 2 CFR 200 Cost Rules for Nonprofits — Ledger Wren Online Academy, First edition (built 2026-12-04). Learner copy. DRAFT for review. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — AI Governance, Data Privacy &amp; 2 CFR 200 Cost Rules for Nonprofits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>AI Governance &amp; 2 CFR 200</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 6 sections (overview + 5 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.<br><br>
+    <strong>Planned price: $147.</strong>
+  </div>
+</aside>
+
+<main id="mainCol">
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">5 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>AI Governance, Data Privacy &amp; 2 CFR 200 Cost Rules for Nonprofits</h2>
+    <p class="subtitle">For executive directors, operations and finance leads, and board members of nonprofits that hold client data or federal grant money</p>
+    <p class="lede">Your staff are already using AI. The question is whether the organization has decided how. This course helps you write a policy people will follow, protect the client and donor data you hold, keep a person responsible for decisions that affect people&rsquo;s lives, and charge technology costs to a federal grant in a way an auditor will accept.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Five modules, each with worked examples and exercises.<br>
+    Two fictional organizations: Juniper Youth Services for the worked examples, and Riverbend Senior Center for the exercises.<br>
+    A one-page acceptable-use policy template, a data map template, a high-risk decision checklist, and a technology cost allocation worksheet.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Juniper Youth Services and Riverbend Senior Center are invented. Every figure describing them was made up for teaching.</em></p>
+
+  <p>This course is part of the Workplace &amp; Organizational Compliance pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice. Privacy law and federal grant rules change, and your grant agreement may add terms of its own; confirm anything consequential with your attorney, auditor or grants officer. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> who know staff are using AI tools and want a policy before something goes wrong.</li>
+    <li><strong>Operations, IT and finance leads</strong> who pick the tools and pay the bills.</li>
+    <li><strong>Grants managers and bookkeepers</strong> who charge technology costs to federal or federal pass-through awards.</li>
+    <li><strong>Board members</strong> who need to ask the right oversight questions.</li>
+  </ul>
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Build an inventory of the AI tools in use and sort them into low, medium and high risk.</li>
+    <li>Write a one-page acceptable-use policy that names approved tools, protected data and required human review.</li>
+    <li>Map the client and donor data you hold and find the places it could leak through an AI tool.</li>
+    <li>Set a human-in-the-loop rule for decisions that affect eligibility, services, safety or employment.</li>
+    <li>Test a technology or cloud cost against the 2 CFR 200 cost principles and document the allocation.</li>
+    <li>Explain the 2024 Uniform Guidance thresholds that matter to small organizations, and where to check for later changes.</li>
+  </ol>
+  <h4>How it is built</h4>
+  <p>Five modules. Modules 1 to 4 build the governance: inventory, policy, data protection and human review. Module 5 covers federal cost rules for technology. Each module has a worked example on Juniper Youth Services and exercises on Riverbend Senior Center. Model answers are on the Answers page.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. This overview, Module 2 (the policy) and Module 5 (cost rules). That gives you a policy to adopt and a defensible way to charge technology to a grant.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for a leadership team writing its first AI policy together.</p>
+  </div>
+
+  <h4>Why this course exists</h4>
+  <p>AI use in nonprofits has moved faster than the rules around it. In the AI Equity Project&rsquo;s 2025 survey of 850 nonprofits, about 15% had an organizational policy for responsible AI use. Without one, every staff member makes their own call about what client information to paste into which tool.</p>
+  <p>At the same time, federal grant rules expect recipients to protect the information they hold. Since the 2024 revision of the Uniform Guidance, 2 CFR 200.303(e) asks recipients to take reasonable cybersecurity and other measures to safeguard information, including protected personally identifiable information. A good AI policy and a good data map are part of meeting that expectation.</p>
+  <h4>How it fits with other Academy courses</h4>
+  <p>This course is the leadership companion to <strong>AI at Work for Non-Technical Staff</strong>, which teaches individual staff to use AI tools well. That course covers the person at the keyboard; this one covers the organization&rsquo;s rules. For the wider grant budgeting process, see <strong>Grant Budgeting &amp; Grant Reporting for Small Nonprofits</strong>.</p>
+  <h4>Sources</h4>
+  <ul>
+    <li>2 CFR Part 200 (Uniform Guidance), as revised effective October 1, 2024: &sect;&sect; 200.1, 200.303, 200.403, 200.405, 200.413&ndash;200.414, 200.453, 200.501. eCFR, current edition.</li>
+    <li>OMB proposed rule, &ldquo;Regulation for Federal Financial Assistance,&rdquo; published May 29, 2026 (comments closed July 13, 2026). Proposed, not final, as of this edition.</li>
+    <li>NIST, <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>, January 2023.</li>
+    <li>HHS, Fact Sheet: 42 CFR Part 2 Final Rule (compliance required by February 16, 2026).</li>
+    <li>AI Equity Project 2025 survey, reported by Candid (November 2025).</li>
+  </ul>
+
+</section>
+<section class="unit" id="u1" data-title="Module 1: Where AI already is in your organization">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Where AI already is in your organization</h2>
+    <p class="lede">Inventory first, policy second. A policy written without knowing what staff already do regulates an imaginary organization.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Shadow AI is already there</h3>
+  <p>Before you write a policy, find out what is happening. In most organizations, AI is already in use in three places: free chatbots staff opened on their own, AI features switched on inside tools you already pay for (email, word processing, video meetings, donor and case management software), and AI built into vendor services you have never asked about. A policy written without this inventory regulates an imaginary organization.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Running the inventory</h3>
+  <ol>
+    <li>Ask every staff member, without blame, which AI tools or features they use and for what. Make it anonymous if trust is low.</li>
+    <li>List the AI features inside your paid software. Check settings and vendor documentation for whether customer data is used to train the vendor&rsquo;s models, and whether that can be turned off.</li>
+    <li>For each use, record what data goes in, what comes out, and who relies on the output.</li>
+    <li>Assign a risk tier.</li>
+  </ol>
+    <table>
+      <tr><th>Tier</th><th>Test</th><th>Examples</th></tr>
+      <tr><td>Low</td><td>No client, donor or staff personal data; output reviewed before use.</td><td>Drafting a newsletter from public information; brainstorming event names.</td></tr>
+      <tr><td>Medium</td><td>Internal or donor data, or output that goes to the public under the organization&rsquo;s name.</td><td>Summarizing board minutes; drafting donor thank-you letters from a donor list.</td></tr>
+      <tr><td>High</td><td>Protected client information, or output that informs a decision about a person&rsquo;s services, eligibility, safety or employment.</td><td>Summarizing case notes; ranking job applicants; a client-facing chatbot.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Juniper&rsquo;s inventory</h3>
+
+  <div class="example">
+    <h4>Worked example — Juniper Youth Services, AI inventory</h4>
+    <p>Juniper is a $1.2 million youth services organization with 22 staff and a $180,000 federal pass-through grant. Its inventory found eleven uses. Seven were low risk (drafting flyers, rewriting emails). Two were medium (summarizing board minutes; drafting donor letters from the donor database export). Two were high: a youth worker was pasting session notes into a free chatbot to draft progress summaries, and the case management system had an AI &ldquo;suggested risk level&rdquo; feature switched on by default.</p>
+    <p><strong>What Juniper did first.</strong> It did not ban AI. It stopped the two high-risk uses that same week, told staff why, and began the policy in Module 2. The free chatbot use was the urgent one: protected youth information had been sent to a tool with no agreement covering it.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>A frame worth borrowing</h4>
+    <p>The NIST AI Risk Management Framework organizes the work into four functions: <strong>Govern</strong> (set the rules and who owns them), <strong>Map</strong> (understand where AI is used and what could go wrong), <strong>Measure</strong> (check how it performs) and <strong>Manage</strong> (act on what you find). It is voluntary and written for organizations of any size. This course follows the same order on a small scale.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Riverbend Senior Center</h4>
+    <p>Riverbend has a $760,000 budget, 14 staff, a federal pass-through nutrition grant and about 90 homebound meal clients.<br>
+    <strong>1.1</strong>&nbsp; Riverbend&rsquo;s inventory found these uses: (a) a volunteer coordinator uses a chatbot to write volunteer recruitment posts; (b) the meal program manager pastes the list of homebound clients with addresses and dietary needs into a chatbot to plan delivery routes; (c) the development director uses the AI feature in the donor database to draft appeal letters; (d) the director asks a chatbot to summarize a public state report on aging services. Assign each a risk tier and give a one-line reason.<br>
+    <strong>1.2</strong>&nbsp; Which use should stop this week, and what should the director say to the staff member involved?</p>
+  </div>
+
+</section>
+<section class="unit" id="u2" data-title="Module 2: An acceptable-use policy people will follow">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>An acceptable-use policy people will follow</h2>
+    <p class="lede">One page, named tools, clear data classes, and a person responsible for every output. Short enough to remember is long enough to work.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What a usable policy contains</h3>
+  <p>A policy that runs to twelve pages will be signed and forgotten. Aim for one page that staff can actually remember, backed by a short list of approved tools that operations keeps current.</p>
+  <ol>
+    <li><strong>Purpose.</strong> One sentence on why the organization uses AI and what it will not compromise.</li>
+    <li><strong>Approved tools.</strong> Named tools and accounts, with the organization&rsquo;s settings. Personal accounts are not approved for work data.</li>
+    <li><strong>Data rules.</strong> Which classes of information may go into which tools.</li>
+    <li><strong>Human review.</strong> Who must check AI output before it is used, and which uses are never allowed.</li>
+    <li><strong>Disclosure.</strong> When the organization tells people that AI was used.</li>
+    <li><strong>Training and questions.</strong> Who trains staff, and who to ask.</li>
+    <li><strong>Ownership and review.</strong> Who owns the policy and when it is reviewed.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>Data classes</h3>
+    <table>
+      <tr><th>Class</th><th>What it covers</th><th>Where it may go</th></tr>
+      <tr><td>Public</td><td>Already published or meant to be: website text, public reports.</td><td>Any approved tool.</td></tr>
+      <tr><td>Internal</td><td>Not secret, but not public: draft plans, board minutes, budgets.</td><td>Approved organizational tools only.</td></tr>
+      <tr><td>Confidential</td><td>Donor records, staff records, financial account details.</td><td>Approved tools with a signed data agreement and training turned off, and only when necessary.</td></tr>
+      <tr><td>Protected client information</td><td>Anything that identifies a client or describes their situation, services, health, case or family.</td><td>Only tools approved in writing for that purpose, with the agreements the law requires. Never a general chatbot.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Juniper&rsquo;s policy</h3>
+
+  <div class="keybox">
+    <h4>Juniper Youth Services — Acceptable Use of AI (one page)</h4>
+    <p><strong>Purpose.</strong> We use AI to save staff time on writing and routine work. We never trade young people&rsquo;s privacy or a staff member&rsquo;s judgment for speed.<br>
+    <strong>Approved tools.</strong> The organizational AI assistant in our office suite (training on our data turned off) and the drafting feature in our donor database. Personal or free accounts may not be used with any Internal, Confidential or Protected information.<br>
+    <strong>Data.</strong> Public: any approved tool. Internal: approved tools. Confidential: approved tools, only when needed. Protected youth information: not permitted in any AI tool until the director approves a specific tool and use in writing.<br>
+    <strong>Human review.</strong> A named staff member reads and corrects every AI draft before it leaves the building. AI may not be used to decide or recommend a young person&rsquo;s services, risk level, eligibility or discipline, or to screen job applicants.<br>
+    <strong>Disclosure.</strong> We tell families and the public when they are talking to an automated system. We do not present AI-generated content as a staff member&rsquo;s personal words without their review.<br>
+    <strong>Training and questions.</strong> All staff complete a 45-minute training before using approved tools. Questions go to the operations director.<br>
+    <strong>Owner and review.</strong> Operations director; reviewed every 12 months and whenever a new tool is proposed. Adopted by the board on [date].</p>
+  </div>
+  <p>The board adopts the policy because it sets risk tolerance for the organization. The operations director maintains the approved tool list, which can change without a board vote as long as it stays within the policy.</p>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Riverbend Senior Center</h4>
+    <p><strong>2.1</strong>&nbsp; Write Riverbend&rsquo;s data-class rule for homebound clients&rsquo; names, addresses and dietary or health needs. Which class is it, and where may it go?<br>
+    <strong>2.2</strong>&nbsp; Draft Riverbend&rsquo;s human-review section in no more than four sentences. It must cover the donor letters from Exercise 1 and rule out one high-risk use.<br>
+    <strong>2.3</strong>&nbsp; Who should own Riverbend&rsquo;s policy, and what should go to the board versus stay with staff?</p>
+  </div>
+
+</section>
+<section class="unit" id="u3" data-title="Module 3: Protecting client and donor data">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Protecting client and donor data</h2>
+    <p class="lede">Most privacy failures are ordinary actions, not hacks. A data map shows where sensitive information lives and where it travels.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Map the data before it leaks</h3>
+  <p>Most privacy failures in small organizations are not hacks. They are ordinary actions: a spreadsheet emailed to the wrong person, a shared drive left open, case notes pasted into a free tool. A data map shows where sensitive information lives, who can reach it and where it travels, so you can close the obvious holes.</p>
+    <table>
+      <tr><th>Map column</th><th>What you record</th></tr>
+      <tr><td>What</td><td>Client records, donor records, staff records, payment details.</td></tr>
+      <tr><td>Where</td><td>Each system, drive, spreadsheet, paper file and vendor that holds it.</td></tr>
+      <tr><td>Who</td><td>Roles with access, and whether access is reviewed when people leave.</td></tr>
+      <tr><td>Where it travels</td><td>Exports, email, uploads to vendors and AI tools.</td></tr>
+      <tr><td>Rules that apply</td><td>Law, funder agreements, contracts and your own policy.</td></tr>
+    </table>
+  <h3 class="lesson"><span class="lno">2</span>Which rules apply to you</h3>
+  <p>The law that applies depends on what you do and where, so this course does not try to settle it for you. Three common situations:</p>
+  <ul>
+    <li><strong>Health information.</strong> If your organization is a HIPAA covered entity or a business associate of one, its rules govern client health information, and any AI vendor handling that information needs the required agreement.</li>
+    <li><strong>Substance use disorder records.</strong> Federally assisted substance use disorder programs are covered by 42 CFR Part 2. HHS updated that rule in 2024 to align it more closely with HIPAA, and compliance with the updated rule was required by February 16, 2026.</li>
+    <li><strong>State consumer privacy laws.</strong> A growing number of states have them. Some exempt nonprofits — Indiana&rsquo;s Consumer Data Protection Act, in effect since January 1, 2026, does — and others do not. Check each state where you hold residents&rsquo; personal data, with counsel.</li>
+  </ul>
+  <p>Even where no privacy statute applies, your grant agreements, your contracts with government agencies and your promises to donors usually do. If you receive federal funds, 2 CFR 200.303(e) expects reasonable cybersecurity and other measures to safeguard protected personally identifiable information and other sensitive information.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>Five controls that close most of the gaps</h3>
+  <ol>
+    <li>Multi-factor authentication on email, file storage and every system holding client or donor data.</li>
+    <li>Access reviewed every quarter and removed the day someone leaves.</li>
+    <li>Organizational accounts only for work data; no personal email or personal AI accounts.</li>
+    <li>Vendor terms checked for data use, model training, retention and breach notice before anything sensitive goes in.</li>
+    <li>A written plan for what to do in the first 24 hours after a suspected breach: who decides, who is told, and which agreements require notice.</li>
+  </ol>
+
+  <div class="example">
+    <h4>Worked example — one row of Juniper&rsquo;s data map</h4>
+        <table>
+      <tr><th>Data</th><th>Where</th><th>Who</th><th>Travels</th><th>Rules</th><th>Action</th></tr>
+      <tr><td>Youth case notes</td><td>Case management system (cloud)</td><td>8 youth workers, 2 supervisors, director</td><td>Monthly report export to the state grant portal; previously pasted into a free chatbot</td><td>Federal grant terms; state contract confidentiality clause; Juniper policy</td><td>Stop chatbot use; MFA on; quarterly access review; vendor AI &ldquo;risk level&rdquo; feature switched off pending review</td></tr>
+    </table>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Riverbend Senior Center</h4>
+    <p><strong>3.1</strong>&nbsp; Build one row of Riverbend&rsquo;s data map for the homebound client list. Use the columns in the worked example.<br>
+    <strong>3.2</strong>&nbsp; Riverbend&rsquo;s donor database vendor says its AI drafting feature &ldquo;may use customer content to improve our services&rdquo; unless the customer opts out. What should the development director do before using the feature again?<br>
+    <strong>3.3</strong>&nbsp; Name three of the five controls Riverbend could put in place this month for no or very little cost.</p>
+  </div>
+
+</section>
+<section class="unit" id="u4" data-title="Module 4: Keeping a person responsible for high-risk decisions">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>Keeping a person responsible for high-risk decisions</h2>
+    <p class="lede">AI can prepare information. A named person, with time and authority to disagree, makes decisions that change someone&rsquo;s life.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Which decisions need a person</h3>
+  <p>Some decisions change a person&rsquo;s life: whether they receive services, what risk level they are assigned, whether a family is reported, whether a job applicant is interviewed. For these, the organization should be able to say which person made the decision, what they considered, and how the person affected can question it. AI can help prepare information. It should not make or quietly steer the decision.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>What &ldquo;human in the loop&rdquo; actually requires</h3>
+  <ul>
+    <li><strong>A named decision-maker</strong> with the training and authority to disagree with the tool.</li>
+    <li><strong>Time to review.</strong> A person who must approve 60 AI recommendations an hour is not reviewing them.</li>
+    <li><strong>The underlying information,</strong> not just the tool&rsquo;s conclusion.</li>
+    <li><strong>A record</strong> of the decision and the reasons, written by the person.</li>
+    <li><strong>A way to question it,</strong> for the client, family or applicant affected.</li>
+    <li><strong>A periodic check</strong> on whether the tool&rsquo;s suggestions differ for different groups of people.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">3</span>The worked example: Juniper&rsquo;s risk-level feature</h3>
+
+  <div class="example">
+    <h4>Worked example — reviewing an AI feature before switching it back on</h4>
+    <p>Juniper&rsquo;s case management system offered a &ldquo;suggested risk level&rdquo; for each young person, calculated from case notes and attendance. It had been on by default, and supervisors admitted they rarely changed it.</p>
+    <p><strong>Juniper&rsquo;s review.</strong> The vendor could not explain which factors drove the score. Staff found that young people with transportation problems scored higher because of missed sessions. Supervisors had accepted 94 of 100 suggestions in the last quarter.</p>
+    <p><strong>Decision.</strong> The feature stays off. Supervisors assign risk levels using Juniper&rsquo;s written criteria, and record their reasons. The director will reconsider only if the vendor can explain the factors and Juniper can test the results for bias. The board was told at its next meeting.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>The rubber-stamp problem</h4>
+    <p>When people accept almost every automated suggestion, the tool is making the decision, whatever the policy says. An acceptance rate above 90% is a signal to check whether reviewers have the time, information and authority to disagree.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Riverbend Senior Center</h4>
+    <p><strong>4.1</strong>&nbsp; Riverbend is offered a free AI tool that ranks applicants on its meal delivery waitlist by &ldquo;need.&rdquo; Using the six requirements above, list three questions the director must answer before considering it.<br>
+    <strong>4.2</strong>&nbsp; Riverbend wants a website chatbot to answer questions about hours and menus. What tier is this, and what two rules should apply to it?</p>
+  </div>
+
+</section>
+<section class="unit" id="u5" data-title="Module 5: 2 CFR 200 cost rules for technology and cloud">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>2 CFR 200 cost rules for technology and cloud</h2>
+    <p class="lede">Technology costs face the same tests as every other cost on a federal award: necessary, reasonable, allocable, consistent and documented.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The cost principles, in plain language</h3>
+  <p>If you charge costs to a federal award, or to a state award passed through from federal funds, the cost principles in Subpart E of 2 CFR 200 apply unless your award says otherwise. For a cost to be allowable it must, among other things, be necessary and reasonable for the award, be allocable to it, be treated consistently with your other costs, conform to any limits in the award, and be adequately documented (&sect; 200.403). Technology costs are judged by the same tests as any other cost.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The 2024 thresholds that matter</h3>
+  <p>OMB revised the Uniform Guidance in 2024. The revisions apply to awards made on or after October 1, 2024; older awards follow their own terms unless amended.</p>
+    <table>
+      <tr><th>Item</th><th>Since the 2024 revision</th><th>Before</th></tr>
+      <tr><td>Equipment</td><td>Per-unit cost of $10,000 or more (or your lower capitalization threshold)</td><td>$5,000</td></tr>
+      <tr><td>Computing devices as supplies</td><td>Under $10,000 per unit (or your lower threshold)</td><td>$5,000</td></tr>
+      <tr><td>De minimis indirect cost rate</td><td>Up to 15% of modified total direct costs</td><td>10%</td></tr>
+      <tr><td>Subawards included in modified total direct costs</td><td>First $50,000 of each subaward</td><td>$25,000</td></tr>
+      <tr><td>Single Audit threshold</td><td>$1,000,000 or more in federal expenditures in a fiscal year (fiscal years beginning on or after October 1, 2024)</td><td>$750,000</td></tr>
+    </table>
+  <div class="warnbox">
+    <h4>Check the current rule before you rely on it</h4>
+    <p>On May 29, 2026, OMB published a proposed rewrite of 2 CFR 200. It would, among other things, change termination provisions and restrict some categories of cost. As of this edition it is proposed, not final. Before you build a budget on any figure in this module, check the current text at eCFR and the terms of your own award. TO CONFIRM at each course update.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Charging technology to an award</h3>
+  <ul>
+    <li><strong>Computing devices</strong> (laptops, tablets) under the threshold are supplies. They may be charged directly if they are essential and allocable to the award, even when not used solely on it (&sect; 200.453(c)); charge the share that matches the award&rsquo;s use.</li>
+    <li><strong>Software and cloud subscriptions</strong> used by several programs are shared costs. Allocate them on a reasonable, documented basis — staff time, users, or clients served — and use the same basis every time (&sect; 200.405).</li>
+    <li><strong>AI tools</strong> are no different: a subscription is allowable only to the extent it is necessary and reasonable for the award&rsquo;s work and allocable to it. Your acceptable-use policy is part of the evidence that it is reasonable and controlled.</li>
+    <li><strong>Direct or indirect, not both.</strong> If organization-wide security training is in your indirect costs, do not also charge it directly to the award.</li>
+    <li><strong>Cybersecurity.</strong> Reasonable measures are expected under &sect; 200.303(e); their costs follow the same allocation rules.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">4</span>The worked example: Juniper&rsquo;s technology charges</h3>
+
+  <div class="example">
+    <h4>Worked example — Juniper&rsquo;s direct technology charges to its $180,000 award</h4>
+        <table>
+      <tr><th>Cost</th><th class="num">Annual cost</th><th class="num">Basis</th><th class="num">Charged</th></tr>
+      <tr><td>3 laptops for grant-funded youth workers (100% grant work)</td><td class="num">3 &times; $1,150 = $3,450</td><td class="num">100%</td><td class="num">$3,450</td></tr>
+      <tr><td>3 laptops for shared staff (40% of their time on the grant, per timesheets)</td><td class="num">3 &times; $1,150 = $3,450</td><td class="num">40%</td><td class="num">$1,380</td></tr>
+      <tr><td>Case management subscription (grant serves 35% of active youth)</td><td class="num">$9,600</td><td class="num">35%</td><td class="num">$3,360</td></tr>
+      <tr><td>AI assistant, 22 users at $25 a month (grant-funded staff time is 30% of total)</td><td class="num">$6,600</td><td class="num">30%</td><td class="num">$1,980</td></tr>
+      <tr class="total"><td>Total charged directly to the award</td><td class="num">$23,100</td><td class="num"></td><td class="num">$10,170</td></tr>
+    </table>
+    <p>Check the costs: $3,450 + $3,450 + $9,600 + $6,600 = $23,100. Check the charges: $3,450 + $1,380 + $3,360 + $1,980 = $10,170.</p>
+    <p><strong>Documentation Juniper keeps:</strong> invoices; the timesheet summary behind 40% and 30%; the client count behind 35%; the acceptable-use policy showing the AI tool is controlled; and a one-paragraph note on why each item is necessary for the grant&rsquo;s work. Organization-wide security training ($2,400) stays in indirect costs and is not charged directly.</p>
+    <p><strong>Indirect costs.</strong> Juniper has no negotiated rate and elects the de minimis rate. With $156,522 of modified total direct costs, 15% is $23,478, and $156,522 + $23,478 = $180,000.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>The auditor&rsquo;s three questions</h4>
+    <p>Was it needed for this award? How did you decide what share belongs to the award? Can you show me? If you can answer all three on paper, most technology charges hold up.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Riverbend Senior Center</h4>
+    <p><strong>5.1</strong>&nbsp; Riverbend&rsquo;s nutrition grant serves 90 of the center&rsquo;s 300 registered clients. Its client database costs $4,800 a year. What share would you charge to the grant on a clients-served basis, and how much?<br>
+    <strong>5.2</strong>&nbsp; Riverbend wants to buy two tablets at $650 each for meal drivers to confirm deliveries, used only for the grant. Are they equipment or supplies under the 2024 thresholds, and how much can be charged?<br>
+    <strong>5.3</strong>&nbsp; A staff member suggests charging the whole $3,000 AI subscription to the grant &ldquo;because the grant is our biggest program.&rdquo; Explain in two sentences why that does not meet the allocation test.<br>
+    <strong>5.4</strong>&nbsp; Riverbend&rsquo;s federal expenditures last fiscal year were $820,000. Under the 2024 threshold, is a Single Audit required? What should the board treasurer watch for next year?</p>
+  </div>
+
+</section>
+<section class="unit" id="u6" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>(a) Low — public recruitment content, reviewed before posting. (b) High — protected client information (names, addresses, health-related dietary needs) sent to a general tool. (c) Medium — donor data and public-facing letters under the organization&rsquo;s name; depends on the vendor&rsquo;s data terms. (d) Low — public report, no personal data.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>Use (b) stops this week. The director should thank the manager for solving a real problem, explain that client names and needs cannot go into a general chatbot, ask her to stop and to delete the conversation where the tool allows, and promise a safe way to plan routes — for example, routing software approved for the purpose, using addresses without health details.</p>
+  </details>
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>Protected client information. It may go only into tools approved in writing for that purpose with the agreements the law and the grant require — never a general chatbot, and never a personal account.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>&ldquo;A named staff member reads and corrects every AI draft before it is sent; donor letters drafted in the donor database are reviewed by the development director before mailing. AI may not be used to decide or rank which clients receive meals or services. Staff who are unsure ask the operations lead before using a tool.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>The director or operations lead owns it. The board adopts the policy itself, because it sets the organization&rsquo;s risk tolerance. The approved tool list and training stay with staff, within the policy.</p>
+  </details>
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Data: homebound client list with addresses and dietary and health needs. Where: client database and the meal program manager&rsquo;s spreadsheet. Who: director, meal program manager, two drivers (addresses only). Travels: printed route sheets; previously pasted into a chatbot. Rules: nutrition grant terms, 2 CFR 200.303(e), Riverbend policy. Action: stop chatbot use; remove health details from route sheets; MFA on the database; quarterly access review.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>Opt out of the vendor using Riverbend&rsquo;s content, confirm the setting in writing, check the vendor&rsquo;s retention and breach notice terms, and only then use the feature, within the policy&rsquo;s rules for Confidential data.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>Any three: multi-factor authentication; quarterly access review and same-day removal for leavers; organizational accounts only; checking vendor terms; a one-page first-24-hours breach plan. All five cost little or nothing.</p>
+  </details>
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>Who will make the final decision, and do they have time and authority to disagree with the ranking? What information drives the ranking, and can the vendor explain it? How will a client on the waitlist question their place? Will we check whether the ranking treats some groups of clients differently? (Any three.)</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Medium — it speaks publicly in the organization&rsquo;s name but should not handle personal data. Rules: tell users they are talking to an automated system, and keep it to general information, with a clear route to a person; it must not collect health or personal details.</p>
+  </details>
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>90 &divide; 300 = 30%. $4,800 &times; 30% = $1,440.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>Each tablet costs $650, well under the $10,000 per-unit threshold, so they are supplies (computing devices). Used only for the grant, the full $1,300 (2 &times; $650) can be charged, with the invoice and a note on their use.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.3</summary>
+    <p>Allocation must reflect the share of benefit the grant actually receives, measured on a reasonable, documented basis such as staff time or users. Being the biggest program is not a measure of how much of the subscription the grant uses.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.4</summary>
+    <p>No. $820,000 is below the $1,000,000 threshold that applies to fiscal years beginning on or after October 1, 2024. The treasurer should track federal expenditures (not awards) through the year, since a new award or faster spending could cross $1,000,000, and should confirm whether any later rule change alters the threshold.</p>
+  </details>
+</section>
+<section class="unit" id="u7" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+    <p class="lede">Plain-language definitions of the terms used in this course.</p>
+  </div>
+  <p><strong>Acceptable-use policy</strong> — A short organizational rule on which AI tools staff may use, with which data, and with what review.</p>
+  <p><strong>Allocable</strong> — A cost that benefits the award, charged in proportion to that benefit.</p>
+  <p><strong>Computing device</strong> — A machine used to acquire, store, analyze, process or publish data, such as a laptop or tablet. Under the 2024 Uniform Guidance, one costing less than $10,000 is a supply.</p>
+  <p><strong>Data map</strong> — A record of what sensitive data the organization holds, where, who can reach it and where it travels.</p>
+  <p><strong>De minimis rate</strong> — An indirect cost rate of up to 15% of modified total direct costs that a recipient without a negotiated rate may use.</p>
+  <p><strong>Equipment</strong> — Tangible property with a per-unit cost at or above $10,000 (or the organization&rsquo;s lower capitalization threshold) and a useful life of more than one year.</p>
+  <p><strong>Human in the loop</strong> — A named person with time, information and authority who makes and records a decision that an AI tool may inform.</p>
+  <p><strong>Indirect costs</strong> — Shared costs that benefit more than one program and are not charged directly, such as general administration.</p>
+  <p><strong>Modified total direct costs (MTDC)</strong> — The base used to calculate indirect costs; it includes most direct costs and the first $50,000 of each subaward.</p>
+  <p><strong>Shadow AI</strong> — AI tools used for work without the organization&rsquo;s knowledge or approval.</p>
+  <p><strong>Single Audit</strong> — An audit required of non-federal entities that spend $1,000,000 or more in federal awards in a fiscal year (for fiscal years beginning on or after October 1, 2024).</p>
+  <p><strong>Uniform Guidance</strong> — 2 CFR Part 200, the federal rules for administering grants and cooperative agreements.</p>
+</section>
+<section class="unit" id="u8" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This course sits in the Workplace &amp; Organizational Compliance pillar. Its companion for front-line staff is <strong>AI at Work for Non-Technical Staff</strong>. Organizations often adopt the policy from Module 2 and then send every staff member through that course as the training the policy requires.</p>
+  <h3 class="lesson">Keeping this course current</h3>
+  <p>Federal grant rules, privacy law and AI tools all change quickly. This edition reflects 2 CFR 200 as revised effective October 1, 2024, and notes the rewrite OMB proposed on May 29, 2026. Check the current eCFR text and your award terms before relying on any threshold.</p>
+  <p class="small">AI Governance, Data Privacy &amp; 2 CFR 200 Cost Rules for Nonprofits &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0', n:'Start', t:"Start here: how this course works", h:'Overview'},
+    {id:'u1', n:'1', t:"Where AI already is in your organization", h:'Module 1'},
+    {id:'u2', n:'2', t:"An acceptable-use policy people will follow", h:'Module 2'},
+    {id:'u3', n:'3', t:"Protecting client and donor data", h:'Module 3'},
+    {id:'u4', n:'4', t:"Keeping a person responsible for high-risk decisions", h:'Module 4'},
+    {id:'u5', n:'5', t:"2 CFR 200 cost rules for technology and cloud", h:'Module 5'},
+    {id:'u6', n:'§', t:"Answers", h:'Reference'},
+    {id:'u7', n:'G', t:"Glossary", h:'Reference'},
+    {id:'u8', n:'A', t:"About", h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenAIGovernanceProgress';
+  var REF = ["u6", "u7", "u8"];
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {} }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m, idx){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t + '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && REF.indexOf(m.id) < 0) {
+      var actions = document.createElement('div'); actions.className = 'unit-actions';
+      var mark = document.createElement('button'); mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read'; mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark); sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div'); pager.className = 'pager';
+      var prev = document.createElement('button'); prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : ''; prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button'); next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : ''; next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id; saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id); if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function refresh(){
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - REF.length;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 5 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
+    saveProgress(); refresh();
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id); if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id); if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  saveProgress(); refresh();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

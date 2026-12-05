@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Internal Controls &amp; Fraud Prevention — Ledger Wren Online Academy</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root {
+        --navy: #1f3a5f;
+        --navy-deep: #16293f;
+        --gold: #c9a227;
+        --gold-soft: #e8d488;
+        --bg: #f7f4ee;
+        --surface: #fffdf8;
+        --surface-alt: #f1ecdf;
+        --ink: #23201a;
+        --ink-soft: #4c463c;
+        --line: #ddd3bf;
+        --warn-bg: #fdf3e3;
+        --warn-line: #d9a441;
+        --example-bg: #eef2f7;
+        --example-line: #1f3a5f;
+        --exercise-bg: #f6efdd;
+        --exercise-line: #c9a227;
+        --answer-bg: #fffdf8;
+        --sidebar-ink: #eef1f6;
+        --sidebar-soft: #b9c6d8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171a20;
+          --surface: #20242c;
+          --surface-alt: #262b34;
+          --ink: #ece7db;
+          --ink-soft: #bdb5a4;
+          --line: #3a4150;
+          --warn-bg: #2c2517;
+          --warn-line: #c9a227;
+          --example-bg: #1d2735;
+          --example-line: #7d9cc4;
+          --exercise-bg: #2a2517;
+          --exercise-line: #c9a227;
+          --answer-bg: #20242c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+        font-size: 17px;
+      }
+      .layout { display: flex; min-height: 100vh; }
+      .sidebar {
+        width: 290px;
+        flex: 0 0 290px;
+        background: var(--navy);
+        color: var(--sidebar-ink);
+        padding: 28px 22px 32px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+      .brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+      .brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+      .brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+      .progress-wrap { margin: 0 0 22px; }
+      .progress-label {
+        display: flex; justify-content: space-between;
+        font-size: 13px; color: var(--sidebar-soft); margin-bottom: 6px;
+      }
+      .progress-track {
+        height: 8px; border-radius: 4px;
+        background: rgba(255,255,255,0.18);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%; width: 0%;
+        background: var(--gold);
+        border-radius: 4px;
+        transition: width 0.35s ease;
+      }
+      .nav-list { list-style: none; margin: 0 0 24px; padding: 0; }
+      .nav-list li { margin: 0 0 4px; }
+      .nav-btn {
+        display: flex; align-items: baseline; gap: 8px;
+        width: 100%; text-align: left;
+        background: transparent; border: 0; cursor: pointer;
+        color: var(--sidebar-ink);
+        font-family: inherit; font-size: 15.5px;
+        padding: 9px 10px; border-radius: 6px;
+        min-height: 40px;
+      }
+      .nav-btn:hover { background: rgba(255,255,255,0.08); }
+      .nav-btn.active { background: rgba(255,255,255,0.14); box-shadow: inset 3px 0 0 var(--gold); }
+      .nav-btn .nav-num { color: var(--gold-soft); font-size: 13px; flex: 0 0 auto; min-width: 22px; }
+      .nav-btn .nav-check { margin-left: auto; color: var(--gold); font-size: 14px; visibility: hidden; flex: 0 0 auto; }
+      .nav-btn.done .nav-check { visibility: visible; }
+      .side-note {
+        border-top: 1px solid rgba(255,255,255,0.22);
+        padding-top: 16px;
+        font-size: 13.5px;
+        color: var(--sidebar-soft);
+        line-height: 1.55;
+      }
+      .side-note strong { color: var(--sidebar-ink); }
+      .main { flex: 1 1 auto; min-width: 0; }
+      .content { max-width: 780px; margin: 0 auto; padding: 40px 32px 72px; }
+      section.course-section { display: none; }
+      section.course-section.active { display: block; }
+      h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; }
+      h2 { font-size: 27px; line-height: 1.25; margin: 0 0 10px; }
+      h3 { font-size: 19.5px; margin: 30px 0 8px; color: var(--navy); }
+      @media (prefers-color-scheme: dark) { h3 { color: var(--gold-soft); } }
+      p { margin: 0 0 14px; }
+      .subtitle { font-size: 19px; font-style: italic; color: var(--ink-soft); margin: 0 0 18px; line-height: 1.5; }
+      .lede { font-size: 18.5px; line-height: 1.6; margin: 0 0 20px; }
+      .price-line { font-size: 17px; margin: 0 0 18px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+      .badge {
+        font-size: 13.5px; padding: 5px 12px;
+        border: 1px solid var(--gold); border-radius: 999px;
+        color: var(--ink); background: var(--surface);
+        white-space: nowrap;
+      }
+      .badge.solid { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .warnbox {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-line);
+        border-left: 5px solid var(--warn-line);
+        border-radius: 6px;
+        padding: 16px 20px;
+        margin: 22px 0;
+      }
+      .warnbox h3 { margin-top: 0; color: var(--ink); font-size: 17px; }
+      .warnbox p:last-child { margin-bottom: 0; }
+      .outcomes, .box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px 24px;
+        margin: 22px 0;
+      }
+      .outcomes h3, .box h3 { margin-top: 0; }
+      .outcomes ol { margin: 0; padding-left: 22px; }
+      .outcomes li { margin-bottom: 8px; }
+      .outcomes li:last-child { margin-bottom: 0; }
+      .example {
+        background: var(--example-bg);
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--example-line);
+        border-radius: 6px;
+        padding: 18px 22px;
+        margin: 24px 0;
+      }
+      .example h3 { margin-top: 0; color: var(--ink); font-size: 17.5px; }
+      .example p:last-child { margin-bottom: 0; }
+      .exercise {
+        background: var(--exercise-bg);
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--exercise-line);
+        border-radius: 6px;
+        padding: 18px 22px;
+        margin: 24px 0;
+      }
+      .exercise h3 { margin-top: 0; color: var(--ink); font-size: 17.5px; }
+      .reveal-btn {
+        background: var(--navy); color: #fff;
+        border: 0; border-radius: 6px;
+        font-family: inherit; font-size: 15.5px;
+        padding: 9px 18px; cursor: pointer;
+        min-height: 40px; margin-top: 6px;
+      }
+      .reveal-btn:hover { background: var(--navy-deep); }
+      .model-answer {
+        display: none;
+        background: var(--answer-bg);
+        border: 1px dashed var(--gold);
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin-top: 14px;
+      }
+      .model-answer.open { display: block; }
+      .model-answer p:last-child { margin-bottom: 0; }
+      .model-answer .ma-label {
+        font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--ink-soft); margin: 0 0 8px;
+      }
+      .template { margin: 24px 0; }
+      .template h3 { margin-bottom: 10px; }
+      table.template-table {
+        width: 100%; border-collapse: collapse;
+        background: var(--surface);
+        font-size: 15.5px;
+      }
+      table.template-table th, table.template-table td {
+        border: 1px solid var(--line);
+        padding: 9px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+      table.template-table th {
+        background: var(--surface-alt);
+        font-weight: bold;
+      }
+      table.template-table td.entry { color: var(--ink-soft); font-style: italic; min-height: 36px; }
+      ul.plain { margin: 0 0 14px; padding-left: 22px; }
+      ul.plain li { margin-bottom: 8px; }
+      dl.glossary { margin: 0; }
+      dl.glossary dt { font-weight: bold; margin-top: 16px; }
+      dl.glossary dt:first-child { margin-top: 0; }
+      dl.glossary dd { margin: 2px 0 0 0; color: var(--ink-soft); }
+      .section-foot {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin-top: 36px; padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .complete-btn {
+        background: var(--gold); color: #1c1a14;
+        border: 0; border-radius: 6px;
+        font-family: inherit; font-size: 15.5px; font-weight: bold;
+        padding: 10px 18px; cursor: pointer; min-height: 44px;
+      }
+      .complete-btn.is-done { background: var(--surface-alt); color: var(--ink-soft); }
+      .pager-btn {
+        background: transparent; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 6px;
+        font-family: inherit; font-size: 15.5px;
+        padding: 10px 16px; cursor: pointer; min-height: 44px;
+      }
+      .pager-btn:hover { border-color: var(--gold); }
+      .pager-spacer { flex: 1 1 auto; }
+      .small-print { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin-top: 28px; }
+      .rule { border: 0; border-top: 2px solid var(--gold); width: 64px; margin: 26px 0; }
+      @media (max-width: 820px) {
+        .layout { flex-direction: column; }
+        .sidebar {
+          width: 100%; flex: none; position: static; height: auto;
+          padding: 20px 18px 22px;
+        }
+        .nav-list { display: flex; flex-wrap: wrap; gap: 4px; }
+        .nav-list li { margin: 0; }
+        .nav-btn { width: auto; font-size: 14.5px; padding: 8px 10px; }
+        .nav-btn .nav-check { margin-left: 2px; }
+        .side-note { display: none; }
+        .content { padding: 28px 18px 56px; }
+        h1 { font-size: 28px; }
+        h2 { font-size: 24px; }
+        body { font-size: 16.5px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .progress-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Internal Controls &amp; Fraud Prevention</div>
+
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Your progress</span><span id="progressPct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+
+        <nav aria-label="Course sections">
+          <ul class="nav-list" id="navList">
+            <li><button class="nav-btn" data-target="overview"><span class="nav-num">·</span><span>Overview</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson1"><span class="nav-num">1</span><span>What internal controls are</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson2"><span class="nav-num">2</span><span>Segregation of duties</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson3"><span class="nav-num">3</span><span>Cash and bank controls</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson4"><span class="nav-num">4</span><span>Disbursements and purchasing</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson5"><span class="nav-num">5</span><span>Payroll and credit cards</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson6"><span class="nav-num">6</span><span>The fraud triangle and the red flags</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson7"><span class="nav-num">7</span><span>The audit, the review, and the board's oversight</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="lesson8"><span class="nav-num">8</span><span>The control checklist: a year on one page</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+            <li><button class="nav-btn" data-target="glossary"><span class="nav-num">·</span><span>Glossary + About</span><span class="nav-check" aria-hidden="true">✓</span></button></li>
+          </ul>
+        </nav>
+
+        <div class="side-note">
+          <p><strong>A note before you start.</strong> This course teaches internal control practice, not the law. It names no specific statute and is not legal advice. Every organization in it is fictional, and every figure is invented for teaching; they are not any real organization's numbers. The fraud cases in it are fictional composites, written to teach the pattern — they are not any real person's story. This course carries no CEU credit and no certificate beyond completion.</p>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="content">
+
+          <!-- ============ OVERVIEW ============ -->
+          <section class="course-section" id="overview" data-title="Overview">
+            <h1>Internal Controls &amp; Fraud Prevention</h1>
+            <p class="subtitle">How a small nonprofit keeps its money honest — the controls that stop fraud before it starts, and the board's job in watching them.</p>
+            <div class="badges">
+              <span class="badge solid">Course</span>
+              <span class="badge">8 lessons</span>
+              <span class="badge">3 hours</span>
+              <span class="badge">Self-paced</span>
+              <span class="badge">$147</span>
+            <span class="badge occ">Preview course</span></div>
+            <p class="lede">Most nonprofit fraud is not a break-in. It is a trusted person, alone with the money, for a long time. Internal controls are the system that makes sure no one is ever alone with the money.</p>
+            <p class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+            <p>A small nonprofit runs on trust — a treasurer who volunteers, a bookkeeper who knows the books, a director who signs the checks. Trust is not a control. A control is a rule that works even when trust fails: two signatures, a second pair of eyes on the bank statement, a reconciliation every month. This course teaches the controls a small nonprofit can actually run: who does what, how the money moves, and what the board watches. You will follow one fictional nonprofit — Pinecrest Community Center — through its controls, from the cash drawer to the annual review. The exercises use a different fictional nonprofit, Sycamore Family Services, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+
+            <div class="warnbox">
+              <h3>What this course is not</h3>
+              <p>This course teaches internal control practice, not the law. It names no specific statute and is not legal advice. Every organization in it is fictional, and every figure is invented for teaching; they are not any real organization's numbers. The fraud cases in it are fictional composites, written to teach the pattern — they are not any real person's story. This course carries no CEU credit and no certificate beyond completion.</p>
+            </div>
+
+            <div class="outcomes">
+              <h3>What you will be able to do</h3>
+              <ol>
+                <li>Explain what an internal control is — and what it is not.</li>
+                <li>Separate the duties so no one person controls a whole transaction.</li>
+                <li>Run cash and bank controls: receipts, deposits, and the monthly reconciliation.</li>
+                <li>Run disbursement controls: approvals, invoices, and the two-signature rule.</li>
+                <li>Run payroll and credit card controls.</li>
+                <li>Recognize the fraud triangle and the red flags that warn of fraud.</li>
+                <li>Use the audit or review, and the board's oversight, to keep the controls honest.</li>
+                <li>Write the control checklist — a year of controls on one page.</li>
+              </ol>
+            </div>
+
+            <h3>Your two cases</h3>
+            <ul class="plain">
+              <li><strong>Pinecrest Community Center</strong> (worked example) — a fictional small nonprofit, total income $260,000, total expenses $252,000, net $8,000.</li>
+              <li><strong>Sycamore Family Services</strong> (exercises) — a fictional small nonprofit, total income $180,000, total expenses $176,000, net $4,000. You build its controls yourself, in the exercises.</li>
+            </ul>
+
+            <h3>How to use this course</h3>
+            <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+
+            <p class="small-print">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice.</p>
+          </section>
+
+          <!-- ============ LESSON 1 ============ -->
+          <section class="course-section" id="lesson1" data-title="Lesson 1 — What internal controls are">
+            <h2>Lesson 1 — What internal controls are <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(20 minutes)</span></h2>
+            <p class="lede">An internal control is a rule that protects the money when no one is watching. It is not a policy on a shelf. It is a habit, done the same way every time.</p>
+
+            <h3>1.1 The definition</h3>
+            <p>An internal control is a procedure that makes it hard to steal, hard to make an honest mistake, and easy to catch either one. Two signatures on a large check is a control. A bank reconciliation every month is a control. A treasurer who looks at the bank statement is a control. None of them is complicated. All of them work only if they happen every time, not when someone remembers.</p>
+
+            <h3>1.2 What controls are not</h3>
+            <p>Controls are not suspicion. They do not say "we do not trust you." They say "no one person carries the whole risk." The bookkeeper who welcomes a second pair of eyes is the bookkeeper who is protected when something goes wrong — because the control proves the bookkeeper did not do it alone. Controls protect the honest people first.</p>
+
+            <h3>1.3 The cost of no controls</h3>
+            <p>A small nonprofit without controls finds its fraud late — after months, not days. Pinecrest's composite case: $400 a month for 10 months, $4,000 gone before the reconciliation caught it. The money was not the worst of it. The worst was the year of trust lost, the board meeting that followed, and the donor who asked why no one had checked. Controls are cheaper than the meeting after the fraud.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's controls, at a glance</h3>
+              <p>Pinecrest's controls, on one page: cash is counted by two people and deposited within two days; the bank account is reconciled every month by someone who does not write the checks; checks above $500 need two signatures; the credit card statement is matched to receipts every month; payroll is prepared by one person and approved by another; the treasurer reviews the bank statement every month; the board sees the reconciliation every quarter. Seven controls, none of them expensive, all of them every time.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 1 — Sycamore's controls, at a glance</h3>
+              <p>Sycamore's controls, on one page: cash counted by two people, deposited within two days; bank reconciled monthly by someone who does not write checks; checks above $500 need two signatures; credit card matched to receipts monthly; payroll prepared by one, approved by another; treasurer reviews the bank statement monthly; board sees the reconciliation quarterly. In writing: (a) the seven controls, in Sycamore's own words, and (b) the one sentence Sycamore's board writes about why controls are not suspicion.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) Cash counted by two people and deposited within two days. The bank account reconciled every month by someone who does not write the checks. Checks above $500 need two signatures. The credit card statement matched to receipts every month. Payroll prepared by one person and approved by another. The treasurer reviews the bank statement every month. The board sees the reconciliation every quarter. (b) "Controls do not say we do not trust you. They say no one person carries the whole risk — and they protect the honest people first."</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The controls, at a glance</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Area</th><th scope="col">The control</th><th scope="col">Who does it</th><th scope="col">How often</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Bank reconciliation</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Disbursements</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Credit card</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Payroll</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Treasurer review</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Board review</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 2 ============ -->
+          <section class="course-section" id="lesson2" data-title="Lesson 2 — Segregation of duties">
+            <h2>Lesson 2 — Segregation of duties <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(20 minutes)</span></h2>
+            <p class="lede">The first control is the oldest one: no one person controls a whole transaction. Three functions, three people — or as close to three as a small staff allows.</p>
+
+            <h3>2.1 The three functions</h3>
+            <p>Every money transaction has three functions: authorize it, record it, and reconcile it. Authorize: someone approves the payment. Record: someone writes it in the books. Reconcile: someone checks the books against the bank. If one person does all three, that person can take money and hide it — because no one else ever sees the whole picture.</p>
+
+            <h3>2.2 The small-staff answer</h3>
+            <p>A small nonprofit rarely has three people for every transaction, and that is honest. The answer is not to hire three people; it is to split the functions across the people you have, and to put the board in the third seat. The bookkeeper records. The director authorizes. The treasurer reconciles — or reviews the reconciliation. Three functions, three people, and the board is one of them.</p>
+
+            <h3>2.3 The one-person trap</h3>
+            <p>Pinecrest's composite case is the trap: one bookkeeper received the money, recorded it, and reconciled the bank account. For ten months, no one else saw the whole picture, and $400 a month left — $4,000 in all. The trap was not that the bookkeeper was dishonest from the start. The trap was that the organization built a job in which dishonesty could hide.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's split</h3>
+              <p>Pinecrest splits the three functions: the director authorizes payments; the bookkeeper records them; the treasurer reconciles the bank account every month — and the treasurer does not write checks. The bookkeeper never touches the bank statement alone, and the director never records what the director authorized. No one person sees the whole transaction alone.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 2 — Sycamore's split</h3>
+              <p>Sycamore has a director, a part-time bookkeeper, and a treasurer. In writing: (a) who authorizes, who records, and who reconciles, and (b) the one rule that keeps the trap shut.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) The director authorizes payments. The bookkeeper records them. The treasurer reconciles the bank account every month — and the treasurer does not write checks. (b) No one person controls a whole transaction: authorize, record, and reconcile are three different people.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The three functions</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Function</th><th scope="col">Who does it</th><th scope="col">Who must never do it</th></tr></thead>
+                <tbody>
+                  <tr><td>Authorize</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Record</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Reconcile</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 3 ============ -->
+          <section class="course-section" id="lesson3" data-title="Lesson 3 — Cash and bank controls">
+            <h2>Lesson 3 — Cash and bank controls <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(20 minutes)</span></h2>
+            <p class="lede">Cash is the easiest money to take, because it leaves no trail unless you make one. The controls for cash are simple: count it twice, deposit it fast, and reconcile the bank every month.</p>
+
+            <h3>3.1 Count it twice</h3>
+            <p>Cash is counted by two people, together, and both sign the count sheet. One person counts; the other watches and signs. The count sheet says the date, the event, the amount, and the two names. A count sheet with one signature is a count that no one checked.</p>
+
+            <h3>3.2 Deposit it fast</h3>
+            <p>Cash is deposited within two days, and the deposit slip is matched to the count sheet. Money that sits in a drawer for a week is money that can walk away, and money that is deposited late is money whose trail is already cold. Pinecrest takes in $8,000 a month in cash and checks — $96,000 a year — and every dollar of it is deposited within two days, with the slip matched to the count sheet. Sycamore takes in $5,000 a month in cash and checks — $60,000 a year — and the same rule applies: every dollar of it is deposited within two days, with the slip matched to the count sheet.</p>
+
+            <h3>3.3 Reconcile every month</h3>
+            <p>The bank reconciliation is the control that catches what the others miss. The book balance and the bank balance will differ — outstanding checks, deposits in transit — and the reconciliation explains the difference, line by line. Pinecrest's December reconciliation: bank $78,200, minus outstanding checks $4,200, plus deposits in transit $500, equals the book balance $74,500. The reconciliation is done by the treasurer, who does not write the checks, and it is done every month, not when someone remembers.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's December reconciliation</h3>
+              <p>Pinecrest's December bank reconciliation: bank balance $78,200. Outstanding checks $4,200 — checks written but not yet cleared. Deposits in transit $500 — money deposited but not yet on the bank's books. $78,200 − $4,200 + $500 = $74,500, the book balance. The treasurer did the reconciliation, the bookkeeper did not, and the board saw it in January.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 3 — Sycamore's December reconciliation</h3>
+              <p>Sycamore's December bank reconciliation: bank balance $44,800, outstanding checks $3,900, deposits in transit $400. In writing: (a) the reconciled balance, showing the arithmetic, and (b) who does the reconciliation, and who must not.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) $44,800 − $3,900 = $40,900; $40,900 + $400 = $41,300, the book balance. (b) The treasurer does the reconciliation, and the treasurer does not write the checks. The bookkeeper records; the treasurer reconciles.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The monthly reconciliation</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Bank balance</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Less outstanding checks</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Plus deposits in transit</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Equals book balance</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Reconciled by</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Reviewed by the board (yes/no, and when)</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 4 ============ -->
+          <section class="course-section" id="lesson4" data-title="Lesson 4 — Disbursements and purchasing">
+            <h2>Lesson 4 — Disbursements and purchasing <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(20 minutes)</span></h2>
+            <p class="lede">Money leaves by check, by card, and by transfer. Every way out needs the same two things: an approval before it leaves, and a paper trail after it.</p>
+
+            <h3>4.1 The approval</h3>
+            <p>No payment goes out without an approval — and the approval comes before the payment, not after. The director approves the invoice, signs it, and the bookkeeper pays it. An invoice paid first and approved later is not approved at all. Pinecrest's rule: every invoice is approved by the director before it is paid, and the approval is a signature on the invoice, not a nod in the hallway.</p>
+
+            <h3>4.2 The two-signature rule</h3>
+            <p>Checks above $500 need two signatures. Pinecrest wrote 240 checks last year; 38 were above $500, and all 38 carried two signatures. The other 202 were below $500. The rule is not about the amount — $500 is a line the board chose, and the board can move it. The rule is that a large payment never leaves on one person's say-so.</p>
+
+            <h3>4.3 The paper trail</h3>
+            <p>Every payment has a paper trail: the invoice, the approval, the check number, and the entry in the books — and the four must agree. A payment with no invoice is a question. A payment whose invoice says one amount and whose check says another is a problem. The trail is checked every month, when the treasurer reviews the bank statement against the books.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's checks</h3>
+              <p>Pinecrest wrote 240 checks last year. Thirty-eight were above $500, and all 38 carried two signatures — the director's and the treasurer's. The other 202 were below $500 and carried one signature. Every check had an invoice behind it, an approval on the invoice, and an entry in the books — and the four agreed, every month, when the treasurer checked.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 4 — Sycamore's checks</h3>
+              <p>Sycamore wrote 180 checks last year. Twenty-five were above $500, and all 25 carried two signatures. The other 155 were below $500. In writing: (a) the two numbers, added together, and (b) what the paper trail behind each check must be.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) 25 + 155 = 180 checks. All 25 above $500 carried two signatures. (b) An invoice, an approval on the invoice, the check number, and an entry in the books — and the four must agree.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Disbursements</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Checks written this year</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Above the two-signature line (and how many carried two signatures)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Below the line</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Invoices approved before payment (yes/no)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Paper trail complete (invoice, approval, check number, book entry)</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 5 ============ -->
+          <section class="course-section" id="lesson5" data-title="Lesson 5 — Payroll and credit cards">
+            <h2>Lesson 5 — Payroll and credit cards <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(25 minutes)</span></h2>
+            <p class="lede">Payroll and the credit card are the two places where small amounts leave quietly, every month. Both need the same control: one person does it, another checks it.</p>
+
+            <h3>5.1 Payroll</h3>
+            <p>Payroll is the largest expense most small nonprofits have, and it is the easiest to get wrong — an extra hour, a wrong rate, a person who left but is still on the payroll. Pinecrest's payroll is $14,500 a month, $174,000 a year, for 6 staff. One person prepares it; a different person approves it, against the time sheets, before it is paid. And every quarter, someone checks that every person on the payroll still works there — because a ghost on the payroll is the oldest fraud there is.</p>
+
+            <h3>5.2 The credit card</h3>
+            <p>The credit card is a small pipe with a large leak. Pinecrest's card has a $2,000 limit, and the monthly statement is $1,340 — with receipts attached for $1,340, every dollar of it. The rule is simple: no receipt, no reimbursement, and no personal charges on the organization card, ever. The cardholder is one person, and the statement is reviewed by the treasurer every month — not the cardholder.</p>
+
+            <h3>5.3 The check that matters</h3>
+            <p>The check that matters for both is the same: does the person who spends the money also approve it? If the cardholder approves the cardholder's own statement, there is no control. If the person who prepares the payroll also approves it, there is no control. The control is always the second person.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's payroll and card</h3>
+              <p>Pinecrest's payroll: $14,500 a month, $174,000 a year, 6 staff. The bookkeeper prepares it; the director approves it against the time sheets. Every quarter the treasurer checks that all 6 people on the payroll still work there. The credit card: $2,000 limit, $1,340 statement, receipts for $1,340 — 100%. The director holds the card; the treasurer reviews the statement.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 5 — Sycamore's payroll and card</h3>
+              <p>Sycamore's payroll is $9,800 a month for 4 staff. Its credit card limit is $1,500, and the monthly statement is $920, with receipts for $920. In writing: (a) the annual payroll, (b) the receipt rule, in one sentence, and (c) who reviews the card statement, and who must not.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) 12 × $9,800 = $117,600 a year. (b) No receipt, no reimbursement — and no personal charges on the organization card, ever. (c) The treasurer reviews the statement every month — not the cardholder.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: Payroll and the card</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
+                <tbody>
+                  <tr><td>Staff on the payroll</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Monthly payroll</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Annual payroll</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Prepared by</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Approved by</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Quarterly headcount check (yes/no)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Card limit</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Monthly statement</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Receipts attached (amount and percent)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Statement reviewed by</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 6 ============ -->
+          <section class="course-section" id="lesson6" data-title="Lesson 6 — The fraud triangle and the red flags">
+            <h2>Lesson 6 — The fraud triangle and the red flags <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(25 minutes)</span></h2>
+            <p class="lede">Fraud needs three things: pressure, opportunity, and a reason the person can live with. You cannot remove the pressure. You can remove the opportunity — and you can learn the flags.</p>
+
+            <h3>6.1 The triangle</h3>
+            <p>The fraud triangle has three sides. Pressure: a debt, a habit, a crisis — something the person needs money for. Opportunity: the chance to take it without being caught — one person with all three functions, no reconciliation, no second pair of eyes. Rationalization: the story the person tells themself — "I will pay it back," "they owe me," "no one will notice." Controls attack the middle side: they remove the opportunity.</p>
+
+            <h3>6.2 The red flags</h3>
+            <p>The red flags are the signs that something is wrong, and they are almost always visible before the money is found. A person who never takes a vacation — because the fraud needs them there every day. A lifestyle beyond the salary. Missing documents, or documents that arrive late. Round numbers, again and again. A vendor whose only address is a home address. Duplicate payments to the same vendor. A bookkeeper who will not let anyone else touch the books. One flag is a question. Two flags are a conversation. Three flags are an investigation.</p>
+
+            <h3>6.3 What to do when you see one</h3>
+            <p>When you see a flag, you do not accuse — you check. You look at the reconciliation. You ask for the invoice. You have someone else count the cash. And you do it quietly, because an accusation that turns out to be wrong destroys a person, and a fraud that is warned away destroys the evidence. If the check confirms the flag, the board acts — and the board, not one person, decides what happens next.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's composite case</h3>
+              <p>Pinecrest's composite case: a bookkeeper under pressure — a debt — with the opportunity — all three functions in one person — and the rationalization — "I will pay it back." The flags were there: the bookkeeper never took a vacation, and the documents arrived late. The monthly reconciliation caught it after 10 months, at $4,000. The lesson the board took was not "never trust a bookkeeper." It was "never let one person hold all three functions again."</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 6 — Sycamore's composite case</h3>
+              <p>Sycamore's composite case: a staff member under pressure, with the opportunity — all three functions in one person — and the rationalization — "they owe me." The flags were there: the staff member would not let anyone else touch the books, and the same vendor was paid twice. The staff member moved $250 a month for 8 months — $2,000 in all — before the monthly bank reconciliation caught it. In writing: (a) the three sides of the triangle, in Sycamore's case, (b) the two flags, and (c) the lesson Sycamore's board took.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) Pressure: a debt. Opportunity: all three functions in one person. Rationalization: "they owe me." The staff member moved $250 a month for 8 months: $250 × 8 = $2,000. (b) The staff member would not let anyone else touch the books, and the same vendor was paid twice. (c) "Never let one person hold all three functions again" — controls attack the opportunity, and the opportunity was the open door.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The red flags</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Flag</th><th scope="col">Seen it? (yes/no)</th><th scope="col">What you did</th></tr></thead>
+                <tbody>
+                  <tr><td>Never takes a vacation</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Lifestyle beyond the salary</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Missing or late documents</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Round numbers, again and again</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Vendor with only a home address</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Duplicate payments</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Will not let anyone else touch the books</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 7 ============ -->
+          <section class="course-section" id="lesson7" data-title="Lesson 7 — The audit, the review, and the board's oversight">
+            <h2>Lesson 7 — The audit, the review, and the board's oversight <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(25 minutes)</span></h2>
+            <p class="lede">An audit does not find fraud. An audit checks whether the controls work. The board's job is to make sure the controls are checked — and to act on what the check finds.</p>
+
+            <h3>7.1 The review and the audit</h3>
+            <p>A small nonprofit usually buys a review, not an audit: an independent accountant looks at the books and says whether they are plausible, for $1,800 at Pinecrest. An audit is deeper and costs more — and most small nonprofits do not need one until a funder asks for it. The review is not a guarantee. It is a second pair of eyes, once a year, on the controls.</p>
+
+            <h3>7.2 What the reviewer looks for</h3>
+            <p>The reviewer looks for the same things this course teaches: are the duties separated, is the bank reconciled every month, are the large checks signed twice, are the receipts attached, is the payroll approved by someone else? A review that finds the controls working is a good review. A review that finds the controls missing is a better one — because it tells the board what to fix before the fraud, not after it.</p>
+
+            <h3>7.3 The board's oversight</h3>
+            <p>The board's oversight is monthly, not annual. The treasurer reviews the bank statement every month. The board sees the reconciliation every quarter. The board reads the review every year, and asks what it found. A board that only looks at the money once a year is a board that finds the fraud once a year — after it has run for twelve months.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's review</h3>
+              <p>Pinecrest pays $1,800 a year for an independent review. The reviewer found two things: the credit card receipts were complete, and the bank reconciliation was done every month by the treasurer — but the board had not seen the reconciliation for two quarters, because no one had put it on the agenda. The board fixed it the same meeting: the reconciliation goes on the agenda every quarter, and the treasurer presents it.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 7 — Sycamore's review</h3>
+              <p>Sycamore pays $1,200 a year for an independent review. The reviewer found two things: the two-signature rule was followed on all 25 large checks, and the payroll was approved by someone else — but the treasurer had not reviewed the bank statement for two months, because the statement had gone to the bookkeeper's desk. In writing: (a) the two findings, and (b) what Sycamore's board does about the second one.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) The two-signature rule was followed on all 25 large checks, and the payroll was approved by someone else — but the treasurer had not reviewed the bank statement for two months. (b) The bank statement goes to the treasurer, not the bookkeeper, every month — and the treasurer reviews it before the board meeting, every month.</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The review and the board</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
+                <tbody>
+                  <tr><td>Review or audit (which one, and what it costs)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>What the reviewer found (working)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>What the reviewer found (to fix)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Treasurer reviews the bank statement (every month?)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Board sees the reconciliation (every quarter?)</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Board reads the review (every year?)</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============ LESSON 8 ============ -->
+          <section class="course-section" id="lesson8" data-title="Lesson 8 — The control checklist: a year on one page">
+            <h2>Lesson 8 — The control checklist: a year on one page <span style="font-size:16px; color:var(--ink-soft); font-weight:normal;">(25 minutes)</span></h2>
+            <p class="lede">Controls fail when they are remembered, not when they are written down. The checklist is the control that keeps the controls.</p>
+
+            <h3>8.1 The year, month by month</h3>
+            <p>The checklist is one page, month by month: January, the reconciliation and the review; every month, the count, the deposit, the reconciliation, the card statement, and the payroll approval; every quarter, the board sees the reconciliation and the headcount check; every year, the review and the control check itself. A control that has no month on the checklist is a control that does not happen.</p>
+
+            <h3>8.2 The owner</h3>
+            <p>Every line of the checklist has an owner: a name, not a committee. The count is the event lead's. The reconciliation is the treasurer's. The payroll approval is the director's. The review is the board's. A checklist with no owner is a checklist no one does. A checklist with an owner gets done, or the owner says why it did not.</p>
+
+            <h3>8.3 The check itself</h3>
+            <p>Once a year, the board checks the checklist: did every control happen, every time? The board picks one month and walks it — the count sheet, the deposit slip, the reconciliation, the two signatures, the receipts, the payroll approval — and asks whether each one happened. If one did not, the board fixes it. If all of them did, the board writes that down, too — because a control that is checked is a control that lasts.</p>
+
+            <div class="example">
+              <h3>Worked example: Pinecrest's checklist</h3>
+              <p>Pinecrest's checklist, on one page: every month — cash counted by two people, deposited within two days; bank reconciled by the treasurer; card statement matched to receipts; payroll approved by the director. Every quarter — the board sees the reconciliation; the headcount check. Every year — the $1,800 review; the board walks one month and checks every control. Every line has a name on it.</p>
+            </div>
+
+            <div class="exercise">
+              <h3>Exercise 8 — Sycamore's checklist</h3>
+              <p>Sycamore's checklist, on one page: every month — cash counted by two people, deposited within two days; bank reconciled by the treasurer; card statement matched to receipts; payroll approved by the director. Every quarter — the board sees the reconciliation; the headcount check. Every year — the $1,200 review; the board walks one month and checks every control. In writing: (a) the checklist, in Sycamore's own words, and (b) the one sentence Sycamore's board writes about why the checklist exists.</p>
+              <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
+              <div class="model-answer">
+                <p class="ma-label">Model answer</p>
+                <p>(a) Every month: cash counted by two people and deposited within two days; bank reconciled by the treasurer; card statement matched to receipts; payroll approved by the director. Every quarter: the board sees the reconciliation; the headcount check. Every year: the $1,200 review; the board walks one month and checks every control. (b) "Controls fail when they are remembered, not when they are written down — the checklist is the control that keeps the controls."</p>
+              </div>
+            </div>
+
+            <div class="template">
+              <h3>Template: The control checklist</h3>
+              <table class="template-table">
+                <thead><tr><th scope="col">When</th><th scope="col">What happens</th><th scope="col">Owner</th></tr></thead>
+                <tbody>
+                  <tr><td>Every month (count, deposit, reconciliation, card statement, payroll approval)</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Every quarter (board sees the reconciliation, headcount check)</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                  <tr><td>Every year (review, board walks one month)</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
+                </tbody>
+              </table>
+              <p style="margin-top:12px;">Owner of each line: <span style="color:var(--ink-soft); font-style:italic;">________</span> &nbsp;·&nbsp; Date of the last check: <span style="color:var(--ink-soft); font-style:italic;">________</span></p>
+            </div>
+          </section>
+
+          <!-- ============ GLOSSARY + ABOUT ============ -->
+          <section class="course-section" id="glossary" data-title="Glossary + About">
+            <h2>Glossary</h2>
+            <dl class="glossary">
+              <dt>Bank reconciliation</dt>
+              <dd>The monthly check that explains the difference between the bank balance and the book balance.</dd>
+              <dt>Deposits in transit</dt>
+              <dd>Money deposited but not yet on the bank's books.</dd>
+              <dt>Fraud triangle</dt>
+              <dd>The three conditions for fraud: pressure, opportunity, and rationalization.</dd>
+              <dt>Ghost on the payroll</dt>
+              <dd>A person who no longer works there but is still being paid.</dd>
+              <dt>Independent review</dt>
+              <dd>An accountant's once-a-year look at whether the books are plausible; less deep than an audit.</dd>
+              <dt>Internal control</dt>
+              <dd>A procedure that makes it hard to steal, hard to make an honest mistake, and easy to catch either one.</dd>
+              <dt>Outstanding checks</dt>
+              <dd>Checks written but not yet cleared by the bank.</dd>
+              <dt>Red flag</dt>
+              <dd>A sign that something may be wrong, visible before the money is found.</dd>
+              <dt>Segregation of duties</dt>
+              <dd>Splitting a transaction's functions (authorize, record, reconcile) across different people.</dd>
+              <dt>Two-signature rule</dt>
+              <dd>The rule that checks above a set amount need two signatures.</dd>
+            </dl>
+
+            <hr class="rule" />
+
+            <h2>About this course</h2>
+            <p>Internal Controls &amp; Fraud Prevention is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own organization's controls.</p>
+            <p><strong>Instructor:</strong> Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing <em>The Vine and the Ledger</em>. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+
+            <p class="small-print">Internal Controls &amp; Fraud Prevention · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice.</p>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var KEY = "lw-internal-controls-progress";
+        var sections = Array.prototype.slice.call(document.querySelectorAll(".course-section"));
+        var navBtns = Array.prototype.slice.call(document.querySelectorAll(".nav-btn"));
+        var fill = document.getElementById("progressFill");
+        var pct = document.getElementById("progressPct");
+        var order = sections.map(function (s) { return s.id; });
+
+        var state = { done: {}, current: "overview" };
+        try {
+          var saved = localStorage.getItem(KEY);
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === "object") {
+              state.done = parsed.done || {};
+              if (parsed.current && order.indexOf(parsed.current) >= 0) state.current = parsed.current;
+            }
+          }
+        } catch (e) { /* storage unavailable — run in memory */ }
+
+        function save() {
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        sections.forEach(function (sec, i) {
+          var foot = document.createElement("div");
+          foot.className = "section-foot";
+          var html = "";
+          if (i > 0) html += '<button class="pager-btn" type="button" data-goto="' + order[i - 1] + '">&larr; Previous</button>';
+          html += '<span class="pager-spacer"></span>';
+          html += '<button class="complete-btn" type="button" data-complete="' + sec.id + '">Mark section complete</button>';
+          if (i < order.length - 1) html += '<button class="pager-btn" type="button" data-goto="' + order[i + 1] + '">Next &rarr;</button>';
+          foot.innerHTML = html;
+          sec.appendChild(foot);
+        });
+
+        function render() {
+          sections.forEach(function (sec) {
+            sec.classList.toggle("active", sec.id === state.current);
+          });
+          navBtns.forEach(function (btn) {
+            var t = btn.getAttribute("data-target");
+            btn.classList.toggle("active", t === state.current);
+            btn.classList.toggle("done", !!state.done[t]);
+          });
+          var doneCount = order.filter(function (id) { return state.done[id]; }).length;
+          var p = Math.round((doneCount / order.length) * 100);
+          fill.style.width = p + "%";
+          pct.textContent = p + "%";
+          document.querySelectorAll("[data-complete]").forEach(function (btn) {
+            var id = btn.getAttribute("data-complete");
+            var done = !!state.done[id];
+            btn.classList.toggle("is-done", done);
+            btn.textContent = done ? "Completed ✓ — tap to undo" : "Mark section complete";
+          });
+        }
+
+        function goTo(id) {
+          if (order.indexOf(id) < 0) return;
+          state.current = id;
+          save();
+          render();
+          window.scrollTo(0, 0);
+          var main = document.querySelector(".main");
+          if (main) main.scrollTop = 0;
+        }
+
+        navBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () { goTo(btn.getAttribute("data-target")); });
+        });
+        document.addEventListener("click", function (ev) {
+          var gotoBtn = ev.target.closest ? ev.target.closest("[data-goto]") : null;
+          if (gotoBtn) { goTo(gotoBtn.getAttribute("data-goto")); return; }
+          var compBtn = ev.target.closest ? ev.target.closest("[data-complete]") : null;
+          if (compBtn) {
+            var id = compBtn.getAttribute("data-complete");
+            if (state.done[id]) { delete state.done[id]; } else { state.done[id] = true; }
+            save();
+            render();
+          }
+        });
+
+        document.querySelectorAll(".reveal-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var answer = btn.parentElement.querySelector(".model-answer");
+            if (!answer) return;
+            var open = answer.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+            btn.textContent = open ? "Hide model answer" : "Show model answer";
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

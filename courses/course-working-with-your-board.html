@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Working With Your Board — Ledger Wren Online Academy</title>
+<style>
+:root{--navy:#1f3a5f;--navy2:#162c47;--cream:#f7f4ee;--paper:#fffdf8;--gold:#c9a227;--gold-dark:#9a7d1a;--ink:#1e2a3a;--muted:#5a6577;--line:#ddd6c4;--warn-bg:#fdf3d7;--warn-border:#c9a227;--ex-bg:#eef2f7;--exercise-bg:#f3efe4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.65;font-size:17px}
+a{color:var(--navy)}button{font-family:inherit;cursor:pointer}
+.layout{display:grid;grid-template-columns:292px 1fr;min-height:100vh}
+.sidebar{background:var(--navy);color:#eef1f6;padding:28px 22px 32px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:18px 0 8px}.progress-label{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cbd6e6;display:flex;justify-content:space-between}
+.progress-track{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:8px;overflow:hidden}.progress-fill{height:100%;background:var(--gold);width:0%;transition:width .3s}
+.nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+.nav a{color:#dbe4f0;text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;line-height:1.3;display:flex;gap:10px;align-items:flex-start;min-height:44px}
+.nav a:hover,.nav a.active{background:rgba(255,255,255,.12);color:#fff}
+.nav a .dot{width:18px;height:18px;border:1.5px solid #8aa0bd;border-radius:50%;flex-shrink:0;margin-top:1px;display:grid;place-items:center;font-size:11px;color:transparent}
+.nav a.done .dot{background:var(--gold);border-color:var(--gold);color:#1f3a5f}
+.side-note{margin-top:26px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;font-size:13.5px;line-height:1.55;color:#cbd6e6}
+.side-note strong{color:#fff}
+.main{padding:0 0 80px}
+.inner{max-width:820px;margin:0 auto;padding:36px 28px 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:6px 10px;border:1px solid var(--line);background:#fff;border-radius:99px;color:var(--navy)}
+.badge.gold{background:var(--navy);color:#fff;border-color:var(--navy)}
+h1{font-size:38px;line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+.subtitle{font-size:20px;line-height:1.4;color:#334155;margin:0 0 18px}
+.lede{font-size:19px;line-height:1.6;border-left:3px solid var(--gold);padding-left:16px;margin:22px 0}
+.price-line{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:8px}
+section.course-section{padding:36px 0 8px;border-top:1px solid var(--line);margin-top:36px}
+section.course-section:first-of-type{border-top:none;margin-top:0;padding-top:8px}
+h2{font-size:28px;line-height:1.15;margin:0 0 8px}h3{font-size:19px;margin:26px 0 8px}h4{font-size:16px;margin:18px 0 6px}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark);font-weight:700}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn-border);border-left:5px solid var(--gold);padding:16px 18px;border-radius:6px;margin:20px 0}
+.warnbox strong{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.outcomes{background:#fff;border:1px solid var(--line);padding:20px 22px;border-radius:8px;margin:20px 0}
+.outcomes ol{margin:8px 0 0 20px;padding:0}.outcomes li{margin:7px 0}
+.example{background:var(--ex-bg);border:1px solid #cbd8ea;padding:18px 20px;border-radius:8px;margin:20px 0}
+.example-label,.exercise-label,.template-label{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+.exercise{background:var(--exercise-bg);border:1px solid var(--line);padding:18px 20px;border-radius:8px;margin:20px 0}
+.reveal-btn{margin-top:14px;background:var(--navy);color:#fff;border:none;padding:11px 16px;border-radius:6px;font-size:14px;min-height:44px}
+.model-answer{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:14px 16px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px;background:#fff;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td.amount,th.amount{text-align:right;white-space:nowrap}
+.checklist{list-style:none;padding:0;margin:12px 0}.checklist li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #eee6d3}.checklist li:before{content:"☐";position:absolute;left:2px;top:7px;color:var(--gold-dark);font-size:18px}
+.mark-btn{margin-top:18px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);padding:10px 16px;border-radius:99px;font-size:14px;min-height:44px}
+.mark-btn.done{background:var(--gold);border-color:var(--gold);color:#1a1a1a;font-weight:700}
+.smallprint{font-size:13px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.glossary dt{font-weight:700;margin-top:14px}.glossary dd{margin:2px 0 0 0;color:#334155}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:20px 18px}.nav{flex-direction:row;flex-wrap:wrap}.nav a{flex:1 1 44%;font-size:14px}.inner{padding:24px 18px 0}h1{font-size:30px}.subtitle{font-size:18px}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Working With Your Board</div>
+<div class="progress-wrap"><div class="progress-label"><span>Your progress</span><span id="pct">0%</span></div><div class="progress-track"><div class="progress-fill" id="fill"></div></div></div>
+<nav class="nav" id="nav">
+<a href="#overview" data-id="overview"><span class="dot">✓</span><span>Overview — Start here</span></a>
+<a href="#lesson1" data-id="lesson1"><span class="dot">✓</span><span>1 · What the board is for</span></a>
+<a href="#lesson2" data-id="lesson2"><span class="dot">✓</span><span>2 · The ED–board relationship</span></a>
+<a href="#lesson3" data-id="lesson3"><span class="dot">✓</span><span>3 · The board packet</span></a>
+<a href="#lesson4" data-id="lesson4"><span class="dot">✓</span><span>4 · The meeting</span></a>
+<a href="#lesson5" data-id="lesson5"><span class="dot">✓</span><span>5 · Money: the board's financial job</span></a>
+<a href="#lesson6" data-id="lesson6"><span class="dot">✓</span><span>6 · Hiring, evaluating, and supporting the ED</span></a>
+<a href="#lesson7" data-id="lesson7"><span class="dot">✓</span><span>7 · Recruiting and onboarding</span></a>
+<a href="#lesson8" data-id="lesson8"><span class="dot">✓</span><span>8 · When it goes wrong</span></a>
+<a href="#glossary" data-id="glossary"><span class="dot">✓</span><span>Glossary + About</span></a>
+</nav>
+<div class="side-note"><strong>How to use this course</strong><br>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</div>
+</aside>
+<main class="main"><div class="inner">
+
+<!-- OVERVIEW -->
+<section class="course-section" id="overview">
+<div class="badges"><span class="badge gold">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge">$147</span><span class="badge occ">Preview course</span></div>
+<h1>Working With Your Board</h1>
+<p class="subtitle">How a nonprofit executive director works with a board — what the board is for, what goes in the packet, how the meeting runs, and what to do when it goes wrong.</p>
+<p class="lede">The board is not your boss in the way a manager is a boss, and it is not your audience either. It is the body that holds the mission, hires the executive director, and answers for the money — and the executive director is the person who makes it work. This course teaches you to run that relationship well, from the packet to the hard conversation.</p>
+<p class="price-line"><strong>Price: $147</strong> for individual enrollment. Planned price, not a live price.</p>
+<p>Most executive directors learn board work by doing it badly first. The packet goes out late, the meeting runs two hours, the board argues about the wrong thing, and the money gets five minutes at the end. This course is the version you wish you had read first. You will follow one fictional executive director — Elena Ruiz of Maple Grove Community Services — through a year with her board of seven, from the packet to the evaluation. The exercises use a different fictional nonprofit, Cedar Hollow Youth Center, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+<div class="warnbox"><strong>What this course is not</strong><p>This course is general information about nonprofit governance, not legal advice. The Indiana law in it was verified against the Indiana Code (IC 23-17, the Indiana Nonprofit Corporation Act of 1991) in December 2026, and the course cites the sections it relies on — but the law changes, your articles and bylaws may say something different, and a lawyer is the person to ask when a decision carries real risk. Check the citations yearly. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p></div>
+<div class="outcomes"><h3 style="margin-top:0">What you will be able to do</h3><ol>
+<li>Explain what a board is for — governance, not management — and the three duties of a director.</li>
+<li>Draw the line between the board's decisions and the executive director's decisions.</li>
+<li>Build a board packet that gets read: what goes in it, and when it goes out.</li>
+<li>Run a board meeting: the agenda, the minutes, the motion, and the hard conversation.</li>
+<li>Give the board its financial job: the budget, the statements, the audit, the reserve.</li>
+<li>Run the executive director's evaluation, and the salary conversation, fairly.</li>
+<li>Recruit and onboard board members who stay.</li>
+<li>Handle the three ways a board goes wrong: a conflict of interest, a member who will not leave, and a split board.</li>
+</ol></div>
+<h3>Your two cases</h3>
+<ul>
+<li><strong>Maple Grove Community Services (worked example)</strong> — a fictional small nonprofit, ED Elena Ruiz, board of 7, income $280,000, expenses $274,000, reserve of about 3 months.</li>
+<li><strong>Cedar Hollow Youth Center (exercises)</strong> — a fictional small nonprofit, ED Tom Becker, board of 9, income $340,000, expenses $336,000, reserve of 3 months. You build its board year yourself, in the exercises.</li>
+</ul>
+<h3>The cases at a glance</h3>
+<table><tr><th>Item</th><th>Maple Grove Community Services</th><th>Cedar Hollow Youth Center</th></tr>
+<tr><td>Executive director</td><td>Elena Ruiz</td><td>Tom Becker</td></tr>
+<tr><td>Board</td><td>7 members — quorum 4</td><td>9 members — quorum 5</td></tr>
+<tr><td>Meetings</td><td>4 regular meetings a year (quarterly) + 1 annual meeting = 5 meetings a year</td><td>6 meetings a year (every other month)</td></tr>
+<tr><td>Board packet</td><td>12 pages, sent 7 days before the meeting</td><td>10 pages, sent 5 days before the meeting</td></tr>
+<tr><td>Budget</td><td>income $280,000, expenses $274,000, net +$6,000</td><td>income $340,000, expenses $336,000, net +$4,000</td></tr>
+<tr><td>Reserve</td><td>bank $68,000. Monthly expenses: $274,000 ÷ 12 = $22,833. Months of reserve: $68,000 ÷ $22,833 = about 3 months.</td><td>bank $84,000. Monthly expenses: $336,000 ÷ 12 = $28,000. Months of reserve: $84,000 ÷ $28,000 = 3 months.</td></tr>
+<tr><td>ED salary</td><td>$72,000 a year</td><td>$68,000 a year</td></tr>
+<tr><td>Board giving</td><td>7 members × $500 = $3,500 a year ("every board member gives" policy)</td><td>9 members × $400 = $3,600 a year</td></tr>
+</table>
+<p>Maple Grove — new board members: observe 3 meetings, then join a committee in the first year. ED evaluation: annual, 5 questions.</p>
+<h3>How to use this course</h3>
+<p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+<p class="smallprint">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; follow your organization's articles and bylaws, and check the Indiana citations yearly.</p>
+<button class="mark-btn" data-mark="overview">Mark Overview complete</button>
+</section>
+
+<!-- LESSON 1 -->
+<section class="course-section" id="lesson1">
+<p class="kicker">Lesson 1 · 20 minutes</p><h2>What the board is for</h2>
+<p class="lede">A board governs. It does not manage. The difference is the whole job.</p>
+<h3>1.1 Governance, not management</h3>
+<p>The board holds the mission, sets the direction, hires and evaluates the executive director, and answers for the money. The executive director runs the organization day to day: hires the staff, spends the budget the board approved, and brings the board the information it needs to decide. When the board starts managing — choosing the copier, interviewing a case aide — it has stopped governing. When the executive director starts deciding the direction alone, the board has stopped governing too.</p>
+<h3>1.2 The three duties</h3>
+<p>Every director carries three duties, and they are the same in every nonprofit. The duty of care: act with the care an ordinarily prudent person would exercise. The duty of loyalty: put the nonprofit's interests ahead of your own, and disclose a conflict when you have one. The duty of obedience: follow the mission, the articles of incorporation, and the bylaws — the board does not get to rewrite the mission by accident.</p>
+<h3>1.3 The Indiana law</h3>
+<p>Indiana's rule is the Indiana Nonprofit Corporation Act of 1991 (IC 23-17). IC 23-17-13-1(a) says a director shall discharge duties (1) in good faith, (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and (3) in a manner the director reasonably believes to be in the best interests of the corporation. IC 23-17-13-1(d) adds that a director is not liable for an action taken as a director unless the breach constitutes willful misconduct or recklessness. And IC 23-17-12-3(a) says a board of directors must consist of at least three (3) individuals, with the number set in the articles or bylaws. Check these citations yearly — the law changes, and your articles and bylaws may say something different.</p>
+<div class="example"><div class="example-label">Worked example · Maple Grove's board</div><p>Maple Grove has 7 directors — more than Indiana's minimum of 3 — with the number set in its bylaws. The board meets 5 times a year: 4 regular meetings and 1 annual meeting. A quorum is a majority of 7, which is 4 members: if fewer than 4 show up, the board cannot vote. The board governs: it approved the $274,000 budget, it hired Elena, and it holds the mission. Elena manages: she runs the programs, supervises the staff, and brings the board the packet.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 1 — Cedar Hollow's board</div><p>Cedar Hollow has 9 directors. In writing: (a) the quorum, (b) the minimum board size under Indiana law, and (c) one sentence that draws the line between the board's job and Tom's job.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) A majority of 9 is 5 members — if fewer than 5 show up, the board cannot vote. (b) Indiana requires at least 3 directors (IC 23-17-12-3(a)); Cedar Hollow's 9 is above the minimum. (c) "The board sets the direction and holds the money; Tom runs the organization day to day and brings the board the information it needs to decide."</div></div>
+<p class="template-label">Template: The board at a glance</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>Number of directors (bylaws)</td><td></td></tr><tr><td>Minimum under Indiana law (IC 23-17-12-3(a)): 3</td><td></td></tr><tr><td>Quorum (majority)</td><td></td></tr><tr><td>Meetings a year</td><td></td></tr><tr><td>What the board decides</td><td></td></tr><tr><td>What the executive director decides</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson1">Mark Lesson 1 complete</button>
+</section>
+
+<!-- LESSON 2 -->
+<section class="course-section" id="lesson2">
+<p class="kicker">Lesson 2 · 25 minutes</p><h2>The ED–board relationship</h2>
+<p class="lede">The executive director works for the board, and the board works through the executive director. Both halves matter, and neither works without the other.</p>
+<h3>2.1 Who decides what</h3>
+<p>The board decides the direction, the budget, the executive director's hiring and pay, and the big risks. The executive director decides how the work gets done, who is hired, and how the approved budget is spent. The line is not always sharp — a $20,000 roof repair is a board decision if it is not in the budget, and an executive director decision if it is — but the question is always the same: is this the direction, or is this the doing?</p>
+<h3>2.2 One voice</h3>
+<p>The executive director reports to the board as a body, not to individual board members. A board member who calls the executive director on Tuesday with an instruction is not the board — the board speaks in the meeting, by vote. If a member asks for something outside the meeting, the executive director's answer is the same every time: "Bring it to the board, and I will bring the information."</p>
+<h3>2.3 The chair</h3>
+<p>The board chair is the executive director's closest working relationship on the board. The chair sets the agenda with the executive director, chairs the meeting, and speaks for the board between meetings. A good chair does two things: keeps the board out of management, and keeps the executive director honest about the numbers. Meet the chair every month, for thirty minutes, with an agenda — not for coffee, and not without one.</p>
+<div class="example"><div class="example-label">Worked example · Elena and her chair</div><p>Elena meets her board chair on the first Tuesday of every month, for thirty minutes, with a written agenda: the packet, the meeting, and the one hard thing. The chair does not call Elena with instructions between meetings, and Elena does not go around the chair to individual members. When a board member emailed Elena asking her to hire his nephew, Elena's answer was: "Bring it to the board, and I will bring the information." The nephew was not hired. The relationship held, because the line held.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 2 — Tom and his chair</div><p>A Cedar Hollow board member calls Tom on a Wednesday and tells him to stop a program. In writing: (a) what Tom says, (b) what Tom does not do, and (c) what Tom brings to the next meeting.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) "I take direction from the board as a body, not from one member. Bring it to the board, and I will bring the information." (b) He does not stop the program, and he does not argue with the member on the phone — a single member is not the board, and a phone call is not a vote. (c) He brings the program's numbers — the cost, the people it serves, and what stopping it would save and lose — so the board can decide with the facts in front of it.</div></div>
+<p class="template-label">Template: The ED–board line</p>
+<table><tr><th>Item</th><th>Your entry</th></tr><tr><td>The board decides (direction, budget, ED hiring and pay, big risks)</td><td></td></tr><tr><td>The ED decides (how the work gets done, hiring, spending the approved budget)</td><td></td></tr><tr><td>One member is not the board</td><td></td></tr><tr><td>The chair meets the ED monthly, 30 minutes, with an agenda</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson2">Mark Lesson 2 complete</button>
+</section>
+
+<!-- LESSON 3 -->
+<section class="course-section" id="lesson3">
+<p class="kicker">Lesson 3 · 25 minutes</p><h2>The board packet</h2>
+<p class="lede">A board that has not read the packet cannot govern. A packet that cannot be read in an hour will not be read at all.</p>
+<h3>3.1 What goes in it</h3>
+<p>Four things, in order: the agenda, the minutes of the last meeting, the financials, and the decisions. The agenda says what the board will decide. The minutes say what it decided last time. The financials say where the money is. The decisions say what the board is being asked to decide tonight, with the information it needs to decide it. Everything else — the program update, the good news — goes at the end, and it goes in one page.</p>
+<h3>3.2 When it goes out</h3>
+<p>Seven days before the meeting. Not three, not the night before. A packet that arrives the night before is a packet that was not read, and a board that has not read the packet spends the meeting reading it aloud. Maple Grove's packet is 12 pages and goes out 7 days before the meeting; Cedar Hollow's is 10 pages and goes out 5 days before. Both are short enough to read in an hour, and both arrive early enough to be read.</p>
+<h3>3.3 The one-page summary</h3>
+<p>The first page of the packet is a one-page summary: the decisions tonight, the money in one paragraph, and the one thing the executive director is worried about. A board member who reads only the first page still knows the meeting. Most board members read the first page first, and some read only that.</p>
+<div class="example"><div class="example-label">Worked example · Maple Grove's packet</div><p>Maple Grove's packet is 12 pages: page 1, the summary — two decisions tonight, the money, and the one worry (the reserve is at about 3 months); pages 2 to 3, the agenda and the minutes; pages 4 to 8, the financials — the budget against actual, the bank balance, and the reserve; pages 9 to 11, the two decisions, each with the information the board needs; page 12, the program update. It goes out 7 days before the meeting. Elena has never had a board member say they did not have time to read it.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 3 — Cedar Hollow's packet</div><p>Cedar Hollow's packet is 10 pages and goes out 5 days before the meeting. In writing: (a) the four things in the packet, in order, (b) the one-page summary, in three lines, and (c) the one thing Tom must not put in the packet.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) The agenda, the minutes of the last meeting, the financials, and the decisions — in that order. (b) "Tonight we decide the $336,000 budget and the ED evaluation. The reserve is at 3 months. My one worry is the roof." (c) A personnel matter about a named staff member — personnel goes in a closed session, not in a packet that seven other people will read at home.</div></div>
+<p class="template-label">Template: The packet</p>
+<ul class="checklist"><li>Page 1 — the one-page summary (decisions, money, one worry)</li><li>Agenda</li><li>Minutes of the last meeting</li><li>Financials (budget against actual, bank balance, reserve)</li><li>Decisions, each with the information the board needs</li><li>Program update, one page</li><li>Sent 7 days before the meeting (or the number your bylaws say)</li></ul>
+<button class="mark-btn" data-mark="lesson3">Mark Lesson 3 complete</button>
+</section>
+
+<!-- LESSON 4 -->
+<section class="course-section" id="lesson4">
+<p class="kicker">Lesson 4 · 30 minutes</p><h2>The meeting</h2>
+<p class="lede">A board meeting is two hours, and the decisions are the meeting. Everything else is the price of admission.</p>
+<h3>4.1 The agenda</h3>
+<p>The agenda is the meeting, written down before it happens: the decisions first, the discussion second, the information last. A meeting that starts with twenty minutes of announcements is a meeting that runs out of time for the decision. Maple Grove's agenda puts the two decisions first, the financials second, and the program update last — and the meeting ends on time, because the decisions were made before the clock ran out.</p>
+<h3>4.2 The minutes</h3>
+<p>The minutes say what was decided, who moved it, who seconded it, and how the vote went — and nothing else. They are not a transcript. They are not a record of who said what. A minute that says "the board discussed the budget" tells the next board nothing; a minute that says "the board approved the $274,000 budget, moved by Alvarez, seconded by Chen, 6 in favor, 1 abstention" tells it everything.</p>
+<h3>4.3 The motion</h3>
+<p>A decision is a motion, moved and seconded and voted on. "I move that the board approve the $274,000 budget for the year." Not "shall we approve the budget?" — a question is not a motion, and a meeting that decides by nodding has not decided anything. The motion is written down, the vote is counted, and the minutes record it.</p>
+<div class="example"><div class="example-label">Worked example · Maple Grove's meeting</div><p>Maple Grove's meeting runs two hours: 15 minutes for the minutes and the financials, 60 minutes for the two decisions, 30 minutes for discussion, 15 minutes for the program update. The budget motion — "I move that the board approve the $274,000 budget" — is moved, seconded, and voted on: 6 in favor, 1 abstention. The minutes record the motion, the mover, the seconder, and the vote. The meeting ends on time, and the board has decided something.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 4 — Cedar Hollow's meeting</div><p>Cedar Hollow's meeting is two hours. The agenda has three items: the $336,000 budget, the ED evaluation, and a program update. In writing: (a) the order, (b) the budget motion, in one sentence, and (c) the minute that records it.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) The two decisions first — the budget, then the evaluation — and the program update last. (b) "I move that the board approve the $336,000 budget for the year." (c) "The board approved the $336,000 budget, moved by Osei, seconded by Park, 7 in favor, 2 abstentions." The motion, the mover, the seconder, and the vote — and nothing else.</div></div>
+<p class="template-label">Template: The meeting</p>
+<ul class="checklist"><li>Agenda — decisions first, discussion second, information last</li><li>Minutes — what was decided, who moved it, who seconded it, how the vote went</li><li>Motion — one sentence, moved and seconded and voted on</li><li>Meeting ends on time</li></ul>
+<p><em>A meeting that decides by nodding has not decided anything.</em></p>
+<button class="mark-btn" data-mark="lesson4">Mark Lesson 4 complete</button>
+</section>
+
+<!-- LESSON 5 -->
+<section class="course-section" id="lesson5">
+<p class="kicker">Lesson 5 · 30 minutes</p><h2>Money: the board's financial job</h2>
+<p class="lede">The board answers for the money. That is not a figure of speech. It is the board's job, and the executive director's job is to make it possible.</p>
+<h3>5.1 The budget</h3>
+<p>The board approves the budget, and the budget is the board's permission to spend. Maple Grove's budget is $274,000 of expenses against $280,000 of income — a net of +$6,000. The board approved it, and Elena spends inside it. If Elena needs to spend outside it, she comes back to the board. A budget the board approved and the executive director ignores is not a budget.</p>
+<h3>5.2 The statements</h3>
+<p>Every meeting, the board sees the same three things: the budget against actual (what we said we would spend, what we spent), the bank balance, and the reserve in months. Maple Grove's reserve is $68,000 in the bank against monthly expenses of $22,833 — about 3 months. The board sees the number every meeting, so the number never surprises anyone.</p>
+<h3>5.3 The audit and the 990</h3>
+<p>Once a year, the board sees the audit (or the review, if the organization is small) and the 990 — and the board, not the executive director alone, reviews them before they are filed. The 990 is public, and it is the document a funder, a donor, or a reporter will read first. A board that has never seen its own 990 is a board that has not done its job.</p>
+<div class="example"><div class="example-label">Worked example · Maple Grove's money</div><p>Maple Grove's financials, in the packet: income $280,000, expenses $274,000, net +$6,000. Bank $68,000. Monthly expenses $22,833. Reserve about 3 months. The board sees these four numbers every meeting, and the 990 once a year before it is filed. When the reserve fell from 4 months to 3, the board saw it in the packet, not in a crisis — because the number was in the packet every month.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 5 — Cedar Hollow's money</div><p>Cedar Hollow's financials: income $340,000, expenses $336,000, net +$4,000, bank $84,000. In writing: (a) the monthly expenses, (b) the reserve in months, and (c) the one sentence Tom writes in the packet about the reserve.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) $336,000 ÷ 12 = $28,000 a month. (b) $84,000 ÷ $28,000 = 3 months. (c) "The reserve is at 3 months — $84,000 in the bank against $28,000 a month of expenses. It has held at 3 months for two quarters." The number, the arithmetic, and the trend — in one sentence.</div></div>
+<p class="template-label">Template: The money, every meeting</p>
+<table><tr><th>Item</th><th>Your number</th></tr><tr><td>Income (year to date)</td><td></td></tr><tr><td>Expenses (year to date)</td><td></td></tr><tr><td>Net</td><td></td></tr><tr><td>Bank balance</td><td></td></tr><tr><td>Monthly expenses</td><td></td></tr><tr><td>Reserve in months</td><td></td></tr><tr><td>990 reviewed this year (yes/no)</td><td></td></tr></table>
+<button class="mark-btn" data-mark="lesson5">Mark Lesson 5 complete</button>
+</section>
+
+<!-- LESSON 6 -->
+<section class="course-section" id="lesson6">
+<p class="kicker">Lesson 6 · 25 minutes</p><h2>Hiring, evaluating, and supporting the ED</h2>
+<p class="lede">The board's most important decision is who runs the organization. Its second most important is how that person is treated.</p>
+<h3>6.1 The evaluation</h3>
+<p>Once a year, the board evaluates the executive director — in writing, against the goals the board set, with the executive director present for the conversation. Maple Grove's evaluation has 5 questions: the mission, the money, the staff, the board, and the community. It is not a surprise, and it is not a verdict. It is a conversation, once a year, about the work.</p>
+<h3>6.2 The salary</h3>
+<p>The board sets the executive director's salary, and it sets it on the market, not on the budget. Elena's salary is $72,000 a year. The board checked what executive directors of nonprofits this size earn in the county before it set the number, and it reviews the number every year. A board that pays below the market and expects the work above it will lose the person, and then pay the market to replace them.</p>
+<h3>6.3 The support</h3>
+<p>The board supports the executive director by doing its own job: reading the packet, showing up, and deciding. It does not support the executive director by doing the executive director's job, or by leaving the executive director alone with the hard decisions. Support is a board that governs — and an executive director who is not left to govern alone.</p>
+<div class="example"><div class="example-label">Worked example · Elena's evaluation</div><p>Elena's evaluation, once a year, in writing, against the five questions: the mission (did the programs reach the people they were meant to reach?), the money (did the budget hold?), the staff (is the team steady?), the board (did the board get what it needed?), and the community (is the organization trusted?). The board writes the evaluation, Elena reads it, and they talk about it in the room — together, not by email. Her salary, $72,000, is reviewed at the same meeting, against the market, not against the budget.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 6 — Tom's evaluation</div><p>Tom's salary is $68,000 a year. In writing: (a) the five questions for Tom's evaluation, (b) the one sentence Tom's board writes about the salary, and (c) the one thing the board must not do in the evaluation.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) The mission, the money, the staff, the board, and the community — the same five questions, asked of Tom's year. (b) "Tom's salary is $68,000, reviewed against what executive directors of nonprofits this size earn in the county." (c) It must not surprise him — the evaluation is a conversation about the year, in the room, not a verdict delivered by email.</div></div>
+<p class="template-label">Template: The ED evaluation</p>
+<table><tr><th>Question</th><th>Your entry</th></tr><tr><td>The mission</td><td></td></tr><tr><td>The money</td><td></td></tr><tr><td>The staff</td><td></td></tr><tr><td>The board</td><td></td></tr><tr><td>The community</td><td></td></tr><tr><td>Salary (and what it was reviewed against)</td><td></td></tr></table>
+<p><em>Once a year, in writing, in the room, together.</em></p>
+<button class="mark-btn" data-mark="lesson6">Mark Lesson 6 complete</button>
+</section>
+
+<!-- LESSON 7 -->
+<section class="course-section" id="lesson7">
+<p class="kicker">Lesson 7 · 20 minutes</p><h2>Recruiting and onboarding board members</h2>
+<p class="lede">A board is only as good as its next member. Recruit for the gap, not for the friend.</p>
+<h3>7.1 Recruit for the gap</h3>
+<p>Before you ask anyone, write down the gap: what skill, what connection, what perspective is the board missing? A treasurer, a lawyer, someone who knows the neighborhood, someone who has used the services. Then ask the person who fills the gap — not the person who is easiest to ask. A board recruited for friendship is a board that cannot decide.</p>
+<h3>7.2 Tell them the truth</h3>
+<p>Tell a prospective member, before they join, what the job is: the meetings (5 a year at Maple Grove), the packet (12 pages, 7 days before), the giving (every board member gives — at Maple Grove, $500 a year), and the committees. If the job sounds like too much, it is better to hear that before they join than to watch them disappear after the first meeting.</p>
+<h3>7.3 The first year</h3>
+<p>A new member observes 3 meetings, then joins a committee in the first year. The committee is where a new member learns the work — and where the board learns the member. Give them a buddy: an existing member who sits with them, answers the questions, and tells them what the acronyms mean. A new member who is left alone in the first year is a member who leaves in the second.</p>
+<div class="example"><div class="example-label">Worked example · Maple Grove's new member</div><p>Maple Grove needed a treasurer. The board wrote the gap down — "we need someone who reads a financial statement" — and asked a retired bank manager, not a friend of a member. Before she joined, Elena told her the job: 5 meetings a year, a 12-page packet 7 days before, $500 a year in giving, and the finance committee. She observed 3 meetings, joined the finance committee, and had a buddy for the first year. She is still on the board, three years later.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 7 — Cedar Hollow's new member</div><p>Cedar Hollow needs a member who knows the neighborhood the youth center serves. In writing: (a) the gap, in one sentence, (b) what Tom tells the prospective member before they join, and (c) the new member's first year.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) "We need someone who knows the neighborhood and the families we serve, and who will tell us when we are getting it wrong." (b) 6 meetings a year, a 10-page packet 5 days before, $400 a year in giving, and a committee — the job, before they join. (c) Observe 3 meetings, join a committee in the first year, with a buddy — an existing member who sits with them and answers the questions.</div></div>
+<p class="template-label">Template: The new member</p>
+<ul class="checklist"><li>Gap written down (skill, connection, perspective)</li><li>Person asked for the gap, not for friendship</li><li>Job told before they join (meetings, packet, giving, committees)</li><li>Observe 3 meetings</li><li>Join a committee in the first year</li><li>Buddy assigned</li></ul>
+<p><em>A board recruited for friendship is a board that cannot decide.</em></p>
+<button class="mark-btn" data-mark="lesson7">Mark Lesson 7 complete</button>
+</section>
+
+<!-- LESSON 8 -->
+<section class="course-section" id="lesson8">
+<p class="kicker">Lesson 8 · 20 minutes</p><h2>When it goes wrong</h2>
+<p class="lede">Boards go wrong in three ways, and all three are survivable — if the board sees them early and acts on them.</p>
+<h3>8.1 A conflict of interest</h3>
+<p>A conflict of interest is when a director could gain personally from a decision — the board is voting on a contract with a company the director owns, or a hire who is the director's relative. Indiana's rule (IC 23-17-13-2 / IC 23-17-13-2.5) is that the deal is protected if the material facts are disclosed and a majority of the directors with no stake in it approve it in good faith, or the voting members approve it, or the deal is fair to the corporation. The practice is simpler: the director discloses the interest, leaves the room for the discussion and the vote, and the minutes record the disclosure and the absence. A conflict disclosed is a conflict managed. A conflict hidden is a conflict that ends a board.</p>
+<h3>8.2 A member who will not leave</h3>
+<p>Every board has one, eventually: a member who has stopped coming, or stopped reading, or stopped agreeing — and will not resign. The answer is in the bylaws, written before the problem: term limits, attendance rules, and a removal process. Maple Grove's bylaws say a member who misses 3 meetings in a year is asked to resign, and the board may remove a member by a majority vote of the directors then in office. The rule is written when everyone is friendly, so it can be used when someone is not.</p>
+<h3>8.3 A split board</h3>
+<p>A board splits when half of it wants one thing and half wants another, and the split becomes personal. The answer is the mission, the numbers, and the vote: put the decision in the open, put the numbers on the table, take the vote, and then — this is the hard part — the board speaks with one voice afterwards. A director who loses a vote and campaigns against the decision outside the meeting is not dissenting. They are splitting the board, and the chair must say so, in the room.</p>
+<div class="example"><div class="example-label">Worked example · Maple Grove's conflict</div><p>A Maple Grove director owns the printing company the organization uses. When the printing contract came up for renewal, the director disclosed the interest, left the room for the discussion and the vote, and the minutes recorded the disclosure and the absence. The disinterested directors approved the contract in good faith, because the price was fair. The conflict was disclosed, the deal was protected, and the board kept its member — because the member did the right thing, in the open.</p></div>
+<div class="exercise"><div class="exercise-label">Exercise 8 — Cedar Hollow's split</div><p>Cedar Hollow's board is split 5 to 4 over whether to close a program. In writing: (a) what Tom brings to the meeting, (b) how the decision is made, and (c) what happens after the vote, whatever the result.</p><button class="reveal-btn">Show model answer</button><div class="model-answer" hidden><strong>Model answer:</strong> (a) The numbers — the cost of the program, the people it serves, and what closing it would save and lose — so the board decides on the facts, not on the split. (b) The decision is made by a motion, moved and seconded and voted on, and the minutes record the motion, the mover, the seconder, and the vote. (c) The board speaks with one voice afterwards — a director who loses the vote and campaigns against the decision outside the meeting is splitting the board, and the chair says so, in the room.</div></div>
+<p class="template-label">Template: When it goes wrong</p>
+<ul class="checklist"><li>Conflict — disclose, leave the room, minutes record it</li><li>Member who will not leave — the bylaws say the rule (terms, attendance, removal by majority vote)</li><li>Split board — the mission, the numbers, the vote, and one voice afterwards</li></ul>
+<p><em>The rule is written when everyone is friendly, so it can be used when someone is not.</em></p>
+<button class="mark-btn" data-mark="lesson8">Mark Lesson 8 complete</button>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="course-section" id="glossary">
+<p class="kicker">Reference</p><h2>Glossary + About</h2>
+<dl class="glossary">
+<dt>Annual meeting</dt><dd>the one meeting a year at which the board elects officers and directors and handles the year's formal business.</dd>
+<dt>Bylaws</dt><dd>the organization's internal rules: how directors are elected and removed, what officers it has, how meetings are called, and what counts as a quorum.</dd>
+<dt>Conflict of interest</dt><dd>a situation in which a director could gain personally from a decision the board is making.</dd>
+<dt>Duty of care</dt><dd>a director's duty to act with the care an ordinarily prudent person would exercise (IC 23-17-13-1(a)).</dd>
+<dt>Duty of loyalty</dt><dd>a director's duty to put the nonprofit's interests ahead of their own, and to disclose a conflict.</dd>
+<dt>Duty of obedience</dt><dd>a director's duty to follow the mission, the articles of incorporation, and the bylaws.</dd>
+<dt>Motion</dt><dd>a proposal put to the board for a vote, moved and seconded.</dd>
+<dt>Quorum</dt><dd>the number of directors who must be present for the board to vote; usually a majority.</dd>
+</dl>
+<h3>About this course</h3>
+<p>Working With Your Board is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own board.</p>
+<h3>Instructor</h3>
+<p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+<p class="smallprint">Working With Your Board · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice; follow your organization's articles and bylaws, and check the Indiana citations yearly.</p>
+<button class="mark-btn" data-mark="glossary">Mark Glossary + About complete</button>
+</section>
+
+</div></main>
+</div>
+<script>
+(function(){
+var KEY='lw-working-with-board-progress';
+var ids=['overview','lesson1','lesson2','lesson3','lesson4','lesson5','lesson6','lesson7','lesson8','glossary'];
+var state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function render(){
+  var done=ids.filter(function(id){return state[id]}).length;
+  var pct=Math.round(done/ids.length*100);
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
+  document.querySelectorAll('#nav a').forEach(function(a){ if(state[a.getAttribute('data-id')]) a.classList.add('done'); else a.classList.remove('done'); });
+  document.querySelectorAll('[data-mark]').forEach(function(b){ var id=b.getAttribute('data-mark'); if(state[id]){ b.classList.add('done'); b.textContent='✓ Completed — tap to undo'; } else { b.classList.remove('done'); b.textContent=b.getAttribute('data-label')||b.textContent; } });
+}
+document.querySelectorAll('[data-mark]').forEach(function(b){ b.setAttribute('data-label', b.textContent); b.addEventListener('click', function(){ var id=b.getAttribute('data-mark'); state[id]=!state[id]; save(); render(); }); });
+document.querySelectorAll('.reveal-btn').forEach(function(btn){ btn.addEventListener('click', function(){ var ans=btn.nextElementSibling; if(!ans) return; var hidden=ans.hasAttribute('hidden'); if(hidden){ ans.removeAttribute('hidden'); btn.textContent='Hide model answer'; } else { ans.setAttribute('hidden',''); btn.textContent='Show model answer'; } }); });
+render();
+})();
+</script>
+</body>
+</html>

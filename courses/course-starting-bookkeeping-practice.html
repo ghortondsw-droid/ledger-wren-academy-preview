@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Starting Your Own Bookkeeping Practice — Ledger Wren Online Academy</title>
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#efe9dc; --ink:#22201c; --ink2:#5a554b;
+  --line:#ddd3bd; --navy:#1f3a5f; --navy2:#162c49; --gold:#c9a227; --gold-soft:#fbf3d9; --gold-dark:#8a6d12;
+  --green:#2e6b4f; --green-soft:#e6efe9;
+  --shadow:0 1px 4px rgba(31,58,95,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}
+section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}
+.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}
+.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}
+tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}
+.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:26px;position:relative}
+.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Starting Your Own Bookkeeping Practice</div>
+  <p class="brand-sub">Pricing, engagement letters, and the Finance Health Check as an entry offer.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $197</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$197</span><span class="badge occ">Preview course</span></div>
+    <h2>Starting Your Own Bookkeeping Practice</h2>
+    <p class="subtitle">Pricing, engagement letters, and the Finance Health Check as an entry offer — the whole playbook for starting a bookkeeping practice that pays for itself.</p>
+    <p class="lede">This course trains you to start a bookkeeping practice from nothing but skill and a plan — what to sell, what to charge, how to find the first three clients, and how the numbers work in the first year.</p>
+  </div>
+
+  <div class="price-line"><strong>Price: $197</strong> for individual enrollment. Planned price, not a live price.</div>
+
+  <p>This course is for a <strong>bookkeeper who wants their own clients</strong> — whether you are leaving a job, adding freelance work, or turning a side skill into a practice. You do not need a client list to start. You need a service to sell, a price that covers its cost, and a way in the door that is not a cold call.</p>
+  <p>You will learn by building. The worked example follows one fictional bookkeeper, Alma Reyes, through her first year — her prices, her entry offer, her first six clients, and the year-end numbers. The exercises use a different fictional bookkeeper, Ben Okafor, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general business information, not legal advice or tax advice. It does not form an LLC for you, file your taxes, or write a binding legal document. LLC rules and filing fees vary by state, and tax rules change — confirm anything consequential with a CPA or an attorney before you act on it. The engagement letter in this course is a checklist of what belongs in one, not a legal document; have an attorney review your letter before you use it. The figures in both fictional cases are invented for teaching; they are not any real firm&rsquo;s prices. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Name what your practice sells — and what it does not sell.</li>
+      <li>Set up the business: LLC, EIN, bank account, insurance, and software.</li>
+      <li>Price a monthly package from its delivery cost, not from a guess.</li>
+      <li>Run a Finance Health Check as a paid entry offer that turns prospects into clients.</li>
+      <li>Write an engagement letter that protects both sides, and find the first three clients.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Alma Reyes (worked example)</strong> — a fictional bookkeeper starting a practice for small nonprofits, with a $600 monthly package and a $297 Finance Health Check. Her first year ends with 6 monthly clients and $12,738 net before tax.</li>
+    <li><strong>Ben Okafor (exercises)</strong> — a fictional bookkeeper starting a practice for small businesses, with a $450 monthly package and a $250 Finance Health Check. You build his first year yourself, in the exercises.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a practice.</p>
+
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice or tax advice; confirm anything consequential with a CPA or an attorney.</p>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — What a practice sells">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>What a practice sells</h2>
+    <p class="lede">A practice sells three things, and only three. Everything else is a distraction or a favor that will eat the business.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>The three services</h3>
+  <ul>
+    <li><strong>Monthly bookkeeping</strong> — the core: reconciliations, categorization, and a monthly summary the owner actually reads. Recurring, priced by the month, the service the practice is built on.</li>
+    <li><strong>Catch-up and cleanup</strong> — fixing messy books, priced as a project, not by the month. It is the most common first job, and the fastest way to meet a future monthly client.</li>
+    <li><strong>The Finance Health Check</strong> — a one-time, paid diagnostic: a review of the books as they stand, a findings report, and a proposal for monthly work. It is the entry offer, and Lesson 4 is built on it.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">1.2</span>What a practice does not sell</h3>
+  <p>No payroll — the client keeps their own payroll processor, and you record the summary. No tax returns — that is the CPA&rsquo;s work. No audits. No financial advice beyond the books. Every &ldquo;can you just&hellip;&rdquo; that falls outside the scope is a scope change, and a scope change is a new price, not a favor.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>The one rule for the whole course</h3>
+  <p><strong>Price the work from its cost, not from your courage.</strong> A price that does not cover the delivery cost is not a bargain. It is a loss you have agreed to in advance, and it will grow with every client you sign.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma&rsquo;s three services</h4>
+    <p>Alma sells monthly bookkeeping at $600 a client, catch-up projects priced by the job, and a Finance Health Check at $297. She does not sell payroll, tax returns, or audits. Her first client came from a Health Check; her second from a catch-up project that turned monthly. The Health Check is not a free consultation. It is a paid product, and the fact that it is paid is what makes the prospect take it seriously.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Ben&rsquo;s three services</h4>
+    <p>Ben sells monthly bookkeeping at $450 a client, catch-up projects priced by the job, and a Finance Health Check at $250. A prospect asks Ben to also run payroll and file the quarterly taxes. In writing: (a) what Ben says, (b) why the answer protects the practice, and (c) the one service Ben could offer instead.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I don&rsquo;t run payroll or file taxes — that&rsquo;s your payroll processor&rsquo;s and your CPA&rsquo;s work — but I will record the payroll summary in your books every month so your records are complete.&rdquo; (b) Payroll and tax filing carry penalties and deadlines that are not bookkeeping, and one missed filing would cost more than the fee is worth. (c) A monthly summary that includes the payroll figures, so the owner sees the whole picture without Ben taking on the filing risk.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: What my practice sells</h4>
+    <table><thead><tr><th>Service</th><th>Price</th><th>What is included</th></tr></thead><tbody>
+      <tr><td>Monthly bookkeeping</td><td></td><td></td></tr>
+      <tr><td>Catch-up and cleanup</td><td></td><td></td></tr>
+      <tr><td>Finance Health Check</td><td></td><td></td></tr>
+      <tr><td>What I do not sell (and who I refer it to)</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — The business setup">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>The business setup</h2>
+    <p class="lede">The setup is five decisions, and none of them is expensive. What costs money is doing them in the wrong order, or not at all.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>The five decisions</h3>
+  <ul>
+    <li><strong>Form the business.</strong> Most bookkeepers start as an LLC — a limited liability company, formed with the state. The filing fee varies by state, so check your own state&rsquo;s fee; do not budget another state&rsquo;s number. A sole proprietorship is simpler and cheaper, and it leaves your personal assets exposed. The choice is yours, and it is worth an hour with an attorney.</li>
+    <li><strong>Get an EIN.</strong> An Employer Identification Number is free from the IRS, at irs.gov. It costs nothing. Anyone who charges you for one is selling you something free.</li>
+    <li><strong>Open a business bank account.</strong> Business money and personal money never mix — not once, not for a day. The account is opened with the LLC paperwork and the EIN. Every client payment goes in; every business cost comes out.</li>
+    <li><strong>Get insurance.</strong> Professional liability insurance — sometimes called errors and omissions — covers a mistake in the books. The premium varies by provider and by coverage; get two quotes and read what is excluded.</li>
+    <li><strong>Choose the software.</strong> QuickBooks Online is the standard for small-client bookkeeping, and the subscription is a monthly business cost. Learn it properly — the Bookkeeping Certificate course teaches the work itself; this course teaches the practice around it.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2.2</span>The money rule</h3>
+  <p><strong>The business pays you; you do not take from the business.</strong> Set a pay schedule — monthly, on the first — and move a fixed amount to your personal account. What stays in the business account is the business&rsquo;s money: for software, for insurance, for the slow month. A practice that cannot tell you what it earned last month does not have a pricing problem. It has a bank-account problem.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma&rsquo;s setup</h4>
+    <p>Alma formed an LLC in her state, got a free EIN from the IRS, and opened a business account before her first client paid. Her startup cash was $450: the first quarter of software and insurance, plus the domain. Her fixed costs run $1,350 a year — software $600, insurance $600, domain and website $150. She pays herself monthly, on the first, and the business account holds the rest.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Ben&rsquo;s setup</h4>
+    <p>Ben is deciding between a sole proprietorship and an LLC, and a friend has offered to get him an EIN for $99. In writing: (a) what Ben should tell the friend, (b) the one reason to choose the LLC, and (c) the first three things Ben does after forming the business.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;Thanks, but the EIN is free from the IRS — I&rsquo;ll get it myself at irs.gov.&rdquo; (b) The LLC separates the business from Ben&rsquo;s personal assets, so a business problem does not become a personal one. (c) Open the business bank account, get two insurance quotes, and set up the software — in that order, before the first client pays.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Setup checklist</h4>
+    <ul class="checklist">
+      <li>Business form chosen (LLC or sole proprietorship)</li>
+      <li>Filed with the state</li>
+      <li>EIN obtained (free, irs.gov)</li>
+      <li>Business bank account opened</li>
+      <li>Insurance quoted (two quotes) and bought</li>
+      <li>Software chosen and subscribed</li>
+      <li>Pay schedule set</li>
+    </ul>
+    <p>Startup cash needed: $___ (first quarter of software and insurance, plus the domain).</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Pricing: the package, the cost, the margin">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">30 minutes</span></div>
+    <h2>Pricing: the package, the cost, the margin</h2>
+    <p class="lede">A price is not a number you feel good about. It is the delivery cost, plus the margin, plus the tax you will owe on it.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Work out the delivery cost first</h3>
+  <p>Before you name a price, work out what the work costs you to deliver: the contractor who reviews the books, the software share, and your own time, valued at an hourly rate you would accept from an employer. Add them up. That is the delivery cost. The price is the delivery cost, plus the margin — the part that pays for the business, the slow months, and you. A margin of 40% is a sound target for a small practice: it leaves room for the fixed costs and the tax.</p>
+
+  <h3 class="lesson"><span class="lno">3.2</span>The package, not the hour</h3>
+  <p>Price by the month, by the package, not by the hour. An hourly price punishes you for being fast and rewards you for being slow, and it makes every month a negotiation. A package price — one number, for a defined scope — lets the client budget and lets you plan. The scope is written down: how many accounts, how many transactions, what the monthly summary includes. More than the scope is a new price.</p>
+
+  <h3 class="lesson"><span class="lno">3.3</span>The tax on top</h3>
+  <p>Self-employment tax is currently 15.3% — 12.4% Social Security plus 2.9% Medicare — on the net the practice earns, and it is separate from income tax. It is not a surprise if you plan for it: set aside a share of every payment when it arrives, and pay quarterly estimated taxes. Confirm the current rates with your CPA; the principle does not change, even when the numbers do.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma&rsquo;s $600 package</h4>
+    <p>Alma&rsquo;s monthly package is $600 a client. Her delivery cost is $360: a contractor review at $150, a software share at $30, and her own time valued at $180. Her margin is $240 a client a month — 40%. At six clients, the package brings in $3,600 a month, costs $2,160 to deliver, and leaves $1,440 of margin. Her fixed costs are $1,350 a year, so the margin covers them many times over. The price was not chosen because $600 sounds right. It was chosen because the $240 margin is 40% of the $600 price, on top of the $360 delivery cost.</p>
+    <p class="notice"><em>Notice the discipline: the delivery cost came first, and the price followed. A price chosen the other way round — a number that sounds right, with the cost discovered later — is how a practice works hard and stays broke.</em></p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Ben&rsquo;s $450 package</h4>
+    <p>Ben&rsquo;s monthly package is $450 a client. His delivery cost is $270: a contractor review at $110, a software share at $25, and his own time valued at $135. In writing: (a) Ben&rsquo;s margin per client per month, and as a percentage, (b) the month-12 totals at 8 clients — revenue, delivery cost, margin, and (c) what happens to the margin if the contractor&rsquo;s review rises from $110 to $140 and Ben holds the price.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $450 − $270 = $180 a client a month, which is 40%. (b) Revenue 8 × $450 = $3,600; delivery 8 × $270 = $2,160; margin 8 × $180 = $1,440. (c) The delivery cost becomes $300 and the margin falls to $150 a client — 33% — which is $240 a month less across 8 clients. Ben either raises the package price or finds a cheaper reviewer; absorbing it quietly is a pay cut he did not agree to.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Price the package</h4>
+    <table><thead><tr><th>Item</th><th>Figure</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Contractor review</td><td></td><td></td></tr>
+      <tr><td>Software share</td><td></td><td></td></tr>
+      <tr><td>Your own time (hours × rate)</td><td></td><td></td></tr>
+      <tr><td>Delivery cost (total)</td><td></td><td></td></tr>
+      <tr><td>Margin (target 40%)</td><td></td><td></td></tr>
+      <tr><td>Package price</td><td></td><td></td></tr>
+    </tbody></table>
+    <p>If any delivery cost rises, the price rises or the scope changes — the margin does not absorb it silently.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The Finance Health Check: the entry offer">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">30 minutes</span></div>
+    <h2>The Finance Health Check: the entry offer</h2>
+    <p class="lede">Nobody hires a bookkeeper they have never met. The Health Check is how a stranger becomes a client — paid, useful, and finished in a week.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>What it is</h3>
+  <p>A one-time, paid diagnostic: you review the prospect&rsquo;s books as they stand, and you deliver a findings report — what is reconciled and what is not, what is miscategorized, what the owner does not know about their own numbers — plus a proposal for monthly work. It takes a few hours, it is priced as a product, and it ends with a decision: the prospect hires you monthly, hires you for a catch-up project, or walks away with a useful report. All three are fine. The Check is not a free consultation with a price tag. It is a product with a deliverable.</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>How to price it</h3>
+  <p>Price it to cover its cost and to be taken seriously. Alma charges $297 and it costs her $120 to deliver, so the margin is $177. Too cheap and the prospect does not value it; too dear and nobody buys it. The price is also a filter: a prospect who will not pay $297 for a diagnosis will not pay $600 a month for the cure.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>How it converts</h3>
+  <p>The conversion is in the report, not in the pitch. Show the owner what they did not know: the unreconciled account, the grant tracked nowhere, the three months nobody closed. Then show the proposal: what monthly work would fix, at what price, starting when. One in four is a good conversion rate. Alma&rsquo;s is 25%: 24 checks, 6 clients. If yours is lower, the report is not specific enough. If it is much higher, the price is too low.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma&rsquo;s 24 checks</h4>
+    <p>Alma does 2 Health Checks a month, 24 in her first year. At $297 each, that is $7,128 of revenue; at $120 each to deliver, the cost is $2,880, and the margin is $4,248. Six of the 24 became monthly clients — a 25% conversion rate, 1 in 4. The other 18 left with a report they paid for and a proposal they can accept later. The Checks paid for themselves, and they filled the practice.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Ben&rsquo;s checks</h4>
+    <p>Ben does 3 Health Checks a month at $250 each, and each costs him $100 to deliver. In writing: (a) the monthly revenue, cost, and margin from the Checks, (b) the year-1 totals for 36 checks, and (c) if 8 of the 36 become monthly clients, Ben&rsquo;s conversion rate — and whether it is good.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Revenue 3 × $250 = $750 a month; cost 3 × $100 = $300; margin $450 a month. (b) Revenue 36 × $250 = $9,000; cost 36 × $100 = $3,600; margin $5,400. (c) 8 ÷ 36 = about 22% — close to Alma&rsquo;s 25%, and a good rate. One in four or five is the shape of a working entry offer.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: The Health Check, scoped</h4>
+    <table><thead><tr><th>Item</th><th>Detail</th></tr></thead><tbody>
+      <tr><td>What you review (accounts, reconciliations, categories, grants)</td><td></td></tr>
+      <tr><td>What you deliver (findings report, proposal)</td><td></td></tr>
+      <tr><td>Price</td><td></td></tr>
+      <tr><td>Delivery cost</td><td></td></tr>
+      <tr><td>Time to deliver</td><td></td></tr>
+      <tr><td>Conversion (checks done, clients won, rate)</td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The engagement letter">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">25 minutes</span></div>
+    <h2>The engagement letter</h2>
+    <p class="lede">The engagement letter is the practice. Everything before it is a conversation; everything after it is the work, at the price, on the terms, in writing.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>What belongs in it</h3>
+  <ul>
+    <li><strong>Scope</strong> — exactly what you will do each month, and how many accounts and transactions it covers.</li>
+    <li><strong>Price and payment</strong> — the monthly package price, when it is due, and what happens if it is late.</li>
+    <li><strong>What the client provides</strong> — bank access, receipts, and answers, on time. A bookkeeper cannot close books nobody sends.</li>
+    <li><strong>Term and termination</strong> — how long the agreement runs, and how either side ends it, with notice.</li>
+    <li><strong>What you do not do</strong> — no payroll, no tax returns, no audits, no financial advice beyond the books.</li>
+    <li><strong>Confidentiality</strong> — the client&rsquo;s numbers stay the client&rsquo;s, and the bookkeeper&rsquo;s methods stay the bookkeeper&rsquo;s.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">5.2</span>The letter is not a legal document you write yourself</h3>
+  <p>This course gives you a checklist, not a letter. Have an attorney review your engagement letter before you use it — once, properly, and then use the reviewed version for every client. The cost of one review is less than the cost of one dispute without a letter.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>The conversation before the letter</h3>
+  <p>The letter is sent after the Health Check, with the proposal. The prospect has already seen your work. The letter does not sell. It records what was already agreed, in terms both sides can point to. If a prospect will not sign it, they are not a client. They are a favor waiting to happen.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma&rsquo;s letter</h4>
+    <p>Alma&rsquo;s engagement letter runs one page plus a scope schedule. The scope names the accounts (two bank, one card), the transaction cap (150 a month), and the monthly summary. The price is $600, due on the first. The client provides bank access and receipts by the fifth. The term is month-to-month with 30 days&rsquo; notice. The letter says plainly: no payroll, no tax returns, no audits. An attorney reviewed it once, and Alma has used the same version for all six clients.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Ben&rsquo;s letter</h4>
+    <p>Ben&rsquo;s prospect wants the engagement letter to include payroll and quarterly tax filing, at the same $450 price. In writing: (a) what Ben changes, (b) what Ben refuses, and (c) the sentence Ben writes in the letter about what he does not do.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Nothing about the price changes — payroll and tax filing are not in the $450 scope, and adding them would need a new price and a new risk. (b) Ben refuses to add payroll and tax filing to the letter at any price he would charge as a bookkeeper, because the penalties for a missed filing are not his to carry. (c) &ldquo;The bookkeeper does not provide payroll services, tax preparation, or tax filing. The client retains its own payroll processor and CPA for those services, and the bookkeeper records the payroll summary in the books each month.&rdquo;</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Engagement letter checklist</h4>
+    <ul class="checklist">
+      <li>Scope (accounts, transaction cap, monthly summary)</li>
+      <li>Price and due date</li>
+      <li>Late payment</li>
+      <li>What the client provides, and by when</li>
+      <li>Term and notice period</li>
+      <li>What you do not do</li>
+      <li>Confidentiality</li>
+      <li>Attorney review date</li>
+    </ul>
+    <p>Attorney who reviewed it: ___. Date: ___. Next review: ___.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — Finding the first three clients">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>Finding the first three clients</h2>
+    <p class="lede">The first three clients do not come from advertising. They come from people who already know you, and from work that is already visible.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>Where they come from</h3>
+  <ul>
+    <li><strong>People who know your work.</strong> Former colleagues, a former employer, the treasurer of a board you sat on. Tell them, plainly, that you have started a practice and what you sell. Most people have never been asked.</li>
+    <li><strong>The Health Check.</strong> Offer it to five organizations you can name, by name, with a reason each one needs it. A named offer to a named organization is a proposal. A general post is a hope.</li>
+    <li><strong>Catch-up projects.</strong> A messy set of books is the fastest door in: the owner feels the mess every month, and the fix is a project with a price. Half of Alma&rsquo;s first clients started as catch-up work.</li>
+    <li><strong>Referrals.</strong> One client who is happy will tell one person. Ask for the introduction, by name, while the work is fresh.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">6.2</span>What not to do</h3>
+  <p>Do not advertise to strangers before you have three clients who will vouch for you. Do not discount the package to win the first client — a client won on price leaves on price. Do not take a client whose books you cannot fix, or whose owner will not send you the information. A bad first client costs more than no client.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma&rsquo;s first three</h4>
+    <p>Alma&rsquo;s first client was a former colleague, now a nonprofit ED, who bought a Health Check and then signed monthly. Her second came from a catch-up project: three months of unreconciled books, priced as a project, which turned monthly when the owner saw the first clean summary. Her third came from the first client&rsquo;s referral — an introduction, by name, to another ED. She did not advertise. She asked five named organizations, and two said yes.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Ben&rsquo;s first three</h4>
+    <p>Ben has no clients yet. He knows a former manager who now runs a small business, a chamber of commerce contact, and a neighbor who owns a bakery. In writing: (a) the five named organizations Ben should offer a Health Check to, and what he would say to each, (b) the one he should not chase, and why, and (c) what Ben asks his first client for, once the work is done.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The former manager&rsquo;s business, the chamber contact&rsquo;s business, the bakery, and two more he can name from his own network — each offer naming the business, the reason (unreconciled books, a grant to track, a year-end coming), and the $250 price. (b) Do not chase a business whose owner will not send the information: if the first conversation is already an argument about receipts, the monthly work will be worse. (c) An introduction, by name, to one other owner — asked while the first clean summary is fresh, not months later.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: First three clients</h4>
+    <table><thead><tr><th>Prospect (name and organization)</th><th>Why them (one sentence)</th><th>Offer (Health Check or catch-up)</th><th>Asked on (date)</th><th>Result</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <p>Referral asked of first client: ___. Introduction made: ___.</p>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — Capacity and the first hire">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">20 minutes</span></div>
+    <h2>Capacity and the first hire</h2>
+    <p class="lede">A practice grows until the bookkeeper is the bottleneck. The question is not whether to get help. It is when, and what kind.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>How many clients one bookkeeper can carry</h3>
+  <p>A solo bookkeeper can carry about 8–10 monthly clients of the size in this course, before the work stops fitting in the week. The number is not a law — it depends on the clients&rsquo; size, the transactions, and the bookkeeper&rsquo;s speed — but it is a real limit, and the practice has to plan for it before it arrives. The sign is not exhaustion. The sign is the monthly summary going out late, twice.</p>
+
+  <h3 class="lesson"><span class="lno">7.2</span>The first help is a reviewer, not a bookkeeper</h3>
+  <p>The first person you bring in is a reviewer: someone experienced who checks the books before they go to the client, for a few hours a month, paid per review. The reviewer is what makes the practice safe to grow — because a second pair of eyes is what stops the mistake that costs a client. Alma&rsquo;s contractor review, at $150 a client, is already this role, bought by the hour.</p>
+
+  <h3 class="lesson"><span class="lno">7.3</span>Hiring a bookkeeper</h3>
+  <p>When the practice passes 10 clients, the next hire is a bookkeeper who delivers under your name — trained by you, reviewed by you, paid by the delivery. Do not hire five before the first one is profitable. Prove the first client, then the first few, then the first hire — in that order.</p>
+
+  <div class="example">
+    <h4>Worked example: Alma at six</h4>
+    <p>Alma has six clients and room for two to four more before she needs help. Her reviewer already handles the check on each client&rsquo;s books, at $150 a client — which is why her delivery cost includes it. Her next decision point is eight clients: at eight, she will look for a part-time bookkeeper to take two clients under her review. She will not hire before the revenue is there.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Ben at eight</h4>
+    <p>Ben has eight clients and his monthly summaries are going out late twice in a row. His delivery cost is $270 a client, which includes a contractor review at $110. In writing: (a) what Ben&rsquo;s lateness is telling him, (b) the two options, and what each costs, and (c) which one Ben should choose first.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Ben has hit capacity: eight clients is the top of the solo range, and the late summaries are the sign, not a scheduling problem. (b) Pay the reviewer more hours to take on the checks — a few hundred a month — or hire a part-time bookkeeper to take two clients, which costs the delivery cost of two clients, $540 a month, against $900 of revenue. (c) The reviewer first: it is cheaper, it is already working, and it buys the time to hire properly. Hiring in a rush, because the summaries are late, is how a practice hires badly.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Capacity plan</h4>
+    <table><thead><tr><th>Item</th><th>Your number</th></tr></thead><tbody>
+      <tr><td>Clients now</td><td></td></tr>
+      <tr><td>Clients at capacity (8–10)</td><td></td></tr>
+      <tr><td>Margin per client</td><td></td></tr>
+      <tr><td>What happens at capacity (reviewer hours up, then hire)</td><td></td></tr>
+      <tr><td>Hire trigger (summaries late twice)</td><td></td></tr>
+      <tr><td>Hire (part-time bookkeeper, two clients, reviewed by you)</td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — The first year, in numbers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">30 minutes</span></div>
+    <h2>The first year, in numbers</h2>
+    <p class="lede">The first year is a ramp, not a leap. The numbers below are Alma&rsquo;s and Ben&rsquo;s. Yours will be different. The shape should not be.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>Alma&rsquo;s year</h3>
+  <p>Alma&rsquo;s monthly clients ramped from 1 to 6 across the year: months 1–2 at 1 client, months 3–5 at 2, months 6–8 at 4, months 9–11 at 5, month 12 at 6. Monthly revenue for the year was $24,600; delivery cost $14,760; margin $9,840. Her 24 Health Checks brought in $7,128, cost $2,880, and left $4,248. Fixed costs were $1,350. Net before tax: $9,840 + $4,248 − $1,350 = $12,738. The practice paid for itself, and the margin is the seed for year two — when six clients become eight, and eight become ten.</p>
+
+  <h3 class="lesson"><span class="lno">8.2</span>The decision points</h3>
+  <p>Three dates matter in the first year. <strong>Month 3:</strong> the first client is monthly and the first Health Check has converted — the model works. <strong>Month 6:</strong> four clients, and the fixed costs are covered by the margin — the practice is paying for itself. <strong>Month 12:</strong> six clients, and the question is capacity — the next decision is the reviewer hours, then the hire. A practice that reaches month 12 with six clients and a positive net has a practice. A practice that reaches month 12 with two clients and a negative net has a hobby, and the fix is the Health Check pipeline, not more hours.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>What year two looks like</h3>
+  <p>Year two is the same shape, bigger: the same six clients, plus two to four more, plus the Health Checks continuing at two a month. The fixed costs barely move. The margin is what grows — and the margin is what pays for the first hire. Do not spend year one&rsquo;s margin on year two&rsquo;s promises.</p>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Ben&rsquo;s year</h4>
+    <p>Ben&rsquo;s monthly clients ramped from 2 to 8 across the year: months 1–2 at 2 clients, months 3–5 at 3, months 6–8 at 5, months 9–11 at 7, month 12 at 8. His 36 Health Checks brought in $9,000 and cost $3,600. His fixed costs were $1,950 a year — software $600, professional liability insurance $600, domain and website $150, phone $600. In writing: (a) Ben&rsquo;s year-1 monthly revenue, delivery cost, and margin, (b) his Health Check margin, (c) his net before tax, and (d) the one decision Ben faces at month 12.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Revenue (2 × $900) + (3 × $1,350) + (3 × $2,250) + (3 × $3,150) + (1 × $3,600) = $1,800 + $4,050 + $6,750 + $9,450 + $3,600 = $25,650. Delivery 60% = $15,390. Margin 40% = $10,260. (b) $9,000 − $3,600 = $5,400. (c) $10,260 + $5,400 − $1,950 = $13,710. (d) Capacity: eight clients is the top of the solo range, and his summaries are already late — the reviewer hours go up first, and the part-time hire comes next, not now.</p>
+    </details>
+  </div>
+
+  <div class="template-box">
+    <h4>Template: Year one, in numbers</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th></tr></thead><tbody>
+      <tr><td>Monthly clients (ramp, by quarter)</td><td></td></tr>
+      <tr><td>Monthly revenue</td><td></td></tr>
+      <tr><td>Monthly delivery cost</td><td></td></tr>
+      <tr><td>Monthly margin</td><td></td></tr>
+      <tr><td>Health Checks (done, revenue, cost, margin)</td><td></td></tr>
+      <tr><td>Fixed costs</td><td></td></tr>
+      <tr><td>Net before tax</td><td></td></tr>
+      <tr><td>Clients at month 12</td><td></td></tr>
+      <tr><td>Conversion rate</td><td></td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+
+  <dl class="gloss">
+    <dt>Catch-up / cleanup</dt><dd>fixing a set of books that is behind or messy, priced as a project.</dd>
+    <dt>Delivery cost</dt><dd>what it costs to deliver the work: contractor review, software, and your own time, valued honestly.</dd>
+    <dt>EIN</dt><dd>Employer Identification Number, free from the IRS, used to open a business bank account and file taxes.</dd>
+    <dt>Engagement letter</dt><dd>the written agreement between the bookkeeper and the client: scope, price, term, and what is not included.</dd>
+    <dt>Finance Health Check</dt><dd>a one-time, paid diagnostic of a prospect&rsquo;s books, ending in a findings report and a proposal for monthly work.</dd>
+    <dt>Fixed costs</dt><dd>costs that do not change with the number of clients: software, insurance, domain.</dd>
+    <dt>LLC</dt><dd>limited liability company, a business form that separates the business from the owner&rsquo;s personal assets. Filing fees and rules vary by state.</dd>
+    <dt>Margin</dt><dd>the price minus the delivery cost. A 40% margin is a sound target for a small practice.</dd>
+    <dt>Package price</dt><dd>one monthly price for a defined scope, instead of an hourly rate.</dd>
+  </dl>
+
+  <h3 class="lesson">About this course</h3>
+  <p>Starting Your Own Bookkeeping Practice is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own numbers.</p>
+
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+
+  <p class="small">Starting Your Own Bookkeeping Practice · Ledger Wren Online Academy · First edition · Planned price: $197 · Certificate of completion only. All cases are fictional. Not legal advice or tax advice.</p>
+
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+
+<script>
+var KEY = 'lw-bookkeeping-practice-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — What a practice sells', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — The business setup', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — Pricing: the package, the cost, the margin', sub:'30 minutes'},
+  {id:'u4', label:'Lesson 4 — The Finance Health Check: the entry offer', sub:'30 minutes'},
+  {id:'u5', label:'Lesson 5 — The engagement letter', sub:'25 minutes'},
+  {id:'u6', label:'Lesson 6 — Finding the first three clients', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — Capacity and the first hire', sub:'20 minutes'},
+  {id:'u8', label:'Lesson 8 — The first year, in numbers', sub:'30 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

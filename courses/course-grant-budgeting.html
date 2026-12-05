@@ -1,0 +1,815 @@
+<!doctype html>
+<!-- Grant Budgeting & Grant Reporting for Small Nonprofits — Ledger Wren Online Academy, First edition (built 2026-12-03) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Grant Budgeting &amp; Grant Reporting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Grant Budgeting &amp; Grant Reporting</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no graded completion. Learners who work through all six modules receive a Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">6 modules</span><span class="badge">Self-paced</span><span class="badge ready">Planned price: $147</span><span class="badge occ">Preview course</span></div>
+    <h2>Grant Budgeting &amp; Grant Reporting for Small Nonprofits</h2>
+    <p class="subtitle">Build a grant budget a funder believes, track restricted funds without mixing them, and write the report that gets the next grant</p>
+    <p class="lede">A working course built on two fictional organizations and their grants. You will build a budget from an award letter, follow the money through the year without mixing one grant with another, and write the financial report a funder actually reads.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Six modules, each with worked examples and exercises.<br>
+    One fictional case carried through the worked examples, and a second fictional case for the exercises, so no worked example solves an exercise for you.<br>
+    Model answers to every exercise, a glossary, and a funder-report template you can put straight to work.<br>
+    Planned price: $147. Certificate of completion on finishing all six modules. No graded completion.</p>
+  </div>
+
+  <p><em>Elm Street Family Center, Heartland Community Fund, Prairie Roots Housing Alliance, Meridian Foundation, Riverbend Neighbors Fund, Brookfield Housing Trust and the City of Brookfield are invented. Every figure in this course was built for teaching and describes no real organization or funder. Any resemblance to a real organization&rsquo;s numbers is coincidence.</em></p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice; confirm anything consequential with your accountant.</p>
+
+  <h3 class="lesson">Before you start</h3>
+
+  <h4>How to use this course</h4>
+  <p>This is not a bookkeeping course and it is not a course in reading financial statements. Its companions cover those: <strong>Clean Books for Nonprofits</strong> covers producing the statements, and <strong>Reading the Numbers</strong> covers reading them. This course is the grant layer neither one covers — the budget you submit with the application, the tracking that keeps restricted money separate while the year runs, and the report you send back at the end of it.</p>
+
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> who sign the grant agreement and then have to live inside it for twelve months.</li>
+    <li><strong>Whoever actually does the reporting</strong> — the operations manager, the program lead, the bookkeeper, the board treasurer — the person the funder&rsquo;s email lands on.</li>
+    <li><strong>Program staff</strong> who spend grant money and need to know what counts, what does not, and why the receipt matters.</li>
+    <li><strong>New grant writers</strong> who can describe a program beautifully and have never had to price one.</li>
+  </ul>
+  <p>This course is written for the women who most often carry this work in small nonprofits, and it is open to everyone who does it.</p>
+
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Read an award letter and pull out the four things that govern everything after it: amount, period, allowed costs, and reporting dates.</li>
+    <li>Build a grant budget that adds up to the award, line by line, with a basis for every figure.</li>
+    <li>Track two or more grants at once without mixing them, even when they share one bank account.</li>
+    <li>Produce a budget-to-actual report with a variance column, and explain each variance in plain language.</li>
+    <li>Write a short funder report that leads with the numbers and the story together.</li>
+    <li>Close a grant out cleanly, and use the report to make the case for the next one.</li>
+  </ol>
+
+  <h4>How it is built</h4>
+  <p>Six modules. Each opens with the idea, works it through on Elm Street Family Center&rsquo;s own figures, and closes with exercises on a different organization, Prairie Roots Housing Alliance, and its funder, the Meridian Foundation. Answers begin on the page marked Answers — work the exercise before you turn to it, because the point is the reasoning and not the number.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read Meet Elm Street, then Modules 1, 2 and 4, then Module 5. That covers the award letter, the budget, the variance report, and the funder report — which is most of what a reporting deadline actually asks for.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for a staff training day or a new hire&rsquo;s first month.</p>
+  </div>
+
+  <h4>A note on the numbers</h4>
+  <p>Every figure in this course reconciles. If you add the budget lines you get the award amount; if you add the tracking columns you get the bank split; if you check the variance column it adds to the total variance. That is deliberate — you should be able to check the arithmetic, because checking the arithmetic is the habit this course is trying to build.</p>
+
+  <h3 class="lesson">The cases</h3>
+
+  <h4>Meet Elm Street Family Center</h4>
+  <p>Elm Street Family Center runs after-school tutoring, a food pantry and family support in a small Midwestern city. It employs nine people and holds three grants at once. It is the worked-example case: every worked example in this course uses Elm Street and its funder, the Heartland Community Fund.</p>
+
+  <div class="outcomes">
+    <h4>The conversation this course exists to settle</h4>
+    <p>At the December board meeting the executive director reports, correctly, that Elm Street has $48,000 in the bank.<br>
+    In the same meeting she says the organization cannot cover a $2,000 copier repair from that balance without checking first.<br>
+    A board member asks how both of those can be true.<br>
+    Nobody in the room can answer, and the meeting moves on. By the end of Module 3 you will be able to answer it in two sentences.</p>
+  </div>
+
+  <h4>Meet Prairie Roots Housing Alliance</h4>
+  <p>Prairie Roots Housing Alliance runs a housing stability program — case management, deposits and moving-cost help for families at risk of losing their home. It holds a grant from the Meridian Foundation. It is the exercise case: every exercise in this course uses Prairie Roots, and no worked example touches its numbers, so the exercises are genuinely yours to work.</p>
+
+  <h4>The grants at a glance</h4>
+  <table>
+    <tr><th>Organization</th><th>Funder</th><th class="num">Award</th><th>Grant period</th></tr>
+    <tr><td>Elm Street Family Center</td><td>Heartland Community Fund</td><td class="num">$55,000</td><td>July 1, 2026 – June 30, 2027</td></tr>
+    <tr><td>Prairie Roots Housing Alliance</td><td>Meridian Foundation</td><td class="num">$44,000</td><td>July 1, 2026 – June 30, 2027</td></tr>
+  </table>
+  <p>Both grants run the same twelve months, which is what makes them comparable — and what makes it easy to confuse one with the other if your tracking is sloppy. Module 3 is about making sure that never happens.</p>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Reading the award letter">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Reading the award letter</h2>
+    <p class="lede">Everything after the award is governed by four things in the letter: the amount, the period, what the money may be spent on, and when you have to report. Read those four things first, before the congratulations.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The award letter is the contract</h3>
+  <p>A grant is not a gift. It is an agreement: money given for a stated purpose, inside a stated period, with stated conditions. The award letter is where those conditions live, and it outranks every conversation, email and good intention that follows. If the letter says the money may not be spent on fundraising, then it may not be spent on fundraising — even if the fundraising would help the program, even if nobody would notice, even if the year is nearly over and the money is still sitting there.</p>
+  <p>Before you build a budget, before you spend a dollar, pull four facts out of the letter and write them where everyone who touches the grant can see them:</p>
+  <ol>
+    <li><strong>Amount.</strong> The total awarded. Your budget must add up to this number, not to a number near it.</li>
+    <li><strong>Period.</strong> The first and last dates money may be spent. Costs outside the period are not allowable, however reasonable they are.</li>
+    <li><strong>Allowed costs.</strong> What the funder will pay for, and what it will not. This is usually a list, and the list is the whole argument.</li>
+    <li><strong>Reporting dates.</strong> When the funder expects a financial report, and what it must contain.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s award letter</h3>
+  <p>Elm Street Family Center received this award from the Heartland Community Fund for its Neighborhood Tutoring and Family Support program. The letter, in short, says:</p>
+  <table>
+    <tr><th>The award</th><th>What the letter says</th></tr>
+    <tr><td>Amount</td><td>$55,000</td></tr>
+    <tr><td>Grant period</td><td>July 1, 2026 – June 30, 2027</td></tr>
+    <tr><td>Purpose</td><td>After-school tutoring and family support for children in the Elm Street neighborhood</td></tr>
+    <tr><td>Allowed costs</td><td>Program staff, program supplies, snacks and family meals, local travel, rent and technology used by the program, evaluation and reporting, and indirect costs up to 10% of direct costs</td></tr>
+    <tr><td>Not allowed</td><td>Fundraising, alcohol, lobbying, and any cost incurred before July 1, 2026 or after June 30, 2027</td></tr>
+    <tr><td>Reporting</td><td>Interim financial report due January 31, 2027 (six months); final report due July 31, 2027 (30 days after the period ends)</td></tr>
+    <tr><td>Unspent funds</td><td>Any unspent amount over $500 must be returned with the final report</td></tr>
+  </table>
+  <p>Notice what the letter does not say. It does not say how much goes to each line — that is the budget&rsquo;s job, and Module 2 is where it happens. It does not say Elm Street may move money between lines freely; most funders allow small moves and require written approval for large ones, and the letter is silent, which means Elm Street should ask before moving anything material. Silence in an award letter is not permission. It is a question to ask.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>Three words that decide whether a cost counts</h3>
+  <ul>
+    <li><strong>Allowable.</strong> The funder permits this kind of cost. A tutor&rsquo;s salary is allowable under this award. A fundraising gala ticket is not.</li>
+    <li><strong>Direct.</strong> The cost belongs to this program and can be traced to it. The program coordinator&rsquo;s salary is direct. The audit fee, which covers the whole organization, is not — it is indirect.</li>
+    <li><strong>Indirect.</strong> The cost supports the program but cannot be traced to it alone — the audit, the executive director&rsquo;s general management time, the organization&rsquo;s insurance. The funder caps it here at 10% of direct costs, which is why the budget in Module 2 computes it last, from the direct total.</li>
+  </ul>
+  <p>A cost has to clear all three gates in the right order. First, is it allowable at all? Then, is it direct or indirect? A cost that is allowable but charged to the wrong category is still a reporting error, and it is the error funders find most often — because it is the error that looks like an ordinary bookkeeping choice.</p>
+
+  <div class="warnbox">
+    <h4>The mistake that costs the next grant</h4>
+    <p>Spending restricted money on something the award letter forbids is not a budgeting error. It is a breach of the agreement, and the funder may ask for the money back. Worse, it is the kind of breach a funder discovers in the final report, after the money is gone — which is when it is too late to fix and exactly when the organization is asking for the next grant.<br>
+    The protection is boring: read the letter, write the four facts down, and check every unusual cost against them before the money moves.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1</h4>
+    <p>Prairie Roots Housing Alliance holds a $44,000 award from the Meridian Foundation for its housing stability program, July 1, 2026 – June 30, 2027. The award letter allows program staff, client assistance (deposits and moving costs), program supplies, local travel, rent and technology used by the program, and evaluation; indirect costs up to 10% of direct costs. It does not allow fundraising, alcohol, lobbying, or costs outside the grant period. For each item below, say whether it is allowable, and whether it is direct or indirect. Where it is not allowable, say why.<br>
+    <strong>1.1</strong>&nbsp; The program coordinator&rsquo;s salary.<br>
+    <strong>1.2</strong>&nbsp; Rent for the office the housing program works from.<br>
+    <strong>1.3</strong>&nbsp; Two tickets to Prairie Roots&rsquo; annual fundraising gala.<br>
+    <strong>1.4</strong>&nbsp; The organization&rsquo;s annual audit fee.<br>
+    <strong>1.5</strong>&nbsp; A deposit payment that keeps a client family in their home.<br>
+    <strong>1.6</strong>&nbsp; A laptop bought June 15, 2026, two weeks before the grant period starts.<br>
+    <strong>1.7</strong>&nbsp; Ten percent of the executive director&rsquo;s time, spent supervising the housing program and recorded on timesheets.<br>
+    <strong>1.8</strong>&nbsp; Printing flyers urging the city council to fund more housing vouchers.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Building the grant budget">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Building the grant budget</h2>
+    <p class="lede">A grant budget is a promise in numbers. The funder reads it as a claim about what the work costs, what the organization can deliver, and whether the people asking understand their own program. Build it so that it adds up, and so that every line can answer the question &ldquo;how did you get that number?&rdquo;</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Start with the work, not with the award</h3>
+  <p>The most common way to build a grant budget is backwards: take the award amount, divide it into plausible-looking lines, and stop when the total matches. Funders can tell. The lines come out round, the staffing does not match the hours the program actually runs, and the first variance report exposes it.</p>
+  <p>Build it forwards instead. Name the work first: who does it, for how many hours, at what rate, with what materials, in what space. Price each piece. Add the pieces. Then compare the total with the award. If the work costs more than the award, say so — either in the application, by narrowing the scope, or by naming the other funding that covers the gap. A budget that quietly under-prices the work does not save the program. It guarantees a shortfall the organization absorbs in silence.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s $55,000 budget</h3>
+  <p>Here is the budget Elm Street submitted with its application to the Heartland Community Fund, and which the award letter accepted. Read the basis column before the amount column — the basis is what makes the amount believable.</p>
+  <table>
+    <tr><th>Budget line</th><th>Basis</th><th class="num">Amount</th></tr>
+    <tr><td>Program coordinator (0.5 FTE)</td><td>Half of a $48,000 salary for 12 months</td><td class="num">$24,000</td></tr>
+    <tr><td>Two part-time tutors</td><td>2 tutors × 12 hrs/week × $12/hr × 50 weeks</td><td class="num">$14,400</td></tr>
+    <tr><td>Program supplies and materials</td><td>Workbooks, printing and craft materials across the year</td><td class="num">$3,800</td></tr>
+    <tr><td>Snacks and family meals</td><td>$200 a month × 12 months</td><td class="num">$2,400</td></tr>
+    <tr><td>Local travel (mileage)</td><td>$100 a month × 12 months</td><td class="num">$1,200</td></tr>
+    <tr><td>Rent — program space share</td><td>$150 a month × 12 months</td><td class="num">$1,800</td></tr>
+    <tr><td>Technology share</td><td>$100 a month × 12 months</td><td class="num">$1,200</td></tr>
+    <tr><td>Insurance — program share</td><td>$50 a month × 12 months</td><td class="num">$600</td></tr>
+    <tr><td>Evaluation and reporting</td><td>End-of-year survey and report preparation</td><td class="num">$600</td></tr>
+    <tr class="total"><td>Direct costs</td><td></td><td class="num">$50,000</td></tr>
+    <tr><td>Indirect costs (10% of direct costs)</td><td>10% × $50,000</td><td class="num">$5,000</td></tr>
+    <tr class="total"><td>Total budget</td><td></td><td class="num">$55,000</td></tr>
+  </table>
+  <p>Check it: $24,000 + $14,400 + $3,800 + $2,400 + $1,200 + $1,800 + $1,200 + $600 + $600 = $50,000 of direct costs. Ten percent of $50,000 is $5,000 of indirect costs. $50,000 + $5,000 = $55,000 — exactly the award. Nothing left over, nothing missing.</p>
+  <p>Two things to notice. First, the coordinator is 43.6% of the whole budget ($24,000 of $55,000) and the two tutors another 26.2% — people are nearly 70% of this grant, which is normal for a tutoring program and is exactly what a funder expects to see. A budget for a people program that spends most of its money on things would be the suspicious one. Second, indirect costs are computed last, from the direct total. If a direct line changes, the indirect line changes with it — by $50 for every $500 of direct cost. That matters in Module 4, when a variance appears.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>What makes a line believable</h3>
+  <ul>
+    <li><strong>A rate and a quantity.</strong> &ldquo;2 tutors × 12 hours × $12 × 50 weeks&rdquo; can be checked. &ldquo;Tutoring: $14,400&rdquo; cannot.</li>
+    <li><strong>A share that is explained.</strong> Rent is $150 a month because that is the program&rsquo;s share of the building, measured by the hours the tutoring room is used. A share with no method behind it is a guess wearing a number&rsquo;s clothes.</li>
+    <li><strong>Costs in the right category.</strong> The coordinator and the tutors are direct — they do the program. The audit fee would be indirect. Mixing the two does not change the total, and it changes everything about whether the report is honest.</li>
+    <li><strong>No padding, no martyrdom.</strong> A line padded by 10% &ldquo;just in case&rdquo; will be found, and a line priced below cost will be paid for out of the organization&rsquo;s own pocket. Both are the same error in opposite directions: the budget does not describe the work.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>The line that is not in the budget</h4>
+    <p>Elm Street&rsquo;s budget has no line for fundraising, no line for the annual gala, and no line for the executive director&rsquo;s general time. That is not an oversight. None of those is allowable under this award, and a budget that includes an unallowable line tells the funder the applicant did not read the letter.<br>
+    If your draft budget has a line you cannot justify from the award letter, remove it before you submit — not after the funder asks about it.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2</h4>
+    <p>Prairie Roots Housing Alliance drafted this budget for its $44,000 Meridian Foundation award. The draft includes one line the award letter does not allow. Find it, remove it, and rebuild the budget so that it reconciles to the award.<br>
+    <strong>2.1</strong>&nbsp; Add the draft&rsquo;s direct costs and compute indirect costs at 10% of direct costs. What is the draft total, and by how much does it exceed the $44,000 award?<br>
+    <strong>2.2</strong>&nbsp; Name the line that does not belong, and say why.<br>
+    <strong>2.3</strong>&nbsp; Rebuild the corrected budget. Show the direct total, the indirect amount, and the final total — and confirm it equals the award.</p>
+    <table>
+      <tr><th>Draft budget line</th><th class="num">Amount</th></tr>
+      <tr><td>Program coordinator (0.6 FTE)</td><td class="num">$21,600</td></tr>
+      <tr><td>Housing case manager (part-time)</td><td class="num">$10,800</td></tr>
+      <tr><td>Client assistance — deposits and moving costs</td><td class="num">$3,000</td></tr>
+      <tr><td>Program supplies</td><td class="num">$1,400</td></tr>
+      <tr><td>Local travel</td><td class="num">$1,000</td></tr>
+      <tr><td>Rent — program space share</td><td class="num">$1,200</td></tr>
+      <tr><td>Technology share</td><td class="num">$600</td></tr>
+      <tr><td>Evaluation and reporting</td><td class="num">$400</td></tr>
+      <tr><td>Fundraising gala tickets</td><td class="num">$500</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: Tracking restricted funds">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Tracking restricted funds</h2>
+    <p class="lede">One bank account, several grants, and a legal duty to spend each dollar only on what its funder allowed. The tracking is the whole job — and it is mostly a matter of keeping separate columns.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>One bank account, three ledgers</h3>
+  <p>Elm Street has one checking account. Three grants land in it. That is normal, and it is fine — provided the organization does not treat the balance as one pot of money. The moment someone looks at the bank balance and thinks &ldquo;we have $48,000,&rdquo; the trouble has started, because most of that $48,000 is already promised to a purpose.</p>
+  <p>The fix is not a second bank account. It is a tracking table that is updated every time money moves: one column per grant, showing what was awarded, what has been spent, and what remains. The bank balance is a fact about cash. The tracking table is a fact about permission. Both are true, and they answer different questions.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street at December 31, 2026</h3>
+  <p>Elm Street holds three grants. Here is its tracking table at the halfway point of the Heartland grant year:</p>
+  <table>
+    <tr><th>Grant</th><th class="num">Awarded</th><th class="num">Spent to date</th><th class="num">Remaining</th></tr>
+    <tr><td>Heartland Community Fund — tutoring</td><td class="num">$55,000</td><td class="num">$28,050</td><td class="num">$26,950</td></tr>
+    <tr><td>Riverbend Neighbors Fund — food pantry</td><td class="num">$20,000</td><td class="num">$12,000</td><td class="num">$8,000</td></tr>
+    <tr><td>City of Brookfield — after-school meals</td><td class="num">$15,000</td><td class="num">$15,000</td><td class="num">$0</td></tr>
+    <tr class="total"><td>Total</td><td class="num">$90,000</td><td class="num">$55,050</td><td class="num">$34,950</td></tr>
+  </table>
+  <p>Check it: $55,000 + $20,000 + $15,000 = $90,000 awarded. $28,050 + $12,000 + $15,000 = $55,050 spent. $26,950 + $8,000 + $0 = $34,950 remaining. And $90,000 − $55,050 = $34,950 — the columns agree with each other, which is the first thing to check every time you open the table.</p>
+  <p>Now the bank split, which is the answer to the board meeting&rsquo;s question:</p>
+  <table>
+    <tr><th>Elm Street&rsquo;s bank balance, December 31, 2026</th><th class="num">Amount</th></tr>
+    <tr><td>Cash in the bank</td><td class="num">$48,000</td></tr>
+    <tr><td>Less restricted grant money still to be spent</td><td class="num">$34,950</td></tr>
+    <tr class="total"><td>Unrestricted money free to spend</td><td class="num">$13,050</td></tr>
+  </table>
+  <p>That is the two-sentence answer from the Start here page: Elm Street has $48,000 in the bank, and $34,950 of it is restricted grant money that must be spent on the purposes its funders named. Only $13,050 is free — and a $2,000 copier repair, while affordable, still has to be checked against the unrestricted column first, because the restricted money is not available for it.</p>
+  <p>Notice the third grant in the table: the City of Brookfield meals grant is fully spent, with $0 remaining. It stays on the table until the final report is filed, because a grant with a zero balance and no final report is still an open obligation.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>How money gets released</h3>
+  <p>Restricted money becomes spendable in the organization&rsquo;s accounts when the qualifying cost is incurred — when the tutor is paid, the supplies are bought, the rent share falls due. That event is called a release from restriction. It is not the day the check arrives from the funder, and it is not the day the budget is approved. It is the day the work happens and the cost is recorded.</p>
+  <p>This is why the tracking table and the budget-to-actual report in Module 4 must agree: the tracking table says how much of the grant has been spent, and the report says what it was spent on. If the two disagree, one of them is wrong, and the first thing to check is whether a cost was coded to the wrong grant.</p>
+
+  <div class="warnbox">
+    <h4>How mixing happens</h4>
+    <p>Nobody sets out to mix grant money. It happens in small, ordinary ways: a shared supply order coded to the wrong grant; a tutor&rsquo;s hours split by guesswork instead of a timesheet; a month-end rush where everything lands in whichever grant still has a balance.<br>
+    The protection is a routine, not a virtue: every cost coded to a grant at the time it is incurred, from a timesheet or a receipt, and the tracking table reconciled to the bank every month. A table reconciled monthly catches a $400 error in the month it happens. A table reconciled at year end catches it after the report is due.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3</h4>
+    <p>Prairie Roots Housing Alliance holds two grants. At September 30, 2026 — the end of the first quarter of the Meridian grant year — its records show the following. Build the tracking table and the bank split.<br>
+    <strong>3.1</strong>&nbsp; Complete the tracking table: Meridian Foundation, housing stability, awarded $44,000, spent $11,000; Brookfield Housing Trust, emergency rent help, awarded $12,000, spent $3,600. Show the awarded, spent and remaining totals, and confirm the columns agree.<br>
+    <strong>3.2</strong>&nbsp; Prairie Roots&rsquo; bank balance is $48,000. How much of it is restricted grant money, and how much is unrestricted and free to spend?<br>
+    <strong>3.3</strong>&nbsp; A staff member suggests using $5,000 of the Meridian balance to cover a shortfall in the emergency rent help program. Is that allowed? Say why, in one sentence.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: The budget-to-actual report">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>The budget-to-actual report</h2>
+    <p class="lede">Halfway through the grant year, the funder wants to know where the money stands. The budget-to-actual report answers that in one table: what was planned, what was spent, and the variance between them — with an explanation for every variance that matters.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>How the variance column works</h3>
+  <p>In this course, variance means budget minus actual. A positive variance means the organization spent less than planned; a negative variance, shown in parentheses, means it spent more. That convention has to be stated on the report itself, because the opposite convention is also in use, and a funder who reads the column the other way round will draw the opposite conclusion.</p>
+  <p>A variance is a question, not a verdict. Spending more than planned on tutors may mean the program served more families than planned — good news that cost money. Spending less than planned on evaluation may mean nothing at all, if the evaluation is scheduled for the end of the year. The report&rsquo;s job is to say which it is, line by line, before the funder has to ask.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s six-month report</h3>
+  <p>Elm Street&rsquo;s interim report to the Heartland Community Fund covers July 1 – December 31, 2026, the first six months of the grant. The budget column is half of the annual budget, because the grant year is exactly half over.</p>
+  <table>
+    <tr><th>Budget line</th><th class="num">6-month budget</th><th class="num">Actual</th><th class="num">Variance</th></tr>
+    <tr><td>Program coordinator (0.5 FTE)</td><td class="num">$12,000</td><td class="num">$12,000</td><td class="num">$0</td></tr>
+    <tr><td>Two part-time tutors</td><td class="num">$7,200</td><td class="num">$8,100</td><td class="num">($900)</td></tr>
+    <tr><td>Program supplies and materials</td><td class="num">$1,900</td><td class="num">$1,650</td><td class="num">$250</td></tr>
+    <tr><td>Snacks and family meals</td><td class="num">$1,200</td><td class="num">$1,380</td><td class="num">($180)</td></tr>
+    <tr><td>Local travel (mileage)</td><td class="num">$600</td><td class="num">$420</td><td class="num">$180</td></tr>
+    <tr><td>Rent — program space share</td><td class="num">$900</td><td class="num">$900</td><td class="num">$0</td></tr>
+    <tr><td>Technology share</td><td class="num">$600</td><td class="num">$750</td><td class="num">($150)</td></tr>
+    <tr><td>Insurance — program share</td><td class="num">$300</td><td class="num">$300</td><td class="num">$0</td></tr>
+    <tr><td>Evaluation and reporting</td><td class="num">$300</td><td class="num">$0</td><td class="num">$300</td></tr>
+    <tr class="total"><td>Direct costs</td><td class="num">$25,000</td><td class="num">$25,500</td><td class="num">($500)</td></tr>
+    <tr><td>Indirect costs (10% of direct costs)</td><td class="num">$2,500</td><td class="num">$2,550</td><td class="num">($50)</td></tr>
+    <tr class="total"><td>Total</td><td class="num">$27,500</td><td class="num">$28,050</td><td class="num">($550)</td></tr>
+  </table>
+  <p>Check it: the budget column adds to $25,000 of direct costs and $27,500 in total. The actual column adds to $25,500 of direct costs and $28,050 in total. The variance column adds to ($500) on direct costs and ($550) in total — and $0 − $900 + $250 − $180 + $180 + $0 − $150 + $0 + $300 = ($500), so the lines agree with the total. The indirect line is 10% of direct costs on both sides: 10% of $25,000 is $2,500, and 10% of $25,500 is $2,550. That is the point made in Module 2 — when a direct line moves, the indirect line moves with it, by $50 here.</p>
+  <p>What the table says, in plain language: Elm Street has spent $28,050 of its $55,000 award in six months — 51.0% of the award, against 50% of the year gone. It is $550 over the six-month budget, and $26,950 remains for the second half. That is a small overage, and the explanations matter more than the size:</p>
+  <ul>
+    <li><strong>Tutors, ($900).</strong> More families joined the tutoring program in the fall than the budget assumed, so the tutors worked extra hours. This is a volume variance — more of the work happened, and the work is the point.</li>
+    <li><strong>Snacks, ($180).</strong> The same extra families, eating the same snacks. It moves with the tutors, which is what you expect when two lines share a cause.</li>
+    <li><strong>Technology, ($150).</strong> A replacement tablet in November. One-time, not a run rate.</li>
+    <li><strong>Evaluation, $300.</strong> Nothing spent, because the survey and the report happen at year end. This is a timing variance: the money is not saved, it is waiting.</li>
+    <li><strong>Supplies, $250, and travel, $180.</strong> Under budget because the fall supply order was smaller than planned and mileage ran low. Small, and worth watching rather than celebrating.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">3</span>Timing, volume, and rate</h3>
+  <p>Every variance is one of three things, and naming which one changes the response:</p>
+  <ul>
+    <li><strong>Timing.</strong> The cost will still happen, in a different month. Evaluation is timing. The response is patience, and a note in the report saying so.</li>
+    <li><strong>Volume.</strong> More (or less) of the work happened than planned. The tutors and the snacks are volume. The response is to ask whether the full-year plan still holds — and whether the funder needs to know the program is reaching more people than promised.</li>
+    <li><strong>Rate.</strong> The same work cost more (or less) per unit. If the tutors&rsquo; hourly rate had risen, that would be rate. The response is a cost question, not a program question.</li>
+  </ul>
+  <p>A report that labels each variance this way does something a table alone cannot: it tells the funder the organization understands its own program, which is the real thing a funder is testing when it reads a financial report.</p>
+
+  <div class="warnbox">
+    <h4>The variance that looks like a saving and is not</h4>
+    <p>Evaluation shows $300 unspent at six months. A careless reading calls that a saving and offers the money for something else. It is not a saving. The survey has not happened yet, the report has not been written, and the $300 will be spent in June. Spending it now on supplies would leave the final report unfunded — and the final report is the document the next grant depends on.<br>
+    Before you call any under-spend a saving, ask whether the work behind the line has happened yet.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4</h4>
+    <p>Prairie Roots Housing Alliance is preparing its six-month report to the Meridian Foundation, covering July 1 – December 31, 2026. The annual budget is the corrected budget from Exercise 2: direct costs $40,000, indirect costs $4,000, total $44,000. Actual spending for the six months is given below. Build the budget-to-actual report.<br>
+    <strong>4.1</strong>&nbsp; For each line, write the six-month budget (half the annual line), the actual, and the variance (budget minus actual). Show the direct total, the indirect line at 10% of direct costs, and the final total.<br>
+    <strong>4.2</strong>&nbsp; What percentage of the $44,000 award has been spent, and how much remains?<br>
+    <strong>4.3</strong>&nbsp; Name the variance type — timing, volume or rate — for the case manager line and for the evaluation line, and say why.</p>
+    <table>
+      <tr><th>Budget line</th><th class="num">Annual budget</th><th class="num">6-month actual</th></tr>
+      <tr><td>Program coordinator (0.6 FTE)</td><td class="num">$21,600</td><td class="num">$10,800</td></tr>
+      <tr><td>Housing case manager (part-time)</td><td class="num">$10,800</td><td class="num">$5,940</td></tr>
+      <tr><td>Client assistance — deposits and moving costs</td><td class="num">$3,000</td><td class="num">$2,100</td></tr>
+      <tr><td>Program supplies</td><td class="num">$1,400</td><td class="num">$630</td></tr>
+      <tr><td>Local travel</td><td class="num">$1,000</td><td class="num">$380</td></tr>
+      <tr><td>Rent — program space share</td><td class="num">$1,200</td><td class="num">$600</td></tr>
+      <tr><td>Technology share</td><td class="num">$600</td><td class="num">$360</td></tr>
+      <tr><td>Evaluation and reporting</td><td class="num">$400</td><td class="num">$0</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: Writing the funder report">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>Writing the funder report</h2>
+    <p class="lede">The funder reads the numbers first and the story second — or the story first and the numbers second — and either way it reads both. A report that has one without the other has not done its job.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What a funder reads first</h3>
+  <p>Picture the person on the other end. They hold grants from dozens of organizations. They open your report looking for four things, in about this order: how much has been spent, whether that matches the plan, whether the program is doing what was promised, and whether anything has gone wrong that they should know about. A report that answers those four things on the first page gets read. A report that buries them on page six gets skimmed — and a skimmed report is where misunderstandings are born.</p>
+  <p>The structure that works is short, and it works for a $55,000 grant and a $500,000 one:</p>
+  <ol>
+    <li><strong>One paragraph of summary.</strong> The award, the period covered, the amount spent, the amount remaining, and the one-sentence verdict on the program.</li>
+    <li><strong>The budget-to-actual table.</strong> The same table from Module 4, with the variance column and the convention stated.</li>
+    <li><strong>Variance notes.</strong> One or two sentences per variance that matters, naming timing, volume or rate.</li>
+    <li><strong>Program notes.</strong> What happened, in the program&rsquo;s own terms — families served, sessions held, what changed — tied to the numbers above it.</li>
+    <li><strong>What happens next.</strong> What the second half of the grant year holds, and anything the funder needs to approve.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s interim report</h3>
+  <p>Here is the narrative Elm Street sent with its six-month table to the Heartland Community Fund. It is 187 words. It says everything the table cannot, and it does not repeat what the table already says.</p>
+  <div class="example">
+    <h4>Elm Street Family Center — Interim report to the Heartland Community Fund, January 2027</h4>
+    <p>&ldquo;This report covers July 1 – December 31, 2026, the first six months of our $55,000 Neighborhood Tutoring and Family Support grant. We have spent $28,050, which is 51.0% of the award, with $26,950 remaining for the second half. The program is running ahead of the plan we submitted: 64 children are taking part in tutoring, against the 50 we projected, and 41 families have taken part in family support sessions.</p>
+    <p>The $550 overage against the six-month budget is driven by tutoring hours. More children joined in the fall than we budgeted for, so our two part-time tutors worked additional hours, at a cost of $900 above budget, and snack costs ran $180 above budget for the same reason. Technology ran $150 over budget after a replacement tablet in November. Evaluation shows $300 unspent because the survey and the final report are scheduled for June, not because the work was cut.</p>
+    <p>We expect to finish the year within the award. The second half holds the spring tutoring term, the family support series, and the evaluation. We are not requesting any change to the budget at this time.&rdquo;</p>
+  </div>
+  <p>Count what this does. It leads with the money: $28,050 spent, 51.0%, $26,950 remaining. It names the overage ($550) and its cause before the funder has to hunt for it. It explains the $300 evaluation variance as timing, in the sentence where it matters. It ties the numbers to the program — 64 children against 50 projected — so the overage reads as a program that grew, not a budget that failed. And it closes with the two things a funder most wants to hear: we will finish within the award, and we are not asking for a change.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>What to do when the news is bad</h3>
+  <p>Sooner or later a report carries bad news: spending far ahead of plan, a program delayed, a key staff member gone. The instinct is to soften it, or to leave it out and hope the next report is better. Both instincts are wrong, and funders can tell the difference between an organization in trouble and an organization hiding trouble — the second is the one they stop funding.</p>
+  <ul>
+    <li><strong>Say it early.</strong> A problem reported in the interim report is a problem being managed. The same problem discovered in the final report is a surprise.</li>
+    <li><strong>Say what it is, in numbers.</strong> &ldquo;Spending is 20% ahead of plan&rdquo; is information. &ldquo;We are a little over&rdquo; is not.</li>
+    <li><strong>Say what you are doing about it.</strong> The funder is not your supervisor. It does not need a plan it can approve — it needs evidence that you have one.</li>
+    <li><strong>Ask for what you need, plainly.</strong> A budget change, a no-cost extension, a revised target. Ask in the report, in writing, before the money runs out.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 5</h4>
+    <p>Write the interim report narrative for Prairie Roots Housing Alliance to the Meridian Foundation, covering July 1 – December 31, 2026. Use the budget-to-actual report you built in Exercise 4. Keep it under 250 words, and include:<br>
+    <strong>5.1</strong>&nbsp; The amount spent, the percentage of the award, and the amount remaining.<br>
+    <strong>5.2</strong>&nbsp; The total variance and its two largest causes, with a variance type for each.<br>
+    <strong>5.3</strong>&nbsp; One program fact that explains the client assistance overage — invent a plausible one, and keep it consistent with the numbers.<br>
+    <strong>5.4</strong>&nbsp; A closing sentence saying whether Prairie Roots expects to finish within the award, and whether it is requesting any change.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: Closeout and the next grant">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span></div>
+    <h2>Closeout and the next grant</h2>
+    <p class="lede">A grant does not end when the money runs out. It ends when the final report is filed, the unspent balance is settled, and the records are put away in a form someone else could follow. Done well, closeout is also the first page of the next application.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Closing the grant out</h3>
+  <p>Elm Street&rsquo;s Heartland grant period ends June 30, 2027, and its final report is due July 31, 2027. The closeout has four steps, and the order matters:</p>
+  <ol>
+    <li><strong>Stop spending, then count.</strong> No costs after June 30 may be charged to the grant — not the July rent share, not the report-writing time in July. Count what was actually spent in the period: $53,900.</li>
+    <li><strong>Reconcile.</strong> The final budget-to-actual report must agree with the tracking table from Module 3 and with the bank. If the three do not agree, the report is not ready.</li>
+    <li><strong>Settle the balance.</strong> $55,000 awarded less $53,900 spent leaves $1,100 unspent, which is 2.0% of the award. The award letter says any unspent amount over $500 must be returned, so Elm Street returns $1,100 with the final report.</li>
+    <li><strong>File the records.</strong> The award letter, the budget, every report, the receipts and timesheets behind the spending, and the funder&rsquo;s reply. Keep them where the next person to hold this job can find them — because that person may be you, in three years, answering a question about a grant you barely remember.</li>
+  </ol>
+  <p>The $1,100 is not a failure. An organization that spends 98.0% of an award and returns the rest, with a clean reconciliation, has done exactly what the agreement asked. Funders distrust a final report that spends to the dollar far more than one that returns a small balance — because a budget spent to the dollar is usually a budget that was adjusted to fit.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>What funders ask before they renew</h3>
+  <p>When Elm Street applies to Heartland again, the funder will not start from the new application. It will start from the file: did the last grant&rsquo;s reports arrive on time, did the numbers reconcile, did the variances come with explanations, and did the program do what it said it would do? The application is the second thing they read. The reporting file is the first.</p>
+  <p>Four questions recur, and each one is answered by a document this course has already built:</p>
+  <table>
+    <tr><th>What the funder asks</th><th>Where the answer lives</th></tr>
+    <tr><td>Did you spend what you said you would spend?</td><td>The final budget-to-actual report (Module 4)</td></tr>
+    <tr><td>Did you keep our money separate?</td><td>The restricted-funds tracking table (Module 3)</td></tr>
+    <tr><td>Did the program work?</td><td>The funder report&rsquo;s program notes (Module 5)</td></tr>
+    <tr><td>What would you change next time?</td><td>The closeout notes — the honest paragraph about what the budget got wrong</td></tr>
+  </table>
+  <p>That last question is the one most organizations skip, and it is the one that most impresses a funder. Elm Street&rsquo;s honest paragraph would say: the tutoring budget assumed 50 children and the program served 64, so the tutor line was under-budgeted by design, not by accident — and the next budget should price the tutors for the participation the program actually draws.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>The renewal file</h3>
+  <p>Keep one folder per grant, and keep it after the grant closes. It should hold the award letter, the approved budget, every interim and final report, the funder&rsquo;s replies, and the closeout reconciliation. When the next application asks for the organization&rsquo;s track record with this funder, the folder is the answer — not your memory of it.</p>
+  <p>And keep the habit, not just the folder. The discipline this course teaches — read the letter, price the work, track the money, explain the variance, report on time — is the same at $5,000 as at $500,000. The organizations that win the second grant are rarely the ones with the best first application. They are the ones whose first grant was the easiest to read about afterwards.</p>
+
+  <div class="exercise">
+    <h4>Exercise 6</h4>
+    <p>Prairie Roots Housing Alliance has reached the end of its Meridian Foundation grant year. Total spending for the year is $42,350 of the $44,000 award.<br>
+    <strong>6.1</strong>&nbsp; How much is unspent, and what percentage of the award is that?<br>
+    <strong>6.2</strong>&nbsp; The Meridian award letter says any unspent amount over $500 must be returned with the final report. What must Prairie Roots do?<br>
+    <strong>6.3</strong>&nbsp; Write the honest paragraph for Prairie Roots&rsquo; renewal file: one thing the budget got wrong this year, and what the next budget should do differently. Base it on the variances in Exercise 4.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u7" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Allowable and direct. The coordinator does the program&rsquo;s work, and program staff are on the Meridian allowed list.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>Allowable and direct. Rent used by the program is allowed, and the program&rsquo;s share of the office is a direct cost — provided the share is measured by a method, such as hours of use, and not guessed.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.3</summary>
+    <p>Not allowable. Fundraising is on the Meridian not-allowed list. Gala tickets may not be charged to this grant at any amount.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.4</summary>
+    <p>Allowable as an indirect cost, not a direct one. The audit covers the whole organization, so it cannot be traced to the housing program alone. It belongs in the indirect pool, within the 10% cap.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.5</summary>
+    <p>Allowable and direct. Client assistance — deposits and moving costs — is on the allowed list, and each payment is traceable to a specific family in the program.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.6</summary>
+    <p>Not allowable. The laptop was bought June 15, 2026, before the grant period starts on July 1, 2026. Costs outside the period are not allowable, however reasonable they are.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.7</summary>
+    <p>Allowable and direct, because the time is spent supervising this program and is recorded on timesheets. Without the timesheets it would be a guess, and a guess is not a direct cost.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.8</summary>
+    <p>Not allowable. Lobbying is on the Meridian not-allowed list. Printing flyers urging the city council to fund housing vouchers is lobbying, whatever the cause.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>The draft&rsquo;s direct costs are $21,600 + $10,800 + $3,000 + $1,400 + $1,000 + $1,200 + $600 + $400 + $500 = $40,500. Indirect costs at 10% are $4,050. The draft total is $44,550, which exceeds the $44,000 award by $550.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>The fundraising gala tickets, $500. Fundraising is not allowed under the Meridian award letter, so the line does not belong in this budget at all.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>The corrected budget: direct costs $40,000 ($21,600 coordinator + $10,800 case manager + $3,000 client assistance + $1,400 supplies + $1,000 travel + $1,200 rent + $600 technology + $400 evaluation). Indirect costs at 10% of direct costs: $4,000. Total: $44,000 — exactly the award. Note the arithmetic that matters: removing a $500 direct cost also removes $50 of indirect cost, which is why the draft exceeded the award by $550 rather than $500.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>The tracking table: Meridian Foundation, awarded $44,000, spent $11,000, remaining $33,000. Brookfield Housing Trust, awarded $12,000, spent $3,600, remaining $8,400. Totals: awarded $56,000, spent $14,600, remaining $41,400. Check: $56,000 − $14,600 = $41,400, so the columns agree.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>Of the $48,000 bank balance, $41,400 is restricted grant money still to be spent, and $6,600 is unrestricted and free to spend ($48,000 − $41,400 = $6,600).</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>No. The Meridian money is restricted to the housing stability program, and spending it on the emergency rent help program would breach the Meridian award letter.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>The six-month report: coordinator, budget $10,800, actual $10,800, variance $0; case manager, budget $5,400, actual $5,940, variance ($540); client assistance, budget $1,500, actual $2,100, variance ($600); supplies, budget $700, actual $630, variance $70; travel, budget $500, actual $380, variance $120; rent, budget $600, actual $600, variance $0; technology, budget $300, actual $360, variance ($60); evaluation, budget $200, actual $0, variance $200. Direct costs: budget $20,000, actual $20,810, variance ($810). Indirect costs at 10%: budget $2,000, actual $2,081, variance ($81). Total: budget $22,000, actual $22,891, variance ($891). Check: the variance column adds to ($810) on direct costs and ($891) in total.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Prairie Roots has spent $22,891 of the $44,000 award, which is 52.0% ($22,891 ÷ $44,000 = 0.52025). The amount remaining is $44,000 − $22,891 = $21,109.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.3</summary>
+    <p>The case manager line is a volume variance: the case manager worked more hours because more families needed help than the budget assumed — more of the work happened. The evaluation line is a timing variance: the survey and the final report are scheduled for the end of the year, so the money is not saved, it is waiting.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1–5.4</summary>
+    <p>A model report of about 180 words: &ldquo;This report covers July 1 – December 31, 2026, the first six months of our $44,000 housing stability grant from the Meridian Foundation. We have spent $22,891, which is 52.0% of the award, with $21,109 remaining for the second half. The program is reaching more families than we projected: 38 households have received case management, against the 30 we planned for the full year.</p>
+    <p>We are $891 over the six-month budget. Client assistance ran $600 over budget because nine families needed deposit help in the fall, against the six we had planned for — a volume variance, driven by demand rather than by price. The case manager line ran $540 over budget for the same reason: more families meant more hours. Evaluation shows $200 unspent because the survey and the final report are scheduled for June, which is timing rather than a saving.</p>
+    <p>We expect to finish the year within the award. The second half holds the spring caseload, the evaluation, and the final report. We are not requesting any change to the budget at this time.&rdquo; Your wording may differ; the numbers and the variance types must match.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for 6.1</summary>
+    <p>Unspent: $44,000 − $42,350 = $1,650. That is 3.75% of the award ($1,650 ÷ $44,000 = 0.0375).</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.2</summary>
+    <p>Prairie Roots must return the $1,650 with the final report, because the award letter requires any unspent amount over $500 to be returned, and $1,650 is over that threshold.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.3</summary>
+    <p>A usable version: &ldquo;The budget under-priced client assistance and case management hours. We planned for six deposit payments in the first half and nine families needed them, and the case manager&rsquo;s hours followed the caseload. The next budget should price client assistance for the demand the program actually draws — nine families per half year, not six — and build the case manager&rsquo;s hours from the caseload rather than from a flat weekly figure.&rdquo;</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u8" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Allowable cost</strong> — A cost the funder permits under the award letter. A cost that is not allowable may not be charged to the grant at any amount.</p>
+  <p><strong>Award letter</strong> — The funder&rsquo;s written offer and terms: amount, grant period, allowed costs, reporting dates, and what happens to unspent funds. The governing document for the grant.</p>
+  <p><strong>Budget narrative</strong> — The written explanation that accompanies a grant budget, giving the basis — the rate, the quantity, the method — behind each line.</p>
+  <p><strong>Budget-to-actual report</strong> — A table showing the budget, the actual spending, and the variance between them, line by line, for a period of the grant.</p>
+  <p><strong>Closeout</strong> — The end of a grant: final spending counted, final report filed, unspent balance settled, and records filed.</p>
+  <p><strong>Direct cost</strong> — A cost that belongs to one program and can be traced to it, such as a program coordinator&rsquo;s salary or supplies bought for that program.</p>
+  <p><strong>Funder report</strong> — The financial and program report sent to a funder, usually at the midpoint and the end of the grant period.</p>
+  <p><strong>Grant period</strong> — The dates between which grant money may be spent. Costs outside the period are not allowable.</p>
+  <p><strong>Indirect cost</strong> — A cost that supports the program but cannot be traced to it alone, such as the audit fee or general management time. Usually capped as a percentage of direct costs.</p>
+  <p><strong>Indirect cost rate</strong> — The percentage a funder allows for indirect costs, applied to direct costs. In this course, 10%.</p>
+  <p><strong>No-cost extension</strong> — A funder&rsquo;s written agreement to extend the grant period without adding money, so unspent funds can be used after the original end date.</p>
+  <p><strong>Rate variance</strong> — A variance caused by a change in the price per unit — an hourly rate, a unit cost — rather than by the amount of work done.</p>
+  <p><strong>Release from restriction</strong> — The accounting event when a restricted grant&rsquo;s conditions are met, usually by incurring the qualifying expense, and the revenue is recognized.</p>
+  <p><strong>Restricted funds</strong> — Money a funder has limited to a purpose or a period. The organization cannot redirect it.</p>
+  <p><strong>Timing variance</strong> — A variance caused by when a cost falls, rather than by whether it will happen. Evaluation costs are the usual example.</p>
+  <p><strong>Unallowable cost</strong> — A cost the funder forbids under the award letter, such as fundraising or lobbying in this course&rsquo;s cases.</p>
+  <p><strong>Variance</strong> — The gap between budget and actual. In this course, budget minus actual: positive means under budget, negative (in parentheses) means over budget.</p>
+  <p><strong>Volume variance</strong> — A variance caused by more or less of the work happening than planned — more families, more hours, more sessions.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u9" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Clean Books for Nonprofits</strong> — for the people who keep the books. Where this course stops at the grant budget and the funder report, Clean Books covers producing the statements themselves.</li>
+    <li><strong>Reading the Numbers</strong> — for the people who read the statements. Where this course covers one grant at a time, Reading the Numbers covers the whole organization&rsquo;s year — restricted and unrestricted money, reserves, and the variance discussion in the board meeting.</li>
+  </ul>
+
+  <h3 class="lesson">About this course</h3>
+  <p>Grant Budgeting &amp; Grant Reporting for Small Nonprofits is a self-study course of about three hours, in the Financial &amp; Operational Readiness pillar. Planned price: $147. Learners who work through all six modules receive a Certificate of completion. There is no graded completion.</p>
+  <p>Every organization, funder and figure in this course is fictional and invented for teaching. The course is written for the women who most often carry grant reporting in small nonprofits, and it is open to everyone who does the work.</p>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Teaching inside the purchasing organization is permitted. In practice: run Modules 1 and 2 as a 60-minute session before the next application deadline, give the exercises as pre-reading, and keep Module 5 for whoever writes the next funder report. The budget-to-actual table and the funder-report structure may be reproduced in your own reporting with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course requires an accounting background, and none of it is a substitute for an accountant. What it is meant to do is narrower and more useful: make you the person in the room who can say, with the numbers to prove it, where every grant dollar went — and the person a funder trusts with the next one.</p>
+
+  <p class="small">Grant Budgeting &amp; Grant Reporting for Small Nonprofits &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Reading the award letter', h:'Module 1'},
+    {id:'u2',  n:'2', t:'Building the grant budget', h:'Module 2'},
+    {id:'u3',  n:'3', t:'Tracking restricted funds', h:'Module 3'},
+    {id:'u4',  n:'4', t:'The budget-to-actual report', h:'Module 4'},
+    {id:'u5',  n:'5', t:'Writing the funder report', h:'Module 5'},
+    {id:'u6',  n:'6', t:'Closeout and the next grant', h:'Module 6'},
+    {id:'u7',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u8',  n:'G', t:'Glossary', h:'Reference'},
+    {id:'u9',  n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenGrantBudgetingProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u7' && m.id !== 'u8' && m.id !== 'u9') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

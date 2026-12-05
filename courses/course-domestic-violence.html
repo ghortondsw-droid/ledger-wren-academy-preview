@@ -1,0 +1,759 @@
+<!doctype html>
+<!-- Domestic Violence — Ledger Wren Online Academy, First edition (built 2026-12-04) -->
+<!-- Learner copy. Self-study course. Certificate of completion only. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Domestic Violence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .warnbox.danger{background:var(--red-soft);border:1px solid var(--red)}
+  .warnbox.danger h4{color:var(--red)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Domestic Violence</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 9 sections (overview + 8 lessons)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course with a Certificate of completion. Work the exercises first, then check your thinking against the model answers in the Answers section.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course lessons"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first · about 3 hours</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace.<br>
+    Planned price: $59. This is a planned price, not a live price.<br><br>
+    <strong>If you need help now:</strong> call 911 in an emergency, or the Indiana Coalition Against Domestic Violence hotline at 1-800-332-7385.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Domestic Violence</h2>
+    <p class="subtitle">Recognizing it, responding, and safety planning — for the workers who hear it first</p>
+    <p class="lede">This course trains frontline workers to recognize domestic violence when it is not obvious, to respond well when someone tells them, and to build a safety plan with the person — not for them — using Indiana law as it actually stands.</p>
+  </div>
+
+  <p><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</p>
+
+  <div class="warnbox danger">
+    <h4>Read this first: if you need help</h4>
+    <p>If you are in immediate danger, call <strong>911</strong>. If you are experiencing abuse, or you are worried about someone who is, you can call the Indiana Coalition Against Domestic Violence statewide 24-hour hotline at <strong>1-800-332-7385</strong>, or the National Domestic Violence Hotline at <strong>1-800-799-7233</strong> (text START to 88788). You do not have to give your name. If you are reading this course and something in it sounds like your own life, the numbers on this page are for you too — you do not have to be a worker to use them.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>What this course is — and what it is not</h4>
+    <p>This course is facilitated support and planning, not therapy. It does not diagnose or treat anything, and it does not train you to provide clinical care. Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician, and this course does not claim otherwise.</p>
+    <p>This course is general information, not legal advice. Indiana law changes: check the current Indiana Code before you rely on any citation in this course, and refer legal questions to a lawyer or an advocate. Check the law yearly — statutes change.</p>
+    <p>Certificate of completion. CE credit is not currently available.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Recognize domestic violence in its forms beyond hitting — including control, money, sex, phones, children, and pets.</li>
+      <li>Say who counts as a &ldquo;family or household member&rdquo; under Indiana law, including dating relationships.</li>
+      <li>Explain domestic battery and strangulation under Indiana law, including the felony levels and the fact that no visible injury is required.</li>
+      <li>Explain how a protective order works in Indiana — who can ask, how long it lasts, and what an ex parte order can and cannot do.</li>
+      <li>Explain what police must do at the scene, what the 24-hour bail hold means, and who decides whether charges are filed.</li>
+      <li>Respond well when someone tells you — what to say, what not to say, and how to document it.</li>
+      <li>Build a safety plan with the person, in their words, that they can actually use.</li>
+      <li>Know your reporting duties — children and endangered adults — and know that Indiana has no mandatory reporting of domestic violence against a competent adult.</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">Your two cases</h3>
+  <p><em>Angela and Marcus are fictional composites, invented for teaching. They describe no real person. Any resemblance to a real person is coincidence. Every vignette in this course is labeled as a fictional composite.</em></p>
+  <ul>
+    <li><strong>Angela, 39 (worked example)</strong> — a fictional composite whose husband controls the money, checks her phone, shoved her, and put his hands around her neck. You will follow Angela and her worker, Dana, through every lesson.</li>
+    <li><strong>Marcus, 44 (exercise case)</strong> — a different fictional composite. The exercises use Marcus, so no worked example solves an exercise for you.</li>
+  </ul>
+
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. The eight lessons total exactly 180 minutes — about 3 hours. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles in the Answers section.</p>
+  <table>
+    <tr><th>Lesson</th><th>Title</th><th class="num">Minutes</th></tr>
+    <tr><td>1</td><td>What domestic violence is</td><td class="num">20</td></tr>
+    <tr><td>2</td><td>Who counts: &ldquo;family or household member&rdquo;</td><td class="num">20</td></tr>
+    <tr><td>3</td><td>The law: domestic battery and strangulation</td><td class="num">25</td></tr>
+    <tr><td>4</td><td>Protective orders</td><td class="num">20</td></tr>
+    <tr><td>5</td><td>Police, bail, and the criminal case</td><td class="num">25</td></tr>
+    <tr><td>6</td><td>Responding when someone tells you</td><td class="num">25</td></tr>
+    <tr><td>7</td><td>Safety planning</td><td class="num">20</td></tr>
+    <tr><td>8</td><td>Reporting duties and the numbers to keep</td><td class="num">25</td></tr>
+    <tr class="total"><td colspan="2">Total</td><td class="num">180</td></tr>
+  </table>
+
+  <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; check current Indiana law and refer legal questions to a lawyer or an advocate.</p>
+</section>
+
+<!-- ================= LESSON 1 ================= -->
+<section class="unit" id="u1" data-title="Lesson 1: What domestic violence is">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 1</span><span class="badge ready">20 minutes</span></div>
+    <h2>What domestic violence is</h2>
+    <p class="lede">Domestic violence is not only hitting. It is a pattern of behavior one person uses to control another — and the control is often easier to see than the bruises.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1.1</span>A pattern, not one incident</h3>
+  <p>One bad argument is not domestic violence. Domestic violence is a pattern: repeated behavior that frightens, controls, or harms a family or household member, and that leaves the other person smaller, quieter, and more afraid over time. A single shove can be a crime. A pattern of control is what makes it domestic violence. When you are listening to someone, ask about the pattern, not only about the last incident: &ldquo;Has this happened before? What happens between the incidents? What has changed since it started?&rdquo;</p>
+
+  <h3 class="lesson"><span class="lno">1.2</span>The forms it takes</h3>
+  <table>
+    <tr><th>Form</th><th>What it looks like</th></tr>
+    <tr><td><strong>Physical</strong></td><td>Hitting, shoving, grabbing, choking, throwing things, blocking the way out of a room.</td></tr>
+    <tr><td><strong>Emotional and verbal</strong></td><td>Shouting, name-calling, threats, humiliation, blaming the other person for the abuse.</td></tr>
+    <tr><td><strong>Coercive control</strong></td><td>Deciding who the person may see, where they may go, what they may wear, when they may leave the house.</td></tr>
+    <tr><td><strong>Financial</strong></td><td>Controlling the money, taking wages, refusing access to a bank account, running up debt in the other person&rsquo;s name, stopping them from working.</td></tr>
+    <tr><td><strong>Sexual</strong></td><td>Forcing or pressuring sex, or sexual acts the person does not want.</td></tr>
+    <tr><td><strong>Digital</strong></td><td>Checking a phone, reading messages, tracking location, demanding passwords, posting or threatening to post private images.</td></tr>
+    <tr><td><strong>Using children and pets</strong></td><td>Threatening the children, threatening a pet, using contact with the children as a lever.</td></tr>
+  </table>
+  <p>A person may experience one form or several at once. The forms overlap, and the control is the thread that runs through them.</p>
+
+  <h3 class="lesson"><span class="lno">1.3</span>Why it is hard to see</h3>
+  <p>People experiencing domestic violence often do not call it that. They may say &ldquo;we argue,&rdquo; &ldquo;he has a temper,&rdquo; or &ldquo;it was my fault.&rdquo; They may be polite, quick to agree, and quick to apologize — the same presentation as a client who is simply anxious. The signs a worker can notice: a client who cannot answer a simple question without checking with a partner, a client with no access to their own money or phone, a client who flinches at sudden noise, a client whose story changes when a partner is in the room. None of these proves abuse. Each of them is a reason to ask a careful question and to listen to the answer.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: the pattern Dana can see</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Angela comes in for a housing application. On paper, the problem is housing. In the room, Dana notices the pattern: Angela has no bank card of her own and her wages go into Tom&rsquo;s account (financial control). Tom checks her phone every night (digital control) and tells her who she may see (coercive control). He shoved her against the kitchen wall last month (physical). He put his hands around her neck three weeks ago (strangulation — Lesson 3). He threatened the dog if she leaves (using a pet as a lever). No single one of these, on its own, tells the whole story. Together, they are a pattern of control, and the pattern is the point.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Marcus: naming what is happening</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus tells the worker that Lena smashed his phone, scratched his arm, and shouted threats through the door twice. He says, &ldquo;It is not really domestic violence — she never hit me with a closed fist, and I am bigger than she is.&rdquo; In writing: (a) name three forms of domestic violence in what Marcus describes, (b) answer his question — is this domestic violence? — in two sentences, and (c) write the one question you would ask next to find out about the pattern, not only the last incident.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section class="unit" id="u2" data-title="Lesson 2: Who counts — family or household member">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 2</span><span class="badge ready">20 minutes</span></div>
+    <h2>Who counts: &ldquo;family or household member&rdquo;</h2>
+    <p class="lede">Indiana&rsquo;s law does not only cover spouses. It covers the people a person lives with, dates, used to date, is related to, or shares a child with — and the definition is deliberately broad.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2.1</span>The definition — IC 35-31.5-2-128</h3>
+  <p>An individual is a family or household member of another person if the individual:</p>
+  <ol>
+    <li>is a current or former spouse;</li>
+    <li>is dating or has dated the other person;</li>
+    <li>is or was engaged in a sexual relationship with the other person;</li>
+    <li>is related by blood or adoption;</li>
+    <li>is or was related by marriage;</li>
+    <li>has or previously had an established legal relationship as a guardian, ward, custodian, or foster parent of the other person, or in a similar capacity; or</li>
+    <li>has a child in common with the other person.</li>
+  </ol>
+  <p>A minor child of one of the persons is a family or household member of both persons.</p>
+
+  <h3 class="lesson"><span class="lno">2.2</span>Why the breadth matters</h3>
+  <p>Three parts of that list surprise most workers. First, dating counts — a current or former dating relationship is enough, even if the two people never lived together and never married. Second, former relationships count — a former spouse, a former dating partner, a former guardian. The law does not end when the relationship ends. Third, a child in common counts — two people who share a child are family or household members of each other, whatever their relationship is now.</p>
+
+  <h3 class="lesson"><span class="lno">2.3</span>What the definition decides</h3>
+  <p>The definition decides whether the domestic-violence law applies at all. If the person causing harm is a family or household member, the conduct can be domestic battery (Lesson 3), and the person harmed can ask for a protective order (Lesson 4). If the person is not a family or household member — a stranger, a coworker with no relationship in the list — the same conduct may still be a crime, but it is not domestic battery under IC 35-42-2-1.3, and the protective-order route is different. Getting the definition right is the first legal step, and it is a step the worker can take without being a lawyer: match the relationship to the list, and say what you find.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: matching the list</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Angela and Tom are married, so Tom is a family or household member under the first item on the list — a current spouse. The match is straightforward, and it means the domestic battery law and the protective-order law both apply to what Angela describes. Dana does not need to argue about it or prove anything else. Marriage is on the list, and that is enough.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Marcus: matching the list twice</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus is separated from Lena. They share a daughter, 9. In writing: (a) name the two items on the list that make Lena a family or household member of Marcus, and (b) say whether Lena would still count if they had never married and had no child together — and what would have to be true for her to count in that case.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section class="unit" id="u3" data-title="Lesson 3: The law — domestic battery and strangulation">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 3</span><span class="badge ready">25 minutes</span></div>
+    <h2>The law: domestic battery and strangulation</h2>
+    <p class="lede">Indiana names two crimes a worker should know by name: domestic battery, and strangulation. Both can be charged without any visible injury.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.1</span>Domestic battery — IC 35-42-2-1.3</h3>
+  <p>A person who knowingly or intentionally touches a family or household member in a rude, insolent, or angry manner — or in that manner places any bodily fluid or waste on them — commits domestic battery, a <strong>Class A misdemeanor</strong>. No injury is needed for the base offense. A shove or grab in a rude, insolent, or angry manner is enough.</p>
+  <p>It rises to a <strong>Level 6 felony</strong> if any one of these applies: a previous unrelated conviction for a battery offense in this chapter or for strangulation (IC 35-42-2-9); the offense is committed in the physical presence of a child under 16, knowing the child was present and might see or hear it; it results in moderate bodily injury; the victim is under 14 and the offender is 18 or older; the victim has a mental or physical disability and is in the offender&rsquo;s care; or the victim is an endangered adult (IC 12-10-3-2).</p>
+  <p>It rises to a <strong>Level 5 felony</strong> if: it results in serious bodily injury; it is committed with a deadly weapon; it results in bodily injury to a pregnant family or household member and the offender knew of the pregnancy; or the offender has a previous battery or strangulation conviction against the <em>same</em> family or household member.</p>
+  <p>It rises to a <strong>Level 4 felony</strong> if it results in serious bodily injury to an endangered adult, a <strong>Level 3 felony</strong> if it results in serious bodily injury to a child under 14 (offender 18 or older), and a <strong>Level 2 felony</strong> if it results in the death of a child under 14 or of an endangered adult.</p>
+  <table>
+    <tr><th>Level</th><th>What the facts must show</th></tr>
+    <tr><td>Class A misdemeanor (base)</td><td>Knowing or intentional touching of a family or household member in a rude, insolent, or angry manner. No injury needed.</td></tr>
+    <tr><td>Level 6 felony</td><td>Prior unrelated battery or strangulation conviction; child under 16 physically present and offender knew; moderate bodily injury; victim under 14 with offender 18 or older; victim with a mental or physical disability in the offender&rsquo;s care; or victim is an endangered adult.</td></tr>
+    <tr><td>Level 5 felony</td><td>Serious bodily injury; deadly weapon; bodily injury to a pregnant member and offender knew of the pregnancy; or prior battery or strangulation conviction against the same member.</td></tr>
+    <tr><td>Level 4 felony</td><td>Serious bodily injury to an endangered adult.</td></tr>
+    <tr><td>Level 3 felony</td><td>Serious bodily injury to a child under 14, offender 18 or older.</td></tr>
+    <tr><td>Level 2 felony</td><td>Death of a child under 14 or of an endangered adult.</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">3.2</span>Strangulation — IC 35-42-2-9</h3>
+  <p>A person who, in a rude, angry, or insolent manner, knowingly or intentionally applies pressure to another person&rsquo;s throat or neck, obstructs their nose or mouth, or applies pressure to their torso (torso means collarbone to hips) in a manner that impedes normal breathing or blood circulation commits strangulation, a <strong>Level 6 felony</strong>. It is a <strong>Level 5 felony</strong> if the victim is pregnant and the offender knew, or if the offender has a prior unrelated strangulation conviction. The section does not apply to a medical procedure.</p>
+  <div class="warnbox">
+    <h4>High-risk: treat any report of choking as high-risk</h4>
+    <p>Strangulation is a felony in its own right, separate from domestic battery. It does <strong>not</strong> require visible injury or loss of consciousness — impeding breathing or blood circulation is the test. That is why a worker should treat any report of being choked as high-risk even when there are no marks.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3.3</span>Reading the levels</h3>
+  <p>The levels are a ladder, and each rung needs its own fact. A shove with no injury is the base offense, a Class A misdemeanor. The same shove in front of a child under 16 is a Level 6 felony — but only if the offender knew the child was present and might see or hear it. The same shove that causes serious bodily injury is a Level 5 felony. The ladder is the reason the worker writes down facts, not conclusions: who was present, what was said, what happened to the body, what the injuries were. The facts decide the rung. The worker&rsquo;s job is to record them accurately, in the person&rsquo;s own words, and to let the prosecutor decide the charge.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: two crimes, two levels</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Two incidents, two different places on the ladder. Last month Tom shoved Angela against the kitchen wall. The children were at school, so no child was present; Angela was not injured; Tom has no previous battery conviction stated here. On those facts the shove is domestic battery, a Class A misdemeanor. Three weeks ago Tom put both hands around her neck and she could not breathe for a few seconds. That is strangulation under IC 35-42-2-9 — a Level 6 felony — even though there were no marks the next day, because the test is whether breathing or blood circulation was impeded, not whether a mark was left. Dana&rsquo;s note records both incidents separately, with the facts for each: what happened, where, when, who was present, and what Angela said in her own words.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Marcus: the scratch and the phone</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Lena scratched Marcus&rsquo;s arm when he opened the door, and smashed his phone. His daughter was at school. In writing: (a) what crime, if any, does the scratch describe under IC 35-42-2-1.3, and at what level on the facts given — and what single fact would move it to a Level 6 felony? (b) Does the smashed phone change the level? (c) What does the worker in Marcus&rsquo;s case write down about these two incidents, and in whose words?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 4 ================= -->
+<section class="unit" id="u4" data-title="Lesson 4: Protective orders">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 4</span><span class="badge ready">20 minutes</span></div>
+    <h2>Protective orders</h2>
+    <p class="lede">A protective order is a court order, not a piece of advice. It tells the person causing harm what they must not do — and it lasts two years, not two weeks.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">4.1</span>What &ldquo;domestic or family violence&rdquo; means for an order — IC 34-6-2-34.5</h3>
+  <p>Except for an act of self-defense, the occurrence of at least one of these acts committed by a family or household member: attempting to cause, threatening to cause, or causing physical harm; placing a household member in fear of physical harm; causing a household member to engage involuntarily in sexual activity by force, threat of force, or duress; and abusing or killing an animal to intimidate a household member. For protective-order purposes it also includes stalking and sex offenses whether or not committed by a family or household member. Note the animal: threatening a pet to intimidate a household member counts.</p>
+
+  <h3 class="lesson"><span class="lno">4.2</span>Who may ask — IC 34-26-5-2</h3>
+  <p>A person who is or has been a victim of domestic or family violence may petition against a family or household member. A victim of stalking or a sex offense may petition with no relationship required. A person subjected to repeated acts of harassment may petition. A parent or guardian may petition on behalf of a child. There are two kinds of order: an ex parte Order for Protection, issued without notice or hearing, and an Order for Protection Issued After a Hearing.</p>
+
+  <h3 class="lesson"><span class="lno">4.3</span>What an ex parte order can and cannot do — IC 34-26-5-9</h3>
+  <ul>
+    <li>An ex parte order is <strong>not</strong> available for harassment alone (IC 34-26-5-9(b)). A harassment petition needs notice and a hearing, held within 30 days of filing.</li>
+    <li>Parenting-time relief is also not available ex parte (IC 34-26-5-9(d)(2)).</li>
+    <li>An order normally lasts <strong>two years</strong> from issuance unless the judge orders a different duration — ex parte and after-hearing alike (IC 34-26-5-9(f)).</li>
+    <li>It is indefinite only in the narrow case in IC 34-26-5-9(g): the respondent is a sex or violent offender required to register for life <strong>and</strong> the petitioner was the victim of the crime that required registration.</li>
+    <li>After an ex parte order, a hearing is held on request by either party, within 30 days of the request; each party may request only one. If nobody asks, there may be no hearing at all and the order simply runs its two-year term (IC 34-26-5-10).</li>
+    <li>The standard is preponderance of the evidence — more likely than not (IC 34-26-5-9(h)).</li>
+    <li>A court may not deny relief solely because of a lapse of time (IC 34-26-5-13).</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">4.4</span>The misunderstanding to correct</h3>
+  <p>The common misunderstanding is that an ex parte order is short-lived. In Indiana it is a full two-year order unless the judge says otherwise. The other misunderstanding is that an order keeps a person safe by itself. It does not. An order is a legal tool: it gives police a clear basis to act, and it gives the person harmed a document to show. It works best alongside a safety plan (Lesson 7) and support from an advocate — not instead of them.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: an order she can ask for</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Angela can petition for a protective order: she is a victim of domestic or family violence, and Tom is a family or household member. The shove, the strangulation, and the threat to the dog each fit the definition in IC 34-6-2-34.5. She can ask ex parte — without notice or a hearing first — and the order, if issued, normally lasts two years. Dana does not file the petition for her and does not promise what a judge will do. Dana explains what the order can do, what it cannot do, and where to get help filing it — an advocate, a lawyer, or the court — and she writes down that she explained it.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Marcus: an order, a hearing, and a limit</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus asks whether he can get a protective order against Lena, and whether it would stop her coming to the house. In writing: (a) can he petition, and on what basis? (b) If an ex parte order is issued on a Wednesday, and Lena asks for a hearing the following Monday, by when must the hearing be held? (c) What can the order not do for him?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 5 ================= -->
+<section class="unit" id="u5" data-title="Lesson 5: Police, bail, and the criminal case">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 5</span><span class="badge ready">25 minutes</span></div>
+    <h2>Police, bail, and the criminal case</h2>
+    <p class="lede">When the police are called, the worker&rsquo;s job is to know what the police can do, what they must do, and what they do not do — and to say so plainly.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.1</span>What the police can do — IC 35-33-1-1(a)(5)</h3>
+  <p>An officer may arrest without a warrant on probable cause to believe a person committed battery resulting in bodily injury (IC 35-42-2-1) or domestic battery (IC 35-42-2-1.3). An affidavit from a person with direct knowledge can establish probable cause — the officer does not have to have witnessed it.</p>
+  <div class="warnbox">
+    <h4>Say &ldquo;may,&rdquo; not &ldquo;must&rdquo;</h4>
+    <p>The word is &ldquo;may.&rdquo; Indiana does not have a mandatory arrest law for domestic violence: the statute does not command an arrest. Do not tell a client the police &ldquo;must&rdquo; arrest, and do not tell a client they &ldquo;will&rdquo; arrest. Say what the law allows, and say that the officer decides on the facts at the scene.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">5.2</span>What the police must do — IC 35-33-1-1.5</h3>
+  <p>An officer responding to an alleged crime involving domestic or family violence shall use all reasonable means to prevent further violence, including: transporting the alleged victim and each child to a safe place to meet a domestic violence counselor, family member, or friend; assisting the victim in removing toiletries, medication, and necessary clothing; and giving the victim immediate written notice of their rights under IC 35-40 (victim rights). An officer may confiscate a firearm, ammunition, or a deadly weapon from the scene on probable cause. These are duties, and a worker can tell a client to expect them.</p>
+
+  <h3 class="lesson"><span class="lno">5.3</span>Interfering with reporting — IC 35-45-2-5</h3>
+  <p>Interfering with or preventing the reporting of a crime involving domestic or family violence is itself an offense an officer may arrest for (IC 35-33-1-1(a)(10)). Taking a phone, blocking a door, or threatening someone to stop them calling for help is not only part of the abuse — it is a separate offense.</p>
+
+  <h3 class="lesson"><span class="lno">5.4</span>The 24-hour bail hold — IC 35-33-8-6.5</h3>
+  <p>A person arrested for a domestic-violence offense against a family or household member may not be released on bail for at least <strong>24 hours</strong> from arrest, and not until the court has conducted a bail hearing in open court. The hold gives the person harmed a day to make a plan, and it gives the court a hearing before any release. It does not mean the person will stay in custody after the hearing — the court decides bail at the hearing.</p>
+
+  <h3 class="lesson"><span class="lno">5.5</span>Who decides the charge</h3>
+  <p>The victim does not control the criminal case. Once police are involved, the charging decision belongs to the county prosecutor, who represents the State. A victim cannot simply &ldquo;drop&rdquo; charges. A client who believes they can stop the case by asking is working from a misunderstanding, and the worker should correct it kindly before the client acts on it: &ldquo;You can tell the prosecutor what you want. The decision is the prosecutor&rsquo;s.&rdquo;</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: the night Tom is arrested</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Tom is arrested at 9:00 p.m. on a Monday, after Angela calls the police from her sister&rsquo;s house. The earliest he can be released on bail is 9:00 p.m. on Tuesday — 24 hours later — and only after the court has held a bail hearing in open court. Dana tells Angela the two facts that matter: he cannot be released before Tuesday at 9:00 p.m., and the hearing is the court&rsquo;s decision, not hers and not Angela&rsquo;s. Dana also tells Angela what the officer should have done at the scene: helped her take toiletries, medication, and clothing, and given her written notice of her rights. Angela has until Tuesday evening to work on her safety plan (Lesson 7) with Dana and an advocate — and Dana says so, so Angela can use the time instead of spending it waiting.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Marcus: &ldquo;Will they have to arrest her?&rdquo;</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus asks whether the police will have to arrest Lena if he calls them, because he does not want her arrested — he wants her to stop coming to the house. In writing: (a) answer his question using the word &ldquo;may,&rdquo; not &ldquo;must,&rdquo; and say why; (b) name two things the officer must do at the scene if the officer responds; (c) if Lena were arrested at 9:00 p.m. on a Monday, when is the earliest she could be released on bail, and what must happen first?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 6 ================= -->
+<section class="unit" id="u6" data-title="Lesson 6: Responding when someone tells you">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 6</span><span class="badge ready">25 minutes</span></div>
+    <h2>Responding when someone tells you</h2>
+    <p class="lede">The first response is the intervention. A good first response keeps the door open; a bad one closes it, sometimes for years.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">6.1</span>What to say first</h3>
+  <p>Believe first, investigate later. &ldquo;Thank you for telling me. I believe you. This is not your fault. You do not deserve this.&rdquo; Then listen. Let the person tell it in their own order, at their own pace. Do not interrupt to ask for dates and times — the facts can be gathered after the person feels heard. Do not ask &ldquo;Why didn&rsquo;t you leave?&rdquo; — the question blames the person for the abuse and it tells them you do not understand. Do not ask &ldquo;What did you do to make him angry?&rdquo; — the same blame, in different words.</p>
+
+  <h3 class="lesson"><span class="lno">6.2</span>What not to promise</h3>
+  <p>Do not promise secrecy you cannot keep. If you are a worker with reporting duties (Lesson 8), say so before the person tells you the detail that triggers the duty: &ldquo;I want you to know that if you tell me a child is being hurt, I have to report it. I will tell you before I do, and I will stay with you through it.&rdquo; Do not promise the abuse will stop, that the person will be safe, or that a judge will grant an order. Do not promise to confront the person causing harm — confrontation can make things worse, and it is not the worker&rsquo;s role.</p>
+
+  <h3 class="lesson"><span class="lno">6.3</span>Documenting in their words</h3>
+  <p>Write down what the person said, in their own words, with facts: what happened, where, when, who was present, what was said. Do not tidy the language, do not add your interpretation, and do not write a conclusion (&ldquo;she was abused&rdquo;) where a fact belongs (&ldquo;he put his hands around her neck and she could not breathe&rdquo;). The note is the record the case manager, the advocate, and possibly the prosecutor will read. A note written in the person&rsquo;s own words is worth more than a summary in yours.</p>
+  <table>
+    <tr><th>Record this</th><th>Not this</th></tr>
+    <tr><td>What happened, where, and when, in the person&rsquo;s own words</td><td>Your summary or interpretation of what happened</td></tr>
+    <tr><td>Who was present, and what was said</td><td>A conclusion such as &ldquo;she was abused&rdquo;</td></tr>
+    <tr><td>What you explained, offered, and agreed</td><td>Promises about arrest, charges, or what a judge will do</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">6.4</span>What not to do</h3>
+  <p>Do not contact the person causing harm to &ldquo;hear their side&rdquo; or to warn them — that can put the person at risk and it can destroy trust. Do not tell the person to leave, or to stay. Leaving is the person&rsquo;s decision, and it is often the most dangerous time — the plan (Lesson 7) is how you prepare for it, not a command to do it today. Do not give legal advice. You can explain what the law says in general terms, and you can refer legal questions to a lawyer or an advocate. The line is: information, not advice.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: Dana&rsquo;s first response</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>When Angela tells Dana about the strangulation, Dana says, &ldquo;Thank you for telling me. I believe you. This is not your fault.&rdquo; She does not ask why Angela stayed, and she does not promise Tom will be arrested or that a judge will grant an order. She asks Angela what she wants to happen next, and she writes down what Angela said, in Angela&rsquo;s own words: &ldquo;He put both hands around my neck. I could not breathe for a few seconds. There were no marks the next day.&rdquo; Dana tells Angela, before they go further, that if a child is being hurt she has to report it — and that she will tell Angela before she does. Angela says the children were at school. Dana writes that down too.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Marcus: the first conversation</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus says, &ldquo;Is this even domestic violence? I am a man,&rdquo; and then, &ldquo;Please do not tell anyone.&rdquo; In writing: (a) write the two sentences you would say first, (b) answer his question about whether this counts, in one sentence, and (c) write what you would say about confidentiality — including the one thing you cannot promise to keep secret.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 7 ================= -->
+<section class="unit" id="u7" data-title="Lesson 7: Safety planning">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 7</span><span class="badge ready">20 minutes</span></div>
+    <h2>Safety planning</h2>
+    <p class="lede">A safety plan is not a form. It is a short list of decisions a person has already made, so that in the worst hour they do not have to think from scratch.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">7.1</span>With the person, not for them</h3>
+  <p>The plan belongs to the person, not to the worker. You build it together, in their words, from their knowledge of the person causing harm — they know the triggers, the routines, and the risks better than any worker does. A plan the worker writes alone is a plan the person will not use. Ask, do not assign: &ldquo;Where would you go if you had to leave quickly? Who would you call? What would you take?&rdquo; Write down their answers, not your suggestions.</p>
+  <p class="small">Safety planning in this lesson is general information, not legal advice. Refer legal questions to a lawyer or an advocate.</p>
+
+  <h3 class="lesson"><span class="lno">7.2</span>What a plan holds</h3>
+  <p>A plan holds the practical things: a safe place to go, and a second one if the first is not safe; a person to call, and a code word that means &ldquo;come and get me&rdquo; or &ldquo;call the police&rdquo;; a bag with documents, medication, keys, and a change of clothes, kept where the person causing harm will not find it; a plan for the children, including what to tell them and where they go; a plan for pets, if a pet is being used as a lever; and the numbers to call — 911, the ICADV hotline 1-800-332-7385, the National Hotline 1-800-799-7233. The plan also holds what not to do: do not tell the person causing harm about the plan, and do not keep the plan where they can find it.</p>
+  <table>
+    <tr><th>Part of the plan</th><th>Write it in the person&rsquo;s words</th></tr>
+    <tr><td>Safe place — first choice</td><td>Where they will go first, and how they will get there</td></tr>
+    <tr><td>Safe place — backup</td><td>Where they will go if the first place is not safe</td></tr>
+    <tr><td>Person to call + code word</td><td>Who they will call, and the word that means &ldquo;come and get me&rdquo; or &ldquo;call the police&rdquo;</td></tr>
+    <tr><td>Bag</td><td>Documents, medication, keys, and a change of clothes — and where the bag is kept</td></tr>
+    <tr><td>Children</td><td>What the children are told, and where they go</td></tr>
+    <tr><td>Pets</td><td>Who takes the pet, if a pet is being used as a lever</td></tr>
+    <tr><td>Numbers</td><td>911 · ICADV 1-800-332-7385 · National Hotline 1-800-799-7233</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">7.3</span>Leaving, and the danger in it</h3>
+  <p>Leaving is often the most dangerous time. The risk can rise when the person causing harm realizes the other person is leaving, or has left. That is why the plan comes before the leaving, not after it — and why the worker never tells a person to leave today. The person decides when, and whether. The worker&rsquo;s job is to make sure that when they decide, the plan is already written, the bag is already packed, and the numbers are already in the phone.</p>
+
+  <h3 class="lesson"><span class="lno">7.4</span>Reviewing the plan</h3>
+  <p>A plan goes stale. Review it whenever something changes — a new address, a new job, a child starting school, a protective order granted or expiring. Ask at every contact: &ldquo;Is the plan still right? Is the safe place still safe? Is the code word still the one you would use?&rdquo; A plan that is reviewed is a plan that works. A plan written once and filed away is paper.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: the plan in her words</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Dana and Angela build the plan together, in Angela&rsquo;s words. Safe place: her sister&rsquo;s house, and if that is not safe, the home of a friend from work. Code word with her sister: &ldquo;the red bag,&rdquo; which means &ldquo;come and get me.&rdquo; Bag: kept at her sister&rsquo;s house, with her ID, the children&rsquo;s birth certificates, medication, keys, and a change of clothes. Children: if she leaves quickly, the children go with her; the school has her sister&rsquo;s number. Dog: her sister will take the dog, because Tom threatened it. Numbers in her phone under a name Tom will not check: 911, ICADV 1-800-332-7385, the National Hotline 1-800-799-7233. Angela decides when to use the plan. Dana writes it down and gives Angela a copy.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 7 — Marcus: a plan that fits him</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus says he does not want to leave his house — it is his daughter&rsquo;s home — but he wants Lena to stop coming, and he wants a plan for the next time she does. In writing: (a) name three things his plan should hold, in his words, and (b) name one thing the plan should not hold, and why.</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= LESSON 8 ================= -->
+<section class="unit" id="u8" data-title="Lesson 8: Reporting duties and the numbers to keep">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Lesson 8</span><span class="badge ready">25 minutes</span></div>
+    <h2>Reporting duties and the numbers to keep</h2>
+    <p class="lede">Your reporting duties are narrower than most workers think — and wider in one place. Know exactly where the line is, and say it plainly.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.1</span>Children — IC 31-33-5-1</h3>
+  <p>Any person who has reason to believe a child is a victim of abuse or neglect must report immediately to DCS or local law enforcement. Knowing failure to report is a Class B misdemeanor (IC 31-33-22-1). Telling a supervisor does not end the duty (IC 31-33-5-3). A child present during domestic violence can trigger this duty. The statewide DCS hotline is 1-800-800-5556. The duty is immediate, and it belongs to the person who has the reason to believe — not to the supervisor, and not to the agency.</p>
+
+  <h3 class="lesson"><span class="lno">8.2</span>Endangered adults — IC 12-10-3-9</h3>
+  <p>Any person who believes or has reason to believe another person is an endangered adult who is a victim of battery, neglect, or exploitation must report. Adult Protective Services: 1-800-992-6978. An endangered adult is defined in the statute (IC 12-10-3-2) — the worker&rsquo;s job is to report when the worker has reason to believe, not to prove it first.</p>
+
+  <h3 class="lesson"><span class="lno">8.3</span>What there is no duty to report</h3>
+  <div class="warnbox">
+    <h4>No mandatory reporting of domestic violence against a competent adult</h4>
+    <p>Indiana has no broad mandatory reporting law for domestic violence against a competent adult. A competent adult who tells you about abuse is not a report you make — it is a person you support, whose choices you respect, and whose confidentiality you keep, within the duties above. The serious-wounds duty belongs to physicians and people in charge of a medical facility — gunshot wounds and knife wounds likely to result in death — not to helping professionals generally.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">8.4</span>The numbers to keep</h3>
+  <table>
+    <tr><th>Service</th><th>Number</th></tr>
+    <tr><td>Emergency</td><td><strong>911</strong></td></tr>
+    <tr><td>Indiana Coalition Against Domestic Violence, statewide 24-hour hotline</td><td><strong>1-800-332-7385</strong></td></tr>
+    <tr><td>National Domestic Violence Hotline</td><td><strong>1-800-799-7233</strong>, TTY 1-800-787-3224, text START to 88788, thehotline.org</td></tr>
+    <tr><td>Indiana 211</td><td>Dial <strong>2-1-1</strong> or 866-211-9966</td></tr>
+    <tr><td>DCS child abuse and neglect hotline</td><td><strong>1-800-800-5556</strong></td></tr>
+    <tr><td>Adult Protective Services</td><td><strong>1-800-992-6978</strong></td></tr>
+    <tr><td>988 Suicide and Crisis Lifeline</td><td>Call or text <strong>988</strong></td></tr>
+  </table>
+  <p>All numbers verified December 4, 2026. Re-check before the course goes near learners, and check the law yearly — statutes change.</p>
+
+  <div class="example">
+    <h4>Worked example — Angela: two duties, one line</h4>
+    <p><em>Angela is a fictional composite, invented for teaching. She describes no real person.</em></p>
+    <p>Dana&rsquo;s duties in Angela&rsquo;s case are two, and the line between them matters. The children were at school during the shove and the strangulation, and Angela says they were not harmed. Dana has no reason to believe a child is a victim of abuse or neglect on those facts, so the child-reporting duty is not triggered — but Dana tells Angela that if anything changes, or if the children are present during violence, she must report immediately, and she will tell Angela before she does. Angela is a competent adult: there is no duty to report what Tom did to Angela, and Dana does not report it. Dana supports Angela, documents what Angela said, and helps her with the safety plan and the protective order. That is the line: report the child duty when it is triggered; respect the adult&rsquo;s choices where it is not.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 8 — Marcus: the daughter, the duty, and the line</h4>
+    <p><em>Marcus is a fictional composite, invented for teaching. Marcus describes no real person.</em></p>
+    <p>Marcus&rsquo;s daughter, 9, was at school during both incidents. Marcus says, &ldquo;She never saw anything. She does not know.&rdquo; In writing: (a) is the child-reporting duty triggered on these facts, and why or why not? (b) What changes the answer — name two facts that would trigger the duty. (c) What does the worker do about Marcus himself — report, or not — and why?</p>
+    <p class="small">Work this in writing first, then check your thinking in the Answers section.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u9" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. Each model answer is hidden until you choose to see it.</p>
+  </div>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 1</summary>
+    <p>(a) Physical — scratching his arm and smashing his phone are physical acts; emotional and verbal — shouting threats through the door; digital — smashing his phone also cuts his access to help and to communication. (b) Yes. Domestic violence is a pattern of behavior that frightens or controls a family or household member; it is not measured by the size of the person or by whether a fist was closed. (c) &ldquo;Has this happened before — and what happens between the times she comes to the house?&rdquo; The question opens the pattern, not only the last incident.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 2</summary>
+    <p>(a) A former spouse — they were married and are now separated — and a person with a child in common — their daughter, 9. Either one alone is enough; Marcus has both. (b) She could still count, if they had dated — dating or having dated is its own item on the list — or if they had been in a sexual relationship, or related by blood, adoption, or marriage. If none of the seven items fit, she would not be a family or household member under this definition, and the domestic battery law would not apply, even though the conduct might still be a crime under another law.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 3</summary>
+    <p>(a) The scratch is a touching in a rude, insolent, or angry manner of a family or household member — domestic battery, a Class A misdemeanor on these facts. One fact would move it to a Level 6 felony: if it had happened in the physical presence of his daughter, who is under 16, with Lena knowing she was present and might see or hear it. (b) No. Smashing the phone is part of the same incident — it is a physical act and a form of control — but it does not by itself move the battery to a felony level. The level turns on the facts listed in the statute: prior conviction, child present, moderate bodily injury, victim under 14, disability and care, or endangered adult. (c) The worker writes down what Marcus said, in Marcus&rsquo;s own words, with the facts for each incident separately: what happened, where, when, who was present, and what was said — because the facts decide the level, and the prosecutor decides the charge.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 4</summary>
+    <p>(a) Yes. He is a victim of domestic or family violence — the threats, the smashed phone, the scratch — and Lena is a family or household member, as a former spouse and as a person with a child in common with him. (b) Within 30 days of Lena&rsquo;s request — the request is on the Monday, so the hearing must be held within 30 days of that Monday. (c) It cannot keep him safe by itself. It is a court order that gives police a clear basis to act; it does not physically stop Lena from coming to the house, and it works best alongside a safety plan and support from an advocate.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 5</summary>
+    <p>(a) No — the police do not have to arrest her. An officer may arrest without a warrant on probable cause of domestic battery, but Indiana has no mandatory arrest law for domestic violence; the officer decides on the facts at the scene. (b) Any two of: use all reasonable means to prevent further violence; transport Marcus and his daughter to a safe place to meet a counselor, family member, or friend; help him remove toiletries, medication, and necessary clothing; give him immediate written notice of his rights; confiscate a firearm, ammunition, or a deadly weapon on probable cause. (c) The earliest is 9:00 p.m. on Tuesday — 24 hours after a 9:00 p.m. Monday arrest — and only after the court has conducted a bail hearing in open court.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 6</summary>
+    <p>(a) &ldquo;Thank you for telling me. I believe you — and what happened to you is not your fault.&rdquo; (b) Yes, it is domestic violence: the law applies to any family or household member, and it does not depend on the sex of the person harmed. (c) &ldquo;I will keep what you tell me private, except for one thing: if you tell me a child is being hurt, I have to report it — and I will tell you before I do.&rdquo; The one thing the worker cannot promise to keep secret is harm to a child; the worker says so before Marcus tells the detail, not after.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 7</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 7</summary>
+    <p>(a) Any three of: a safe place in the house — a room with a lock and a phone — and a second place if that fails; a person to call — his brother — and a code word; his daughter&rsquo;s plan — where she goes in the house and who she calls; the numbers in his phone — 911, ICADV 1-800-332-7385, the National Hotline 1-800-799-7233; documents and medication kept where Lena cannot take them; what to do if Lena comes to the door — do not open it, call 911 if she threatens. (b) The plan should not hold a confrontation with Lena, and it should not be kept where Lena can find it. Confrontation is not the worker&rsquo;s role and it can make things worse; a plan Lena can read is a plan that puts Marcus at risk.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 8</h3>
+  <details class="answer"><summary>Show the model answer for Exercise 8</summary>
+    <p>(a) Not on these facts. The duty is triggered when the worker has reason to believe a child is a victim of abuse or neglect. The daughter was at school, saw nothing, and Marcus says she does not know; there is no reason to believe she is a victim on what the worker knows. (b) Any two of: the daughter is present during violence; the daughter is harmed or threatened; the daughter tells the worker something that gives reason to believe she is a victim; Lena uses the daughter as a lever in a way that harms her; the home becomes unsafe for the child. A child present during domestic violence can trigger the duty. (c) Not report. Indiana has no mandatory reporting of domestic violence against a competent adult. Marcus is a competent adult; the worker supports him, documents what he said, and helps him with a safety plan and a protective order — and respects his choices.</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u10" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Coercive control</strong> — A pattern of behavior that controls another person: deciding who they may see, where they may go, what they may wear, whether they may work, and whether they may have money or a phone.</p>
+  <p><strong>Domestic battery</strong> — Under IC 35-42-2-1.3, knowingly or intentionally touching a family or household member in a rude, insolent, or angry manner. A Class A misdemeanor, rising to a Level 6, 5, 4, 3, or 2 felony on the facts listed in the statute.</p>
+  <p><strong>Domestic or family violence</strong> — Under IC 34-6-2-34.5, acts by a family or household member including attempting to cause, threatening to cause, or causing physical harm; placing a household member in fear of physical harm; causing involuntary sexual activity by force, threat, or duress; and abusing or killing an animal to intimidate a household member. For protective orders it also includes stalking and sex offenses.</p>
+  <p><strong>Endangered adult</strong> — Defined in IC 12-10-3-2. A worker who has reason to believe an endangered adult is a victim of battery, neglect, or exploitation must report (IC 12-10-3-9).</p>
+  <p><strong>Ex parte order</strong> — An Order for Protection issued without notice or hearing. In Indiana it normally lasts two years unless the judge orders otherwise.</p>
+  <p><strong>Family or household member</strong> — Under IC 35-31.5-2-128: a current or former spouse; a person dating or who has dated the other person; a person in or formerly in a sexual relationship; a person related by blood or adoption; a person related or formerly related by marriage; a guardian, ward, custodian, foster parent, or similar; or a person with a child in common. A minor child of one of the persons is a family or household member of both.</p>
+  <p><strong>Preponderance of the evidence</strong> — The standard for a protective order: more likely than not.</p>
+  <p><strong>Protective order</strong> — A court order under IC 34-26-5 that tells the person causing harm what they must not do. An ex parte order and an order issued after a hearing are the two kinds.</p>
+  <p><strong>Safety plan</strong> — A short list of decisions a person has already made — a safe place, a person to call, a code word, a bag, the numbers — so that in the worst hour they do not have to think from scratch. Built with the person, not for them.</p>
+  <p><strong>Strangulation</strong> — Under IC 35-42-2-9, knowingly or intentionally applying pressure to another person&rsquo;s throat or neck, obstructing their nose or mouth, or applying pressure to their torso in a manner that impedes normal breathing or blood circulation. A Level 6 felony; a Level 5 felony if the victim is pregnant and the offender knew, or if the offender has a prior unrelated strangulation conviction. No visible injury is required.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u11" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — frontline workers, bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a lesson and do something differently the same week.</p>
+
+  <h3 class="lesson">About this course</h3>
+  <p><em>Domestic Violence</em> sits in the Academy&rsquo;s Behavioral Health Continuing Education pillar. It is written for frontline workers and helping professionals who may be the first person someone tells — case managers, family support workers, intake staff, peer supporters, and anyone who sits in a room with a client. Planned price: $59 — shown as a planned price, not a live price.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW). She does not present herself as a clinician. This course is facilitated support and planning, and it does not present any technique as clinical treatment. She spent years running family violence prevention work, and this course draws on that work.</p>
+
+  <h3 class="lesson">About CEU credit</h3>
+  <p>Certificate of completion. CE credit is not currently available.</p>
+
+  <h3 class="lesson">About the law</h3>
+  <p>Indiana law in this course was verified December 4, 2026 against the Indiana Code. Statutes change. Check the current Indiana Code before you rely on any citation, and refer legal questions to a lawyer or an advocate. Check the law yearly. This course is general information, not legal advice.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Ethics, Boundaries &amp; Mandatory Reporting</strong> — the Academy&rsquo;s flagship course in this pillar, for helping professionals who need a clear line on boundaries and reporting duties.</li>
+    <li><strong>Trauma-Informed Practice Foundations</strong> — the practitioner&rsquo;s version of trauma-informed work, for the same frontline staff.</li>
+    <li><strong>Supervised Visitation &amp; Transportation Practice</strong> — for the workers who do the visits and the supervisors who oversee them.</li>
+  </ul>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>Teaching inside the purchasing organization is permitted. In practice: run Lessons 1, 6, and 7 as a 90-minute team session, give Exercises 6 and 7 as pre-reading, and keep Lesson 8 for supervision conversations. The safety-plan template in Lesson 7 and the numbers table in Lesson 8 may be reproduced in your own team materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course asks you to be a hero, and none of it asks a person experiencing abuse to be grateful, or to leave before they are ready. What it asks is narrower and more useful: listen, believe, write down what was said in their own words, know the law as it stands, and build the plan with them. Do that consistently, and you will be the worker people remember as safe.</p>
+
+  <p class="small">Domestic Violence &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'What domestic violence is', h:'Lesson 1 · 20 min'},
+    {id:'u2',  n:'2', t:'Who counts: family or household member', h:'Lesson 2 · 20 min'},
+    {id:'u3',  n:'3', t:'The law: domestic battery and strangulation', h:'Lesson 3 · 25 min'},
+    {id:'u4',  n:'4', t:'Protective orders', h:'Lesson 4 · 20 min'},
+    {id:'u5',  n:'5', t:'Police, bail, and the criminal case', h:'Lesson 5 · 25 min'},
+    {id:'u6',  n:'6', t:'Responding when someone tells you', h:'Lesson 6 · 25 min'},
+    {id:'u7',  n:'7', t:'Safety planning', h:'Lesson 7 · 20 min'},
+    {id:'u8',  n:'8', t:'Reporting duties and the numbers to keep', h:'Lesson 8 · 25 min'},
+    {id:'u9',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u10', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u11', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'lw-domestic-violence-progress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u9' && m.id !== 'u10' && m.id !== 'u11') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 8 lessons)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

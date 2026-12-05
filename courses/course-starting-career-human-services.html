@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Starting a Career in Human Services — Ledger Wren Online Academy</title>
+<style>
+:root{--bg:#f7f4ee;--surface:#ffffff;--surface2:#efe9dc;--ink:#22201c;--ink2:#5a554b;--line:#ddd3bd;--navy:#1f3a5f;--navy2:#162c49;--gold:#c9a227;--gold-soft:#fbf3d9;--gold-dark:#8a6d12;--green:#2e6b4f;--green-soft:#e6efe9;--shadow:0 1px 4px rgba(31,58,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:Georgia,serif;line-height:1.22;color:var(--ink)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--navy);text-underline-offset:2px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);max-width:1280px;margin:0 auto;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 32px;background:var(--navy);color:#fff;border-right:4px solid var(--gold)}
+.brand-logo{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:14px;background:#fff;color:var(--navy);font-weight:700;font-size:1.7rem;letter-spacing:.02em;margin-bottom:12px;border:2px solid var(--gold)}
+.brand small{display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.brand{font-size:1.15rem;font-weight:700;line-height:1.3;color:#fff}
+.brand-sub{font-size:.88rem;color:#cbd6e6;margin-top:6px;line-height:1.45;font-style:italic}
+.progress-wrap{margin:20px 0 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 12px 10px}
+.progress-label{font-family:system-ui,sans-serif;font-size:.78rem;display:flex;justify-content:space-between;color:#e8edf5;gap:8px}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}
+.progress>div{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-note{font-size:.78rem;color:#cbd6e6;line-height:1.45;margin:8px 0 0}
+nav.units{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 10px;cursor:pointer;color:#eef2f8;font-family:Georgia,serif;font-size:.93rem;line-height:1.35;width:100%}
+nav.units button:hover{background:rgba(255,255,255,.08)}
+nav.units button.active{background:#fff;color:var(--navy);font-weight:700}
+nav.units button .num{font-family:ui-monospace,monospace;font-size:.75rem;background:var(--gold);color:#1a1a1a;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px;font-weight:700}
+nav.units button.active .num{background:var(--navy);color:#fff}
+nav.units button .done-dot{margin-left:auto;flex:none;color:var(--gold);font-weight:700;visibility:hidden}
+nav.units button.is-done .done-dot{visibility:visible}
+nav.units button .hrs{display:block;font-size:.76rem;opacity:.75;font-weight:400;font-family:system-ui,sans-serif}
+.side-note{font-size:.83rem;color:#d6deeb;margin-top:18px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;line-height:1.55}
+.side-note strong{color:#fff}
+main{padding:30px 36px 80px;min-width:0}
+@media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:4px solid var(--gold)}nav.units{flex-direction:row;flex-wrap:wrap}nav.units button{width:auto;flex:1 1 46%}main{padding:20px 16px 64px}}
+section.unit{display:none;max-width:840px}section.unit.visible{display:block}
+.unit-head{border-bottom:3px double var(--line);padding-bottom:18px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.badge{font-family:system-ui,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
+.badge.gold{background:var(--gold-soft);color:var(--gold-dark);border-color:#e8d48a}
+.badge.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.unit-head h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.subtitle{font-size:1.15rem;font-style:italic;color:#6b5a1f;margin:0 0 10px;line-height:1.45}
+.lede{font-size:1.08rem;color:var(--ink2);margin:0;line-height:1.6}
+.price-line{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin:18px 0}
+h3.lesson{font-size:1.32rem;margin:36px 0 8px;padding-top:22px;border-top:1px solid var(--line);color:var(--navy)}
+h3.lesson .lno{color:var(--gold-dark);font-family:ui-monospace,monospace;font-size:.82rem;display:block;letter-spacing:.06em;margin-bottom:3px;text-transform:uppercase}
+h4{font-size:1.04rem;margin:20px 0 6px}p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:6px}
+.outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 10px;margin:18px 0;box-shadow:var(--shadow)}
+.outcomes h4{margin-top:0;color:var(--navy)}
+.example,.exercise,.warnbox,.template-box{border-radius:12px;padding:18px 20px 10px;margin:18px 0}
+.example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}.example h4{margin-top:0;color:var(--navy)}
+.exercise{background:var(--green-soft);border:1px solid #9dbfab}.exercise h4{margin-top:0;color:var(--green)}
+.warnbox{background:var(--gold-soft);border:1px solid var(--gold)}.warnbox h4{margin-top:0;color:var(--gold-dark)}
+.template-box{background:#fff;border:1px dashed #a99f83}.template-box h4{margin-top:0;color:var(--navy)}
+details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;background:var(--surface2)}tr.subtotal td{font-weight:600;background:#fbf8ef}
+.unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{font-family:system-ui,sans-serif;font-weight:700;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;min-height:44px;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--navy)}.btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.pager button{font-family:system-ui,sans-serif;font-weight:700;background:none;border:none;color:var(--navy);cursor:pointer;padding:10px 4px;min-height:44px}
+.pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+blockquote,.notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+.small{font-size:.86rem;color:var(--ink2)}
+.gloss dt{font-weight:700;color:var(--navy);margin-top:14px}.gloss dd{margin:2px 0 0 0}
+.checklist{list-style:none;padding-left:0}.checklist li{padding-left:26px;position:relative}.checklist li::before{content:"☐";position:absolute;left:0;top:0}
+@media print{aside{display:none}.layout{grid-template-columns:1fr}section.unit{display:block!important;page-break-before:always}.unit-actions,.pager{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress>div{transition:none}}
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="brand-logo"><span>LW</span></div><small>Ledger Wren Online Academy</small>Starting a Career in Human Services</div>
+  <p class="brand-sub">Entry roles such as case aide, visitation and transport, and family specialist.</p>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 10 sections</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="progress-note">Progress is saved on this device under your browser storage and returns when you come back. Marking a section as read records your reading only.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course sections"></nav>
+  <div class="side-note">
+    <strong>Self-paced · Text-first · No video</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
+    <strong>Planned price: $59</strong> for individual enrollment.<br><br>
+    This course carries no CEU credit and no certificate beyond completion.
+  </div>
+</aside>
+<main id="mainCol">
+
+<!-- OVERVIEW -->
+<section class="unit visible" id="u0" data-title="Overview — Start here">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Course</span><span class="badge">8 lessons</span><span class="badge">3 hours</span><span class="badge">Self-paced</span><span class="badge gold">$59</span><span class="badge occ">Preview course</span></div>
+    <h2>Starting a Career in Human Services</h2>
+    <p class="subtitle">Entry roles such as case aide, visitation and transport, and family specialist — what they really do, what you need to start, and how the first year turns into a career.</p>
+    <p class="lede">This course trains you to start a career in human services from the ground floor — the entry roles that do not need a degree, what they pay, what they ask of you, and how the first year turns into the second.</p>
+  </div>
+  <div class="price-line"><strong>Price: $59</strong> for individual enrollment. Planned price, not a live price.</div>
+  <p>Human services is one of the few fields where you can start with no degree, no license, and no experience — and still be doing work that matters on your first day. The entry roles are case aide, visitation and transport worker, family specialist, and parent aide. They are the people who drive a child to a visit, sit in the room while a parent and child spend time together, help a family get to an appointment, and write down what happened so the case manager knows. The work is real, the hours are often part-time at first, and the path from here to a full-time case management job is shorter than most people think.</p>
+  <p>You will learn by following one person through the first year. The worked example follows Tasha Williams, a fictional job seeker who starts as a part-time visitation and transport worker and ends her first year as a full-time family specialist. The exercises use a different fictional job seeker, Devon Carter, so no example solves an exercise for you. Every figure in both cases is re-added in the course; check any figure you use the same way — re-add it, do not take it on trust, even from this page.</p>
+  <div class="warnbox">
+    <h4>What this course is not</h4>
+    <p>This course is general career information, not legal advice, and it is not a job placement service. It does not promise a job, a wage, or a hiring decision. Pay figures in both fictional cases are invented for teaching; real pay varies by agency, county, and role, and you should confirm the actual pay in the job posting before you apply. Background-check and hiring rules vary by agency and by state; this course describes the common pattern, not any one agency&rsquo;s policy. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+  </div>
+  <div class="outcomes">
+    <h4>What you will be able to do</h4>
+    <ol>
+      <li>Name the entry roles — and tell them apart by what the day actually looks like.</li>
+      <li>Gather what you need before you apply, and know what will be checked.</li>
+      <li>Read a job posting for what it really asks, and find the jobs that are real.</li>
+      <li>Write an application that gets read when you have no experience in the field.</li>
+      <li>Answer the interview&rsquo;s scenario questions the way a supervisor needs to hear.</li>
+      <li>Survive the first 90 days — documentation, boundaries, the car, and the clock.</li>
+      <li>Work out the money — pay, hours, benefits, and the path to full-time.</li>
+      <li>Build a two-year plan from an entry role to a case management job.</li>
+    </ol>
+  </div>
+  <h3 class="lesson">Your two cases</h3>
+  <ul>
+    <li><strong>Tasha Williams (worked example)</strong> — a fictional job seeker who starts as a part-time visitation and transport worker at $18 an hour and ends her first year as a full-time family specialist. Her first year totals $31,200.</li>
+    <li><strong>Devon Carter (exercises)</strong> — a fictional job seeker who starts as a part-time case aide at $18 an hour. You build his first year yourself, in the exercises.</li>
+  </ul>
+  <h3 class="lesson">How to use this course</h3>
+  <p>Read the lessons in order. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles. Copy the templates into your own files and fill them in with your own numbers as you go; a blank template is not a plan.</p>
+  <p class="small">© Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; confirm hiring and pay details in the job posting.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="0">Mark Overview as read</button></div>
+  <div class="pager"><button data-prev disabled>← Previous</button><button data-next>Next: Lesson 1 →</button></div>
+</section>
+
+<!-- LESSON 1 -->
+<section class="unit" id="u1" data-title="Lesson 1 — The roles, honestly">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 1</span><span class="badge">20 minutes</span></div>
+    <h2>The roles, honestly</h2>
+    <p class="lede">Four roles, four different days. Pick the one whose day you can actually do, not the one whose title sounds best.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">1.1</span>Case aide</h3>
+  <p>The case aide supports the case manager: driving clients to appointments, delivering documents, supervising a visit, sitting with a child while a parent meets with a worker. The day is mostly in the car and in waiting rooms. The pay is hourly, the hours are often part-time at first, and the work is steady. No degree needed.</p>
+  <h3 class="lesson"><span class="lno">1.2</span>Visitation and transport worker</h3>
+  <p>The visitation and transport worker does two jobs in one: driving a child to and from a visit, and being present during the visit itself. You are the person in the room. You watch, you keep the visit safe, and you write down what happened — on time, in plain words, with no opinion in it. The driving is most of the mileage; the visit is most of the responsibility. A valid license and a reliable car are not optional. No degree needed.</p>
+  <h3 class="lesson"><span class="lno">1.3</span>Family specialist</h3>
+  <p>The family specialist works directly with a family over weeks and months: home visits, parenting support, helping a family get to services, and documenting progress. It is the first full-time role on this path, and the first one where the family knows your name. No degree needed — but experience in one of the roles above is how most people get here.</p>
+  <h3 class="lesson"><span class="lno">1.4</span>Parent aide</h3>
+  <p>The parent aide works one-to-one with a parent, usually in the home: modeling a routine, practicing a skill, helping a parent do the ordinary things that keep a household running. It is quiet work, and it is close work. No degree needed.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s day</h4>
+    <p>Tasha is a visitation and transport worker. Her day starts with a pickup at 9:00 a.m., a visit from 9:30 to 10:30, and the drive back by 11:00. She writes the visit note before noon — what happened, in order, in plain words — and sends it to the case manager the same day. Two visits a day, four days a week, is a full part-time schedule: 20 hours, at $18 an hour, $360 a week. The driving is the tiring part. The note is the important part.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 1 — Devon&rsquo;s day</h4>
+    <p>Devon is a case aide. His day is a pickup at 8:30 a.m., a doctor&rsquo;s appointment at 9:00, a delivery of documents to a courthouse at 11:00, and a supervised visit from 1:00 to 2:00. In writing: (a) which parts of Devon&rsquo;s day are driving, and which are being present, (b) the one thing Devon must do before the day ends, and (c) why the visit note matters more than the driving.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Driving: the pickup, the trip to the appointment, the courthouse delivery. Being present: the doctor&rsquo;s appointment and the supervised visit. (b) Write the visit note the same day — what happened, in order, in plain words — and send it to the case manager. (c) The driving gets the child there; the note is the record the case manager and the court rely on. A visit with no note, or a late note, is a visit that did not happen on paper.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Which role fits</h4>
+    <table><thead><tr><th>Role</th><th>What the day looks like</th><th>Needs a car</th><th>Needs a degree</th><th>Hours (part-time or full-time)</th></tr></thead><tbody>
+      <tr><td>Case aide</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Visitation and transport</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Family specialist</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>Parent aide</td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>The role I would start in, and why</td><td colspan="4"></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
+  <div class="pager"><button data-prev>← Overview</button><button data-next>Next: Lesson 2 →</button></div>
+</section>
+
+<!-- LESSON 2 -->
+<section class="unit" id="u2" data-title="Lesson 2 — What you need before you apply">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 2</span><span class="badge">25 minutes</span></div>
+    <h2>What you need before you apply</h2>
+    <p class="lede">The application is the easy part. The checks are the part that takes time, so start them before you need them.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">2.1</span>The list</h3>
+  <ul>
+    <li><strong>A valid driver&rsquo;s license.</strong> Transport roles require it, and most entry roles ask for it even when driving is only part of the job.</li>
+    <li><strong>A reliable car, with insurance.</strong> Your car is your workplace. An agency will ask for proof of insurance, and will check that the car is roadworthy. Mileage is usually reimbursed per mile at the agency&rsquo;s own rate — ask what the rate is, and keep a mileage log from day one.</li>
+    <li><strong>A background check.</strong> Every agency runs one. It covers criminal history and, for child-serving roles, child abuse and neglect registry checks. The rules about what disqualifies a person vary by agency and by state, and some histories are reviewed case by case. Be honest on the application: a history you disclose is a conversation; a history the check finds first is a problem.</li>
+    <li><strong>A drug screen.</strong> Most agencies require one before the first day. It is standard, and it is not negotiable.</li>
+    <li><strong>CPR and first aid.</strong> Many agencies require it, and many pay for the course. If you already hold it, say so on the application — it is a line that moves you up the pile.</li>
+    <li><strong>Orientation and annual training.</strong> Every agency trains you on its own rules before you start, and on the state&rsquo;s required trainings every year. The trainings are paid time.</li>
+  </ul>
+  <h3 class="lesson"><span class="lno">2.2</span>What you do not need</h3>
+  <p>You do not need a degree. You do not need a license. You do not need experience in human services. What you need is a clean driving record or an honest account of it, a car that runs, and the ability to show up on time and write down what happened.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s checklist</h4>
+    <p>Tasha had a license, a car, and insurance. She did not have CPR, so she took the agency&rsquo;s course in her first week — paid time. Her background check took nine days, so she applied three weeks before she needed the income. Her drug screen was the morning after the interview. She started the Monday after the check cleared.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 2 — Devon&rsquo;s checklist</h4>
+    <p>Devon has a license and a car, but his insurance lapsed last month, and he has never taken CPR. In writing: (a) the two things Devon must fix before he applies, (b) the one thing he should say on the application about the insurance, and (c) how far ahead of needing the income Devon should apply, and why.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Renew the insurance and get proof of it, and book a CPR course — or note on the application that he will take the agency&rsquo;s course. (b) Nothing to hide and nothing to explain at length: the insurance is current now, and the proof is attached. A lapsed month that is fixed is not a story; a lapsed month that is still lapsed is a reason to pass. (c) Three weeks ahead, because the background check alone can take more than a week, and the agency cannot start him until it clears.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: Ready to apply</h4>
+    <ul class="checklist">
+      <li>Valid driver&rsquo;s license</li>
+      <li>Reliable car</li>
+      <li>Insurance current, proof attached</li>
+      <li>Background check (applied for, or ready to consent)</li>
+      <li>Drug screen (ready)</li>
+      <li>CPR and first aid (held, or will take the agency&rsquo;s course)</li>
+      <li>References (two, with phone numbers)</li>
+    </ul>
+    <p>Date I will apply: ___. Income needed by: ___.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 1</button><button data-next>Next: Lesson 3 →</button></div>
+</section>
+
+<!-- LESSON 3 -->
+<section class="unit" id="u3" data-title="Lesson 3 — Where the jobs are">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 3</span><span class="badge">25 minutes</span></div>
+    <h2>Where the jobs are</h2>
+    <p class="lede">The jobs are not hidden. They are posted in the same four places, every week, and the posting tells you what the agency actually needs.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">3.1</span>The four places</h3>
+  <ul>
+    <li><strong>Agency websites.</strong> The agencies that do this work post on their own careers pages first. Make a list of five agencies in your county and check their pages once a week.</li>
+    <li><strong>State job boards.</strong> The state&rsquo;s workforce site lists human services roles alongside everything else, and it is free.</li>
+    <li><strong>WorkOne.</strong> The local WorkOne center — the workforce office — lists the same jobs, and its staff can help with the application. It costs nothing to walk in.</li>
+    <li><strong>Job boards.</strong> Indeed and the other boards carry the same postings, often a day later. Set an alert for &ldquo;case aide,&rdquo; &ldquo;visitation,&rdquo; &ldquo;family specialist,&rdquo; and &ldquo;parent aide&rdquo; in your county, and read the new ones every morning.</li>
+  </ul>
+  <h3 class="lesson"><span class="lno">3.2</span>How to read a posting</h3>
+  <p>Read the posting for four things: the role (does it say what the day looks like?), the hours (part-time or full-time, and which days?), the requirements (license, car, background check — or a degree?), and the pay (is it hourly, and is a number given?). A posting that does not name the pay is not hiding it from you alone — but do not accept a job without knowing the number. Ask in the interview, and ask before you accept.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s search</h4>
+    <p>Tasha listed five agencies in her county and checked their careers pages every Monday. She set alerts for &ldquo;visitation&rdquo; and &ldquo;family specialist.&rdquo; The posting she answered said: part-time, 20 hours a week, $18 an hour, valid license and reliable car required, no degree required. It named the pay, the hours, and the requirements — and she applied the same day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 3 — Devon&rsquo;s search</h4>
+    <p>Devon finds two postings. One says: &ldquo;Case aide, part-time, 25 hours a week, $18 an hour, valid license required, no degree required.&rdquo; The other says: &ldquo;Family support worker, full-time, salary not listed, bachelor&rsquo;s degree preferred, reliable transportation required.&rdquo; In writing: (a) which posting Devon should answer first, and why, (b) the question Devon asks about the second posting before he applies, and (c) the alert Devon sets.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) The first: it names the pay, the hours, and the requirements, and Devon meets all of them — license, car, no degree needed. (b) &ldquo;What is the hourly rate, and is the degree a requirement or a preference?&rdquo; — a preference he can overcome with a good application is not a wall. (c) Alerts for &ldquo;case aide,&rdquo; &ldquo;visitation,&rdquo; &ldquo;family specialist,&rdquo; and &ldquo;parent aide&rdquo; in his county, checked every morning.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My five agencies</h4>
+    <table><thead><tr><th>Agency (name)</th><th>Careers page (address)</th><th>Roles it posts</th><th>Last checked</th></tr></thead><tbody>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+    <p>Alerts set for: case aide, visitation, family specialist, parent aide. Checked every: morning / Monday (circle one).</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="3">Mark Lesson 3 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 2</button><button data-next>Next: Lesson 4 →</button></div>
+</section>
+
+<!-- LESSON 4 -->
+<section class="unit" id="u4" data-title="Lesson 4 — The application">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 4</span><span class="badge">30 minutes</span></div>
+    <h2>The application</h2>
+    <p class="lede">You have no experience in the field. Say so, and then show the experience you do have — because the job is showing up, driving safely, and writing things down, and you have done all three somewhere.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">4.1</span>The résumé, without experience</h3>
+  <p>A résumé for an entry role is one page. It lists: your name and phone number; the roles you have held, even outside human services, with one line each about what you did; and three things that map to this job — reliable attendance, safe driving, and clear writing. A warehouse job where you never missed a shift is attendance. A delivery job is safe driving. A job where you kept records is clear writing. Do not invent experience. Translate the experience you have.</p>
+  <h3 class="lesson"><span class="lno">4.2</span>The cover note</h3>
+  <p>Three short paragraphs. The first says which role you are applying for and where you saw it. The second says, in two sentences, why you can do it — license, car, and the one job that proves you show up. The third says you are available for an interview and gives your phone number. No life story. No apology for having no experience. The note is short because the supervisor is busy.</p>
+  <h3 class="lesson"><span class="lno">4.3</span>References</h3>
+  <p>Two references, with phone numbers, who will answer. A former supervisor is best. A teacher, a pastor, or a volunteer coordinator will do. Ask them first. A reference who is surprised by the call is not a reference.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s application</h4>
+    <p>Tasha&rsquo;s résumé was one page: three years at a grocery store (never missed a shift), two years driving a delivery van (no accidents, no tickets), and a year keeping the stockroom records. Her cover note was three paragraphs and named the role, the license, the car, and the delivery job. Her references were her grocery store manager and her delivery supervisor. She was interviewed within a week.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 4 — Devon&rsquo;s application</h4>
+    <p>Devon has worked two years in a warehouse (perfect attendance), a year driving a food truck (no accidents), and six months as a youth basketball coach (unpaid). In writing: (a) the three lines on Devon&rsquo;s résumé, one per job, (b) the two sentences for his cover note that prove he can do the job, and (c) his two references, and what he asks each of them first.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) Warehouse, two years — perfect attendance, never missed a shift. Food truck driver, one year — no accidents, no tickets. Youth basketball coach, six months — ran practices on time, kept the roster and the attendance records. (b) &ldquo;I hold a valid license and a reliable car, and I drove a food truck for a year with no accidents. I have not missed a shift in two years, and I keep clear records — I kept the roster and attendance for a youth team I coached.&rdquo; (c) His warehouse supervisor and his food truck manager — and he asks each one, before he applies, whether they will take the call and say he shows up and drives safely.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My one-page résumé</h4>
+    <table><thead><tr><th>Item</th><th>Your entry</th></tr></thead><tbody>
+      <tr><td>Name and phone</td><td></td></tr>
+      <tr><td>Job 1 (what I did, one line)</td><td></td></tr>
+      <tr><td>Job 2 (what I did, one line)</td><td></td></tr>
+      <tr><td>Job 3 (what I did, one line)</td><td></td></tr>
+      <tr><td>Three things that map to this job (attendance, driving, writing)</td><td></td></tr>
+      <tr><td>References (two, with phone numbers)</td><td></td></tr>
+    </tbody></table>
+    <p>Cover note: three paragraphs — the role, the two sentences, the interview ask.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="4">Mark Lesson 4 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 3</button><button data-next>Next: Lesson 5 →</button></div>
+</section>
+
+<!-- LESSON 5 -->
+<section class="unit" id="u5" data-title="Lesson 5 — The interview">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 5</span><span class="badge">30 minutes</span></div>
+    <h2>The interview</h2>
+    <p class="lede">The interview is not a test of what you know about human services. It is a test of whether a supervisor can trust you with a child, a car, and a clock.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">5.1</span>What they are really asking</h3>
+  <p>Every question is one of three questions in disguise: Will you show up? Will you keep a child safe? Will you write down what happened, honestly and on time? Answer the question they asked, and then answer the question underneath it. &ldquo;Tell me about yourself&rdquo; is &ldquo;are you steady?&rdquo; &ldquo;Why this work?&rdquo; is &ldquo;will you stay when it gets hard?&rdquo; &ldquo;What would you do if…&rdquo; is &ldquo;can I trust your judgment with a child in the car?&rdquo;</p>
+  <h3 class="lesson"><span class="lno">5.2</span>The scenario questions</h3>
+  <p>Expect at least one scenario: &ldquo;A parent is twenty minutes late for a visit. What do you do?&rdquo; &ldquo;A child tells you something that worries you. What do you do?&rdquo; &ldquo;You are running late for a pickup. What do you do?&rdquo; The right answer has the same shape every time: stay calm, keep the child safe, follow the agency&rsquo;s procedure, call your supervisor, and write it down. Never improvise a rule. Never promise a parent something you cannot deliver. Never leave a child waiting without telling someone.</p>
+  <h3 class="lesson"><span class="lno">5.3</span>The visit observation</h3>
+  <p>Some agencies ask you to observe a visit, or to sit in on one, before they hire. That is not a formality. It is the job, shown to you plainly, so you can decide whether you want it. Watch how the worker speaks to the child, how they speak to the parent, and what they write down afterwards. If the observation makes you uncomfortable, say so — it is better to decide now than to quit in a month.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s interview</h4>
+    <p>Tasha was asked: &ldquo;A parent is twenty minutes late for a visit. What do you do?&rdquo; Her answer: &ldquo;I stay with the child, I call the case manager, I wait the time the agency&rsquo;s procedure says to wait, and I write down the times — when the visit was meant to start, when I called, and when the parent arrived or did not. I do not leave the child, and I do not decide on my own that the visit is over.&rdquo; She was offered the job the next day.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 5 — Devon&rsquo;s interview</h4>
+    <p>Devon is asked: &ldquo;A child tells you something that worries you during a visit. What do you do?&rdquo; In writing: (a) Devon&rsquo;s answer, in three sentences, (b) the two things Devon must not do, and (c) the one thing Devon does before the day ends.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I stay calm and I listen, and I do not promise the child I will keep it a secret. I tell my supervisor the same day, exactly what the child said, and I follow the agency&rsquo;s procedure for reporting. Then I write it down, in the child&rsquo;s own words where I can.&rdquo; (b) Do not promise secrecy, and do not investigate it himself — asking the child more questions, or asking the parent about it, is not his role. (c) Write the note the same day and send it to the supervisor, with the time and the child&rsquo;s words.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My scenario answers</h4>
+    <table><thead><tr><th>Scenario</th><th>What I do first</th><th>Who I call</th><th>What I write down</th></tr></thead><tbody>
+      <tr><td>Parent is late for a visit</td><td></td><td></td><td></td></tr>
+      <tr><td>Child tells you something worrying</td><td></td><td></td><td></td></tr>
+      <tr><td>You are running late for a pickup</td><td></td><td></td><td></td></tr>
+      <tr><td>A parent asks you to keep something from the case manager</td><td></td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="5">Mark Lesson 5 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 4</button><button data-next>Next: Lesson 6 →</button></div>
+</section>
+
+<!-- LESSON 6 -->
+<section class="unit" id="u6" data-title="Lesson 6 — The first 90 days">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 6</span><span class="badge">25 minutes</span></div>
+    <h2>The first 90 days</h2>
+    <p class="lede">The first 90 days are not about being good at the job. They are about being reliable at it — on time, in the car, with the note sent.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">6.1</span>Documentation</h3>
+  <p>The note is the job. Write it the same day, in plain words, in order, with the times. What happened, not what you think about it. &ldquo;The visit started at 9:32&rdquo; is documentation. &ldquo;The visit went well&rdquo; is an opinion, and it tells the case manager nothing. Late notes are the most common reason a new worker gets a warning — not mistakes, not lateness, but notes that arrive two days after the visit.</p>
+  <h3 class="lesson"><span class="lno">6.2</span>Boundaries</h3>
+  <p>You are not the family&rsquo;s friend, and you are not their case manager. Do not give a parent your personal phone number. Do not buy a child a gift. Do not promise anything the agency has not promised. Friendliness is part of the job; friendship is a boundary crossed, and it will be used against you the first time a decision goes against the family.</p>
+  <h3 class="lesson"><span class="lno">6.3</span>The car and the clock</h3>
+  <p>The car is inspected, the insurance is current, and the mileage log is kept from day one — date, from, to, miles, purpose. The clock is the other discipline: visits start when they start, and a worker who is late twice is a worker the supervisor cannot schedule. If you are going to be late, call before you are late, not after.</p>
+  <h3 class="lesson"><span class="lno">6.4</span>Supervision</h3>
+  <p>Your supervisor is not your enemy. Go to supervision with the hard things, not only the easy ones: the visit that worried you, the parent who frightened you, the note you are not sure about. A supervisor who hears the hard things early can help. A supervisor who hears them late cannot.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s first 90 days</h4>
+    <p>Tasha&rsquo;s first 90 days were four visits a week and a note after every one, sent the same day. She kept a mileage log from day one. She went to supervision with two hard things: a parent who shouted at her, and a visit where a child cried the whole hour. Her supervisor adjusted the schedule and told her what to write. At day 90, her notes were on time every week, and she was offered the full-time family specialist role.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 6 — Devon&rsquo;s first 90 days</h4>
+    <p>Devon is in his third week. A parent asks for his personal phone number &ldquo;so we can sort the visit time directly,&rdquo; and Devon has two visit notes from yesterday still unwritten. In writing: (a) what Devon says to the parent, (b) what Devon does about the two notes tonight, and (c) the one thing Devon takes to supervision this week.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) &ldquo;I can&rsquo;t share my personal number — the agency schedules the visits, and the case manager is the person to call about the time. Here&rsquo;s the office number.&rdquo; (b) He writes both notes tonight, in order, with the times, and sends them before he sleeps — a note a day late is a warning waiting to happen. (c) The parent&rsquo;s request, and the fact that two notes slipped a day — the supervisor needs to hear both, early, while they are small.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: First 90 days</h4>
+    <ul class="checklist">
+      <li>Notes sent the same day, every time</li>
+      <li>Mileage log kept from day one</li>
+      <li>Insurance current</li>
+      <li>Supervision attended, with the hard things named</li>
+      <li>Boundaries held (no personal number, no gifts, no promises)</li>
+    </ul>
+    <p>Day 90 review date: ___. What I want to ask for at day 90: ___.</p>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="6">Mark Lesson 6 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 5</button><button data-next>Next: Lesson 7 →</button></div>
+</section>
+
+<!-- LESSON 7 -->
+<section class="unit" id="u7" data-title="Lesson 7 — The money">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 7</span><span class="badge">25 minutes</span></div>
+    <h2>The money</h2>
+    <p class="lede">Entry pay is honest pay for honest work, and it is not the whole story. The story is the hours, the benefits, and the step after this one.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">7.1</span>The pay, worked out properly</h3>
+  <p>Pay is quoted by the hour, so work it out by the week, the month, and the year — and always by the same method. A week is the hours times the rate. A year is the week times 52. A month is the year divided by 12. A part-time role at $18 an hour for 20 hours a week is $360 a week, $18,720 a year, and $1,560 a month. At $21 an hour for 40 hours a week, that is $840 a week, $43,680 a year, and $3,640 a month. The rate rose by $3 an hour. The hours doubled — and the hours were the bigger raise.</p>
+  <h3 class="lesson"><span class="lno">7.2</span>The hours</h3>
+  <p>Entry roles are often part-time at first — 20 or 25 hours a week — because the visits are scattered across the day and the agency builds the schedule around the families, not around you. Part-time is not a punishment. It is how the work starts, and it is the reason the first six months are a bridge, not a destination. The question to ask in the interview is not only the rate. It is how many hours, and when the full-time role opens.</p>
+  <h3 class="lesson"><span class="lno">7.3</span>Benefits</h3>
+  <p>Part-time roles rarely carry health insurance or paid time off. Full-time roles usually do. That is a real difference in the money, and it is part of why the step to full-time matters more than a dollar on the hourly rate. Ask what the benefits are, and when they start — and count them when you compare two offers.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s money</h4>
+    <p>Tasha&rsquo;s first six months were part-time: $18 an hour, 20 hours a week, $360 a week, $1,560 a month, $9,360 for the six months. Her second six months were full-time as a family specialist: $21 an hour, 40 hours a week, $840 a week, $3,640 a month, $21,840 for the six months. Her first year totaled $31,200. The rate rose by $3 an hour. The hours doubled. The hours were the bigger raise.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 7 — Devon&rsquo;s money</h4>
+    <p>Devon&rsquo;s first six months are part-time as a case aide: $18 an hour, 25 hours a week. His second six months are full-time as a family specialist: $20 an hour, 40 hours a week. In writing: (a) Devon&rsquo;s weekly, monthly, and six-month figures for step 1, (b) the same for step 2, (c) his year-1 total, and (d) the bigger raise — the rate or the hours — and by how much a week.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $18 × 25 = $450 a week; $450 × 52 = $23,400 a year; $23,400 ÷ 12 = $1,950 a month; 26 weeks × $450 = $11,700 for the six months. (b) $20 × 40 = $800 a week; $800 × 52 = $41,600 a year; $41,600 ÷ 12 = about $3,467 a month; 26 weeks × $800 = $20,800 for the six months. (c) $11,700 + $20,800 = $32,500. (d) The hours: the rate rose $2 an hour, which is $80 a week at 40 hours, but the hours rose from 25 to 40 — 15 more hours a week — which at $18 an hour is $270 a week. The hours were worth more than three times the rate rise.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My money</h4>
+    <table><thead><tr><th>Figure</th><th>Your number</th><th>How it was worked out</th></tr></thead><tbody>
+      <tr><td>Step 1 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Step 2 (role, rate, hours, weekly, monthly, six months)</td><td></td><td></td></tr>
+      <tr><td>Year-1 total</td><td></td><td></td></tr>
+      <tr><td>Benefits (step 1, step 2)</td><td></td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="7">Mark Lesson 7 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 6</button><button data-next>Next: Lesson 8 →</button></div>
+</section>
+
+<!-- LESSON 8 -->
+<section class="unit" id="u8" data-title="Lesson 8 — The next step: from entry role to case manager">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Lesson 8</span><span class="badge">20 minutes</span></div>
+    <h2>The next step: from entry role to case manager</h2>
+    <p class="lede">The entry role is not the career. It is the door. The career is the two-year plan on the other side of it.</p>
+  </div>
+  <h3 class="lesson"><span class="lno">8.1</span>What a case manager is</h3>
+  <p>A case manager carries a caseload of families: assessing needs, writing the plan, coordinating services, going to court, and documenting everything. It is full-time, salaried, and it needs a bachelor&rsquo;s degree — usually in social work, psychology, or a related field — plus experience. The experience is what the entry role gives you. The degree is what you add next.</p>
+  <h3 class="lesson"><span class="lno">8.2</span>The two-year plan</h3>
+  <p>Year one is the entry role and the move to full-time — the subject of this course. Year two is two things at once: the full-time role, and the degree. A bachelor&rsquo;s degree takes four years full-time, but many people in this field finish it part-time while working — two courses a semester, online or in the evening, paid for in part by tuition help if the agency offers it. The plan is not &ldquo;go back to school.&rdquo; The plan is &ldquo;work full-time, study part-time, and in two years have the degree and the experience together.&rdquo;</p>
+  <h3 class="lesson"><span class="lno">8.3</span>The decision, in writing</h3>
+  <p>Write the plan down: the role you start in, the date you will ask for full-time, the degree program you will apply to, and the date you will apply. A plan that lives in your head is a wish. A plan with dates is a career.</p>
+  <div class="example">
+    <h4>Worked example: Tasha&rsquo;s two-year plan</h4>
+    <p>Tasha&rsquo;s year one ended as a full-time family specialist at $21 an hour. Her year two is the same role, full-time, plus two courses a semester toward a bachelor&rsquo;s degree in social work — online, in the evenings, with the agency&rsquo;s tuition help covering part of the cost. Her target: the degree and two years of experience together, and then a case manager application. She wrote the dates down: full-time from month 7, first course in the fall, degree application by the spring.</p>
+  </div>
+  <div class="exercise">
+    <h4>Exercise 8 — Devon&rsquo;s two-year plan</h4>
+    <p>Devon&rsquo;s year one ends as a full-time family specialist at $20 an hour. He has no degree. In writing: (a) Devon&rsquo;s year-1 total, (b) his two-year plan in four dated lines, and (c) the one question Devon asks his supervisor before he applies to a degree program.</p>
+    <details class="answer"><summary>Show model answer</summary>
+      <p>Model answer: (a) $11,700 + $20,800 = $32,500. (b) Full-time family specialist from month 7, at $20 an hour. Two courses a semester toward a bachelor&rsquo;s degree, starting in the fall. Degree application in by the spring. Case manager application when the degree and two years of experience are both in hand. (c) &ldquo;Does the agency offer tuition help, and does it count my experience here toward the case manager role?&rdquo; — because the answer changes both the cost of the degree and the speed of the plan.</p>
+    </details>
+  </div>
+  <div class="template-box">
+    <h4>Template: My two-year plan</h4>
+    <table><thead><tr><th>Item</th><th>Your date or answer</th></tr></thead><tbody>
+      <tr><td>My starting role</td><td></td></tr>
+      <tr><td>Date I ask for full-time</td><td></td></tr>
+      <tr><td>Degree program I will apply to</td><td></td></tr>
+      <tr><td>Date I apply</td><td></td></tr>
+      <tr><td>Tuition help (does the agency offer it?)</td><td></td></tr>
+      <tr><td>Case manager application (when?)</td><td></td></tr>
+    </tbody></table>
+  </div>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="8">Mark Lesson 8 as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 7</button><button data-next>Next: Glossary + About →</button></div>
+</section>
+
+<!-- GLOSSARY + ABOUT -->
+<section class="unit" id="u9" data-title="Glossary + About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge navy">Reference</span><span class="badge">Glossary</span><span class="badge">About</span></div>
+    <h2>Glossary + About</h2>
+    <p class="lede">The words this course uses, in plain language — and who teaches it.</p>
+  </div>
+  <dl class="gloss">
+    <dt>Background check</dt><dd>the check an agency runs before hiring: criminal history and, for child-serving roles, child abuse and neglect registry checks. Rules vary by agency and state.</dd>
+    <dt>Case aide</dt><dd>an entry role supporting a case manager: transport, documents, supervised visits, sitting with a child.</dd>
+    <dt>Case manager</dt><dd>the full-time, salaried role carrying a caseload of families; needs a bachelor&rsquo;s degree and experience.</dd>
+    <dt>Family specialist</dt><dd>a full-time role working directly with a family over weeks and months: home visits, parenting support, documentation.</dd>
+    <dt>Parent aide</dt><dd>a role working one-to-one with a parent, usually in the home, on routines and skills.</dd>
+    <dt>Supervised visit</dt><dd>a visit between a parent and a child that a worker attends, watches, and documents.</dd>
+    <dt>Visitation and transport worker</dt><dd>the role that drives a child to and from a visit and is present during the visit.</dd>
+    <dt>WorkOne</dt><dd>Indiana&rsquo;s workforce system: the local workforce office, which lists jobs and helps with applications at no cost.</dd>
+  </dl>
+  <h3 class="lesson">About this course</h3>
+  <p>Starting a Career in Human Services is a course of Ledger Wren Online Academy, under the Workplace &amp; Organizational Compliance pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own career.</p>
+  <h3 class="lesson">Instructor</h3>
+  <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
+  <p class="small">Starting a Career in Human Services · Ledger Wren Online Academy · First edition · Planned price: $59 · Certificate of completion only. All cases are fictional. Not legal advice.</p>
+  <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
+  <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>
+</section>
+
+</main>
+</div>
+<script>
+var KEY = 'lw-human-services-career-progress';
+var sections = [
+  {id:'u0', label:'Overview', sub:'Start here'},
+  {id:'u1', label:'Lesson 1 — The roles, honestly', sub:'20 minutes'},
+  {id:'u2', label:'Lesson 2 — What you need before you apply', sub:'25 minutes'},
+  {id:'u3', label:'Lesson 3 — Where the jobs are', sub:'25 minutes'},
+  {id:'u4', label:'Lesson 4 — The application', sub:'30 minutes'},
+  {id:'u5', label:'Lesson 5 — The interview', sub:'30 minutes'},
+  {id:'u6', label:'Lesson 6 — The first 90 days', sub:'25 minutes'},
+  {id:'u7', label:'Lesson 7 — The money', sub:'25 minutes'},
+  {id:'u8', label:'Lesson 8 — The next step: from entry role to case manager', sub:'20 minutes'},
+  {id:'u9', label:'Glossary + About', sub:'Reference'}
+];
+var current = 0;
+var done = {};
+try { var raw = localStorage.getItem(KEY); if(raw){ done = JSON.parse(raw) || {}; } } catch(e){ done = {}; }
+var nav = document.getElementById('unitNav');
+function buildNav(){
+  nav.innerHTML = '';
+  sections.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="num">'+(i===0?'Start':(i===9?'Ref':i))+'</span><span>'+s.label+'<span class="hrs">'+s.sub+'</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    if(i===current) b.classList.add('active');
+    if(done[i]) b.classList.add('is-done');
+    b.addEventListener('click', function(){ show(i); });
+    nav.appendChild(b);
+  });
+  updateProgress();
+  updateMarkButtons();
+}
+function updateProgress(){
+  var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+  var pct = Math.round(count / sections.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' of ' + sections.length + ' sections';
+}
+function updateMarkButtons(){
+  var labels = ['Mark Overview as read','Mark Lesson 1 as read','Mark Lesson 2 as read','Mark Lesson 3 as read','Mark Lesson 4 as read','Mark Lesson 5 as read','Mark Lesson 6 as read','Mark Lesson 7 as read','Mark Lesson 8 as read','Mark Glossary + About as read'];
+  document.querySelectorAll('.mark-btn').forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    if(done[idx]){ btn.textContent = '✓ Read — tap to undo'; btn.classList.add('done-state'); }
+    else { btn.textContent = labels[idx]; btn.classList.remove('done-state'); }
+  });
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} }
+function show(i){
+  current = i;
+  document.querySelectorAll('section.unit').forEach(function(el, idx){ el.classList.toggle('visible', idx===i); });
+  buildNav();
+  window.scrollTo({top:0, behavior:'smooth'});
+  var main = document.getElementById('mainCol'); if(main) main.scrollTop = 0;
+}
+document.querySelectorAll('.mark-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var idx = parseInt(btn.getAttribute('data-section'),10);
+    done[idx] = !done[idx]; if(!done[idx]) delete done[idx];
+    save(); buildNav();
+  });
+});
+document.querySelectorAll('section.unit').forEach(function(sec, idx){
+  var prev = sec.querySelector('[data-prev]');
+  var next = sec.querySelector('[data-next]');
+  if(prev && !prev.disabled) prev.addEventListener('click', function(){ if(idx>0) show(idx-1); });
+  if(next && !next.disabled) next.addEventListener('click', function(){ if(idx<sections.length-1) show(idx+1); });
+});
+buildNav();
+</script>
+</body>
+</html>

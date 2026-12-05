@@ -1,0 +1,956 @@
+<!doctype html>
+<!-- Reading the Numbers — Ledger Wren Online Academy, First edition (built 2026-11-30) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Reading the Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  figure.chart{margin:18px 0}
+  figure.chart img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  figure.chart figcaption{font-size:.86rem;color:var(--ink2);margin-top:8px}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Reading the Numbers</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Training progress</span><span id="progressText">0 of 10 sections (overview + 9 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study training: there is no graded completion and no certificate. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Training modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about four hours.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this training works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Training</span><span class="badge">9 modules</span><span class="badge">Self-paced</span><span class="badge">Free</span><span class="badge occ">Free course preview</span></div>
+    <h2>Reading the Numbers</h2>
+    <p class="subtitle">Nonprofit finance for executive directors, board treasurers and board members</p>
+    <p class="lede">A working training built on one organization&rsquo;s year. You will read its statements, find what they do and do not say, and practice the questions that turn a financial report into a decision.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Nine modules, each with worked examples and exercises.<br>
+    One case organization carried all the way through, so every idea lands on the same set of numbers.<br>
+    Answers to every exercise, a glossary, and a financial calendar you can put straight to work.<br>
+    Charts and decision flowcharts you may reuse in your own board packet.</p>
+  </div>
+
+  <p><em>Northgate Community Services is invented. Its figures were built for teaching and describe no real organization. Any resemblance to a real nonprofit&rsquo;s numbers is coincidence.</em></p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice; confirm anything consequential with your accountant.</p>
+
+  <h3 class="lesson">Before you start</h3>
+
+  <h4>How to use this training</h4>
+  <p>This is not a bookkeeping course. Nobody here is going to ask you to make a journal entry. It is a training in reading — in looking at a financial report and knowing what it is telling you, what it is not, and which question to ask next.</p>
+
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>New executive directors</strong> who inherited the finances along with the job, and who has to explain them to a board.</li>
+    <li><strong>Board treasurers</strong> who said yes to the role and then discovered it came with a monthly report they are expected to interpret out loud.</li>
+    <li><strong>Board members</strong> who want to govern rather than nod, and who suspect they are missing something in the packet.</li>
+    <li><strong>Finance committee chairs</strong> who need everyone in the room reading the same numbers the same way.</li>
+  </ul>
+
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Tell the difference between money you have and money you may spend.</li>
+    <li>Explain why a surplus and a bank balance disagree, without suspecting anyone of error.</li>
+    <li>Say how many months of cash your organization holds — and say which of the four possible answers you mean.</li>
+    <li>Read a variance and know whether it is timing, volume or rate.</li>
+    <li>Ask the five questions that belong in every monthly meeting.</li>
+    <li>Recognize the handful of patterns that should worry you, early enough to matter.</li>
+  </ol>
+
+  <h4>How it is built</h4>
+  <p>Nine modules. Each opens with the idea, works it through on Northgate&rsquo;s own figures, and closes with exercises. Answers begin on the page marked Answers — work the exercise before you turn to it, because the point is the reasoning and not the number.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read Meet Northgate, then Modules 2, 3 and 5, then Module 8. That covers restricted money, accrual versus cash, reserves, and who does what — which is most of what goes wrong in a board meeting.<br>
+    <strong>THE FULL PATH</strong>, about four hours. Everything, in order, with the exercises worked. Suitable for a board retreat or a finance committee&rsquo;s first two sessions.</p>
+  </div>
+
+  <h4>A note on the numbers</h4>
+  <p>Every figure in this training reconciles. If you add the income lines you get the income total; if you walk the cash flow statement you arrive at the closing bank balance. That is deliberate — you should be able to check the arithmetic, because checking the arithmetic is the habit this training is trying to build.</p>
+
+  <h3 class="lesson">The case</h3>
+
+  <h4>Meet Northgate Community Services</h4>
+  <p>Northgate Community Services has run after-school tutoring, family support and a small food pantry in a mid-size Midwestern city since 1994. It employs 14 people. It is neither failing nor thriving, which is what makes it useful: almost everything you will meet in a real board packet is somewhere in its numbers.</p>
+
+  <div class="outcomes">
+    <h4>The conversation this training exists to settle</h4>
+    <p>At the November board meeting the treasurer reports, correctly, that Northgate has $310,000 in the bank.<br>
+    In the same meeting the executive director says Northgate cannot afford a 3% raise for staff, which would cost about $18,720 a year.<br>
+    A board member asks how both of those can be true.<br>
+    Nobody in the room can answer, and the meeting moves on. By the end of Module 5 you will be able to answer it in two sentences.</p>
+  </div>
+
+  <h4>The year just finished</h4>
+  <p>Northgate&rsquo;s fiscal year ends in December. Here is FY2026 as the board received it.</p>
+  <table>
+    <tr><th>Income</th><th class="num">Amount</th><th class="num">Share</th></tr>
+    <tr><td>County after-school contract</td><td class="num">$420,000</td><td class="num">51.2%</td></tr>
+    <tr><td>State family support grant</td><td class="num">$180,000</td><td class="num">22.0%</td></tr>
+    <tr><td>Foundation grants (restricted)</td><td class="num">$95,000</td><td class="num">11.6%</td></tr>
+    <tr><td>Individual donations</td><td class="num">$62,000</td><td class="num">7.6%</td></tr>
+    <tr><td>Special event, net</td><td class="num">$28,000</td><td class="num">3.4%</td></tr>
+    <tr><td>Program fees</td><td class="num">$15,000</td><td class="num">1.8%</td></tr>
+    <tr><td>Building rental</td><td class="num">$18,000</td><td class="num">2.2%</td></tr>
+    <tr><td>Interest</td><td class="num">$2,000</td><td class="num">0.2%</td></tr>
+    <tr class="total"><td>Total income</td><td class="num">$820,000</td><td class="num">100.0%</td></tr>
+  </table>
+
+  <figure class="chart">
+    <img src="../images/image1.png" alt="Bar chart of Northgate's income: two contracts are 73% of all income — county after-school contract $420,000, state family support grant $180,000, foundation grants (restricted) $95,000, individual donations $62,000, special event net $28,000, building rental $18,000, program fees $15,000, interest $2,000.">
+    <figcaption>Two contracts are 73% of all income.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Expenses</th><th class="num">Amount</th><th class="num">Share</th></tr>
+    <tr><td>Salaries and wages</td><td class="num">$520,000</td><td class="num">63.0%</td></tr>
+    <tr><td>Payroll taxes and benefits</td><td class="num">$104,000</td><td class="num">12.6%</td></tr>
+    <tr><td>Occupancy</td><td class="num">$68,000</td><td class="num">8.2%</td></tr>
+    <tr><td>Program supplies</td><td class="num">$41,000</td><td class="num">5.0%</td></tr>
+    <tr><td>Professional fees</td><td class="num">$22,000</td><td class="num">2.7%</td></tr>
+    <tr><td>Insurance</td><td class="num">$19,000</td><td class="num">2.3%</td></tr>
+    <tr><td>Technology</td><td class="num">$17,000</td><td class="num">2.1%</td></tr>
+    <tr><td>Travel and training</td><td class="num">$12,000</td><td class="num">1.5%</td></tr>
+    <tr><td>Marketing and communications</td><td class="num">$9,000</td><td class="num">1.1%</td></tr>
+    <tr><td>Depreciation</td><td class="num">$14,000</td><td class="num">1.7%</td></tr>
+    <tr class="total"><td>Total expenses</td><td class="num">$826,000</td><td class="num">100.0%</td></tr>
+  </table>
+
+  <figure class="chart">
+    <img src="../images/image2.png" alt="Bar chart of Northgate's expenses: people are 76% of the cost base ($624,000 of $826,000) — salaries and wages $520,000, payroll taxes and benefits $104,000, occupancy $68,000, program supplies $41,000, professional fees $22,000, insurance $19,000, technology $17,000, depreciation $14,000, travel and training $12,000, marketing and communications $9,000.">
+    <figcaption>People are 76% of the cost base ($624,000 of $826,000).</figcaption>
+  </figure>
+
+  <p><strong>Net result for the year: $-6,000</strong></p>
+
+  <p>A deficit of six thousand dollars on a budget of over eight hundred thousand. Less than one percent. On its own it tells you almost nothing, which is the first lesson: a single year&rsquo;s net result is the least informative number on the page.</p>
+
+  <p><em>Concentration is the thing to notice first, not the totals.</em></p>
+
+  <p>Two contracts supply 73% of all income. That is not a failing — it is how most human-services nonprofits are funded — but it means Northgate&rsquo;s revenue is decided largely by two other organizations&rsquo; referral decisions, and neither of them is in the room when the board sets a budget.</p>
+
+  <p><em>People are 76% of the cost base. Module 4 is about what follows from that.</em></p>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Why nonprofit finance is different">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Why nonprofit finance is different</h2>
+    <p class="lede">Most financial intuition is built on businesses. Much of it transfers. The parts that do not are where boards get into trouble, so it is worth being precise about them.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>There is no owner, so capital has to be earned or given</h3>
+  <p>A business that needs money can sell a share of itself. Northgate cannot. Nobody owns it, and no one can be given a claim on its future earnings. That leaves three sources of capital for anything beyond day-to-day operations:</p>
+  <ol>
+    <li>A surplus the organization generated in an earlier year.</li>
+    <li>A grant given specifically for that purpose.</li>
+    <li>Money raised directly from donors — an appeal, an event, or a capital campaign.</li>
+  </ol>
+  <p>Fundraising is the one of the three that does not depend on a funder&rsquo;s decision, which is why it carries weight out of proportion to its size in the accounts. At Northgate it is $62,000 of individual giving plus $28,000 net from the event: $90,000, or 11% of income, and the only part of that income the board can act on directly.</p>
+
+  <div class="warnbox">
+    <h4>Why this matters for how you read a surplus</h4>
+    <p>A surplus is not evidence that an organization charged too much or spent too little.<br>
+    Earned surplus and donated money together are the only way a nonprofit funds its own future — the roof, the reserve, the first six months of a new program before it earns anything.<br>
+    An organization that runs at exactly break-even every year is not being prudent. It is being fragile.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2</span>Money arrives with conditions attached</h3>
+  <p>In a business, revenue is revenue. In a nonprofit, a dollar can arrive with a legal condition on what it may be spent on, and that condition survives any emergency. Module 2 is entirely about this, because it is the single most common source of confusion in a board meeting.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>The payer is usually not the person served</h3>
+  <p>Northgate&rsquo;s largest funder is a county government. The county is not the family in the tutoring program. This splits the usual feedback loop in two: satisfaction is measured in one place and payment arrives from another, and the two can move in opposite directions for years. A program can be loved by families and cut by a contract, or funded generously and serving almost nobody.</p>
+
+  <h3 class="lesson"><span class="lno">4</span>The accounts are public</h3>
+  <p>Form 990 is a public document. Anyone — a funder, a journalist, a disgruntled former employee, a board candidate — can read what the organization spent and what its highest-paid people earned. Boards sometimes discover this at the worst possible moment. Assume every financial decision will eventually be read by a stranger with no context.</p>
+
+  <h3 class="lesson"><span class="lno">5</span>The ratios funders use are rough instruments</h3>
+  <p>You will be asked what percentage of your spending goes to programs. Northgate&rsquo;s answer depends entirely on how it allocates the executive director&rsquo;s time, the building, and the technology that program staff use all day. The number is real, and it is also a product of allocation choices that reasonable people make differently. Report it, defend the method behind it, and do not reorganize the budget to improve it.</p>
+
+  <div class="exercise">
+    <h4>Exercise 1</h4>
+    <p><strong>1.1</strong>&nbsp; Northgate&rsquo;s board is asked by a funder for its &lsquo;program expense ratio.&rsquo; Using the expense table on page 3, name three lines whose allocation between program and administration is genuinely a judgment call, and say what would make each one more or less program.<br>
+    <strong>1.2</strong>&nbsp; A board member proposes that Northgate should aim to break even exactly every year, &lsquo;because we are a nonprofit and surpluses look bad to funders.&rsquo; Give two reasons this is a bad target, using the three sources of capital above.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Restricted and unrestricted money">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Restricted and unrestricted money</h2>
+    <p class="lede">This is the idea that most often makes a board think the finance staff have made a mistake. They have not. Two numbers that look contradictory are usually both correct, and the distinction below is why.</p>
+  </div>
+
+  <h3 class="lesson">The worked example: Northgate&rsquo;s literacy grant</h3>
+  <p>Northgate holds a grant from the Calder Foundation of $95,000 for expanding after-school literacy tutoring. During FY2026 it spent $23,000 of it. $72,000 is unspent at year end, and a report is due 90 days after the fiscal year ends.</p>
+
+  <table>
+    <tr><th>The grant</th><th class="num">Amount</th></tr>
+    <tr><td>Awarded</td><td class="num">$95,000</td></tr>
+    <tr><td>Spent in FY2026 on qualifying costs</td><td class="num">$23,000</td></tr>
+    <tr class="total"><td>Unspent and still restricted at year end</td><td class="num">$72,000</td></tr>
+  </table>
+
+  <p>So of the $310,000 sitting in Northgate&rsquo;s bank account, $72,000 is this grant. It is in the same account as everything else. It will clear a payroll if someone writes the check. And spending it on payroll would be a breach of the grant agreement, recoverable by the funder, reportable, and the kind of thing that ends a funding relationship and sometimes a job.</p>
+
+  <figure class="chart">
+    <img src="../images/image3.png" alt="Decision flowchart: Is this money restricted? Did whoever gave it attach a condition on what it may be spent for, or on when it may be used? If no, it is unrestricted — spend on anything within the mission, nobody's permission required. If yes, who attached it? The donor or funder set it: donor-restricted — cannot be redirected, counted as released when the qualifying expense happens. The board set it itself: board-designated — still restricted in the accounts, the board can undesignate it by a vote. Below: why the distinction decides what you can do — of Northgate's $310,000 in the bank, $72,000 is donor-restricted and $100,000 is board-designated, so only $138,000 could cover a payroll gap without a decision being made first.">
+    <figcaption>Is this money restricted? The flowchart for Exercise 2.1.</figcaption>
+  </figure>
+
+  <h3 class="lesson">The subtraction that does not work</h3>
+  <p>Here is a mistake that looks like careful analysis, and that this training would rather you never make. A board member reasons:</p>
+
+  <blockquote>&ldquo;Net income was $-6,000. Inside it is $23,000 of restricted grant revenue. So unrestricted operations really lost $29,000.&rdquo;</blockquote>
+
+  <p>It is wrong, and the reason is worth understanding properly. Restricted grant revenue is generally recognized as released from restriction when the qualifying expense is incurred. Northgate recognized $23,000 of grant revenue precisely because it spent $23,000 on literacy tutoring. Both sides are in the same statement. Remove the revenue but leave the expense and you have counted the burden twice.</p>
+
+  <p>The honest version of the question is: how much of our cost base is covered by money we control, and what happens when a restricted grant ends? That takes a reconciliation of grant revenue, qualifying expenses and releases — which is a real piece of work and a good first assignment for a new finance committee.</p>
+
+  <div class="exercise">
+    <h4>Exercise 2</h4>
+    <p><strong>2.1</strong>&nbsp; The board wants to undesignate $50,000 of the $100,000 reserve to cover a cash gap. Using the flowchart, say whether it may, and what it would have to do.<br>
+    <strong>2.2</strong>&nbsp; A donor sends $5,000 with a note saying &lsquo;for the food pantry.&rsquo; The pantry&rsquo;s costs for the year are already fully covered by another grant. Is the gift restricted? What are Northgate&rsquo;s options?<br>
+    <strong>2.3</strong>&nbsp; In one sentence each, explain to a new board member the difference between donor-restricted and board-designated, and why only one of them is really a constraint.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: Accrual and cash">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Accrual and cash</h2>
+    <p class="lede">Two documents describe the same year and disagree. Neither is wrong. Until a board understands why, every month contains an argument that nobody can win.</p>
+  </div>
+
+  <h3 class="lesson">What accrual means in practice</h3>
+  <p>Northgate records revenue when it delivers the service, not when the money arrives. Its county contract pays roughly 45 days after the month of service. So at any moment, about six weeks of county work — around $52,500 — has been earned, recorded as revenue, and not yet received. Add the state grant and Northgate is owed $78,000 at year end.</p>
+
+  <figure class="chart">
+    <img src="../images/image4.png" alt="Diagram: where one dollar shows up, and when. The same dollar touches all three statements at different moments. Step 1, service delivered; step 2, invoice sent; step 3, payment arrives. Statement of Activity: nothing yet at step 1, revenue recorded here at step 2, nothing — it was counted at step 2 — at step 3. Balance sheet: nothing yet at step 1, receivable goes up at step 2, receivable down, cash up at step 3. Statement of Cash Flows: nothing yet at steps 1 and 2, cash arrives here at step 3. An accrual statement answers step 2. A bank balance answers step 3. Neither is wrong, and they will not agree.">
+    <figcaption>Where one dollar shows up, and when.</figcaption>
+  </figure>
+
+  <h3 class="lesson">Northgate&rsquo;s cash flow statement, walked</h3>
+  <p>This is the statement boards skip, and it is the one that answers the question they actually have.</p>
+
+  <table>
+    <tr><th>Statement of Cash Flows, FY2026</th><th class="num">Amount</th></tr>
+    <tr><td>Net income</td><td class="num">$-6,000</td></tr>
+    <tr><td>Add back depreciation (non-cash)</td><td class="num">$14,000</td></tr>
+    <tr><td>Increase in receivables</td><td class="num">$-12,000</td></tr>
+    <tr><td>Increase in accounts payable</td><td class="num">$3,000</td></tr>
+    <tr class="total"><td>Net cash from operations</td><td class="num">$-1,000</td></tr>
+    <tr><td>Capital expenditure (new van)</td><td class="num">$-22,000</td></tr>
+    <tr class="total"><td>Net change in cash</td><td class="num">$-23,000</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Reconciling to the bank</th><th class="num">Amount</th></tr>
+    <tr><td>Cash at the start of the year</td><td class="num">$333,000</td></tr>
+    <tr><td>Net change in cash</td><td class="num">$-23,000</td></tr>
+    <tr class="total"><td>Cash at the end of the year</td><td class="num">$310,000</td></tr>
+  </table>
+
+  <h3 class="lesson">Read it one line at a time</h3>
+  <ul>
+    <li><strong>Net income</strong> — Northgate lost $6,000 on an accrual basis. That is the starting point, not the conclusion.</li>
+    <li><strong>Depreciation</strong> — $14,000 was charged against the year but no money left the building. The van bought three years ago is being expensed a slice at a time. Add it back.</li>
+    <li><strong>Receivables</strong> — Northgate is owed $12,000 more than it was a year ago. It earned that money and recorded it as revenue; it does not have it. Cash is lower than profit by exactly that much.</li>
+    <li><strong>Net cash from operations</strong> — Operations consumed $1,000 of cash across the whole year — essentially flat, despite the $6,000 accrual loss.</li>
+    <li><strong>Capital expenditure</strong> — A new van. Real money, out the door, and it appears nowhere in the $6,000 net result — only the depreciation does.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>The sentence worth memorizing</h4>
+    <p>Profit is an opinion about which year a transaction belongs to. Cash is a fact about what is in the account.<br>
+    A board that only reads the accrual statement will be surprised by a cash crisis. A board that only reads the bank balance will be surprised by a deficit. Both happen, and both are avoidable.</p>
+  </div>
+
+  <h3 class="lesson">The year the annual statement cannot show you</h3>
+  <p><em>Twelve bank balances. The annual statement reports the first and the last.</em></p>
+  <p>Northgate&rsquo;s low point was $271,000 in August — and once you take out restricted and designated money, the genuinely available balance that month was under $100,000, against a payroll of roughly $52,000 a month. Nothing in the annual accounts shows this. A twelve-month cash forecast would have shown it in advance, which is why a cash forecast is a different document from a cash flow statement: one reports where cash went, the other predicts where it is going.</p>
+
+  <figure class="chart">
+    <img src="../images/image5.png" alt="Line chart of Northgate's bank balance through the year, from $333,000 in January to $310,000 in December, with a low point of $271,000 in August. A dashed line marks restricted plus reserve money not available for operations. The annual statement shows none of this movement.">
+    <figcaption>The bank balance moves all year. The annual statement shows none of it.</figcaption>
+  </figure>
+
+  <div class="exercise">
+    <h4>Exercise 3</h4>
+    <p><strong>3.1</strong>&nbsp; Northgate&rsquo;s net result improves next year to a surplus of $20,000, but receivables grow by $35,000 because the county moves to 60-day payment. What happens to cash? Show the arithmetic.<br>
+    <strong>3.2</strong>&nbsp; A board member says &lsquo;we made a loss but our cash went up, so the loss cannot be real.&rsquo; Write the two-sentence reply.<br>
+    <strong>3.3</strong>&nbsp; Using the cash curve, in which month should Northgate&rsquo;s board have first asked about liquidity, and what should they have asked for?</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: Operating leverage, or why small changes hurt">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>Operating leverage, or why small changes hurt</h2>
+    <p class="lede">Northgate spends about 76 cents of every dollar on people. That single fact governs how quickly it can respond to anything.</p>
+  </div>
+
+  <p>Salaries of $520,000 plus payroll taxes and benefits of $104,000 come to $624,000 — 75.5% of total expenses. The remaining quarter is rent, insurance, supplies and technology, and most of that is contracted or fixed.</p>
+
+  <h3 class="lesson">What follows from a cost base made of people</h3>
+  <ul>
+    <li><strong>Revenue can fall faster than cost.</strong> A contract cut takes effect the month it is signed. Reducing staff takes notice periods, accrued leave payouts, and a decision nobody wants to make in December.</li>
+    <li><strong>Small percentage changes are large dollar changes.</strong> A three percent raise across the organization costs $18,720 a year — more than three times Northgate&rsquo;s entire annual deficit.</li>
+    <li><strong>Efficiency gains are limited.</strong> You cannot tutor more children with fewer tutors. Where a business finds margin in automation, a service organization mostly finds it in caseload, which is the same thing as quality.</li>
+    <li><strong>Growth consumes cash before it produces it.</strong> New staff are paid from the first month; the contract that funds them often pays from the third.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>The raise question, answered properly</h4>
+    <p>A 3% raise costs about $18,720 a year.<br>
+    Northgate has $138,000 of genuinely unrestricted cash, so it could write the checks.<br>
+    But the raise is permanent and the cash is not. Paying for a recurring cost out of a one-time balance is how an organization converts a reserve into a structural deficit, quietly, over about three years.<br>
+    The honest answer is not &lsquo;no.&rsquo; It is: name the recurring income that will cover it, or name what comes out to make room.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 4</h4>
+    <p><strong>4.1</strong>&nbsp; Northgate&rsquo;s county contract is cut by 10% effective next month. Calculate the annual revenue loss, then say how much of Northgate&rsquo;s cost base could realistically be reduced within 90 days, and why.<br>
+    <strong>4.2</strong>&nbsp; The executive director proposes adding two staff to win a new contract worth more than their combined cost. Name three cash questions the board should ask before approving it.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: What a reserve actually measures">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>What a reserve actually measures</h2>
+    <p class="lede">Ask four people at a board table how many months of cash the organization holds and you can get four different answers, all of them arithmetically correct. This module is about saying which one you mean.</p>
+  </div>
+
+  <h3 class="lesson">The same organization, four true answers</h3>
+  <table>
+    <tr><th>What you count as available</th><th class="num">Amount</th><th class="num">Months</th></tr>
+    <tr><td>Cash plus money owed to us</td><td class="num">$388,000</td><td class="num">5.6</td></tr>
+    <tr><td>Cash in the bank</td><td class="num">$310,000</td><td class="num">4.5</td></tr>
+    <tr><td>Less donor-restricted</td><td class="num">$238,000</td><td class="num">3.5</td></tr>
+    <tr class="total"><td>Less the board&rsquo;s own reserve</td><td class="num">$138,000</td><td class="num">2.0</td></tr>
+  </table>
+  <p>Every row divides by the same $68,833 of monthly spending. Only the numerator changes, and it moves the answer from 5.6 months to 2.0. A treasurer quoting the first and an executive director quoting the last will appear to be describing different organizations.</p>
+
+  <figure class="chart">
+    <img src="../images/image6.png" alt="Bar chart: four true answers to 'how many months do we hold?' Cash plus money owed to us $388,000 is 5.6 months; cash in the bank $310,000 is 4.5 months; less donor-restricted $238,000 is 3.5 months; less the board's own reserve $138,000 is 2.0 months. Every row divides by the same $68,833 of monthly spending.">
+    <figcaption>Four true answers to &ldquo;how many months do we hold?&rdquo;</figcaption>
+  </figure>
+
+  <h3 class="lesson">So answer the board member from page 3</h3>
+  <div class="warnbox">
+    <h4>Both statements were true</h4>
+    <p>Northgate has $310,000 in the bank. $72,000 of it belongs to a grant, and $100,000 is the reserve the board itself set aside, which leaves $138,000 — two months of operating cost — free to spend on anything.<br>
+    A 3% raise would cost $18,720 every year from now on, and nothing in the current income picture has grown to pay for it.<br>
+    That is the whole answer, and it took two sentences.</p>
+  </div>
+
+  <h3 class="lesson">Writing a reserve policy that survives contact with a board</h3>
+  <p>A policy that says &lsquo;the organization will maintain adequate reserves&rsquo; is not a policy. A usable one answers four questions in writing:</p>
+  <ol>
+    <li><strong>Definition.</strong> What counts in the numerator — cash only, or cash plus receivables? Unrestricted only, or including designations?</li>
+    <li><strong>Denominator.</strong> Months of what — budgeted spending or actual? Total expenses, or only the costs that would continue if programs stopped?</li>
+    <li><strong>Target.</strong> A number, with a date by which it will be reached, and the specific source of the money that will get it there.</li>
+    <li><strong>Use.</strong> What circumstances permit a draw, who approves it, and how it gets replenished.</li>
+  </ol>
+
+  <div class="exercise">
+    <h4>Exercise 5</h4>
+    <p><strong>5.1</strong>&nbsp; Write Northgate a one-paragraph reserve policy that answers all four questions. Use its actual figures.<br>
+    <strong>5.2</strong>&nbsp; Northgate&rsquo;s treasurer tells a funder the organization holds &lsquo;four and a half months of reserves.&rsquo; Is this defensible? What would you add?<br>
+    <strong>5.3</strong>&nbsp; If the board wants six months of genuinely unrestricted cash, how much more does Northgate need, and name a realistic way to get there within three years.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: Budget, forecast and variance">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span></div>
+    <h2>Budget, forecast and variance</h2>
+    <p class="lede">A budget is a decision. A forecast is a prediction. A variance is a question. Most board packets confuse all three, and the confusion is why variance discussion so often goes nowhere.</p>
+  </div>
+
+  <h3 class="lesson">The three documents and what each is for</h3>
+  <ul>
+    <li><strong>Budget.</strong> What the board authorized. It is fixed once approved, because its job is to be the reference point. A budget that gets quietly revised during the year cannot tell you anything.</li>
+    <li><strong>Forecast.</strong> What management now expects, given what has actually happened. It changes as often as reality does, and it is the only one of the three that can tell you where the year is heading.</li>
+    <li><strong>Variance.</strong> The gap between the two, which is a prompt to investigate and not a verdict on anyone.</li>
+  </ul>
+
+  <h3 class="lesson">Northgate&rsquo;s year against its budget</h3>
+  <table>
+    <tr><th>FY2026</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Variance</th></tr>
+    <tr><td>Income</td><td class="num">$845,000</td><td class="num">$820,000</td><td class="num">($25,000)</td></tr>
+    <tr><td>Expenses</td><td class="num">$838,000</td><td class="num">$826,000</td><td class="num">$12,000</td></tr>
+    <tr class="total"><td>Net result</td><td class="num">$7,000</td><td class="num">$-6,000</td><td class="num">($13,000)</td></tr>
+  </table>
+  <p>Read that carefully, because it is a trap. Northgate spent twelve thousand dollars less than it was authorized to spend, which in most reporting is written up as good news. The result still missed by thirteen thousand, because income missed by twenty-five. The favorable expense variance did not help; it mostly happened for the same reason the income did not arrive.</p>
+
+  <figure class="chart">
+    <img src="../images/image7.png" alt="Bar chart: expenses came in under budget, and the result still missed by $13,000. Income budget $845,000 against actual $820,000; expenses budget $838,000 against actual $826,000; net result budget $7,000 against actual $-6,000.">
+    <figcaption>Expenses came in under budget, and the result still missed by $13,000.</figcaption>
+  </figure>
+
+  <h3 class="lesson">The favorable variance that is not a saving</h3>
+  <div class="warnbox">
+    <h4>A line that was budgeted and never used</h4>
+    <p>Northgate budgeted $12,000 for a van replacement fund and spent nothing.<br>
+    The variance report shows $12,000 favorable.<br>
+    Nothing was saved. A planned purchase did not happen, which means it is still coming, and the van is a year older.<br>
+    A budget line that is never used is not harmless. It overstates planned spending, understates the real deficit, and trains readers to skim variances.</p>
+  </div>
+
+  <h3 class="lesson">What to ask when the result misses</h3>
+  <figure class="chart">
+    <img src="../images/image8.png" alt="Five questions in order: 1. Is the month actually finished? Billing entered, accruals posted, grant releases recorded. An unfinished month will mislead you every time. 2. Is it timing, or is it level? Will it reverse next month, or is this the new run rate? 3. Is it volume, or is it rate? Fewer units delivered, or the same units at a lower price? They call for different responses. 4. Is it one line, or many? A single line is a problem. Several moving together is a pattern. 5. Does it change the year? Reforecast before deciding. A month is not a trend, and a trend is not a crisis until the full-year number says so. Only now: what should we do about it?">
+    <figcaption>The result missed the budget. Ask these in order.</figcaption>
+  </figure>
+
+  <div class="exercise">
+    <h4>Exercise 6</h4>
+    <p><strong>6.1</strong>&nbsp; Northgate&rsquo;s program supplies line is 20% over budget in March. Work through the five questions in order and say what you would need at each step.<br>
+    <strong>6.2</strong>&nbsp; The executive director proposes moving the unspent van money to cover the supplies overspend. The board chair says &lsquo;it is all our money.&rsquo; Who is right, and what is the governance question underneath?<br>
+    <strong>6.3</strong>&nbsp; Rewrite this sentence for a board packet: &lsquo;Expenses were favorable to budget by $12,000.&rsquo;</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 7 ================= -->
+<section class="unit" id="u7" data-title="Module 7: A surplus is not a profit">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 7</span></div>
+    <h2>A surplus is not a profit</h2>
+    <p class="lede">The word &lsquo;profit&rsquo; carries a meaning that does not apply here, and the confusion it causes runs in both directions — boards that apologize for surpluses, and boards that treat a deficit as proof of mismanagement.</p>
+  </div>
+
+  <h3 class="lesson">Three years of Northgate</h3>
+  <table>
+    <tr><th>January to December</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">FY2026</th></tr>
+    <tr><td>Income</td><td class="num">$705,000</td><td class="num">$742,000</td><td class="num">$820,000</td></tr>
+    <tr><td>Expenses</td><td class="num">$668,000</td><td class="num">$751,000</td><td class="num">$826,000</td></tr>
+    <tr><td>Net result</td><td class="num">$37,000</td><td class="num">$-9,000</td><td class="num">$-6,000</td></tr>
+    <tr class="total"><td>Margin on income</td><td class="num">5.2%</td><td class="num">-1.2%</td><td class="num">-0.7%</td></tr>
+  </table>
+  <p>Income grew 16% over two years. Expenses grew 24%. That seven-point gap is the entire story, and it is a far more useful finding than the deficit itself. Northgate is not shrinking and it is not mismanaged. It grew, and its costs grew faster, so the margin that used to fund the roof and the reserve is gone.</p>
+
+  <figure class="chart">
+    <img src="../images/image9.png" alt="Bar chart: income grew 16%. Expenses grew 24%. The margin went with it. FY2024 income $705,000, expenses $668,000, margin +5.2%; FY2025 income $742,000, expenses $751,000, margin -1.2%; FY2026 income $820,000, expenses $826,000, margin -0.7%.">
+    <figcaption>Income grew 16%. Expenses grew 24%. The margin went with it.</figcaption>
+  </figure>
+
+  <div class="warnbox">
+    <h4>What a margin is for in a nonprofit</h4>
+    <p>It funds the things no funder pays for: the roof, the reserve, the database, the first six months of a new program.<br>
+    It absorbs a bad year without a layoff.<br>
+    It is the difference between choosing when to change and being told.<br>
+    An organization with no margin has not eliminated risk. It has moved the risk onto its staff and the families it serves.</p>
+  </div>
+
+  <h3 class="lesson">Which year should a budget be built on?</h3>
+  <p>Northgate&rsquo;s 2027 budget should not be built on FY2025 or FY2026 alone. FY2024 shows what the organization looks like with a margin; FY2026 shows its current scale. Build from both, and test what happens if the weaker recent pattern continues rather than assuming it reverts.</p>
+
+  <div class="exercise">
+    <h4>Exercise 7</h4>
+    <p><strong>7.1</strong>&nbsp; Using the three-year table, write the two-sentence summary you would put at the top of a board paper. No jargon.<br>
+    <strong>7.2</strong>&nbsp; A funder asks why Northgate &lsquo;ran a deficit two years running.&rsquo; Draft the honest answer in under 80 words.<br>
+    <strong>7.3</strong>&nbsp; If Northgate wanted a 3% margin on FY2026 income, what net result would that be, and name two ways to get there that do not involve cutting program staff.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 8 ================= -->
+<section class="unit" id="u8" data-title="Module 8: Who does what">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 8</span></div>
+    <h2>Who does what</h2>
+    <p class="lede">Most financial governance failures are not failures of arithmetic. They are failures of role — a board that audits instead of governing, or nods instead of either.</p>
+  </div>
+
+  <h3 class="lesson">The division of labor</h3>
+  <table>
+    <tr><th>Role</th><th>Owns</th><th>Does not own</th></tr>
+    <tr><td>Executive director</td><td>Preparing the budget, running to it, reporting honestly and early</td><td>Approving their own compensation; deciding what the board sees</td></tr>
+    <tr><td>Treasurer</td><td>Presenting the financials so the board can act; asking the first hard question</td><td>Doing the bookkeeping; being the only board member who understands the numbers</td></tr>
+    <tr><td>Finance committee</td><td>Testing assumptions between meetings; bringing the board clear recommendations</td><td>Deciding on behalf of the board; managing staff</td></tr>
+    <tr><td>Full board</td><td>Approving the budget, holding fiduciary duty, approving reserve policy and draws</td><td>Line-item management; re-deriving the staff&rsquo;s arithmetic</td></tr>
+  </table>
+
+  <div class="warnbox">
+    <h4>The treasurer&rsquo;s actual job, in one line</h4>
+    <p>Not to be the person who understands the numbers, but to be the person who makes sure everyone else does.</p>
+  </div>
+
+  <h3 class="lesson">What belongs in the monthly packet</h3>
+  <ol>
+    <li>Income and expenses against budget, with the year-to-date position and a short note on any line that moved materially.</li>
+    <li>The cash position, stated with its definition — total, restricted, designated, and free.</li>
+    <li>Receivables with their age, because a receivable over 90 days old is a different thing from one at 30.</li>
+    <li>Restricted fund balances and what remains to be spent by when.</li>
+    <li>A forecast of the full year, updated, with what changed since last month.</li>
+    <li>One page at the front saying what the board is being asked to notice or decide.</li>
+  </ol>
+
+  <h3 class="lesson">Five questions worth asking every month</h3>
+  <div class="outcomes">
+    <ol>
+      <li>How much cash do we hold that we are free to spend, and how many months is that?</li>
+      <li>What is in receivables, and how old is the oldest material item?</li>
+      <li>How much cash did operations generate this month, before capital spending?</li>
+      <li>Which single assumption in this year&rsquo;s budget is most likely to be wrong, and what would we see first if it were?</li>
+      <li>What has changed in the full-year forecast since last month, and why?</li>
+    </ol>
+  </div>
+
+  <h3 class="lesson">A financial year, month by month</h3>
+  <table>
+    <tr><th>When</th><th>What happens</th></tr>
+    <tr><td>Month 1-2</td><td>Prior year closes. Draft financials to the finance committee.</td></tr>
+    <tr><td>Month 3-4</td><td>Audit or review fieldwork. Management letter discussed by the committee, not just filed.</td></tr>
+    <tr><td>Month 5</td><td>Form 990 reviewed by the board before filing. Every member should read Part III.</td></tr>
+    <tr><td>Month 6</td><td>Mid-year forecast. First honest look at whether the budget holds.</td></tr>
+    <tr><td>Month 7-8</td><td>Reserve position reviewed against policy.</td></tr>
+    <tr><td>Month 9-10</td><td>Next year&rsquo;s budget built. Assumptions named in writing and tested by the committee.</td></tr>
+    <tr><td>Month 11</td><td>Budget approved by the board, with the two or three assumptions it depends on recorded in the minutes.</td></tr>
+    <tr><td>Month 12</td><td>Year-end close prepared. Restricted balances and reporting deadlines confirmed.</td></tr>
+  </table>
+
+  <div class="exercise">
+    <h4>Exercise 8</h4>
+    <p><strong>8.1</strong>&nbsp; Compare the six-item packet list to your own organization&rsquo;s last board packet. What is missing, and who would have to produce it?<br>
+    <strong>8.2</strong>&nbsp; Write the one-page front sheet for Northgate&rsquo;s November board meeting, given everything you now know about its year.<br>
+    <strong>8.3</strong>&nbsp; Your board has no finance committee. Draft the three-sentence case for creating one, aimed at a skeptical chair.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 9 ================= -->
+<section class="unit" id="u9" data-title="Module 9: Warning signs">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 9</span></div>
+    <h2>Warning signs</h2>
+    <p class="lede">None of these means something is wrong. Each means something is worth asking about, early, while the answer is still cheap.</p>
+  </div>
+
+  <h3 class="lesson">In the numbers</h3>
+  <ul>
+    <li>Receivables growing faster than income. The organization is earning work it is not being paid for.</li>
+    <li>Operating cash flow negative while the accrual result is positive, for more than two consecutive months.</li>
+    <li>A reserve that has not grown in three years while the budget has.</li>
+    <li>Restricted cash exceeding total cash, which means restricted money has already been spent on something else.</li>
+    <li>Any line with a large favorable variance and no explanation. Favorable variances are investigated less often than unfavorable ones, which is where the real surprises hide.</li>
+    <li>A single funder above half of income, with no written plan for the month after it ends.</li>
+  </ul>
+
+  <h3 class="lesson">In the reporting</h3>
+  <ul>
+    <li>Figures that change between meetings without anyone saying they changed.</li>
+    <li>Two documents in the same packet that do not reconcile.</li>
+    <li>A budget revised mid-year so that variances disappear.</li>
+    <li>Financial statements arriving the night before the meeting.</li>
+    <li>No one asking a question for three meetings running.</li>
+  </ul>
+
+  <h3 class="lesson">In the room</h3>
+  <ul>
+    <li>The treasurer is the only board member who speaks during the financial report.</li>
+    <li>The executive director is asked to explain a variance and apologizes rather than explaining.</li>
+    <li>A decision with a recurring cost is approved on the strength of a one-time balance.</li>
+    <li>Someone says &lsquo;it is all our money.&rsquo;</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 9</h4>
+    <p><strong>9.1</strong>&nbsp; Go through the three lists above against your own organization. Mark every item you cannot answer from the last packet you received.<br>
+    <strong>9.2</strong>&nbsp; Pick the one that worries you most and write the question you will ask at the next meeting, in the words you will actually use.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u10" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Three defensible candidates: occupancy, because the building houses both program delivery and administration and the split depends on square footage or hours of use; technology, because program staff use it all day but so does the finance function; and the executive director&rsquo;s salary, which is the largest single allocation judgment in most nonprofits. Each becomes more program if allocated by staff time or space actually used in delivery, and more administrative if treated as general overhead. The method matters more than the answer, and it should be written down.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>First, a nonprofit has no other route to capital. Break-even every year means the roof, the reserve and any new program must be funded by a grant that happens to exist or not at all. Second, break-even leaves no capacity to absorb a bad year, so the first contract loss becomes a layoff. Funders who penalize surpluses are asking the organization to be fragile on their behalf.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>It may. The $100,000 is board-designated, not donor-restricted, so the board that imposed the designation can lift it. What it has to do: pass a motion at a properly constituted meeting, record the reason in the minutes, and ideally state when and how the reserve will be replenished. The constraint is procedural and reputational rather than legal — which is precisely why it should not be treated as routine.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>Yes, it is donor-restricted. The donor attached a purpose, and a purpose stated in writing binds whatever the organization&rsquo;s own view of need. Options: spend it on pantry costs and release the other grant&rsquo;s funds if that grant permits substitution; hold it for next year&rsquo;s pantry costs; or go back to the donor, explain that the pantry is funded and ask whether they would allow it to be used more broadly. The one thing Northgate may not do is quietly treat it as general income.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>Donor-restricted means someone outside the organization set the condition and only they can change it. Board-designated means the board set the condition on itself and can lift it by a vote. Only the first is genuinely a constraint; the second is a promise the board has made to itself, which is worth something but is not the same thing.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>Cash falls. A $20,000 surplus less a $35,000 increase in receivables is $-15,000 before anything else — then add back depreciation of about $14,000, which brings operating cash to roughly $-1,000. The organization would be more profitable and no better off in cash, which is exactly the situation boards find hardest to believe.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>&ldquo;The loss is real: we earned less than we spent, measured in the year the work was done. Cash went up for a separate reason — we collected money billed in earlier months and charged depreciation that took no cash out — and neither of those repeats.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>June or July at the latest, when the balance had already fallen from its January level and the summer trough was ahead. What to ask for: a twelve-month cash forecast, the restricted and designated split so the genuinely available balance is visible, and the aged receivables list.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>A 10% cut to a $420,000 contract is $42,000 a year, or $3,500 a month. Within 90 days, realistically very little comes out: of the $624,000 people cost, reductions require notice periods and leave payouts, and the staff being cut are the ones delivering the service the remaining contract still pays for. Non-personnel lines total about $202,000, and most of that is occupancy, insurance and depreciation, which are fixed. This is operating leverage: the revenue moves immediately and the cost base does not.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>Three cash questions: when does the contract actually pay, and how many months of salary must be funded before the first payment arrives? What is the notice period if the contract is not renewed, and who carries the staff cost in that gap? And does the margin survive full allocation — supervision, space, insurance and the finance time the contract will consume — or only direct salary?</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>A usable version: &ldquo;Northgate will hold an operating reserve of unrestricted, undesignated cash equal to three months of budgeted total expenses, currently about $206,500. The reserve excludes donor-restricted funds and receivables. The target will be reached by the end of FY2029, funded from unrestricted surplus and the annual appeal. A draw may be approved by board motion to cover a timing gap or a loss of contract income, must state the amount and the reason, and must be accompanied by a replenishment plan.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>It is arithmetically defensible and practically misleading. Four and a half months is total cash of $310,000 over monthly spending, and it includes $72,000 the organization may not spend. What to add: the definition, and the unrestricted figure of two months alongside it. A funder who later discovers the difference will not think it was a rounding choice.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.3</summary>
+    <p>Six months of unrestricted cash is about $413,000, against $138,000 today — a gap of roughly $275,000. Realistic routes: restore a 2-3% operating margin and designate it to the reserve each year; run a reserve-specific appeal to a small number of donors who will fund stability rather than programs; or recognize part of the existing $100,000 designation as already counting toward the target, which costs nothing but requires the policy to say so.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for 6.1</summary>
+    <p>1. Is March finished — are all invoices in, and has anything been coded to supplies that belongs elsewhere? 2. Timing or level — was a quarterly order placed in March that previously fell in April? 3. Volume or rate — more children served, or the same children at higher prices? 4. One line or many — is anything else in program delivery moving with it? 5. Does it change the year — at this run rate, what is the full-year supplies number against budget? Only then: what to do.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.2</summary>
+    <p>Mechanically the chair is right, if both lines are unrestricted: money is fungible and the board may reallocate within its own budget. The governance question underneath is different and more important. The van line was not a saving, it was a deferral, so spending it on supplies does not free up resources — it removes a planned purchase without deciding to. The board should either cancel the van replacement explicitly or fund the overspend from somewhere it has actually chosen.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.3</summary>
+    <p>&ldquo;We spent $12,000 less than authorized, mostly because income and activity were lower than planned rather than because costs were controlled. The net result still missed budget by $13,000.&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 7</h3>
+  <details class="answer"><summary>Show the model answer for 7.1</summary>
+    <p>&ldquo;Northgate grew its income 16% over two years and its costs 24%, so the margin that funded reserves and capital has gone. The organization is not shrinking; it has grown past the point its income covers.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 7.2</summary>
+    <p>&ldquo;Both deficits are under 1.2% of income. Across the same period Northgate grew income 16% and added capacity, and costs grew faster than the growth paid for. We have not drawn on reserves to fund programs and we are rebuilding margin by holding the cost base flat while income catches up.&rdquo; (51 words.)</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 7.3</summary>
+    <p>3% of $820,000 is about $24,600, so the swing required from $-6,000 is roughly $30,600. Two routes that do not touch program staff: grow unrestricted giving, which at Northgate is $90,000 and is the only income the board can act on directly; and recover full cost on contracts by allocating supervision, occupancy and finance time into contract pricing rather than absorbing them as overhead.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 8</h3>
+  <h4>8.1</h4>
+  <p>No model answer — this one is about your own packet. The most common omissions are the cash definition, aged receivables, and the updated full-year forecast. The first two usually exist already in the accounting system; the third usually does not exist at all, and creating it is the single highest-value change most boards can make.</p>
+  <details class="answer"><summary>Show the model answer for 8.2</summary>
+    <p>The front sheet should say: the year closed at a deficit of $6,000, under 1% of income; cash is $310,000 of which $138,000 is free to spend, two months of operating cost; the margin has gone from 5.2% to under zero in two years as costs grew faster than income; the board is asked to approve a reserve definition and to note that a 3% raise is affordable in cash and not in income.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 8.3</summary>
+    <p>&ldquo;The board approves a budget it has no way to test between meetings, so approval is currently a formality. A committee of three can check the assumptions behind the numbers and bring us a recommendation we can actually debate. It does not add a layer; it makes the layer we already have mean something.&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 9</h3>
+  <h4>9.1</h4>
+  <p>No model answer. If you cannot answer four or more from the last packet, the packet is the problem rather than your understanding of it.</p>
+  <h4>9.2</h4>
+  <p>No model answer — but if the question you wrote starts with &ldquo;I may be missing something, but&rdquo;, delete that part. It is the treasurer&rsquo;s and the board&rsquo;s job to ask, and the apology teaches everyone else not to.</p>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u11" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Accrual basis</strong> — Recording income when it is earned and expenses when they are incurred, regardless of when money moves. The basis required for audited financial statements.</p>
+  <p><strong>Board-designated</strong> — Money the board has set aside for a purpose it chose itself. Still unrestricted in the accounts; the board can undesignate it.</p>
+  <p><strong>Cash basis</strong> — Recording income and expenses when money actually moves. Simpler, and it cannot tell you what you are owed or what you owe.</p>
+  <p><strong>Designation</strong> — A board&rsquo;s own label on a sum of money. Not a legal restriction.</p>
+  <p><strong>Donor-restricted</strong> — Money a donor or funder has limited to a purpose or a period. The organization cannot redirect it.</p>
+  <p><strong>Fixed cost</strong> — A cost that does not move with activity in the short term — rent, insurance, most salaries inside a notice period.</p>
+  <p><strong>Forecast</strong> — What management now expects for the full year. Updated as reality changes. Not the budget.</p>
+  <p><strong>Form 990</strong> — The annual information return most US nonprofits file. A public document.</p>
+  <p><strong>Functional expenses</strong> — Spending classified as program, management and general, or fundraising. The basis of the ratios funders ask about.</p>
+  <p><strong>Months of cash</strong> — Available cash divided by one month&rsquo;s spending. Meaningless until both the numerator and the denominator are defined.</p>
+  <p><strong>Operating leverage</strong> — The degree to which costs are fixed, and therefore the speed at which a revenue change hits the result.</p>
+  <p><strong>Operating reserve</strong> — Unrestricted money held deliberately against interruption. Not the same as the bank balance.</p>
+  <p><strong>Receivable</strong> — Money earned and recorded as income but not yet received.</p>
+  <p><strong>Release from restriction</strong> — The accounting event when a restricted grant&rsquo;s conditions are met, usually by incurring the qualifying expense, and the revenue is recognized.</p>
+  <p><strong>Statement of Activity</strong> — The nonprofit income statement. Shows income less expenses on an accrual basis.</p>
+  <p><strong>Statement of Cash Flows</strong> — Shows where cash came from and went. The historical record, not a forecast.</p>
+  <p><strong>Surplus</strong> — Income above expenses. The only internally generated source of capital a nonprofit has.</p>
+  <p><strong>Variance</strong> — The gap between budget and actual. A question, not a verdict.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u12" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Clean Books for Nonprofits</strong> — for the people who keep the books, rather than the people who read them. Where this training stops at reading a statement, Clean Books covers producing one.</li>
+  </ul>
+
+  <h3 class="lesson">Using this training with a board</h3>
+  <p>The license permits teaching inside the purchasing organization. In practice: run Meet Northgate and Modules 2, 3 and 5 as a 90-minute board session, give the exercises as pre-reading, and keep Module 8 for the finance committee. The charts and flowcharts may be reproduced in your own board materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this training requires an accounting background, and none of it is a substitute for an accountant. What it is meant to do is narrower and more useful: make you the person in the room who knows which question to ask, and who asks it while the answer is still cheap.</p>
+
+  <p class="small">Reading the Numbers &middot; Ledger Wren Online Academy &middot; First edition</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this training works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Why nonprofit finance is different', h:'Module 1'},
+    {id:'u2',  n:'2', t:'Restricted and unrestricted money', h:'Module 2'},
+    {id:'u3',  n:'3', t:'Accrual and cash', h:'Module 3'},
+    {id:'u4',  n:'4', t:'Operating leverage, or why small changes hurt', h:'Module 4'},
+    {id:'u5',  n:'5', t:'What a reserve actually measures', h:'Module 5'},
+    {id:'u6',  n:'6', t:'Budget, forecast and variance', h:'Module 6'},
+    {id:'u7',  n:'7', t:'A surplus is not a profit', h:'Module 7'},
+    {id:'u8',  n:'8', t:'Who does what', h:'Module 8'},
+    {id:'u9',  n:'9', t:'Warning signs', h:'Module 9'},
+    {id:'u10', n:'§', t:'Answers', h:'Reference'},
+    {id:'u11', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u12', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenReadingNumbersProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u10' && m.id !== 'u11' && m.id !== 'u12') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 9 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 9 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

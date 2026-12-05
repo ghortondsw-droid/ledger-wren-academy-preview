@@ -1,0 +1,756 @@
+<!doctype html>
+<!-- Secondary Trauma & Burnout — Staying in the Work — Ledger Wren Online Academy, First edition (built 2026-12-03) -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Secondary Trauma &amp; Burnout: Staying in the Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+
+  /* ---------- Content ---------- */
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  figure.chart{margin:18px 0}
+  figure.chart img{max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  figure.chart figcaption{font-size:.86rem;color:var(--ink2);margin-top:8px}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Secondary Trauma &amp; Burnout</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: read, work the exercises, and check your thinking against the model answers in the Answers section. A Certificate of completion is issued when you finish the course.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first · 3 hours</strong><br>
+    Planned price: $59. No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about three hours.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">6 modules</span><span class="badge">Self-paced</span><span class="badge">Planned price: $59</span><span class="badge occ">Preview course</span></div>
+    <h2>Secondary Trauma &amp; Burnout — Staying in the Work</h2>
+    <p class="subtitle">Recognize what the work is doing to you, set boundaries that hold, and build a caseload and a supervision rhythm that keep good people in the job</p>
+    <p class="lede">Helping work changes the helper. This course is about noticing that change early, naming it accurately, and doing something practical about it — for yourself, and for the team you supervise.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>Please read this first: about credit and about what this course is</h4>
+    <p><strong>Certificate of completion. CE credit is not currently available.</strong></p>
+    <p>This course is facilitated support and practice, not therapy. It teaches recognition, boundaries, caseload design, and supervision habits. It does not diagnose, treat, or replace professional help. If what you are carrying feels heavy or is getting worse, please speak with a qualified professional outside this course.</p>
+    <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW) and is not a clinician. The course draws on thirty years in helping work, not on a clinical practice.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Six modules, each with worked examples and exercises.<br>
+    Two fictional composite practitioners carried through the course, so every idea lands on a real-feeling week of work.<br>
+    Model answers to every exercise, a glossary, and a personal sustainability plan you write for yourself in Module 6.<br>
+    A Certificate of completion when you finish.</p>
+  </div>
+
+  <p><em>Carmen and Priya are fictional composites. They were invented for teaching and describe no real person. Any resemblance to a real practitioner is coincidence.</em></p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. This course is general education for helping professionals; it is not clinical advice, and it does not replace supervision or professional support.</p>
+
+  <h3 class="lesson">Before you start</h3>
+
+  <h4>How to use this course</h4>
+  <p>This is not a course about clients. It is a course about the person doing the work — you — and about the team around you. The ideas are small and practical on purpose: a boundary you can hold on a Tuesday, a supervision question you can ask on a Friday, a caseload number you can defend in a staffing meeting.</p>
+
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Helping professionals</strong> — case managers, family support workers, advocates, and direct-service staff who carry other people&rsquo;s hardest stories as part of the job.</li>
+    <li><strong>Supervisors and team leads</strong> who want to catch strain in their people before it becomes a resignation letter.</li>
+    <li><strong>Anyone returning to the work</strong> after time away, or stepping into a heavier caseload than they have carried before.</li>
+  </ul>
+
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Tell secondary trauma, compassion fatigue, and burnout apart — in yourself and in a team member.</li>
+    <li>Spot your own early warning signs, and name them in plain language instead of waiting until you are running on empty.</li>
+    <li>Set a boundary that holds under real pressure, and say it in words you can actually use at work.</li>
+    <li>Work out whether a caseload is sustainable, in hours, and say what would have to change if it is not.</li>
+    <li>Build a supervision rhythm that catches people early, instead of finding out in an exit interview.</li>
+    <li>Write a personal sustainability plan you can live with for the next three months.</li>
+  </ol>
+
+  <h4>How it is built</h4>
+  <p>Six modules. Each opens with the idea, works it through on a fictional practitioner&rsquo;s week, and closes with exercises. Model answers begin on the page marked Answers — work the exercise before you turn to it, because the point is the reasoning and not the wording.</p>
+  <p>The worked examples follow <strong>Carmen</strong>, a fictional composite case manager of twelve years. The exercises follow a different fictional composite, <strong>Priya</strong>, a family support worker — so no worked example solves an exercise for you. Your own plan, in Module 6, is yours.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read Modules 1, 3, and 5. That covers naming what is happening, boundaries that hold, and supervision that catches people early — which is most of what keeps people in the work.<br>
+    <strong>THE FULL PATH</strong>, about three hours. Everything, in order, with the exercises worked. Suitable for a team training day or a supervision group&rsquo;s first two sessions.</p>
+  </div>
+
+  <h3 class="lesson">The people you will meet</h3>
+
+  <h4>Carmen — the worked examples</h4>
+  <p><em>Fictional composite — describes no real person.</em> Carmen is a case manager of twelve years. She is good at the work, her families trust her, and she has started dreading Monday mornings. She is the person in every worked example: naming what is happening, setting a boundary, and rebuilding her supervision rhythm.</p>
+
+  <h4>Priya — the exercises</h4>
+  <p><em>Fictional composite — describes no real person.</em> Priya is a family support worker in her fourth year. She carries a full caseload, covers for colleagues when they are out, and has stopped enjoying the parts of the job she used to like. She is the person in every exercise: you will work her situations, not Carmen&rsquo;s.</p>
+
+  <div class="outcomes">
+    <h4>The conversation this course exists to settle</h4>
+    <p>A supervisor says, at a team meeting, &ldquo;We lost two good people this year, and neither of them said a word before they handed in notice.&rdquo;<br>
+    Someone answers, &ldquo;That is just the job. People burn out.&rdquo;<br>
+    Nobody in the room can say what the warning signs were, or what would have caught them.<br>
+    By the end of Module 5 you will be able to answer both questions in plain language.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Naming what is happening">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Naming what is happening</h2>
+    <p class="lede">Three different things get called &ldquo;burnout,&rdquo; and they do not respond to the same fix. The first skill in this course is telling them apart.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Three names for three different problems</h3>
+  <p>When a helping professional starts to struggle, colleagues usually reach for one word: burnout. Sometimes that is right. Often it is not. Secondary trauma, compassion fatigue, and burnout overlap — a person can carry more than one at once — but they start in different places, feel different from the inside, and call for different responses.</p>
+  <ul>
+    <li><strong>Secondary trauma</strong> is what happens when you absorb someone else&rsquo;s traumatic material, over and over, until it starts living in you. The stories you hear at work show up in your sleep, your startle response, or your sense of safety.</li>
+    <li><strong>Compassion fatigue</strong> is the wearing down of the capacity to care. You are not frightened or haunted; you are emptied. The empathy that used to come easily now takes effort you do not have.</li>
+    <li><strong>Burnout</strong> is the wearing down that comes from the conditions of the work itself: too much to do, too little control, too little recognition, values that clash with what the job asks of you. It can happen in any job. The other two are specific to helping work.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2</span>The comparison table</h3>
+  <table>
+    <tr><th></th><th>Secondary trauma</th><th>Compassion fatigue</th><th>Burnout</th></tr>
+    <tr><td><strong>Where it starts</strong></td><td>Exposure to other people&rsquo;s traumatic material</td><td>Sustained emotional giving without replenishment</td><td>Work conditions: load, control, recognition, values</td></tr>
+    <tr><td><strong>How it arrives</strong></td><td>Can arrive suddenly, after one hard case</td><td>Builds gradually, then tips</td><td>Builds slowly over months</td></tr>
+    <tr><td><strong>What it feels like</strong></td><td>Intrusive images, jumpiness, dread, a changed sense of safety</td><td>Emotional numbness, irritability, dread of the next client</td><td>Exhaustion, cynicism, a sense that nothing you do matters</td></tr>
+    <tr><td><strong>What rest does</strong></td><td>Helps, but does not clear it on its own</td><td>Helps a great deal, if the load also changes</td><td>Helps only if the conditions change too</td></tr>
+    <tr><td><strong>What helps most</strong></td><td>Talking it through with a supervisor or peer, reducing exposure, professional support</td><td>Recovery time, variety in the work, reconnecting with purpose</td><td>Changing the load, the control, or the recognition — not just the worker</td></tr>
+    <tr><td><strong>What it is not</strong></td><td>Not weakness, and not a personal failing</td><td>Not a lack of caring — it is caring run dry</td><td>Not laziness, and not solved by trying harder</td></tr>
+  </table>
+  <p>Two cautions belong with this table. First, these are working descriptions for recognition, not diagnoses. Only a qualified professional can assess what a person is experiencing. Second, overlap is normal. A person can be burned out <em>and</em> carrying secondary trauma, and the right response usually addresses both — the exposure and the conditions.</p>
+
+  <div class="warnbox">
+    <h4>The mistake the table is meant to prevent</h4>
+    <p>Telling a person carrying secondary trauma to &ldquo;take a long weekend&rdquo; is like telling a person with a sprained ankle to buy better shoes. Rest is good. It is also not the treatment for what they have. Naming it right is what gets them the right help — and what stops a good worker from concluding, wrongly, that they are simply not cut out for the work.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Worked example: Carmen names what is happening</h3>
+  <div class="example">
+    <h4>Worked example — Carmen, case manager of twelve years</h4>
+    <p><em>Fictional composite — describes no real person.</em></p>
+    <p>Carmen has carried child welfare cases for twelve years. In the last six weeks she has started waking at 3 a.m. thinking about one family&rsquo;s case. She flinches at sudden noise in the office. She still cares about her families — she checks on them, she follows up — but she has stopped telling her partner about her day, because she does not want the stories in the house.</p>
+    <p>Her supervisor suggests she is burned out and offers her a Friday off. Carmen takes it. She sleeps, she gardens, she feels better for a day. On Monday the images are back before lunch.</p>
+    <p>Working through the table, Carmen and her supervisor sort it out together:</p>
+    <ul>
+      <li><strong>Not mainly burnout:</strong> her caseload is heavy but it has been heavy before, and the exhaustion is not the main feature. What is new is the intrusion — the case following her home.</li>
+      <li><strong>Not mainly compassion fatigue:</strong> she has not gone numb. She still feels for her families, sometimes too much. The capacity to care is intact; what is damaged is her sense of safety.</li>
+      <li><strong>Mainly secondary trauma:</strong> repeated exposure to one family&rsquo;s traumatic material, intrusive thoughts, a startle response, avoidance of talking about it. The Friday off helped her body and did not touch the exposure.</li>
+    </ul>
+    <p>What changed once it was named: Carmen&rsquo;s supervisor moved one case to a colleague for a month, built a standing fifteen minutes into supervision to talk through the hard material, and Carmen spoke with a qualified professional outside work. None of that would have happened under the label &ldquo;burnout,&rdquo; because burnout pointed at rest — and rest was not the missing piece.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 1</h4>
+    <p><strong>1.1</strong>&nbsp; Priya, a family support worker in her fourth year, says: &ldquo;I used to love the home visits. Now I sit in the car for ten minutes before I can make myself knock. I am not scared of the families — I just have nothing left to give them.&rdquo; Using the comparison table, say which of the three this sounds most like, and give two reasons from her own words.<br>
+    <strong>1.2</strong>&nbsp; Priya&rsquo;s colleague says she is &ldquo;just burned out&rdquo; and should take a week off. Say what is right about that advice and what it misses, using Priya&rsquo;s words in 1.1.<br>
+    <strong>1.3</strong>&nbsp; In one or two sentences each, explain the difference between secondary trauma and burnout to a new team member who thinks they are the same thing.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Reading yourself">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Reading yourself</h2>
+    <p class="lede">Strain rarely announces itself. It shows up first in small changes — sleep, temper, the drive home — weeks before it shows up in the work. This module is about catching it while it is still small.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Four places to look</h3>
+  <p>Early warning signs cluster in four places. Most people notice one cluster first and miss the others. Check all four.</p>
+  <table>
+    <tr><th>Where it shows</th><th>Early signs</th><th>What it can look like at work</th></tr>
+    <tr><td><strong>Body</strong></td><td>Broken sleep, headaches, getting sick more often, exhaustion that sleep does not fix</td><td>Calling in sick on Mondays; needing caffeine to get through the afternoon</td></tr>
+    <tr><td><strong>Mind</strong></td><td>Intrusive images, trouble concentrating, dread before work, replaying cases at night</td><td>Re-reading the same note three times; forgetting follow-ups you never used to miss</td></tr>
+    <tr><td><strong>Feelings</strong></td><td>Numbness, irritability, cynicism about families, guilt about not doing enough</td><td>Snapping at a colleague over nothing; referring to families by case number instead of name</td></tr>
+    <tr><td><strong>Relationships</strong></td><td>Withdrawing from friends, avoiding talking about work, leaning on one person for everything</td><td>Eating lunch alone when you used to eat with the team; not answering the group chat</td></tr>
+  </table>
+  <p>The sign that matters most is <em>change</em>. A person who has always been irritable before coffee is not showing a warning sign. A person who was steady for three years and is suddenly short with everyone is. You are the only person who can see your own baseline — which is why this check belongs to you, not to your supervisor.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The three-week check</h3>
+  <p>Once a week, for three weeks, answer three questions in writing. Five minutes is enough.</p>
+  <ol>
+    <li><strong>What followed me home this week?</strong> Name the case, the image, or the conversation that stayed with you after hours.</li>
+    <li><strong>What did I avoid?</strong> The call you put off, the visit you rushed, the note you did not write.</li>
+    <li><strong>What did I enjoy?</strong> If the answer is nothing, three weeks running, that is information — not a verdict, but information.</li>
+  </ol>
+  <p>After three weeks, read the three entries together. A single hard week is a hard week. The same name, the same avoidance, or the same empty third answer three times is a pattern, and patterns are what you act on.</p>
+
+  <div class="warnbox">
+    <h4>When a self-check is not enough</h4>
+    <p>A self-check tells you something is happening. It does not tell you what it is, and it is not a substitute for talking with someone. If the signs are getting worse rather than steady, if sleep is badly broken, or if you are having thoughts of harming yourself, please reach out now — to your supervisor, to a trusted person, or to a qualified professional. If you are in crisis, contact your local crisis line or emergency services right away. This course is education, not care, and it is not a safe place to wait out a crisis.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2</h4>
+    <p><strong>2.1</strong>&nbsp; Priya has started sitting in her car for ten minutes before home visits, skipping lunch with her team, and waking at night thinking about one family&rsquo;s case. Sort each of these three signs into the right cluster from the table — body, mind, feelings, or relationships — and say which cluster is showing the most strain.<br>
+    <strong>2.2</strong>&nbsp; Write Priya&rsquo;s three-week check for week one, in her voice, answering the three questions honestly. Keep it under 120 words.<br>
+    <strong>2.3</strong>&nbsp; Priya&rsquo;s supervisor notices she has gone quiet in team meetings. Write the two-sentence opening the supervisor could use to ask about it — direct, private, and without assuming what is wrong.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: Boundaries that hold">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>Boundaries that hold</h2>
+    <p class="lede">A boundary that collapses the first time it is tested is not a boundary. It is a wish. This module is about building boundaries that survive contact with a real week.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What a boundary actually is</h3>
+  <p>A boundary is a decision, made in advance, about what you will and will not do — stated to the people it affects, and kept when it costs you something. Three parts, all required:</p>
+  <ol>
+    <li><strong>The line.</strong> Specific, not general. &ldquo;I leave at 5 p.m. on Tuesdays&rdquo; is a line. &ldquo;I will try to keep better hours&rdquo; is not.</li>
+    <li><strong>The telling.</strong> The people affected hear it from you, before it is tested, in plain words.</li>
+    <li><strong>The hold.</strong> The first time it is tested, you keep it. A boundary kept once becomes believable. A boundary broken once becomes optional.</li>
+  </ol>
+  <p>Four kinds of boundary cover most helping work:</p>
+  <table>
+    <tr><th>Kind</th><th>What it protects</th><th>Example</th></tr>
+    <tr><td><strong>Time</strong></td><td>Your hours, your evenings, your days off</td><td>No case notes after 6 p.m.; one full day off each week with the work phone off</td></tr>
+    <tr><td><strong>Caseload</strong></td><td>The number and weight of cases you carry</td><td>A cap on high-intensity cases; no new case the week another one closes badly</td></tr>
+    <tr><td><strong>Emotional</strong></td><td>What you carry home, and what you absorb in the room</td><td>A closing ritual at the end of the day; not taking calls from families on your personal phone</td></tr>
+    <tr><td><strong>Communication</strong></td><td>How and when people can reach you</td><td>Families contact you through the office number; urgent matters go to the on-call worker, not to you</td></tr>
+  </table>
+
+  <h3 class="lesson"><span class="lno">2</span>Why boundaries fail</h3>
+  <ul>
+    <li><strong>They are secret.</strong> A boundary nobody knows about cannot be respected — and the first person to break it is usually you.</li>
+    <li><strong>They are vague.</strong> &ldquo;Less overtime&rdquo; fails because nobody, including you, knows when it has been broken.</li>
+    <li><strong>They have no backup.</strong> A boundary that depends on nobody ever needing you in an emergency is a boundary with a built-in excuse.</li>
+    <li><strong>They are set alone.</strong> A boundary your supervisor has not agreed to is a boundary you will have to defend every single time.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">3</span>Worked example: Carmen sets a boundary that holds</h3>
+  <div class="example">
+    <h4>Worked example — Carmen, case manager of twelve years</h4>
+    <p><em>Fictional composite — describes no real person.</em></p>
+    <p>Carmen&rsquo;s problem is specific: families have her personal mobile number, and three of them message her in the evenings. She answers, because not answering feels like abandoning them. She has not had an uninterrupted evening in two months, and the messages are the reason the case material follows her home.</p>
+    <p>Her boundary, built with her supervisor:</p>
+    <ul>
+      <li><strong>The line:</strong> &ldquo;From Monday, families reach me through the office number between 9 and 5. After 5, urgent matters go to the on-call worker. I do not take case messages on my personal phone.&rdquo;</li>
+      <li><strong>The telling:</strong> Carmen tells each family herself, in person, the week before it starts: &ldquo;I am changing how you reach me so I can be fully present when we meet. If something urgent happens after 5, call this number and the on-call worker will help you.&rdquo; Her supervisor tells the team the same week, so nobody routes an evening call back to Carmen.</li>
+      <li><strong>The backup:</strong> the on-call worker is named, has Carmen&rsquo;s case notes, and knows the three families by name. There is a real alternative, not a voicemail.</li>
+      <li><strong>The hold:</strong> on the second evening, one family messages Carmen&rsquo;s personal phone. She does not reply that night. In the morning she replies once, briefly, from the office number: &ldquo;I saw your message. Please call the office number so we can talk properly.&rdquo; It is the hardest part, and it is the part that makes the boundary real.</li>
+    </ul>
+    <p>Four weeks later: evening messages have stopped. One family tested the on-call route and got help faster than Carmen could have given it. Carmen&rsquo;s sleep is still imperfect, but the case material no longer arrives at 9 p.m. — and that, more than the rest, is what was keeping it alive.</p>
+    <p>What made it hold: the line was specific, the people affected heard it from Carmen herself, there was a real backup, the supervisor agreed in advance, and Carmen kept it the first time it was tested.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3</h4>
+    <p><strong>3.1</strong>&nbsp; Priya covers for colleagues whenever they are out, and it has become expected. She has not said no in six months. Write her boundary: the line, who needs to hear it, and what the backup is. Keep it to five sentences.<br>
+    <strong>3.2</strong>&nbsp; Priya&rsquo;s supervisor agrees to the boundary, then asks her to cover one more shift &ldquo;just this once, because we are short.&rdquo; Write what Priya says — holding the boundary without refusing the team. Two to four sentences.<br>
+    <strong>3.3</strong>&nbsp; Name one boundary of each kind — time, caseload, emotional, communication — that you could set in your own work this month. One sentence each.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: A caseload you can sustain">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>A caseload you can sustain</h2>
+    <p class="lede">A caseload is a number of hours before it is a number of families. When the hours do not fit the week, no amount of dedication closes the gap — it just moves the cost onto the worker.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Count the hours, not just the cases</h3>
+  <p>Two workers can each carry twenty cases and have entirely different weeks. One carries twenty steady cases. The other carries twelve steady cases and eight in crisis. Counting cases hides the difference; counting hours shows it.</p>
+  <p>A workable way to count: for each case, estimate the direct hours (visits, calls, meetings) and the indirect hours (notes, coordination, travel, waiting) in a typical week. Add them. Then compare the total with the hours actually available — after supervision, team meetings, training, and leave are taken out, not before.</p>
+  <table>
+    <tr><th>A 40-hour week, honestly counted</th><th class="num">Hours</th></tr>
+    <tr><td>Contracted hours</td><td class="num">40</td></tr>
+    <tr><td>Supervision, team meeting, training</td><td class="num">-4</td></tr>
+    <tr><td>Admin that cannot be skipped</td><td class="num">-3</td></tr>
+    <tr class="total"><td>Hours actually available for casework</td><td class="num">33</td></tr>
+    <tr><td>Direct casework (visits, calls, meetings)</td><td class="num">20</td></tr>
+    <tr><td>Indirect casework (notes, travel, coordination)</td><td class="num">10</td></tr>
+    <tr class="total"><td>Total casework hours needed</td><td class="num">30</td></tr>
+    <tr><td>Breathing room left</td><td class="num">3</td></tr>
+  </table>
+  <p>Three hours of breathing room in a 40-hour week is thin, and it is honest. If the casework total were 36, the week would already be over capacity before anything went wrong — and something always goes wrong. A sustainable caseload is one where the arithmetic works on an ordinary week, not only on a good one.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Weight, not just count</h3>
+  <p>Not all cases weigh the same. A simple way to weight them, used by many teams:</p>
+  <ul>
+    <li><strong>Steady (weight 1):</strong> regular contact, stable situation, routine notes.</li>
+    <li><strong>Active (weight 2):</strong> weekly contact, several services involved, frequent coordination.</li>
+    <li><strong>Intensive (weight 3):</strong> crisis or near-crisis, daily contact, court or safeguarding involvement, high emotional load.</li>
+  </ul>
+  <p>Add the weights instead of counting the cases. A worker carrying six intensive cases (18 points) is carrying more than a colleague with fifteen steady ones (15 points) — and the team should be able to see that, and act on it, without anyone having to say they cannot cope.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>What to do when the arithmetic does not work</h3>
+  <ol>
+    <li><strong>Say the number out loud.</strong> &ldquo;My caseload needs 38 hours and I have 33&rdquo; is a fact a supervisor can act on. &ldquo;I am overwhelmed&rdquo; is a feeling a supervisor can sympathize with and do nothing about.</li>
+    <li><strong>Ask for one specific change.</strong> One case moved, one week without new allocations, one intensive case shared — not &ldquo;fix my caseload.&rdquo;</li>
+    <li><strong>Name the trade-off.</strong> If nothing changes, say what will give: &ldquo;Either the notes slip, or the visits do. Which do you want me to protect?&rdquo;</li>
+    <li><strong>Review it on a date, not &ldquo;soon.&rdquo;</strong> Put the review in the calendar before the conversation ends.</li>
+  </ol>
+
+  <div class="exercise">
+    <h4>Exercise 4</h4>
+    <p><strong>4.1</strong>&nbsp; Priya works a 40-hour week. After supervision, team meetings, training, and admin, she has 32 hours for casework. She carries 18 cases: 8 steady (weight 1), 7 active (weight 2), and 3 intensive (weight 3). Add the weights, work out her total weight, and say whether the count of cases or the weight tells the truer story — and why.<br>
+    <strong>4.2</strong>&nbsp; Priya estimates her casework needs 37 hours a week. She has 32. Write the three sentences she takes to her supervisor: the number, the one specific change she is asking for, and the trade-off if nothing changes.<br>
+    <strong>4.3</strong>&nbsp; A colleague with 22 steady cases says Priya, with 18 cases, has it easier. Using the weights, explain why that comparison is wrong, in two sentences.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: Supervision that catches people early">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>Supervision that catches people early</h2>
+    <p class="lede">Most supervision is about cases. The supervision that keeps people in the work is also about the worker — and it happens on a rhythm, not when someone is already in trouble.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Why supervision misses strain</h3>
+  <ul>
+    <li><strong>It is all case review.</strong> If every minute goes to &ldquo;what happened with this family,&rdquo; nobody ever asks &ldquo;what is this doing to you.&rdquo;</li>
+    <li><strong>It only happens in a crisis.</strong> A worker who is struggling will not book an extra meeting to announce it. The rhythm has to reach them first.</li>
+    <li><strong>It is canceled first.</strong> When the week is busy, supervision is the meeting that gets dropped — exactly the week it is most needed.</li>
+    <li><strong>Nobody asks directly.</strong> &ldquo;How are you?&rdquo; gets &ldquo;Fine.&rdquo; A specific question gets a real answer.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">2</span>Worked example: Carmen&rsquo;s supervision rhythm</h3>
+  <div class="example">
+    <h4>Worked example — Carmen and her supervisor rebuild the rhythm</h4>
+    <p><em>Fictional composite — describes no real person.</em></p>
+    <p>After the secondary trauma was named, Carmen and her supervisor rebuilt supervision around three fixed points. None of them is long. All of them are protected — they are not the first meeting canceled in a busy week.</p>
+    <table>
+      <tr><th>When</th><th>How long</th><th>What happens</th></tr>
+      <tr><td><strong>Weekly, Monday</strong></td><td>15 minutes</td><td>The check-in. Three questions, every week: What followed you home last week? What are you dreading this week? What do you need from me? No case detail unless Carmen raises it.</td></tr>
+      <tr><td><strong>Fortnightly</strong></td><td>60 minutes</td><td>Full supervision. First twenty minutes: the worker — load, boundaries, anything carried home. Then case review. The order matters: the worker comes before the cases, or the cases take the whole hour.</td></tr>
+      <tr><td><strong>Quarterly</strong></td><td>60 minutes</td><td>Caseload review. Count the hours, weight the cases, and ask: is this sustainable for the next three months? One decision comes out of it — a case moved, a pause on new allocations, or nothing, said out loud.</td></tr>
+    </table>
+    <p>What changed: in the third weekly check-in, Carmen said the 3 a.m. waking had started again with a new case. Because the question was asked every week, it was caught in week three, not month three. Her supervisor moved the case&rsquo;s court preparation to a colleague for two weeks and added a debrief after the hearing. Carmen did not have to raise it as a crisis, because the rhythm raised it as a routine.</p>
+    <p>What made it work: the questions were the same every week, so answering them got easier; the worker came before the cases in full supervision; the caseload review had a date and a decision; and the supervisor kept the meetings when the week got busy, which told Carmen they mattered.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>What a supervisor listens for</h3>
+  <p>Strain rarely arrives as &ldquo;I am struggling.&rdquo; It arrives as small changes in language. Listen for:</p>
+  <ul>
+    <li><strong>&ldquo;Fine&rdquo; getting shorter.</strong> Answers shrink. The worker who used to tell you about their week now gives you one word.</li>
+    <li><strong>The families changing shape.</strong> Families become &ldquo;the cases&rdquo; or &ldquo;these people.&rdquo; Cynicism is often compassion fatigue speaking.</li>
+    <li><strong>Humor going dark or going missing.</strong> Either direction is information.</li>
+    <li><strong>Hours creeping.</strong> The worker who is suddenly always last to leave is often the worker who cannot keep up in the hours they have.</li>
+    <li><strong>Asking for nothing.</strong> A worker who never asks for help is not always coping well. Sometimes they have stopped believing help will come.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">4</span>What to do when you spot it</h3>
+  <ol>
+    <li><strong>Ask privately, specifically, and soon.</strong> &ldquo;I have noticed you have been quiet in the last two team meetings, and you stayed late three nights last week. What is going on?&rdquo; Name what you saw.</li>
+    <li><strong>Listen before you fix.</strong> Offer rest, a lighter load, or a change — after you have heard which problem it is. Module 1 is why: the wrong fix wastes the moment.</li>
+    <li><strong>Make one concrete change, and date the review.</strong> A vague promise to &ldquo;keep an eye on it&rdquo; is how strain becomes a resignation.</li>
+    <li><strong>Write it down.</strong> Not as a performance record — as a note to yourself, so the review actually happens.</li>
+  </ol>
+
+  <div class="exercise">
+    <h4>Exercise 5</h4>
+    <p><strong>5.1</strong>&nbsp; Priya&rsquo;s supervisor wants a fixed supervision rhythm for a small team of four family support workers. Design it: three fixed points — weekly, fortnightly, quarterly — with a time and a purpose for each, fitted to Priya&rsquo;s team.<br>
+    <strong>5.2</strong>&nbsp; Priya has started calling families &ldquo;these people&rdquo; in team meetings, and she has stopped eating lunch with the team. Using the listening list, say what a supervisor should notice, and write the two-sentence private opening the supervisor should use.<br>
+    <strong>5.3</strong>&nbsp; Priya tells her supervisor she is fine, twice, while her hours are creeping later each week. What should the supervisor do next — and what should they not do?</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: Staying in the work">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span></div>
+    <h2>Staying in the work</h2>
+    <p class="lede">Sustainability is not a personality trait. It is a set of arrangements — a caseload that fits, boundaries that hold, supervision that catches you — plus a plan you revisit before the plan is needed.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What &ldquo;staying&rdquo; actually requires</h3>
+  <p>People stay in helping work when four things are true at once:</p>
+  <ul>
+    <li><strong>The load fits the week.</strong> Module 4&rsquo;s arithmetic works on an ordinary week.</li>
+    <li><strong>The boundaries hold.</strong> Module 3&rsquo;s lines survive contact with a real month.</li>
+    <li><strong>Someone is watching for strain.</strong> Module 5&rsquo;s rhythm asks the questions before a crisis does.</li>
+    <li><strong>The work still means something.</strong> The worker can still name why they do it — not in a mission statement, in their own words.</li>
+  </ul>
+  <p>When one of the four fails, the others carry the weight for a while. When two fail, people start looking for the exit. That is the honest math of retention, and it is why a pay rise alone rarely keeps someone whose caseload does not fit and whose supervisor never asks.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>Your personal sustainability plan</h3>
+  <p>This is the exercise the whole course has been building toward. It is a plan for the next three months, written by you, for you. It has five parts — one for each module, plus a review date:</p>
+  <table>
+    <tr><th>Part</th><th>What goes in it</th></tr>
+    <tr><td><strong>1. My early signs</strong></td><td>The three signs from Module 2 that show up first in you — in your own words.</td></tr>
+    <tr><td><strong>2. My boundary</strong></td><td>One boundary from Module 3, with the line, who needs to hear it, and the backup.</td></tr>
+    <tr><td><strong>3. My caseload number</strong></td><td>Your hours available for casework, and the weight your caseload carries, from Module 4.</td></tr>
+    <tr><td><strong>4. My supervision ask</strong></td><td>One thing you will ask for in supervision, from Module 5 — a question, a rhythm, or a change.</td></tr>
+    <tr><td><strong>5. My review date</strong></td><td>A date, in the calendar, three months from now, when you read this plan again and revise it.</td></tr>
+  </table>
+  <p>Keep it to one page. A plan you will not re-read is decoration. Put the review date in your calendar before you close this course — a plan without a date is a wish, and you already know what happens to wishes.</p>
+
+  <h3 class="lesson"><span class="lno">3</span>When staying means stepping back</h3>
+  <p>Staying in the work sometimes means stepping back from it for a while — a lighter caseload, a different role, a leave, or a move to work that asks less of you for a season. None of that is failure. The failure is staying in a role that is harming you until the only option left is leaving the work entirely.</p>
+  <p>If you are reading this module and recognizing yourself in every page, that is not a reason to push through the exercises. It is a reason to talk with your supervisor this week, and with a qualified professional if the signs are getting worse. The plan can wait. You cannot be replaced as easily as a plan can be rewritten.</p>
+
+  <div class="warnbox">
+    <h4>A last word, from the person who wrote this</h4>
+    <p>Thirty years in helping work teaches you one thing above all: the people who stay are not the toughest. They are the ones who learned earliest to name what was happening, to ask for what they needed, and to let a team carry part of the weight. This course is an invitation to be one of them — and to make it easier for the person next to you to be one too.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 6</h4>
+    <p><strong>6.1</strong>&nbsp; Write your personal sustainability plan for the next three months, using the five-part table above. One page, in your own words, with a real review date.<br>
+    <strong>6.2</strong>&nbsp; Write the one sentence you will say to your supervisor this week to ask for the supervision change in part 4 of your plan. Then write the one sentence you will say to yourself when the first boundary you set gets tested.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u7" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Compassion fatigue. Two reasons from her own words: &ldquo;I just have nothing left to give them&rdquo; is the emptied capacity to care, not fear or intrusion — she says she is not scared of the families. And the change is in the giving itself: she used to love the visits and now cannot make herself knock, which is the gradual wearing down of empathy, not a sudden traumatic reaction and not a complaint about workload or control.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>What is right: rest genuinely helps compassion fatigue, and a week off would give Priya recovery time she clearly needs. What it misses: rest alone does not change the load that emptied her. If she returns to the same caseload, the same covering for colleagues, and the same evenings without recovery, the fatigue returns — because the cause was the sustained giving without replenishment, not a single hard week.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.3</summary>
+    <p>Secondary trauma comes from absorbing other people&rsquo;s traumatic material — the stories follow you home, into sleep and startle responses. Burnout comes from the conditions of the work itself — too much load, too little control or recognition — and it can happen in any job, not only helping work.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>Sitting in the car before visits: feelings — dread and the emptying of the capacity to go in. Skipping lunch with the team: relationships — withdrawing from the people around her. Waking at night thinking about one family&rsquo;s case: mind — intrusive thoughts and broken sleep. The mind cluster is showing the most strain, because the case is following her into the night; but all three clusters are moving together, which is itself a warning sign.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>&ldquo;What followed me home: the Alvarez family&rsquo;s case — I keep replaying the visit in my head after dinner. What I avoided: I put off calling the housing worker back, twice, and I rushed the last visit so I could leave early. What I enjoyed: honestly, not much this week. The only good part was coffee with Sam on Tuesday, and even that felt like I was pretending to be fine.&rdquo; (71 words.)</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.3</summary>
+    <p>&ldquo;I have noticed you have gone quiet in the last couple of team meetings, and I wanted to check in with you privately. How are things going for you at the moment — not the cases, you?&rdquo;</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>&ldquo;From next Monday, I will cover for colleagues no more than one shift a fortnight, and only when I am asked before Friday. My supervisor and the team will hear this from me at the team meeting. The backup is the team rota: cover is shared in turn, and if nobody is free, the on-call worker takes the urgent visits.&rdquo; (Five sentences.)</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>&ldquo;I can do this one, because we are short and the team needs it — but I need us to agree it is the exception, not the new pattern. Can we put the rota on the agenda for Friday so cover is shared fairly from next week?&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.3</summary>
+    <p>No single model answer — this one is about your own work. A strong set names a specific line for each kind (for example, a finish time; a cap on intensive cases; a closing ritual; one channel for family contact), and each line names who has to hear it.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>Total weight: 8 steady at weight 1 is 8, plus 7 active at weight 2 is 14, plus 3 intensive at weight 3 is 9 — 31 points in total. The weight tells the truer story: 18 cases sounds ordinary, but 31 points shows that nearly half her load is active or intensive work, which takes more hours and more emotional energy per case than the count suggests.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>&ldquo;My casework needs 37 hours a week and I have 32, so I am five hours over before anything goes wrong. I am asking for one intensive case to move to a colleague for the next month. If nothing changes, either the notes slip or the visits do — I need you to tell me which to protect.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.3</summary>
+    <p>Priya&rsquo;s 18 cases weigh 31 points, while 22 steady cases weigh 22 points — so Priya is carrying more, not less. Counting cases treats a steady check-in and a crisis case as the same thing, and they are not.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>Weekly, Monday, 15 minutes: the check-in — what followed you home, what you are dreading, what you need. Fortnightly, 45 minutes each: full supervision in pairs, worker first for fifteen minutes, then cases. Quarterly, 60 minutes: caseload review for the whole team — count the hours, weight the cases, and make one decision about load.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>What to notice: the language change — families becoming &ldquo;these people&rdquo; — points to cynicism, and the skipped lunches point to withdrawal from the team. The private opening: &ldquo;I have noticed you have stopped coming to lunch, and in the last two meetings the families have become &lsquo;these people.&rsquo; I wanted to ask privately how things are going for you.&rdquo;</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.3</summary>
+    <p>Next: ask again, privately and specifically, naming what has been seen — the late hours, not the claim of being fine — and offer one concrete change with a review date. Not to do: accept &ldquo;fine&rdquo; as the end of it, or raise it in front of the team, which will only teach Priya to hide it better.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for 6.1</summary>
+    <p>A strong plan covers all five parts in the learner&rsquo;s own words. For example: 1. My early signs — I stop eating lunch with the team, I replay cases at night, I get short with colleagues. 2. My boundary — no case notes after 6 p.m.; my supervisor and team hear it at Monday&rsquo;s meeting; the on-call worker covers evenings. 3. My caseload number — 32 hours available, 37 needed, so I ask for one intensive case to move. 4. My supervision ask — fifteen minutes at the start of supervision for how I am doing, before cases. 5. My review date — a real date, three months from now, in the calendar.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.2</summary>
+    <p>To the supervisor: &ldquo;Could we start supervision with fifteen minutes on how I am doing before we get to the cases? It would help me raise things earlier.&rdquo; To yourself, when the boundary is tested: &ldquo;Keeping this once is what makes it real — I can hold it tonight and explain it in the morning.&rdquo;</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u8" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Boundary</strong> — A decision, made in advance and stated to the people it affects, about what you will and will not do. It has a line, a telling, and a hold.</p>
+  <p><strong>Burnout</strong> — The wearing down that comes from the conditions of the work itself: too much load, too little control, too little recognition, or values that clash with what the job asks. It can happen in any job.</p>
+  <p><strong>Caseload weight</strong> — A way of measuring load that counts how heavy cases are, not only how many there are. Steady cases weigh 1, active cases 2, intensive cases 3.</p>
+  <p><strong>Compassion fatigue</strong> — The wearing down of the capacity to care after sustained emotional giving without replenishment. Caring run dry, not a lack of caring.</p>
+  <p><strong>Early warning sign</strong> — A small change from your own baseline — in sleep, temper, focus, or relationships — that shows strain while it is still small.</p>
+  <p><strong>On-call worker</strong> — The named worker who takes urgent matters outside a colleague&rsquo;s working hours, so a boundary has a real backup.</p>
+  <p><strong>Secondary trauma</strong> — What happens when a helper absorbs other people&rsquo;s traumatic material, over and over, until it starts living in them: intrusive images, jumpiness, dread, a changed sense of safety.</p>
+  <p><strong>Supervision rhythm</strong> — The fixed, protected pattern of check-ins, full supervision, and caseload review that catches strain early, instead of waiting for a crisis.</p>
+  <p><strong>Sustainability plan</strong> — A one-page plan for the next three months: your early signs, one boundary, your caseload number, one supervision ask, and a review date.</p>
+  <p><strong>Three-week check</strong> — A weekly five-minute written check, for three weeks, asking what followed you home, what you avoided, and what you enjoyed.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u9" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors, and the helping professionals and supervisors who carry the hardest work. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+
+  <h3 class="lesson">About this course</h3>
+  <p><strong>Certificate of completion. CE credit is not currently available.</strong></p>
+  <p>This course is facilitated support and practice, not therapy. It teaches recognition, boundaries, caseload design, and supervision habits. It does not diagnose, treat, or replace professional help.</p>
+  <p>Georgina Horton, who wrote this course, holds a Doctor of Social Work (DSW) and is not a clinician. The course draws on thirty years in helping work.</p>
+  <p>All vignettes in this course are fictional composites. They describe no real person.</p>
+
+  <h3 class="lesson">Also from the Academy</h3>
+  <ul>
+    <li><strong>Ethics, Boundaries &amp; Mandatory Reporting</strong> — the Academy&rsquo;s three-hour flagship on the lines that protect workers, clients, and organizations.</li>
+    <li><strong>Trauma-Informed Supervision</strong> — planned, for supervisors who want to lead trauma-informed teams. The companion to this course: where this course teaches the worker to stay well, that course teaches the supervisor to lead the team that does.</li>
+    <li><strong>Reading the Numbers</strong> — nonprofit finance for executive directors, board treasurers, and board members.</li>
+  </ul>
+
+  <h3 class="lesson">Using this course with a team</h3>
+  <p>The course permits teaching inside the purchasing organization. In practice: run Modules 1 and 3 as a 90-minute team session, give the exercises as pre-reading, and keep Module 5 for supervisors. The personal sustainability plan in Module 6 works well as a supervision conversation, not as a form to file.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course requires a clinical background, and none of it is a substitute for supervision or professional support. What it is meant to do is narrower and more useful: help you name what is happening while it is still small, set one boundary that holds, and build a rhythm that catches the next person before they quit.</p>
+
+  <p class="small">Secondary Trauma &amp; Burnout — Staying in the Work &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $59</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Naming what is happening', h:'Module 1'},
+    {id:'u2',  n:'2', t:'Reading yourself', h:'Module 2'},
+    {id:'u3',  n:'3', t:'Boundaries that hold', h:'Module 3'},
+    {id:'u4',  n:'4', t:'A caseload you can sustain', h:'Module 4'},
+    {id:'u5',  n:'5', t:'Supervision that catches people early', h:'Module 5'},
+    {id:'u6',  n:'6', t:'Staying in the work', h:'Module 6'},
+    {id:'u7',  n:'§', t:'Answers', h:'Reference'},
+    {id:'u8',  n:'G', t:'Glossary', h:'Reference'},
+    {id:'u9',  n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenSecondaryTraumaProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u7' && m.id !== 'u8' && m.id !== 'u9') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!doctype html>
+<!-- Cash Flow & Reserves: Keeping the Lights On — Ledger Wren Online Academy, First edition (built 2026-12-03). Learner copy. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ledger Wren Academy — Cash Flow &amp; Reserves: Keeping the Lights On</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1e2430; --ink2:#4a5261;
+    --line:#ddd6c8; --navy:#1c2b45; --navy-ink:#ffffff; --green:#2e6b4f; --green-soft:#e3efe8;
+    --gold:#9a6b1f; --gold-soft:#f5ecd7; --red:#9c3324; --red-soft:#f7e6e2;
+    --accent:#2e6b4f; --shadow:0 1px 3px rgba(28,43,69,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12151c; --surface:#1a1f2a; --surface2:#232a38; --ink:#e8e6df; --ink2:#aab2c0;
+      --line:#39415a; --navy:#0e1626; --green:#7fc7a5; --green-soft:#1d2f27;
+      --gold:#d9a94f; --gold-soft:#33290f; --red:#e08a7a; --red-soft:#3a201b;
+      --accent:#7fc7a5; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3,h4{font-family:"Lora",Georgia,serif;line-height:1.22;color:var(--ink)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);text-underline-offset:2px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+  .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
+  .brand-logo{display:flex;align-items:center;justify-content:center;width:104px;height:104px;border-radius:22px;background:#1c2b45;color:#f5ecd7;font-family:"Lora",Georgia,serif;font-weight:700;font-size:2.1rem;letter-spacing:.02em;box-shadow:var(--shadow);margin-bottom:12px}
+  .brand-logo span{transform:translateY(-1px)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:4px}
+  .progress-wrap{margin:16px 0 6px}
+  .progress-label{font-size:.8rem;color:var(--ink2);display:flex;justify-content:space-between}
+  .progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:5px}
+  .progress > div{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s ease}
+  nav.units{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+  nav.units button{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:9px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:.92rem;line-height:1.35;width:100%}
+  nav.units button:hover{background:var(--surface2)}
+  nav.units button.active{background:var(--green-soft);border-color:var(--green);font-weight:600}
+  nav.units button .num{font-family:"IBM Plex Mono",monospace;font-size:.78rem;background:var(--navy);color:#fff;border-radius:6px;padding:2px 7px;flex:none;margin-top:1px}
+  @media (prefers-color-scheme: dark){ nav.units button .num{background:#39497a} }
+  nav.units button .done-dot{margin-left:auto;flex:none;color:var(--green);font-weight:700;visibility:hidden}
+  nav.units button.is-done .done-dot{visibility:visible}
+  nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
+  .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+  main{padding:28px 34px 80px;min-width:0}
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    nav.units{flex-direction:row;flex-wrap:wrap}
+    nav.units button{width:auto;flex:1 1 46%}
+    main{padding:20px 16px 64px}
+  }
+  section.unit{display:none;max-width:820px}
+  section.unit.visible{display:block}
+  .unit-head{border-bottom:3px double var(--line);padding-bottom:16px;margin-bottom:8px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .badge{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 11px;background:var(--surface2);color:var(--ink2)}
+  .badge.occ{background:var(--green-soft);color:var(--green)}
+  .badge.ready{background:var(--gold-soft);color:var(--gold)}
+  .badge.exam{background:var(--red-soft);color:var(--red)}
+  .unit-head h2{font-size:1.85rem;margin:0 0 6px}
+  .unit-head .lede{font-size:1.06rem;color:var(--ink2);margin:0}
+  .subtitle{font-family:"Lora",Georgia,serif;font-size:1.18rem;font-style:italic;color:var(--green);margin:0 0 10px}
+  h3.lesson{font-size:1.28rem;margin:34px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+  h3.lesson .lno{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:.85rem;display:block;letter-spacing:.05em;margin-bottom:2px}
+  h4{font-size:1.02rem;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:5px}
+  .outcomes{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px 8px;margin:18px 0;box-shadow:var(--shadow)}
+  .outcomes h4{margin-top:0;color:var(--green)}
+  .example,.exercise,.keybox,.warnbox{border-radius:12px;padding:16px 20px 8px;margin:18px 0}
+  .example{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .example h4{margin-top:0;color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .example h4{color:var(--ink)} }
+  .exercise{background:var(--green-soft);border:1px solid var(--green)}
+  .exercise h4{margin-top:0;color:var(--green)}
+  .warnbox{background:var(--gold-soft);border:1px solid var(--gold)}
+  .warnbox h4{margin-top:0;color:var(--gold)}
+  .keybox{background:var(--surface2);border:1px dashed var(--ink2)}
+  .keybox h4{margin-top:0}
+  details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+  details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface2);font-weight:600}
+  td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
+  tr.total td{font-weight:700;background:var(--surface2)}
+  .unit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fff;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.done-state{background:var(--surface2);color:var(--ink2);border-color:var(--line)}
+  .pager{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .pager button{font:inherit;font-weight:600;background:none;border:none;color:var(--accent);cursor:pointer;padding:10px 4px;min-height:44px}
+  .pager button:disabled{color:var(--ink2);cursor:default;opacity:.5}
+  blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid var(--gold);background:var(--surface);font-style:italic}
+  .small{font-size:.86rem;color:var(--ink2)}
+  @media print{
+    aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
+    .unit-actions,.pager{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .progress > div{transition:none} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Cash Flow &amp; Reserves</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 modules)</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+  </div>
+  <nav class="units" id="unitNav" aria-label="Course modules"></nav>
+  <div class="side-note">
+    <strong>Self-paced · online, text-first</strong><br>
+    No cohort dates — start when you are ready, and work at your own pace. Short path about 90 minutes; full path about two to three hours.<br><br>
+    <strong>Planned price: $147.</strong> This is a planned price, not a live price.
+  </div>
+</aside>
+
+<main id="mainCol">
+
+<!-- ================= START HERE ================= -->
+<section class="unit visible" id="u0" data-title="Start here: how this course works">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Course</span><span class="badge">6 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <h2>Cash Flow &amp; Reserves: Keeping the Lights On</h2>
+    <p class="subtitle">For executive directors and treasurers of contract-funded nonprofits</p>
+    <p class="lede">A surplus on paper does not pay payroll. This course teaches you to forecast cash month by month, to set a reserve policy a board will adopt, and to survive the gap when government money pays 60–90 days late.</p>
+  </div>
+
+  <div class="outcomes">
+    <h4>What you get</h4>
+    <p>Six modules, each with worked examples and exercises.<br>
+    Two fictional organizations carried through the course: Bluebird Senior Services for the worked examples, and Foxglove Animal Rescue for the exercises — so no worked example solves an exercise for you.<br>
+    A take-home cash-flow template in Module 6 that you can copy and use in your own organization.<br>
+    Model answers to every exercise, and a glossary.</p>
+  </div>
+
+  <p><em>Bluebird Senior Services and Foxglove Animal Rescue are invented. Every figure in this course was made up for teaching and describes no real organization. Any resemblance to a real nonprofit&rsquo;s numbers is coincidence.</em></p>
+
+  <p>It is part of the Financial &amp; Operational Readiness pillar of Ledger Wren Online Academy.</p>
+
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice; confirm anything consequential with your accountant. This file is the learner copy.</p>
+
+  <h3 class="lesson">Before you start</h3>
+
+  <h4>Who it is for</h4>
+  <ul>
+    <li><strong>Executive directors</strong> of contract-funded nonprofits who have to make payroll whether or not the funder has paid yet.</li>
+    <li><strong>Board treasurers</strong> who are asked how many months of cash the organization holds, and who want an answer they can defend.</li>
+    <li><strong>Finance committee members</strong> who need a reserve policy the board will actually vote for, not just admire.</li>
+  </ul>
+
+  <h4>What you will be able to do</h4>
+  <ol>
+    <li>Build a 12-month cash-flow forecast and read it month by month.</li>
+    <li>Tell the difference between a surplus and cash in the bank, in plain language a board will follow.</li>
+    <li>Work out what a late government payment does to the bank balance, before it happens.</li>
+    <li>Calculate reserves in months — and say exactly which definition of cash you are using.</li>
+    <li>Draft a reserve policy with a target, a funding plan, and rules for using and replenishing the reserve.</li>
+    <li>Take a cash-flow template back to your own organization and keep it current.</li>
+  </ol>
+
+  <h4>How it is built</h4>
+  <p>Six modules. Each opens with the idea, works it through on Bluebird&rsquo;s own figures, and closes with exercises on Foxglove Animal Rescue. Model answers begin on the page marked Answers — work the exercise before you turn to it, because the point is the reasoning and not the number.</p>
+
+  <div class="outcomes">
+    <h4>Two ways through</h4>
+    <p><strong>THE SHORT PATH</strong>, about 90 minutes. Read this overview, then Modules 2, 3 and 4, then Module 6. That covers the forecast, the late-payment gap, reserves in months, and the template — which is most of what a board needs in the next quarter.<br>
+    <strong>THE FULL PATH</strong>, about two to three hours. Everything, in order, with the exercises worked. Suitable for a treasurer&rsquo;s first month in the role, or a finance committee&rsquo;s working session.</p>
+  </div>
+
+  <h4>A note on the numbers</h4>
+  <p>Every figure in this course reconciles. If you add the income lines you get the income total; if you walk the 12-month forecast month by month you arrive at the closing bank balance. That is deliberate — you should be able to check the arithmetic, because checking the arithmetic is the habit this course is trying to build.</p>
+
+  <h4>Why this course exists</h4>
+  <p>About half of nonprofits hold three months of cash or less, according to the Nonprofit Finance Fund 2025 State of the Nonprofit Sector Survey. That is not a failure of effort. It is what contract funding looks like when the work is delivered in one month and the money arrives two or three months later. This course is about closing that gap on purpose, instead of discovering it on payday.</p>
+
+  <h3 class="lesson">The cases</h3>
+
+  <h4>Meet Bluebird Senior Services — the worked-example organization</h4>
+  <p>Bluebird Senior Services has run home visiting, a senior center, and a small meals program in a mid-size Midwestern city since 1998. It employs 11 people. Its largest funder is a county government that pays for senior services by the month, usually 60–90 days after the service is delivered. Bluebird is neither failing nor thriving, which is what makes it useful: almost everything you will meet in a real cash forecast is somewhere in its numbers.</p>
+
+  <div class="outcomes">
+    <h4>The conversation this course exists to settle</h4>
+    <p>At the October board meeting the treasurer reports, correctly, that Bluebird has $202,000 in the bank.<br>
+    In the same meeting the executive director says Bluebird cannot safely commit to a new van, which would cost $18,000.<br>
+    A board member asks how both of those can be true.<br>
+    Nobody in the room can answer, and the meeting moves on. By the end of Module 4 you will be able to answer it in two sentences.</p>
+  </div>
+
+  <h4>Meet Foxglove Animal Rescue — the exercise organization</h4>
+  <p>Foxglove Animal Rescue runs a shelter and an adoption program in a small city. It employs 8 people. Its largest funder is also a county government, paying $15,000 a month for animal services, also 60–90 days late at times. Foxglove&rsquo;s figures are given in the exercises, module by module. Work them yourself; the model answers are in the Answers section.</p>
+  <p>Foxglove&rsquo;s year at a glance: income $360,000, expenses $348,000, surplus $12,000. Its bank balance opened the year at $85,000 and closed it at $97,000. Monthly spending is $348,000 &divide; 12 = $29,000. At December 31 its bank balance of $97,000 was made up of $12,000 donor-restricted, $40,000 board-designated, and $45,000 free to spend. You will use these figures in the exercises.</p>
+</section>
+
+<!-- ================= MODULE 1 ================= -->
+<section class="unit" id="u1" data-title="Module 1: Cash is not the same as surplus">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 1</span></div>
+    <h2>Cash is not the same as surplus</h2>
+    <p class="lede">A board can approve a surplus budget and still run out of cash in March. Until you can say why, every cash conversation will feel like an argument about arithmetic. It is not. It is an argument about timing.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>Bluebird&rsquo;s year on paper</h3>
+  <p>Bluebird&rsquo;s fiscal year ends in December. Here is the year as the board received it.</p>
+  <table>
+    <tr><th>Income</th><th class="num">Amount</th><th class="num">Share</th></tr>
+    <tr><td>County senior services contract</td><td class="num">$360,000</td><td class="num">58.8%</td></tr>
+    <tr><td>State aging grant</td><td class="num">$120,000</td><td class="num">19.6%</td></tr>
+    <tr><td>Foundation grants</td><td class="num">$48,000</td><td class="num">7.8%</td></tr>
+    <tr><td>Individual donations</td><td class="num">$54,000</td><td class="num">8.8%</td></tr>
+    <tr><td>Program fees</td><td class="num">$18,000</td><td class="num">2.9%</td></tr>
+    <tr><td>Special event, net</td><td class="num">$12,000</td><td class="num">2.0%</td></tr>
+    <tr class="total"><td>Total income</td><td class="num">$612,000</td><td class="num">—</td></tr>
+  </table>
+  <p class="small">Shares are rounded to one decimal place, so they add to 99.9% rather than 100.0%.</p>
+  <table>
+    <tr><th>Expenses</th><th class="num">Amount</th><th class="num">Share</th></tr>
+    <tr><td>Salaries and wages</td><td class="num">$390,000</td><td class="num">65.0%</td></tr>
+    <tr><td>Payroll taxes and benefits</td><td class="num">$78,000</td><td class="num">13.0%</td></tr>
+    <tr><td>Occupancy</td><td class="num">$48,000</td><td class="num">8.0%</td></tr>
+    <tr><td>Program supplies</td><td class="num">$30,000</td><td class="num">5.0%</td></tr>
+    <tr><td>Transportation (vans)</td><td class="num">$18,000</td><td class="num">3.0%</td></tr>
+    <tr><td>Professional fees</td><td class="num">$12,000</td><td class="num">2.0%</td></tr>
+    <tr><td>Insurance</td><td class="num">$10,000</td><td class="num">1.7%</td></tr>
+    <tr><td>Technology</td><td class="num">$8,000</td><td class="num">1.3%</td></tr>
+    <tr><td>Travel and training</td><td class="num">$6,000</td><td class="num">1.0%</td></tr>
+    <tr class="total"><td>Total expenses</td><td class="num">$600,000</td><td class="num">100.0%</td></tr>
+  </table>
+  <p><strong>Net result for the year: $612,000 − $600,000 = $12,000 surplus.</strong> That is $12,000 &divide; $612,000 = 2.0% of income. Monthly spending is $600,000 &divide; 12 = $50,000. People cost $390,000 + $78,000 = $468,000 a year, which is $468,000 &divide; $600,000 = 78.0% of all spending, or $39,000 a month.</p>
+  <p>Two contracts supply most of the income: the county contract and the state grant together are $360,000 + $120,000 = $480,000, which is $480,000 &divide; $612,000 = 78.4% of income. That is normal for contract-funded work — and it means Bluebird&rsquo;s cash depends on two payers&rsquo; timetables, neither of which Bluebird controls.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: surplus and cash agree — this time</h3>
+  <div class="example">
+    <h4>Worked example — Bluebird&rsquo;s bank balance</h4>
+    <p>Bluebird opened the year with $180,000 in the bank and closed it with $192,000. The bank rose by $192,000 − $180,000 = $12,000, which is exactly the $12,000 surplus.</p>
+    <p>That match is not a law. It holds here only because this simplified forecast makes two assumptions, stated plainly: cash received in the year equals income earned in the year, and cash paid in the year equals expenses incurred in the year. There is no depreciation, no capital purchase, and no change in what Bluebird is owed or owes at year end. Module 3 removes the first of those assumptions, because a late payment breaks it at once.</p>
+    <p>The lesson is the habit, not the match: always ask whether the surplus and the bank balance moved by the same amount, and if they did not, ask what explains the difference.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>Three reasons surplus and cash usually disagree</h4>
+    <p><strong>Money owed to you grew.</strong> You earned it and recorded it as income, but the funder has not paid yet. Cash is lower than the surplus by exactly that growth.<br>
+    <strong>Depreciation.</strong> A van bought three years ago is charged a slice each year. That charge lowers the surplus but takes no cash out.<br>
+    <strong>Capital spending.</strong> A new van costs real money the month you buy it, and it appears nowhere in that year&rsquo;s surplus except through depreciation.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>The sentence worth memorizing</h3>
+  <blockquote>&ldquo;A surplus says we earned more than we spent, measured in the year the work was done. A bank balance says what is in the account today. They answer different questions, and both can be true at once.&rdquo;</blockquote>
+
+  <div class="exercise">
+    <h4>Exercise 1 — Foxglove Animal Rescue</h4>
+    <p>Use the Foxglove figures from the overview: income $360,000, expenses $348,000, surplus $12,000; bank opened at $85,000 and closed at $97,000; monthly spending $29,000.<br>
+    <strong>1.1</strong>&nbsp; Foxglove&rsquo;s bank balance rose by the same $12,000 as its surplus. Name three real-life reasons why, in another year, the bank balance and the surplus would move by different amounts.<br>
+    <strong>1.2</strong>&nbsp; About half of nonprofits hold three months of cash or less, according to the Nonprofit Finance Fund 2025 State of the Nonprofit Sector Survey. Foxglove holds $97,000 in total cash, which is $97,000 &divide; $29,000 = 3.3 months of spending. Its free cash is $45,000, which is $45,000 &divide; $29,000 = 1.6 months. In two or three sentences, say why the 3.3-month figure flatters Foxglove, and what the 1.6-month figure means for payroll.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 2 ================= -->
+<section class="unit" id="u2" data-title="Module 2: Building a 12-month cash-flow forecast">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 2</span></div>
+    <h2>Building a 12-month cash-flow forecast</h2>
+    <p class="lede">A budget says what the board authorized for the year. A cash-flow forecast says, month by month, when the money actually arrives and when it actually leaves. The second document is the one that tells you whether payroll clears in March.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>How Bluebird&rsquo;s forecast is built</h3>
+  <p>Start with the opening bank balance, then list cash in and cash out for each month. The monthly net is cash in less cash out. The closing balance is the opening balance plus the monthly net. Every month&rsquo;s closing balance is the next month&rsquo;s opening balance — that is the check that keeps the whole forecast honest.</p>
+  <p>Bluebird&rsquo;s receipts are lumpy on purpose, because real receipts are lumpy: the county contract pays $30,000 every month ($360,000 a year); the state grant pays $30,000 in January, April, July and October ($120,000 a year); foundation grants pay $12,000 in March, June, September and December ($48,000 a year); donations run $3,000–$5,000 most months and $6,000 in November and $8,000 in December ($54,000 a year); program fees are $1,500 every month ($18,000 a year); and the special event nets $6,000 in May and $6,000 in October ($12,000 a year). Payments run $48,000–$52,000 a month and total $600,000 for the year.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Bluebird&rsquo;s 12-month forecast</h3>
+  <div class="example">
+    <h4>Worked example — Bluebird Senior Services, 12-month cash-flow forecast</h4>
+    <p>Opening bank balance, January 1: $180,000. All figures in dollars.</p>
+    <table>
+      <tr><th>Month</th><th class="num">Cash in</th><th class="num">Cash out</th><th class="num">Monthly net</th><th class="num">Closing balance</th></tr>
+      <tr><td>January</td><td class="num">$64,500</td><td class="num">$52,000</td><td class="num">$12,500</td><td class="num">$192,500</td></tr>
+      <tr><td>February</td><td class="num">$34,500</td><td class="num">$48,000</td><td class="num">−$13,500</td><td class="num">$179,000</td></tr>
+      <tr><td>March</td><td class="num">$47,500</td><td class="num">$50,000</td><td class="num">−$2,500</td><td class="num">$176,500</td></tr>
+      <tr><td>April</td><td class="num">$65,500</td><td class="num">$51,000</td><td class="num">$14,500</td><td class="num">$191,000</td></tr>
+      <tr><td>May</td><td class="num">$41,500</td><td class="num">$49,000</td><td class="num">−$7,500</td><td class="num">$183,500</td></tr>
+      <tr><td>June</td><td class="num">$48,500</td><td class="num">$52,000</td><td class="num">−$3,500</td><td class="num">$180,000</td></tr>
+      <tr><td>July</td><td class="num">$65,500</td><td class="num">$50,000</td><td class="num">$15,500</td><td class="num">$195,500</td></tr>
+      <tr><td>August</td><td class="num">$35,500</td><td class="num">$48,000</td><td class="num">−$12,500</td><td class="num">$183,000</td></tr>
+      <tr><td>September</td><td class="num">$47,500</td><td class="num">$50,000</td><td class="num">−$2,500</td><td class="num">$180,500</td></tr>
+      <tr><td>October</td><td class="num">$72,500</td><td class="num">$51,000</td><td class="num">$21,500</td><td class="num">$202,000</td></tr>
+      <tr><td>November</td><td class="num">$37,500</td><td class="num">$49,000</td><td class="num">−$11,500</td><td class="num">$190,500</td></tr>
+      <tr><td>December</td><td class="num">$51,500</td><td class="num">$50,000</td><td class="num">$1,500</td><td class="num">$192,000</td></tr>
+      <tr class="total"><td>Year total</td><td class="num">$612,000</td><td class="num">$600,000</td><td class="num">$12,000</td><td class="num">—</td></tr>
+    </table>
+    <p>Check the walk: $180,000 opening + $12,000 net for the year = $192,000 closing. Check a single month: February opens at January&rsquo;s $192,500, nets −$13,500, and closes at $179,000. Every month in the table works the same way.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>What the forecast shows that the annual budget cannot</h3>
+  <ul>
+    <li><strong>The low point is March, at $176,500</strong> — not December, and not the $192,000 year-end figure the board sees. The annual statement reports the first and the last balance; the forecast shows all twelve.</li>
+    <li><strong>Six months are negative</strong>: February −$13,500, March −$2,500, May −$7,500, August −$12,500, September −$2,500, and November −$11,500. A year that ends $12,000 ahead still spends half the year going backward. That is normal. The question is whether the opening balance covers it.</li>
+    <li><strong>At the March low point, free cash is thin.</strong> If the restricted and designated split at that point is the same as at year end ($24,000 donor-restricted and $90,000 board-designated), free cash in March is $176,500 − $24,000 − $90,000 = $62,500, which is $62,500 &divide; $50,000 = 1.3 months of spending.</li>
+    <li><strong>October is the peak, at $202,000</strong> — the month the state grant, the event, and the county payment all land together. A board that meets in October sees the best month of the year and should know it.</li>
+  </ul>
+
+  <div class="warnbox">
+    <h4>Three forecast habits that keep it honest</h4>
+    <p><strong>Forecast receipts by payer, not by hope.</strong> Put each funder on its own line, on the month it actually pays, not the month the work is done.<br>
+    <strong>Keep the budget fixed and let the forecast move.</strong> When reality changes, update the forecast. Do not quietly rewrite the budget so the variance disappears.<br>
+    <strong>Reconcile every month.</strong> Opening balance plus monthly net must equal closing balance, and this month&rsquo;s closing balance must be next month&rsquo;s opening balance. If it does not, the forecast is wrong, not the bank.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 2 — Foxglove Animal Rescue</h4>
+    <p>Foxglove opens the year with $85,000 in the bank. Its county contract pays $15,000 a month, adoption fees are $5,000 a month, and donations are $5,000 in January, $5,000 in February and $8,000 in March. A foundation grant of $12,000 arrives in March. Payments are $29,000 in January, $28,000 in February and $30,000 in March.<br>
+    <strong>2.1</strong>&nbsp; Build Foxglove&rsquo;s forecast for January, February and March: cash in, cash out, monthly net and closing balance for each month. What is the closing balance at March 31?<br>
+    <strong>2.2</strong>&nbsp; Which of the three months is the tightest, and what does the forecast tell the board to do before that month arrives?</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 3 ================= -->
+<section class="unit" id="u3" data-title="Module 3: When the money arrives late">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 3</span></div>
+    <h2>When the money arrives late</h2>
+    <p class="lede">Government money pays 60–90 days late. That is not a crisis in the accounts — the income is still earned, and the surplus is unchanged. It is a crisis in the bank account, and only a forecast shows it coming.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>What late payment does — and does not — change</h3>
+  <p>When a funder pays late, nothing changes on the accrual statement: the service was delivered, the income was earned, and the surplus stands. What changes is cash. The money sits in receivables instead of in the bank, and payroll still falls due on the same day. A board that only reads the accrual statement will be told the year is fine, in the same month the executive director cannot make payroll without drawing on the reserve.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Bluebird&rsquo;s June county payment arrives 90 days late</h3>
+  <div class="example">
+    <h4>Worked example — one $30,000 payment, 90 days late</h4>
+    <p>Bluebird&rsquo;s county contract pays $30,000 a month. The June payment, due in June, instead arrives in September — 90 days late. Nothing else changes. Here is what happens to the bank balance, month by month, against the forecast in Module 2.</p>
+    <table>
+      <tr><th>Month</th><th class="num">Forecast closing</th><th class="num">Cash in with delay</th><th class="num">Closing with delay</th><th class="num">Shortfall</th></tr>
+      <tr><td>June</td><td class="num">$180,000</td><td class="num">$18,500</td><td class="num">$150,000</td><td class="num">−$30,000</td></tr>
+      <tr><td>July</td><td class="num">$195,500</td><td class="num">$65,500</td><td class="num">$165,500</td><td class="num">−$30,000</td></tr>
+      <tr><td>August</td><td class="num">$183,000</td><td class="num">$35,500</td><td class="num">$153,000</td><td class="num">−$30,000</td></tr>
+      <tr><td>September</td><td class="num">$180,500</td><td class="num">$77,500</td><td class="num">$180,500</td><td class="num">$0</td></tr>
+    </table>
+    <p>How the June row is worked: June opens at $183,500 (May&rsquo;s closing). Forecast cash in is $48,500; with the $30,000 county payment missing, cash in is $48,500 − $30,000 = $18,500. Cash out is $52,000. Closing is $183,500 + $18,500 − $52,000 = $150,000, which is $30,000 below the forecast $180,000. In September the $30,000 arrives on top of September&rsquo;s usual $47,500, so cash in is $77,500, and the closing balance catches up exactly to the forecast $180,500.</p>
+    <p><strong>What the $30,000 gap means in June:</strong> the June closing balance of $150,000, less the same $24,000 donor-restricted and $90,000 board-designated amounts, leaves $150,000 − $24,000 − $90,000 = $36,000 free to spend. That is $36,000 &divide; $50,000 = 0.7 months of spending — and it is less than one month&rsquo;s people cost of $39,000. Bluebird could not cover a full month of payroll from free cash in June. It would have to draw on the board-designated reserve, delay a payment it can lawfully delay, or arrange a short-term line of credit — and the time to arrange any of those is before June, not during it.</p>
+    <p>If the same payment had arrived 60 days late instead, in August rather than September, August cash in would have been $35,500 + $30,000 = $65,500 and the August closing balance would have caught up to the forecast $183,000 a month earlier. The length of the delay decides how many payrolls the gap touches: 60 days touches two, 90 days touches three.</p>
+  </div>
+
+  <div class="warnbox">
+    <h4>Surviving the gap: four moves, in order of preference</h4>
+    <p><strong>1. See it early.</strong> A rolling 12-month forecast, updated monthly, shows a late payment as a hole in a named month, weeks before it arrives.<br>
+    <strong>2. Hold the reserve for exactly this.</strong> A timing gap is the first proper use of an operating reserve. That is what Module 5 is for.<br>
+    <strong>3. Slow what can lawfully be slowed.</strong> A supplier payment or a non-urgent purchase can wait a month. Payroll, rent and insurance cannot.<br>
+    <strong>4. Borrow short, on purpose.</strong> A line of credit used for a known receivable, with a named repayment date, is a tool. The same borrowing used to cover a structural deficit is a warning sign.</p>
+  </div>
+
+  <div class="exercise">
+    <h4>Exercise 3 — Foxglove Animal Rescue</h4>
+    <p>Use your Exercise 2 forecast: Foxglove&rsquo;s March closing balance is $88,000. Its county contract pays $15,000 a month. Now suppose the March county payment of $15,000 arrives in May instead — 60 days late. In April, Foxglove receives $25,000 and pays $29,000. In May, Foxglove receives $25,000 in the ordinary course and pays $29,000.<br>
+    <strong>3.1</strong>&nbsp; What is Foxglove&rsquo;s closing balance in March, April and May with the delay, and in which month does the balance catch up to the no-delay forecast?<br>
+    <strong>3.2</strong>&nbsp; In the worst month, how much free cash does Foxglove hold? Use the year-end split from the overview ($12,000 donor-restricted, $40,000 board-designated) and monthly spending of $29,000. Say in one sentence what the board should do about it.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 4 ================= -->
+<section class="unit" id="u4" data-title="Module 4: How many months do you hold?">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 4</span></div>
+    <h2>How many months do you hold?</h2>
+    <p class="lede">Ask four people at a board table how many months of cash the organization holds and you can get four different answers, all of them arithmetically correct. This module is about saying which one you mean.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The same organization, three true answers</h3>
+  <p>Every row below divides by the same $50,000 of monthly spending. Only the numerator changes, and it moves the answer from 3.8 months to 1.6. A treasurer quoting the first and an executive director quoting the last will appear to be describing different organizations.</p>
+  <div class="example">
+    <h4>Worked example — Bluebird at December 31</h4>
+    <p>Bluebird&rsquo;s bank balance is $192,000. Of that, $24,000 is donor-restricted (a foundation grant not yet spent) and $90,000 is board-designated as the operating reserve. Free cash is $192,000 − $24,000 − $90,000 = $78,000.</p>
+    <table>
+      <tr><th>What you count as available</th><th class="num">Amount</th><th class="num">Months</th></tr>
+      <tr><td>Cash in the bank</td><td class="num">$192,000</td><td class="num">3.8</td></tr>
+      <tr><td>Less donor-restricted</td><td class="num">$168,000</td><td class="num">3.4</td></tr>
+      <tr class="total"><td>Less the board&rsquo;s own reserve (free cash)</td><td class="num">$78,000</td><td class="num">1.6</td></tr>
+    </table>
+    <p>The arithmetic: $192,000 &divide; $50,000 = 3.84 months, shown as 3.8; $168,000 &divide; $50,000 = 3.36 months, shown as 3.4; $78,000 &divide; $50,000 = 1.56 months, shown as 1.6.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">2</span>So answer the board member from the overview</h3>
+  <div class="warnbox">
+    <h4>Both statements were true</h4>
+    <p>Bluebird has $202,000 in the bank in October. Of that, $24,000 belongs to a grant and $90,000 is the reserve the board itself set aside, which leaves $88,000 — under two months of operating cost — free to spend on anything.<br>
+    A van costing $18,000 would take free cash from $88,000 to $70,000, and it is a one-time purchase that leaves no recurring cost behind. The honest answer is not &ldquo;no.&rdquo; It is: the van is affordable in cash, and the board should decide it knowing that free cash would fall to 1.4 months — and that a late county payment in the same quarter would cut it further.<br>
+    That is the whole answer, and it took two sentences. (October free cash: $202,000 − $24,000 − $90,000 = $88,000; after the van, $88,000 − $18,000 = $70,000; $70,000 &divide; $50,000 = 1.4 months.)</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Four definitions to fix in writing</h3>
+  <ol>
+    <li><strong>Numerator.</strong> Cash only, or cash plus receivables? A receivable is not cash, and a 90-day-old receivable is a different thing from a 30-day one.</li>
+    <li><strong>Restrictions.</strong> Does the figure include donor-restricted money? If it does, say so — and say the free figure alongside it.</li>
+    <li><strong>Designations.</strong> Does it include the board-designated reserve? The board can undesignate it by a vote, but until it does, that money is spoken for.</li>
+    <li><strong>Denominator.</strong> Months of what — budgeted spending or actual? Total expenses, or only the costs that would continue if programs stopped? At Bluebird the answer is $50,000, total monthly spending, and every figure in this course uses that same denominator.</li>
+  </ol>
+  <p>A treasurer who reports &ldquo;3.8 months&rdquo; without the definition has reported a number nobody can act on. A treasurer who reports &ldquo;3.8 months in total, 1.6 months free&rdquo; has told the board everything it needs.</p>
+
+  <div class="exercise">
+    <h4>Exercise 4 — Foxglove Animal Rescue</h4>
+    <p>Use the Foxglove year-end figures from the overview: bank $97,000, of which $12,000 is donor-restricted, $40,000 is board-designated, and $45,000 is free; monthly spending $29,000.<br>
+    <strong>4.1</strong>&nbsp; Calculate Foxglove&rsquo;s reserves in months three ways: total cash, less donor-restricted, and free cash. Show the arithmetic for each.<br>
+    <strong>4.2</strong>&nbsp; Foxglove&rsquo;s treasurer tells a funder the organization holds &ldquo;over three months of reserves.&rdquo; Is this defensible? What would you add?</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 5 ================= -->
+<section class="unit" id="u5" data-title="Module 5: A reserve policy a board will adopt">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 5</span></div>
+    <h2>A reserve policy a board will adopt</h2>
+    <p class="lede">A policy that says &ldquo;the organization will maintain adequate reserves&rdquo; is not a policy. A usable one answers four questions in writing — and names a number, a date, and a source of money.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The four questions</h3>
+  <ol>
+    <li><strong>Definition.</strong> What counts in the numerator — cash only, or cash plus receivables? Unrestricted only, or including designations? This course recommends free cash: unrestricted cash that is neither donor-restricted nor board-designated, because that is the money that can actually cover payroll.</li>
+    <li><strong>Denominator.</strong> Months of what — budgeted spending or actual? This course uses months of budgeted total expenses, so the target moves when the budget moves.</li>
+    <li><strong>Target.</strong> A number, with a date by which it will be reached, and the specific source of the money that will get it there.</li>
+    <li><strong>Use.</strong> What circumstances permit a draw, who approves it, and how it gets replenished.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">2</span>The worked example: Bluebird&rsquo;s reserve policy</h3>
+  <div class="example">
+    <h4>Worked example — Bluebird&rsquo;s target, and the gap</h4>
+    <p>Bluebird&rsquo;s board sets a target of <strong>three months of free cash</strong>. Monthly spending is $50,000, so the target is 3 &times; $50,000 = $150,000 of free cash. Bluebird holds $78,000 of free cash today. The gap is $150,000 − $78,000 = $72,000.</p>
+    <p>Note what the definition decides. If the board counted all unrestricted cash — free cash plus the $90,000 board-designated reserve — it would hold $78,000 + $90,000 = $168,000, which is 3.4 months, and it would already be above target. The policy has to say which definition it uses, or the same organization is both $72,000 short and already there.</p>
+    <p>Bluebird&rsquo;s board chooses the free-cash definition and a three-year path to the target: $72,000 &divide; 3 = $24,000 a year, funded from the annual appeal and from any year-end surplus, designated to the reserve each December and reported separately from operating cash.</p>
+  </div>
+
+  <div class="keybox">
+    <h4>Bluebird&rsquo;s reserve policy, in full</h4>
+    <p>&ldquo;Bluebird Senior Services will hold an operating reserve of unrestricted, undesignated cash equal to three months of budgeted total expenses, currently $150,000. The reserve excludes donor-restricted funds and receivables. The target will be reached by December 31 three years from adoption, funded at $24,000 a year from the annual appeal and from year-end surplus. A draw may be approved by board motion to cover a timing gap in funder payments or a loss of contract income, must state the amount and the reason, and must be accompanied by a replenishment plan that restores the reserve within 24 months.&rdquo;</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">3</span>Getting it adopted</h3>
+  <ul>
+    <li><strong>Bring the gap, not just the target.</strong> A board votes for $150,000 more readily when it can see the $72,000 gap, the $24,000-a-year path, and the named source.</li>
+    <li><strong>Separate the reserve from operating cash in the report.</strong> One line for total cash, one for restricted, one for designated, one for free. If the board cannot see the reserve, it will spend it by accident.</li>
+    <li><strong>Write the draw rule before you need it.</strong> A board that has already agreed what a draw is for will approve one in a week. A board deciding it mid-crisis will take a month — the month the reserve was meant to cover.</li>
+    <li><strong>Review it once a year.</strong> When the budget grows, the target grows with it. A $150,000 target on a $600,000 budget is a $165,000 target on a $660,000 budget.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Exercise 5 — Foxglove Animal Rescue</h4>
+    <p>Foxglove&rsquo;s board wants a reserve policy with a target of three months of free cash. Monthly spending is $29,000, free cash is $45,000, board-designated cash is $40,000, and donor-restricted cash is $12,000.<br>
+    <strong>5.1</strong>&nbsp; What is the dollar target, and how large is the gap from Foxglove&rsquo;s current free cash? If the board counted all unrestricted cash instead, what would the gap be — and which definition would you recommend?<br>
+    <strong>5.2</strong>&nbsp; Draft Foxglove a one-paragraph reserve policy that answers all four questions from this module, using its actual figures. Include a funding path and a replenishment rule.</p>
+  </div>
+</section>
+
+<!-- ================= MODULE 6 ================= -->
+<section class="unit" id="u6" data-title="Module 6: The take-home template, warning signs, and the board conversation">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Module 6</span></div>
+    <h2>The take-home template, warning signs, and the board conversation</h2>
+    <p class="lede">Everything before this module was practice. This module is the thing you take back to your own organization: a template, a monthly routine, and the words to use with a board.</p>
+  </div>
+
+  <h3 class="lesson"><span class="lno">1</span>The take-home cash-flow template</h3>
+  <p>Copy the table below into a spreadsheet. Replace the labels with your own funders and cost lines. Fill in the opening balance, then one column per month. The formulas are the discipline: monthly net is cash in less cash out, and each month&rsquo;s closing balance is the next month&rsquo;s opening balance.</p>
+  <table>
+    <tr><th>Cash-flow template</th><th class="num">Month 1</th><th class="num">Month 2</th><th class="num">Month 3</th></tr>
+    <tr><td><strong>Opening bank balance</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Cash in</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Contract / funder 1</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Contract / funder 2</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Grants</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Individual donations</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Program fees</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Events and other income</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Total cash in</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Cash out</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Salaries and wages</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Payroll taxes and benefits</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Occupancy</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Program supplies and services</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Other operating costs</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>&nbsp;&nbsp;Capital purchases</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Total cash out</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Monthly net (cash in less cash out)</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr class="total"><td><strong>Closing bank balance</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Less donor-restricted</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td>Less board-designated</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Free cash</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+    <tr><td><strong>Free cash in months</strong> (free cash &divide; one month&rsquo;s spending)</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+  </table>
+  <p class="small">Extend the table to twelve months. Keep the restricted and designated rows in every month, so the board always sees free cash and not just the bank balance.</p>
+
+  <h3 class="lesson"><span class="lno">2</span>The monthly routine — thirty minutes, once a month</h3>
+  <ol>
+    <li>Update the forecast with what actually arrived and what actually left.</li>
+    <li>Reconcile the closing balance to the bank statement. If they disagree, find the difference before doing anything else.</li>
+    <li>Age the receivables: list what is owed, by funder, and how many days old each item is. Anything over 90 days gets a phone call, not a note in the file.</li>
+    <li>Read the free-cash line, not the bank balance. If free cash falls below one month of spending, tell the board that month.</li>
+    <li>Roll the forecast forward one month, so it always covers the next twelve.</li>
+  </ol>
+
+  <h3 class="lesson"><span class="lno">3</span>Warning signs</h3>
+  <ul>
+    <li>Receivables growing faster than income. The organization is earning work it is not being paid for.</li>
+    <li>Free cash below one month of spending, with no dated plan to restore it.</li>
+    <li>A single funder above half of income, with no written plan for the month after it ends or pays late.</li>
+    <li>A reserve that has not grown in three years while the budget has.</li>
+    <li>Restricted cash exceeding total cash, which means restricted money has already been spent on something else.</li>
+    <li>A board that only sees the bank balance, never the restricted and designated split.</li>
+    <li>A decision with a recurring cost approved on the strength of a one-time balance.</li>
+  </ul>
+
+  <h3 class="lesson"><span class="lno">4</span>The board conversation</h3>
+  <p>Most boards do not need more numbers. They need one page, once a month, with four lines: total cash, restricted cash, designated cash, and free cash in months — plus the forecast low point and the month it falls in. Bring that page, and bring the question it raises, before the month it raises it.</p>
+  <blockquote>&ldquo;Our bank balance is $192,000, of which $78,000 is free — 1.6 months. Our forecast low point is March, at $176,500 in the bank and 1.3 months free. We are asking the board to adopt a three-month reserve policy and to fund it at $24,000 a year from the appeal.&rdquo;</blockquote>
+  <p>That is a board paper in four sentences: the position, the definition, the forecast, and the ask.</p>
+
+  <div class="exercise">
+    <h4>Exercise 6 — Foxglove Animal Rescue</h4>
+    <p>Use the template above and your Exercise 2 and 3 figures. Foxglove&rsquo;s March closing balance with no delay is $88,000. In April it receives $25,000 and pays $29,000; in May it receives $25,000 and pays $29,000; in June it receives $26,000 and pays $29,000.<br>
+    <strong>6.1</strong>&nbsp; Complete Foxglove&rsquo;s April, May and June forecast: monthly net and closing balance for each month. What is the closing balance at June 30?<br>
+    <strong>6.2</strong>&nbsp; At June 30, how much free cash does Foxglove hold, and how many months is that? Use the year-end split ($12,000 donor-restricted, $40,000 board-designated) and monthly spending of $29,000. Draft the four-sentence board note you would bring to the July meeting.</p>
+  </div>
+</section>
+
+<!-- ================= ANSWERS ================= -->
+<section class="unit" id="u7" data-title="Answers">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span><span class="badge">Model answers</span></div>
+    <h2>Answers</h2>
+    <p class="lede">Work the exercise first. These are reasoning, not just results — where an exercise asks you to write something, the model answer shows the shape rather than the only acceptable wording.</p>
+  </div>
+
+  <p>Each model answer below is hidden until you choose to see it. Work the exercise, then open the answer for that exercise only.</p>
+
+  <h3 class="lesson">Exercise 1</h3>
+  <details class="answer"><summary>Show the model answer for 1.1</summary>
+    <p>Three reasons the bank balance and the surplus would move by different amounts: first, receivables grew — Foxglove earned income it has not yet been paid for, so cash is lower than the surplus by that growth. Second, depreciation — a charge against the surplus that takes no cash out, so cash is higher than the surplus by that amount. Third, a capital purchase — a van or equipment bought with cash, which lowers the bank balance but appears in the surplus only through depreciation. Any one of the three breaks the match, and in a real year all three are usually moving at once.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 1.2</summary>
+    <p>The 3.3-month figure flatters Foxglove because it counts all $97,000 in the bank, including $12,000 the organization may not spend and $40,000 the board has set aside. The 1.6-month figure is the money Foxglove can actually use: $45,000 of free cash covers one month of payroll and spending of $29,000, and only about half of a second month. A single late county payment of $15,000 would cut free cash to $30,000 — just over one month — so the board should treat 1.6 months, not 3.3, as its real position.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 2</h3>
+  <details class="answer"><summary>Show the model answer for 2.1</summary>
+    <p>January: cash in is $15,000 + $5,000 + $5,000 = $25,000; cash out $29,000; monthly net −$4,000; closing $85,000 − $4,000 = $81,000. February: cash in $25,000; cash out $28,000; monthly net −$3,000; closing $81,000 − $3,000 = $78,000. March: cash in $15,000 + $5,000 + $8,000 + $12,000 = $40,000; cash out $30,000; monthly net $10,000; closing $78,000 + $10,000 = $88,000. The closing balance at March 31 is $88,000, and the quarter nets $3,000: −$4,000 − $3,000 + $10,000 = $3,000, which matches $85,000 to $88,000.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 2.2</summary>
+    <p>February is the tightest month, closing at $78,000, the lowest balance of the quarter. The forecast tells the board to confirm before February that the March foundation grant of $12,000 is certain and dated, and to hold any non-urgent spending until it lands — because February is the month with no grant income and the balance is falling toward it.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 3</h3>
+  <details class="answer"><summary>Show the model answer for 3.1</summary>
+    <p>March with the delay: cash in is $40,000 − $15,000 = $25,000; cash out $30,000; monthly net −$5,000; closing $78,000 − $5,000 = $73,000. April: cash in $25,000, cash out $29,000, net −$4,000, closing $73,000 − $4,000 = $69,000. May: the $15,000 arrives, so cash in is $25,000 + $15,000 = $40,000; cash out $29,000; net $11,000; closing $69,000 + $11,000 = $80,000. The no-delay forecast closes April at $84,000 and May at $80,000, so the balance catches up in May — the month the late payment arrives.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 3.2</summary>
+    <p>The worst month is April, closing at $69,000. Free cash is $69,000 − $12,000 − $40,000 = $17,000, which is $17,000 &divide; $29,000 = 0.6 months of spending — not enough for one month of payroll. The board should approve a draw on the board-designated reserve now, before April, and record the replenishment plan in the same motion.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 4</h3>
+  <details class="answer"><summary>Show the model answer for 4.1</summary>
+    <p>Total cash: $97,000 &divide; $29,000 = 3.34 months, shown as 3.3. Less donor-restricted: $97,000 − $12,000 = $85,000; $85,000 &divide; $29,000 = 2.93 months, shown as 2.9. Free cash: $97,000 − $12,000 − $40,000 = $45,000; $45,000 &divide; $29,000 = 1.55 months, shown as 1.6.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 4.2</summary>
+    <p>It is arithmetically defensible and practically misleading. Over three months is total cash of $97,000 over monthly spending, and it includes $12,000 the organization may not spend and $40,000 the board has set aside. What to add: the definition, and the free-cash figure of 1.6 months alongside it. A funder who later discovers the difference will not think it was a rounding choice.</p>
+  </details>
+
+  <h3 class="lesson">Exercise 5</h3>
+  <details class="answer"><summary>Show the model answer for 5.1</summary>
+    <p>The target is 3 &times; $29,000 = $87,000 of free cash. The gap from current free cash is $87,000 − $45,000 = $42,000. If the board counted all unrestricted cash — free cash plus the $40,000 board-designated reserve — it would hold $45,000 + $40,000 = $85,000, which is 2.9 months, and the gap would be only $87,000 − $85,000 = $2,000. Recommend the free-cash definition: the designated $40,000 is already spoken for as the reserve, so counting it toward a new free-cash target double-counts the same money.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 5.2</summary>
+    <p>A usable version: &ldquo;Foxglove Animal Rescue will hold an operating reserve of unrestricted, undesignated cash equal to three months of budgeted total expenses, currently $87,000. The reserve excludes donor-restricted funds and receivables. The target will be reached by the end of the third year, funded at $14,000 a year from the annual appeal and from year-end surplus. A draw may be approved by board motion to cover a timing gap in funder payments or a loss of contract income, must state the amount and the reason, and must be accompanied by a replenishment plan that restores the reserve within 24 months.&rdquo; ($42,000 &divide; 3 = $14,000 a year.)</p>
+  </details>
+
+  <h3 class="lesson">Exercise 6</h3>
+  <details class="answer"><summary>Show the model answer for 6.1</summary>
+    <p>April: net $25,000 − $29,000 = −$4,000; closing $88,000 − $4,000 = $84,000. May: net −$4,000; closing $84,000 − $4,000 = $80,000. June: net $26,000 − $29,000 = −$3,000; closing $80,000 − $3,000 = $77,000. The closing balance at June 30 is $77,000, and the quarter nets −$11,000: −$4,000 − $4,000 − $3,000 = −$11,000, which matches $88,000 to $77,000.</p>
+  </details>
+  <details class="answer"><summary>Show the model answer for 6.2</summary>
+    <p>Free cash at June 30 is $77,000 − $12,000 − $40,000 = $25,000, which is $25,000 &divide; $29,000 = 0.9 months of spending — below one month. Board note: &ldquo;Our bank balance is $77,000, of which $25,000 is free — 0.9 months. Our forecast shows three negative months in a row, April to June, and free cash has fallen below one month. We are asking the board to approve a reserve draw for July payroll if the county payment is late, and to adopt the three-month reserve policy in Exercise 5.&rdquo;</p>
+  </details>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="unit" id="u8" data-title="Glossary">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Reference</span></div>
+    <h2>Glossary</h2>
+  </div>
+  <p><strong>Accrual basis</strong> — Recording income when it is earned and expenses when they are incurred, regardless of when money moves.</p>
+  <p><strong>Board-designated</strong> — Money the board has set aside for a purpose it chose itself. Still unrestricted in the accounts; the board can undesignate it by a vote.</p>
+  <p><strong>Cash-flow forecast</strong> — A month-by-month prediction of cash in, cash out, and the closing bank balance. Updated as reality changes; not the budget.</p>
+  <p><strong>Closing balance</strong> — The bank balance at the end of a month: opening balance plus monthly net. It becomes the next month&rsquo;s opening balance.</p>
+  <p><strong>Depreciation</strong> — A non-cash charge that spreads the cost of an asset, such as a van, across the years it is used. It lowers the surplus but takes no cash out.</p>
+  <p><strong>Donor-restricted</strong> — Money a donor or funder has limited to a purpose or a period. The organization cannot redirect it.</p>
+  <p><strong>Free cash</strong> — Cash that is neither donor-restricted nor board-designated: the money that can actually cover payroll. Used in this course as the numerator for reserves in months.</p>
+  <p><strong>Monthly net</strong> — Cash in less cash out for one month. Negative in a month when more leaves than arrives.</p>
+  <p><strong>Months of cash</strong> — Available cash divided by one month&rsquo;s spending. Meaningless until both the numerator and the denominator are defined.</p>
+  <p><strong>Opening balance</strong> — The bank balance at the start of a month. It is the previous month&rsquo;s closing balance.</p>
+  <p><strong>Operating reserve</strong> — Unrestricted money held deliberately against interruption. Not the same as the bank balance.</p>
+  <p><strong>Receivable</strong> — Money earned and recorded as income but not yet received.</p>
+  <p><strong>Reserve policy</strong> — A board-adopted statement of how much reserve the organization will hold, how it will be funded, when it may be used, and how it will be replenished.</p>
+  <p><strong>Surplus</strong> — Income above expenses. The only internally generated source of capital a nonprofit has.</p>
+  <p><strong>Variance</strong> — The gap between budget and actual. A question, not a verdict.</p>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="unit" id="u9" data-title="About">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">About</span></div>
+    <h2>About</h2>
+    <p class="subtitle">Ledger Wren Online Academy</p>
+  </div>
+
+  <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
+  <p>This course sits in the Financial &amp; Operational Readiness pillar. Its companions are <strong>Clean Books for Nonprofits</strong> — for the people who keep the books — and <strong>Reading the Numbers</strong> — for the people who read the statements. Where those two cover producing and reading a statement, this course covers the question neither of them answers on its own: will the cash be there in the month it is needed?</p>
+
+  <h3 class="lesson">Using this course with a board</h3>
+  <p>Purchase includes permission to teach this course inside the purchasing organization. In practice: run the overview and Modules 2, 3 and 4 as a 90-minute board session, give the exercises as pre-reading, and keep Module 5 for the finance committee. The take-home template in Module 6 may be reproduced in your own board materials with attribution.</p>
+
+  <h3 class="lesson">A closing note</h3>
+  <p>Nothing in this course requires an accounting background, and none of it is a substitute for an accountant. What it is meant to do is narrower and more useful: make you the person in the room who knows which question to ask about cash, and who asks it while the answer is still cheap — before payday, not after it.</p>
+
+  <p class="small">Cash Flow &amp; Reserves: Keeping the Lights On &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147</p>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var META = [
+    {id:'u0',  n:'Start', t:'Start here: how this course works', h:'Overview'},
+    {id:'u1',  n:'1', t:'Cash is not the same as surplus', h:'Module 1'},
+    {id:'u2',  n:'2', t:'Building a 12-month cash-flow forecast', h:'Module 2'},
+    {id:'u3',  n:'3', t:'When the money arrives late', h:'Module 3'},
+    {id:'u4',  n:'4', t:'How many months do you hold?', h:'Module 4'},
+    {id:'u5',  n:'5', t:'A reserve policy a board will adopt', h:'Module 5'},
+    {id:'u6',  n:'6', t:'The take-home template, warning signs, and the board conversation', h:'Module 6'},
+    {id:'u7', n:'§', t:'Answers', h:'Reference'},
+    {id:'u8', n:'G', t:'Glossary', h:'Reference'},
+    {id:'u9', n:'A', t:'About', h:'Reference'}
+  ];
+  var STORE_KEY = 'ledgerWrenCashFlowProgress';
+  var savedProgress = {};
+  try { savedProgress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { savedProgress = {}; }
+  var done = savedProgress.done || {};
+  var current = savedProgress.current || 'u0';
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({done: done, current: current})); } catch (e) {}
+  }
+  var nav = document.getElementById('unitNav');
+  META.forEach(function(m){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'nav-' + m.id;
+    b.innerHTML = '<span class="num">' + m.n + '</span><span>' + m.t +
+      '<span class="hrs">' + m.h + '</span></span><span class="done-dot" aria-hidden="true">✓</span>';
+    b.addEventListener('click', function(){ show(m.id); });
+    nav.appendChild(b);
+    var sec = document.getElementById(m.id);
+    if (sec && m.id !== 'u7' && m.id !== 'u8' && m.id !== 'u9') {
+      var actions = document.createElement('div');
+      actions.className = 'unit-actions';
+      var mark = document.createElement('button');
+      mark.type = 'button'; mark.className = 'btn ghost'; mark.id = 'mark-' + m.id;
+      mark.textContent = 'Mark as read';
+      mark.addEventListener('click', function(){ toggleDone(m.id); });
+      actions.appendChild(mark);
+      sec.appendChild(actions);
+    }
+    if (sec) {
+      var pager = document.createElement('div');
+      pager.className = 'pager';
+      var idx = META.indexOf(m);
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.textContent = idx > 0 ? '← ' + META[idx-1].t : '';
+      prev.disabled = idx === 0;
+      prev.addEventListener('click', function(){ if (idx > 0) show(META[idx-1].id); });
+      var next = document.createElement('button');
+      next.type = 'button'; next.textContent = idx < META.length-1 ? META[idx+1].t + ' →' : '';
+      next.disabled = idx === META.length-1;
+      next.addEventListener('click', function(){ if (idx < META.length-1) show(META[idx+1].id); });
+      pager.appendChild(prev); pager.appendChild(next);
+      sec.appendChild(pager);
+    }
+  });
+  function show(id){
+    current = id;
+    saveProgress();
+    META.forEach(function(m){
+      var sec = document.getElementById(m.id);
+      if (sec) sec.classList.toggle('visible', m.id === id);
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.toggle('active', m.id === id);
+    });
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }
+  function toggleDone(id){
+    done[id] = !done[id];
+    var b = document.getElementById('nav-' + id);
+    if (b) b.classList.toggle('is-done', !!done[id]);
+    var mark = document.getElementById('mark-' + id);
+    if (mark) {
+      mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
+      mark.classList.toggle('done-state', !!done[id]);
+    }
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  }
+  META.forEach(function(m){
+    if (done[m.id]) {
+      var b = document.getElementById('nav-' + m.id);
+      if (b) b.classList.add('is-done');
+      var mark = document.getElementById('mark-' + m.id);
+      if (mark) { mark.textContent = 'Read ✓ — tap to undo'; mark.classList.add('done-state'); }
+    }
+  });
+  (function(){
+    saveProgress();
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    var total = META.length - 3;
+    document.getElementById('progressText').textContent = count + ' of ' + total + ' sections (overview + 6 modules)';
+    document.getElementById('progressBar').style.width = (total ? (count/total*100) : 0) + '%';
+  })();
+  if (!document.getElementById(current)) current = 'u0';
+  show(current);
+})();
+</script>
+</body>
+</html>
