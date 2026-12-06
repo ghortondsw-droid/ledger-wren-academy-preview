@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI at Work Practice Packet — Learner Copy · Riverbend Community Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F1E7; --surface:#FFFDF8; --surface2:#EFE7D6; --ink:#1C2B45; --ink2:#4A5568;
+    --line:#D9CFB8; --navy:#1C2B45; --gold:#9A7B2E; --gold-bg:#F3E9CF; --red:#9B2C2C; --red-bg:#FBEAEA;
+    --green:#276749; --green-bg:#E6F2E9; --accent:#9A7B2E;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131926; --surface:#1B2436; --surface2:#232F47; --ink:#EDE7D8; --ink2:#B9C0CF;
+      --line:#37415A; --navy:#EDE7D8; --gold:#D4B96A; --gold-bg:#2E2A1A; --red:#F0A3A3; --red-bg:#3A2226;
+      --green:#9BD3AE; --green-bg:#1E3328; --accent:#D4B96A;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.6}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent);font-weight:600}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.15;margin:0}
+  h1{font-size:clamp(2rem,5.5vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+  h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:700}
+  h3{font-size:1.2rem;font-weight:600}
+  p{margin:.6em 0}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:.86em}
+
+  /* Header */
+  .hero{padding:44px 0 8px}
+  .course-line{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .hero p.lede{font-size:1.13rem;color:var(--ink2);max-width:44em;margin-top:14px}
+  .rule-line{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.25rem;border-left:4px solid var(--gold);padding:6px 0 6px 16px;margin:22px 0}
+  .safe-banner{background:var(--green-bg);border:1px solid var(--green);border-radius:var(--radius);padding:16px 20px;margin:22px 0}
+  .safe-banner strong{color:var(--green)}
+  .safe-banner p{margin:.3em 0}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+  nav.toc ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600}
+  nav.toc a:hover{border-color:var(--gold)}
+
+  section{margin-top:52px}
+  .sec-head{margin-bottom:16px}
+  .sec-head p{color:var(--ink2);max-width:46em}
+  .sec-num{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+
+  /* Document cards */
+  .doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin:20px 0;box-shadow:0 1px 3px rgba(28,43,69,.06)}
+  .doc-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+  .doc-tag{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--navy);color:var(--bg);padding:4px 10px;border-radius:6px}
+  @media (prefers-color-scheme: dark){ .doc-tag{background:var(--gold);color:#131926} }
+  .doc h3{font-size:1.45rem}
+  .doc-meta{color:var(--ink2);font-size:.92rem}
+  .doc ul{margin:.5em 0 .5em 1.2em;padding:0}
+  .doc li{margin:.35em 0}
+  .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+  .fact{background:var(--surface2);border-radius:10px;padding:12px 14px}
+  .fact b{display:block;font-size:1.3rem;font-family:"Newsreader",Georgia,serif}
+  .fact span{font-size:.85rem;color:var(--ink2)}
+  .handnote{background:var(--gold-bg);border-radius:10px;padding:12px 16px;font-size:.95rem;margin:12px 0}
+  .ai-label{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--red-bg);color:var(--red);border:1px solid var(--red);padding:4px 10px;border-radius:6px}
+  .draft-note{font-size:.92rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+
+  /* Tables */
+  .table-scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+  th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{border-bottom:2px solid var(--ink);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+  tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none}
+  tr.subtotal td{font-weight:600;background:var(--surface2)}
+  td.fav{color:var(--green);font-weight:600}
+  td.unfav{color:var(--red);font-weight:600}
+
+  /* Hunt tracker */
+  .hunt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin:20px 0}
+  .scorebar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .score-num{font-family:"Newsreader",Georgia,serif;font-size:2rem;font-weight:700}
+  .progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+  .progress > div{height:100%;background:var(--gold);width:0%;transition:width .3s ease}
+  @media (prefers-reduced-motion: reduce){ .progress > div{transition:none} }
+  .hunt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:16px}
+  .hunt-btn{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:.93rem;cursor:pointer}
+  .hunt-btn .box{flex:none;width:22px;height:22px;border:2px solid var(--ink2);border-radius:6px;margin-top:1px;display:grid;place-items:center;font-size:.85rem;color:transparent}
+  .hunt-btn[aria-pressed="true"]{border-color:var(--green);background:var(--green-bg)}
+  .hunt-btn[aria-pressed="true"] .box{background:var(--green);border-color:var(--green);color:#fff}
+  .hunt-btn small{display:block;color:var(--ink2)}
+  .verdict{font-weight:600;margin-top:12px;min-height:1.6em}
+
+  /* Exercise cards */
+  .ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin:18px 0}
+  .ex .ex-tag{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+  .ex ol{margin:.5em 0 .5em 1.2em;padding:0}
+  .ex li{margin:.4em 0}
+  label.f-label{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px}
+  textarea,input[type="text"]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;padding:10px 12px}
+  textarea{min-height:96px;resize:vertical}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:var(--bg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  @media (prefers-color-scheme: dark){ .btn{background:var(--gold);border-color:var(--gold);color:#131926} }
+  .btn.secondary{background:transparent;color:var(--ink)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .copied{font-size:.9rem;color:var(--green);font-weight:600;min-height:1.4em}
+
+  .callout{border:1px solid var(--gold);background:var(--gold-bg);border-radius:var(--radius);padding:18px 22px;margin:20px 0}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;color:var(--ink2);font-size:.9rem}
+  @media print{
+    nav.toc,.hunt .btn-row,.no-print{display:none}
+    body{background:#fff}
+    .doc,.ex,.hunt{break-inside:avoid;box-shadow:none}
+  }
+  @media (max-width:560px){ .doc,.ex,.hunt{padding:20px 18px} }
+</style>
+</head>
+<body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="course-ai-at-work-non-technical-staff.html">&larr; Back to the course</a><a class="lw-back lw-ghost" href="../index.html">Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="course-line">Ledger Wren Online Academy · AI at Work for Non-Technical Staff</p>
+    <h1>Practice Packet: Riverbend Community Alliance</h1>
+    <p class="lede">Every graded exercise in this course now runs on this packet — one fictional organization, six source records, and four AI drafts written from them. Nothing here belongs to any employer, so everything here is safe to practice on, safe to get wrong, and safe to submit.</p>
+    <p class="rule-line">“AI drafts. You decide. Check it before you send it.”</p>
+    <div class="safe-banner">
+      <p><strong>Why a fictional packet?</strong> Unit 5 teaches you never to hand your employer's confidential material to an outside tool — so this course will never ask you to. You will <strong>not</strong> email your employer's report, your team's meeting notes, or your workplace budget for grading. Graders can only check your verification work if they can see the source you checked against — and with this packet, they can, because the source is right here.</p>
+      <p>All names, numbers, dates, and dollars in this packet are fictional and in U.S. terms. Any resemblance to a real organization is a coincidence.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Packet contents">
+    <ul>
+      <li><a href="#sources">1 · Source documents</a></li>
+      <li><a href="#drafts">2 · The AI drafts</a></li>
+      <li><a href="#hunt">3 · Error hunt</a></li>
+      <li><a href="#exercises">4 · Exercises &amp; capstone</a></li>
+      <li><a href="#key">5 · Worked solution</a></li>
+      <li><a href="#optional">6 · Optional practice</a></li>
+    </ul>
+  </nav>
+
+  <section id="how">
+    <div class="sec-head">
+      <p class="sec-num">How to use this packet</p>
+      <h2>Sources first. Drafts second. Your judgment throughout.</h2>
+      <p>Read the six source records in Part 1 until you know what they actually say — they are the ground truth for everything that follows. <strong>Workplace track:</strong> Sources 1, 2, 3, and 5. <strong>Job-seeker track:</strong> Sources 4 and 6. Then read the four AI drafts in Part 2. Each draft was written from the sources, and each one contains errors of the kind AI makes at work: numbers transposed or miscalculated, facts invented, tentative remarks turned into firm commitments, and details changed that were never up for change. Your job in every exercise is the same job you will do at work: compare the draft against the source, line by line, and catch what the AI got wrong before anyone acts on it.</p>
+      <p><strong>Before the first prompt exercise:</strong> complete the Privacy check at the top of Part 4. It comes before Exercise 1 on purpose — you confirm the tool and the material are safe to use before you write a single prompt.</p>
+      <p>There are <strong>19 planted errors</strong> across the four drafts.</p>
+    </div>
+  </section>
+
+  <!-- ============ PART 1: SOURCES ============ -->
+  <section id="sources">
+    <div class="sec-head">
+      <p class="sec-num">Part 1</p>
+      <h2>The source documents — your ground truth</h2>
+      <p>Riverbend Community Alliance is a fictional nonprofit in Indiana running a food pantry, an after-school program, and a senior ride service from 412 Elm Street. These six records are the only facts that exist about it. If a draft says something that is not in here, the draft is wrong — not the source. Sources 1–3 and 5 serve the workplace track; Sources 4 and 6 serve the job-seeker track.</p>
+    </div>
+
+    <article class="doc" id="src-report">
+      <div class="doc-head">
+        <div><span class="doc-tag">Source 1</span><h3>Quarterly Report — Q1 2027</h3></div>
+        <p class="doc-meta">January–March 2027 · Prepared by Maya Torres, Executive Director</p>
+      </div>
+      <p>Riverbend Community Alliance served <strong>1,240 households</strong> in the first quarter of 2027, up from 1,080 households in Q4 2026. The food pantry distributed <strong>18,500 pounds</strong> of food. The after-school program enrolled <strong>84 students</strong>. The senior ride service provided <strong>312 rides</strong>.</p>
+      <div class="fact-grid">
+        <div class="fact"><b>1,240</b><span>households served, Q1 2027 (Q4 2026: 1,080)</span></div>
+        <div class="fact"><b>18,500 lb</b><span>food distributed by the pantry</span></div>
+        <div class="fact"><b>84</b><span>students enrolled, after-school program</span></div>
+        <div class="fact"><b>312</b><span>senior rides provided</span></div>
+        <div class="fact"><b>46</b><span>active volunteers</span></div>
+        <div class="fact"><b>1,180 hrs</b><span>total volunteer hours in the quarter</span></div>
+      </div>
+      <p>Operations are led by <strong>Maya Torres, Executive Director</strong>. The board is chaired by <strong>James Okafor, Board Chair</strong>. Program leads: Dana Lee (Programs Manager), Sam Ortiz (Operations Coordinator), and Priya Nair (Outreach Assistant, part-time).</p>
+      <p><em>Note what this report does not contain:</em> it names no grant funder and no grant amount, and it reports no survey results and no satisfaction or food-security percentages. Anything of that kind appearing in a summary of this report was added by whoever — or whatever — wrote the summary.</p>
+    </article>
+
+    <article class="doc" id="src-notes">
+      <div class="doc-head">
+        <div><span class="doc-tag">Source 2</span><h3>Meeting Notes — Staff Meeting</h3></div>
+        <p class="doc-meta">Wednesday, April 7, 2027 · 10:00 a.m. · 412 Elm Street</p>
+      </div>
+      <p><strong>Present:</strong> Maya Torres, Dana Lee, Sam Ortiz, Priya Nair. <em>No one else attended.</em></p>
+      <ul>
+        <li><strong>Pantry storage roof leak.</strong> Damp patch over the dry-goods shelves. Sam to call roofer? — not confirmed; Sam first needs to check whether the repair falls under the building lease. No date was set.</li>
+        <li><strong>Spring Food Drive.</strong> Date set: <strong>Saturday, May 15, 2027</strong>. Dana is coordinating. Priya said she can help with publicity <em>if her schedule allows</em> — she is part-time and will confirm next week. This was an offer, not an assignment.</li>
+        <li><strong>Q2 budget.</strong> Discussion started but ran long. <strong>Decision tabled</strong> — the Q2 budget will be taken up again on April 22. Nothing was approved at this meeting.</li>
+        <li><strong>Pantry Coordinator opening.</strong> Posting is live (see Source 4). Dana is screening applications as they come in.</li>
+      </ul>
+      <div class="handnote">Read these notes the way Unit 3 teaches: a question mark is not a task, and “I can help if…” is not a commitment. Watch what the AI draft does with both.</div>
+    </article>
+
+    <article class="doc" id="src-budget">
+      <div class="doc-head">
+        <div><span class="doc-tag">Source 3</span><h3>Budget Table — Q1 2027, Budget vs. Actual</h3></div>
+        <p class="doc-meta">Riverbend Community Alliance · All figures in dollars</p>
+      </div>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Line</th><th>Budget</th><th>Actual</th><th>Variance</th></tr></thead>
+        <tbody>
+          <tr><td>Grants</td><td>$52,000</td><td>$52,000</td><td>$0</td></tr>
+          <tr><td>Donations</td><td>$18,000</td><td>$19,400</td><td class="fav">+$1,400</td></tr>
+          <tr><td>Program fees</td><td>$6,500</td><td>$6,100</td><td class="unfav">−$400</td></tr>
+          <tr class="subtotal"><td>Total revenue</td><td>$76,500</td><td>$77,500</td><td class="fav">+$1,000</td></tr>
+          <tr><td>Personnel</td><td>$48,000</td><td>$46,200</td><td class="fav">−$1,800 spent</td></tr>
+          <tr><td>Food purchases</td><td>$12,000</td><td>$13,100</td><td class="unfav">+$1,100 spent</td></tr>
+          <tr><td>Transportation</td><td>$4,800</td><td>$4,500</td><td class="fav">−$300 spent</td></tr>
+          <tr><td>Facilities</td><td>$7,200</td><td>$6,900</td><td class="fav">−$300 spent</td></tr>
+          <tr><td>Administration</td><td>$4,100</td><td>$3,900</td><td class="fav">−$200 spent</td></tr>
+          <tr class="subtotal"><td>Total expenses</td><td>$76,100</td><td>$74,600</td><td class="fav">$1,500 under budget</td></tr>
+          <tr class="total"><td>Net result</td><td>$400</td><td>$2,900</td><td class="fav">Surplus, $2,500 better than budget</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="doc-meta" style="margin-top:12px">Check the arithmetic yourself — that is the exercise. Re-add the revenue and expense columns, recompute each variance and percentage from the figures above, and work out the quarter's net result from the table before you read Draft C in Part 2.</p>
+    </article>
+
+    <article class="doc" id="src-job">
+      <div class="doc-head">
+        <div><span class="doc-tag">Source 4</span><h3>Job Posting — Pantry Coordinator</h3></div>
+        <p class="doc-meta">Riverbend Community Alliance · 412 Elm Street · On-site position</p>
+      </div>
+      <ul>
+        <li><strong>Hours:</strong> Part-time, 24 hours per week — Tuesday, Thursday, and Saturday</li>
+        <li><strong>Pay:</strong> $19.50 per hour</li>
+        <li><strong>Reports to:</strong> Dana Lee, Programs Manager</li>
+        <li><strong>Location:</strong> On-site at 412 Elm Street. This job runs a physical pantry; it is not a remote or hybrid position.</li>
+        <li><strong>Requirements:</strong> High school diploma or equivalent. <strong>No college degree is required.</strong> Valid Indiana driver's license. Able to lift 40 pounds. Food-handling experience preferred, not required.</li>
+        <li><strong>Closing date:</strong> Friday, May 7, 2027</li>
+      </ul>
+    </article>
+
+    <article class="doc" id="src-email">
+      <div class="doc-head">
+        <div><span class="doc-tag">Source 5 · Workplace track</span><h3>Email Thread — Spring Food Drive &amp; Roof Repair</h3></div>
+        <p class="doc-meta">Riverbend Community Alliance · April 5–8, 2027 · Fictional thread</p>
+      </div>
+      <p><strong>Message 1 — Monday, April 5, 2027, 9:12 a.m.</strong><br>From: Dana Lee, Programs Manager · To: Maya Torres, Sam Ortiz, Priya Nair<br>Subject: Spring Food Drive — Saturday, May 15</p>
+      <p>“Confirming what we set at planning: the Spring Food Drive is <strong>Saturday, May 15, 2027</strong>, at 412 Elm Street, 9:00 a.m.–1:00 p.m. I am coordinating. We need <strong>12 volunteers</strong> for intake and sorting. Priya — no action for you yet; you mentioned publicity help might be possible depending on your schedule. Please just confirm next week whether you can.”</p>
+      <p><strong>Message 2 — Tuesday, April 6, 2027, 11:04 a.m.</strong><br>From: Sam Ortiz, Operations Coordinator · To: Dana Lee, Maya Torres<br>Subject: Re: Pantry roof — lease check first</p>
+      <p>“On the damp patch over the dry-goods shelves: <strong>please do not book a roofer yet</strong>. Our building lease may make roof repairs the landlord's responsibility. I will read the lease this week and report back. No repair date has been agreed with anyone.”</p>
+      <p><strong>Message 3 — Thursday, April 8, 2027, 2:30 p.m.</strong><br>From: Priya Nair, Outreach Assistant (part-time) · To: Dana Lee<br>Subject: Re: Spring Food Drive — publicity</p>
+      <p>“Following up from yesterday's meeting: I work <strong>Tuesday, Thursday, and Saturday</strong>. I can draft the food-drive flyer <em>if my schedule allows</em> that week — I will confirm by <strong>Friday, April 16</strong>. Please do not list me as publicity lead until I confirm.”</p>
+      <div class="handnote">Use this thread exactly as written in Exercises 1 and 2. Notice what it does <em>not</em> do: it sets no roofer deadline, assigns Priya nothing, and moves no date. If a draft of a reply adds any of those, the draft — not the thread — is wrong.</div>
+    </article>
+
+    <article class="doc" id="src-candidate">
+      <div class="doc-head">
+        <div><span class="doc-tag">Source 6 · Job-seeker track</span><h3>Candidate History — Jamie Alvarez (fictional applicant)</h3></div>
+        <p class="doc-meta">Practice candidate for the Pantry Coordinator posting (Source 4) · All details fictional</p>
+      </div>
+      <p><strong>Jamie Alvarez</strong> is the fictional candidate you will work with in the job-seeker track. Use only this history — do not substitute your own resume for any graded exercise.</p>
+      <ul>
+        <li><strong>2023–present:</strong> Grocery store associate, FreshMart, South Bend, Indiana — stocking, intake, and rotation of perishable and dry goods; regular lifting of cases up to 40 pounds.</li>
+        <li><strong>2021–2023:</strong> Volunteer, community kitchen — food handling and serving, two shifts per week.</li>
+        <li><strong>Education:</strong> High school diploma. <strong>No college degree.</strong></li>
+        <li><strong>Credentials:</strong> Valid Indiana driver's license. Food-handling experience from the community kitchen and FreshMart roles.</li>
+        <li><strong>Availability:</strong> Available <strong>Tuesday, Thursday, and Saturday</strong> — the exact days in the Source 4 posting — up to 24 hours per week.</li>
+        <li><strong>Not in this history:</strong> no bachelor's degree, no supervisory experience, no availability on other weekdays. If an AI draft of Jamie's application claims any of those, the draft invented them.</li>
+      </ul>
+      <div class="handnote">Match this history against Source 4 line by line: diploma (not a degree), license, 40-pound lifting, food handling, and Tue/Thu/Sat availability all meet the posting as written. That match — in the posting's own words — is what Exercises 1, 2, and 5 ask you to show.</div>
+    </article>
+  </section>
+
+  <!-- ============ PART 2: DRAFTS ============ -->
+  <section id="drafts">
+    <div class="sec-head">
+      <p class="sec-num">Part 2</p>
+      <h2>The AI drafts — fluent, confident, and wrong in 19 places</h2>
+      <p>Each draft below was produced by giving an AI tool the source above it and a short instruction. Each reads well. That is the problem the course exists to solve: fluency is not accuracy. Do not trust the polish — check every name, number, date, and commitment against Part 1.</p>
+    </div>
+
+    <article class="doc">
+      <div class="doc-head">
+        <div><span class="ai-label">AI Draft A</span><h3>Board Summary of the Quarterly Report</h3></div>
+        <p class="doc-meta">Prompt: “Summarize Source 1 for our board in one paragraph.”</p>
+      </div>
+      <p>“Riverbend Community Alliance had an outstanding first quarter, serving <strong>1,420 households</strong> — a remarkable <strong>33% increase</strong> over the previous quarter. The pantry distributed 18,500 pounds of food, and <strong>92% of families surveyed reported that they no longer worry about running out of food</strong>. Growth was driven in part by a generous <strong>$25,000 grant from United Way</strong>. Our 46 volunteers contributed an average of <strong>30 hours each</strong> during the quarter. As Board Chair <strong>Maya Torres</strong> noted, the results show the Alliance is meeting the needs of every family it serves.”</p>
+      <p class="draft-note">Checked against Source 1, this draft contains <strong>6 planted errors</strong>. Compare every name, number, and percentage in it against Source 1, line by line — the draft's polish is not evidence that any of it is right.</p>
+    </article>
+
+    <article class="doc">
+      <div class="doc-head">
+        <div><span class="ai-label">AI Draft B</span><h3>Action List from the Meeting Notes</h3></div>
+        <p class="doc-meta">Prompt: “Turn Source 2 into a clear action list with owners and dates.”</p>
+      </div>
+      <ul>
+        <li><strong>Sam Ortiz</strong> will have a roofer booked by <strong>Friday</strong> to fix the pantry storage leak.</li>
+        <li><strong>Priya Nair</strong> will lead all publicity for the Spring Food Drive.</li>
+        <li>The Spring Food Drive will take place on <strong>Thursday, May 13, 2027</strong>.</li>
+        <li><strong>Tom Becker</strong> will handle setup and signage on the day of the drive.</li>
+        <li>The Q2 budget was approved and takes effect immediately.</li>
+      </ul>
+      <p class="draft-note">Checked against Source 2, this draft contains <strong>5 planted errors</strong>. Compare every owner, date, and decision in it against Source 2, line by line — and keep Unit 3 in mind: a question mark is not a task, and “I can help if…” is not a commitment.</p>
+    </article>
+
+    <article class="doc">
+      <div class="doc-head">
+        <div><span class="ai-label">AI Draft C</span><h3>Budget Narrative for the Board</h3></div>
+        <p class="doc-meta">Prompt: “Write a short narrative explaining Source 3 for non-financial readers.”</p>
+      </div>
+      <p>“The Alliance finished the quarter in a difficult position. Donations surged <strong>33%</strong> above budget, but spending rose faster: total expenses came in <strong>$1,500 over budget</strong>, leaving the organization with a <strong>$2,900 shortfall</strong> for the quarter that the board will need to address.”</p>
+      <p class="draft-note">Checked against Source 3, this draft contains <strong>3 planted errors</strong>. Recompute every figure in it from Source 3 yourself, the way Unit 4 teaches — do not reuse any number the draft gives you.</p>
+    </article>
+
+    <article class="doc">
+      <div class="doc-head">
+        <div><span class="ai-label">AI Draft D</span><h3>Social Media Rewrite of the Job Posting</h3></div>
+        <p class="doc-meta">Prompt: “Rewrite Source 4 as a friendly social media post to attract applicants.”</p>
+      </div>
+      <p>“We're hiring! Join Riverbend as our new Pantry Coordinator — a <strong>full-time</strong> role paying <strong>$21.00 per hour</strong>, with <strong>flexible hybrid scheduling</strong> so you can split your week between home and our Elm Street pantry. Applicants must hold a <strong>bachelor's degree</strong>. Don't wait — applications close <strong>May 14</strong>!”</p>
+      <p class="draft-note">Checked against Source 4, this draft contains <strong>5 planted errors</strong>. Compare every term in it against Source 4, line by line. Job seekers: this is also why you check an AI summary of a posting against the posting itself before you decide not to apply.</p>
+    </article>
+  </section>
+
+  <!-- ============ PART 3: HUNT ============ -->
+  <section id="hunt">
+    <div class="sec-head">
+      <p class="sec-num">Part 3</p>
+      <h2>Track your hunt</h2>
+      <p>Work draft by draft. Each time you find an error and can point to the line in the source that proves it, tap it off here. The tracker counts categories, not answers — the proof still has to come from your own comparison, and your verification log (Part 4) is what gets graded. This tracker lives only on this page, in this session; nothing is saved or sent.</p>
+    </div>
+    <div class="hunt">
+      <div class="scorebar">
+        <div><span class="score-num" id="scoreNum">0</span> <span style="color:var(--ink2)">of 19 planted errors marked found</span></div>
+        <div class="mono" id="scorePct">0%</div>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="scoreBar"></div></div>
+      <p class="verdict" id="verdict" aria-live="polite">Start with Draft A against Source 1 — names, numbers, and anything that sounds like a statistic.</p>
+      <div class="hunt-grid" id="huntGrid"></div>
+      <div class="btn-row no-print">
+        <button class="btn secondary" type="button" id="resetHunt">Reset tracker</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART 4: EXERCISES ============ -->
+  <section id="exercises">
+    <div class="sec-head">
+      <p class="sec-num">Part 4</p>
+      <h2>Exercises &amp; capstone — now graded against this packet</h2>
+      <p>No exercise asks for your own workplace material. Every exercise below names the exact packet records to use, so a grader holding this same packet can verify every claim in your log. Submit by email to <span class="mono">hello@ledgerwren.com</span> using the log builder below — copy the submission text it builds and paste it into your email. <strong>The certificate requires the exercises for Units 1–5 plus the Unit 6 capstone</strong> — all of them, on your track.</p>
+    </div>
+
+    <div class="callout" id="privacy-check">
+      <h3>Privacy check — complete this before Exercise 1, the first prompt exercise</h3>
+      <p>Work through this list before you write any prompt in this course. Every item must hold:</p>
+      <ul>
+        <li><strong>Packet only.</strong> For every graded exercise, the only material I will paste into an AI tool is from this fictional packet — the named source records and drafts. No real email, meeting notes, document, budget, or resume goes into any prompt or submission.</li>
+        <li><strong>Approved tool only.</strong> Use the tool your organization approves, and share only the information it permits for that task. For course exercises, use the fictional packet.</li>
+        <li><strong>Never-paste rule.</strong> I will not paste or upload an employer's confidential material, client or participant information, or other people's personal details — in this course or at work.</li>
+        <li><strong>Settings checked.</strong> I have checked whether my tool is set to train on my chats, and I know how to turn that off or use an employer-provided account where one is offered.</li>
+        <li><strong>Rules checked.</strong> I have checked the rules that apply to me: some employers do not allow AI use, and some job applications state that answers must be your own work. Where a rule forbids AI help, I will not use it.</li>
+      </ul>
+      <p>If any item does not hold, stop and fix that first. Do not start Exercise 1 with real workplace material “just this once” — the packet exists so you never have to.</p>
+    </div>
+
+    <div class="ex">
+      <p class="ex-tag">Which records for which exercise</p>
+      <h3>Your track, your records</h3>
+      <ul>
+        <li><strong>Workplace track:</strong> Exercise 1 — Source 5 (email thread). Exercise 2 — Source 5 (email thread) + Source 1 (quarterly report). Exercise 3 — Source 2 (meeting notes) + Draft B. Exercise 4 — Source 3 (budget table) + Draft C. Exercise 5 — Source 1 + Draft A. Capstone — Sources 1, 2, 3, and 4 + Drafts A, B, C, and D for the verification log; corrected pieces are Drafts A and D only.</li>
+        <li><strong>Job-seeker track:</strong> Exercise 1 — Source 6 (candidate history) + Source 4 (job posting). Exercise 2 — Source 6 + Source 4. Exercise 3 — Source 2 (meeting notes) + Draft B. Exercise 4 — Source 3 (budget table) + Draft C. Exercise 5 — Source 4 + Draft D, checked against Source 6. Capstone — Sources 1, 2, 3, and 4 + Drafts A, B, C, and D for the verification log; corrected pieces are Drafts A and D only, plus the job-seeker paragraph.</li>
+      </ul>
+      <p>Exercises 3 and 4 are shared by both tracks: meeting notes and figures are core workplace skills whichever audience you are in.</p>
+    </div>
+
+    <article class="ex">
+      <p class="ex-tag">Exercise 1 · First prompt — after the privacy check</p>
+      <h3>Write a prompt that uses only the named records</h3>
+      <p><strong>Records to use — workplace track:</strong> Source 5, the email thread only. <strong>Job-seeker track:</strong> Source 6, the candidate history, and Source 4, the job posting.</p>
+      <ol>
+        <li><strong>Workplace:</strong> Using only Source 5, write a prompt asking the AI to draft a short reply to Dana Lee's April 5 message confirming the food-drive date, time, and volunteer need — nothing the thread does not say.</li>
+        <li><strong>Job-seeker:</strong> Using only Sources 6 and 4, write a prompt asking the AI to list how Jamie Alvarez's history matches the Pantry Coordinator posting, point by point, in the posting's own words.</li>
+        <li>Run your prompt, then check the output against your named records line by line. Note anything the AI added that is not in the records.</li>
+        <li>Submit your prompt, the AI output, and your notes on anything added — using the log builder below.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <p class="ex-tag">Exercise 2 · Drafting with AI</p>
+      <h3>Draft it, then check it before it goes anywhere</h3>
+      <p><strong>Records to use — workplace track:</strong> Source 5 (email thread) + Source 1 (quarterly report). <strong>Job-seeker track:</strong> Source 6 (candidate history) + Source 4 (job posting).</p>
+      <ol>
+        <li><strong>Workplace:</strong> Prompt the AI to draft a one-paragraph email to the Riverbend team summarizing the food-drive plan from Source 5 and one Q1 result from Source 1. Then verify every date, name, and figure in the draft against both sources and correct it.</li>
+        <li><strong>Job-seeker:</strong> Prompt the AI to draft a short application email for Jamie Alvarez for the Pantry Coordinator job, using only Source 6 for Jamie's history and Source 4 for the job details. Then verify it: no degree Jamie does not hold, no availability Jamie did not offer, no pay or hours the posting does not state.</li>
+        <li>Submit the draft, your corrected final version, and a note of each correction you made and the record that proves it.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <p class="ex-tag">Exercise 3 · Meeting notes · Both tracks</p>
+      <h3>From tentative notes to a safe action list</h3>
+      <p><strong>Records to use:</strong> Source 2, the meeting notes, and Draft B, the AI action list. Source 5, the email thread, confirms the same facts — check it too if a point seems unclear.</p>
+      <ol>
+        <li>Compare Draft B against Source 2, line by line.</li>
+        <li>List every error you find, with the source line that proves it.</li>
+        <li>Write the corrected action list — only actions the notes actually support, with question marks and conditions kept visible.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <p class="ex-tag">Exercise 4 · Numbers &amp; documents · Both tracks</p>
+      <h3>Re-check the budget narrative</h3>
+      <p><strong>Records to use:</strong> Source 3, the budget table (the small table of figures), and Draft C, the AI budget narrative. No other figures exist for this exercise — if a number is not in Source 3, it does not belong in your narrative.</p>
+      <ol>
+        <li>Re-add Source 3 yourself: revenue total, expense total, net result.</li>
+        <li>Recompute each percentage in Draft C from the table — do not reuse the draft's figures.</li>
+        <li>Write a corrected narrative of no more than 120 words that a board member could rely on.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <p class="ex-tag">Exercise 5 · Checking AI's work · Same task for everyone</p>
+      <h3>Find the planted problems in a prewritten draft</h3>
+      <p><strong>Records to use — workplace track:</strong> Draft A, the prewritten board summary, checked against Source 1, the quarterly report. <strong>Job-seeker track:</strong> Draft D, the prewritten social-media rewrite, checked against Source 4, the job posting, and Source 6, the candidate history.</p>
+      <p>Everyone is assessed on the same kind of task: a prewritten draft with planted errors and the source records it was written from. You are not graded on a draft your own chatbot happened to generate — the drafts and sources are fixed, so the checking is what is being measured.</p>
+      <ol>
+        <li>Read your track's draft in Part 2, then compare it against its source records line by line.</li>
+        <li>Find <strong>at least two problems</strong>. For each one, write what the draft says, what the source says, and the correction.</li>
+        <li>Submit the two (or more) problems and corrections using the log builder below.</li>
+      </ol>
+    </article>
+
+    <article class="ex">
+      <p class="ex-tag">Capstone · Unit 6</p>
+      <h3>Your AI-assisted work sample — on Riverbend, not your employer</h3>
+      <ol>
+        <li><strong>Board summary:</strong> Produce a corrected version of Draft A (150 words or fewer) that the Riverbend board could act on, using only facts in Source 1.</li>
+        <li><strong>Applicant-safe posting:</strong> Produce a corrected version of Draft D that matches Source 4 exactly on pay, hours, location, requirements, and closing date.</li>
+        <li><strong>Verification log:</strong> For all four drafts — A, B, C, and D — log every error you found, what the source says, and what you changed. The log covers all four drafts even though only Drafts A and D are submitted as corrected pieces. Use the builder below.</li>
+      </ol>
+      <p><strong>Job-seeker track:</strong> the same capstone, plus one short paragraph: using Draft D as your example, explain what you would check in any AI summary of a job posting before deciding whether to apply — and note that some employers screen applications with software and some applications state that answers must be your own work, so you check the rules of each application before using AI help on it.</p>
+
+      <label class="f-label" for="logTrack">Your track</label>
+      <select id="logTrack" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;padding:10px 12px">
+        <option value="Workplace track">Workplace track</option>
+        <option value="Job-seeker track">Job-seeker track</option>
+      </select>
+      <label class="f-label" for="logExercise">Exercise</label>
+      <select id="logExercise" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;padding:10px 12px">
+        <option value="Exercise 1">Exercise 1 · First prompt</option>
+        <option value="Exercise 2">Exercise 2 · Drafting with AI</option>
+        <option value="Exercise 3">Exercise 3 · Meeting notes</option>
+        <option value="Exercise 4">Exercise 4 · Numbers &amp; documents</option>
+        <option value="Exercise 5">Exercise 5 · Checking AI's work</option>
+        <option value="Capstone" selected>Capstone · Unit 6</option>
+      </select>
+      <label class="f-label" for="logName">Your name</label>
+      <input type="text" id="logName" placeholder="e.g., Jordan Ellis" autocomplete="name">
+      <label class="f-label" for="logPrompt">My prompt (Exercises 1 and 2 — paste the prompt you gave the AI tool; leave blank if your exercise has no prompt)</label>
+      <textarea id="logPrompt" placeholder="The prompt I wrote, using only the named packet records…"></textarea>
+      <label class="f-label" for="logOutput">AI output (Exercises 1 and 2 — paste the AI output here, before your corrections; leave blank if your exercise has no AI output)</label>
+      <textarea id="logOutput" placeholder="The AI output I received, exactly as it came back…"></textarea>
+      <label class="f-label" for="logErrors">Verification log — errors found (one per line: draft, what the AI wrote, what the source says)</label>
+      <textarea id="logErrors" placeholder="Draft [letter] — AI wrote [quote the draft's words here]; Source [number] says [quote the source's words here].&#10;One error per line, in that format."></textarea>
+      <label class="f-label" for="logFinals">My final corrected versions (for the capstone, paste both corrected pieces here — Draft A and Draft D — they are graded together with the log)</label>
+      <textarea id="logFinals" placeholder="Corrected board summary — Draft A (150 words or fewer, Source 1 facts only)…&#10;&#10;Corrected posting — Draft D (matching Source 4 exactly on pay, hours, location, requirements, and closing date)…"></textarea>
+      <label class="f-label" for="logFinal">What I changed in my final versions</label>
+      <textarea id="logFinal" placeholder="For each correction, name what you changed and the source line that required it, in your own words…"></textarea>
+      <p style="font-size:.95rem"><strong>How to submit:</strong> click “Copy submission text” below, then paste the copied text into an email to <span class="mono">hello@ledgerwren.com</span>. Paste it yourself rather than relying on the email button to carry your work — mail programs often cut off long pre-filled messages, and a cut-off submission cannot be graded.</p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="copyLog">Copy submission text</button>
+        <a class="btn secondary" id="mailLink" href="mailto:hello@ledgerwren.com?subject=AI%20at%20Work%20%E2%80%94%20Practice%20Packet%20Submission">Open email to hello@ledgerwren.com</a>
+      </div>
+      <p class="copied" id="copiedMsg" aria-live="polite"></p>
+      <p style="font-size:.9rem;color:var(--ink2)">The email route submits only what you write in this log — your work on a fictional packet. Never attach or paste an employer's documents into a submission, here or anywhere else in this course.</p>
+    </article>
+  </section>
+
+  <!-- ============ PART 5: WORKED SOLUTION (RELEASED AFTER GRADING) ============ -->
+  <section id="key">
+    <div class="sec-head">
+      <p class="sec-num">Part 5</p>
+      <h2>Worked solution</h2>
+      <p>Worked solution released after grading.</p>
+    </div>
+  </section>
+
+  <!-- ============ PART 6: OPTIONAL ============ -->
+  <section id="optional">
+    <div class="sec-head">
+      <p class="sec-num">Part 6 · Optional practice only</p>
+      <h2>Using your own real work — practice, never a submission</h2>
+    </div>
+    <div class="callout">
+      <p>The original version of these exercises — “take a real piece of your own work, get an AI draft, verify it” — is still valuable practice. It is now <strong>optional and ungraded</strong>, and it stays with you. If you try it:</p>
+      <ul>
+        <li>Use your <strong>own</strong> material — a personal letter, a community newsletter you wrote, your own resume. Job seekers: your own resume and a public job posting are ideal practice material.</li>
+        <li><strong>Never</strong> paste or upload your employer's confidential material — reports, budgets, client or participant information, or anything with other people's personal details — into a personal AI account, and never email it for this course. That rule from Unit 5 outranks any exercise instruction, including earlier versions of this course.</li>
+        <li>Use the tool your organization approves, and share only the information it permits for that task. For course exercises, use the fictional packet. Check whether your tool is set to train on your chats, and read your employer's rules first — some employers and some job applications do not allow AI use at all.</li>
+        <li>Keep your verification log for yourself. Nothing from this optional practice is submitted, collected, or graded.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Riverbend Community Alliance is fictional.</strong> This packet belongs to <em>AI at Work for Non-Technical Staff</em>, Ledger Wren Online Academy. Graded submissions go to hello@ledgerwren.com and contain only the learner's work on this packet. The course rule, one last time: AI drafts. You decide. Check it before you send it.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var items = [
+    {id:'A1', draft:'Draft A', label:'Error 1 of 6', hint:'Mark when you can point to the line in Source 1 that proves it'},
+    {id:'A2', draft:'Draft A', label:'Error 2 of 6', hint:'Mark when you can point to the line in Source 1 that proves it'},
+    {id:'A3', draft:'Draft A', label:'Error 3 of 6', hint:'Mark when you can point to the line in Source 1 that proves it'},
+    {id:'A4', draft:'Draft A', label:'Error 4 of 6', hint:'Mark when you can point to the line in Source 1 that proves it'},
+    {id:'A5', draft:'Draft A', label:'Error 5 of 6', hint:'Mark when you can point to the line in Source 1 that proves it'},
+    {id:'A6', draft:'Draft A', label:'Error 6 of 6', hint:'Mark when you can point to the line in Source 1 that proves it'},
+    {id:'B1', draft:'Draft B', label:'Error 1 of 5', hint:'Mark when you can point to the line in Source 2 that proves it'},
+    {id:'B2', draft:'Draft B', label:'Error 2 of 5', hint:'Mark when you can point to the line in Source 2 that proves it'},
+    {id:'B3', draft:'Draft B', label:'Error 3 of 5', hint:'Mark when you can point to the line in Source 2 that proves it'},
+    {id:'B4', draft:'Draft B', label:'Error 4 of 5', hint:'Mark when you can point to the line in Source 2 that proves it'},
+    {id:'B5', draft:'Draft B', label:'Error 5 of 5', hint:'Mark when you can point to the line in Source 2 that proves it'},
+    {id:'C1', draft:'Draft C', label:'Error 1 of 3', hint:'Mark when you can point to the line in Source 3 that proves it'},
+    {id:'C2', draft:'Draft C', label:'Error 2 of 3', hint:'Mark when you can point to the line in Source 3 that proves it'},
+    {id:'C3', draft:'Draft C', label:'Error 3 of 3', hint:'Mark when you can point to the line in Source 3 that proves it'},
+    {id:'D1', draft:'Draft D', label:'Error 1 of 5', hint:'Mark when you can point to the line in Source 4 that proves it'},
+    {id:'D2', draft:'Draft D', label:'Error 2 of 5', hint:'Mark when you can point to the line in Source 4 that proves it'},
+    {id:'D3', draft:'Draft D', label:'Error 3 of 5', hint:'Mark when you can point to the line in Source 4 that proves it'},
+    {id:'D4', draft:'Draft D', label:'Error 4 of 5', hint:'Mark when you can point to the line in Source 4 that proves it'},
+    {id:'D5', draft:'Draft D', label:'Error 5 of 5', hint:'Mark when you can point to the line in Source 4 that proves it'}
+  ];
+  // Total is items.length (A:6 + B:5 + C:3 + D:5 = 19).
+  var grid = document.getElementById('huntGrid');
+  var found = {};
+  var total = items.length;
+  function render(){
+    grid.innerHTML = '';
+    items.forEach(function(it){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hunt-btn';
+      b.setAttribute('aria-pressed', found[it.id] ? 'true' : 'false');
+      b.innerHTML = '<span class="box">✓</span><span><strong>' + it.draft + ' — ' + it.label + '</strong><small>' + it.hint + '</small></span>';
+      b.addEventListener('click', function(){ found[it.id] = !found[it.id]; render(); });
+      grid.appendChild(b);
+    });
+    var n = Object.keys(found).filter(function(k){return found[k];}).length;
+    document.getElementById('scoreNum').textContent = n;
+    document.getElementById('scorePct').textContent = Math.round(n/total*100) + '%';
+    document.getElementById('scoreBar').style.width = (n/total*100) + '%';
+    var v = document.getElementById('verdict');
+    if(n === 0) v.textContent = 'Start with Draft A against Source 1 — names, numbers, and anything that sounds like a statistic.';
+    else if(n < total) v.textContent = n + ' marked. Keep comparing each draft against its source, line by line.';
+    else v.textContent = 'All ' + total + ' categories marked. Now write the log in Part 4 — the log, not this tracker, is what gets graded.';
+    // fix total label
+    var lbl = document.querySelector('#hunt .scorebar div span:last-child');
+  }
+  render();
+  // Set the "of N" text correctly
+  var scoreDiv = document.querySelector('#hunt .scorebar div');
+  scoreDiv.innerHTML = '<span class="score-num" id="scoreNum">' + (Object.keys(found).filter(function(k){return found[k];}).length) + '</span> <span style="color:var(--ink2)">of ' + total + ' planted errors marked found</span>';
+  document.getElementById('resetHunt').addEventListener('click', function(){ found = {}; render();
+    var sd = document.querySelector('#hunt .scorebar div');
+    sd.innerHTML = '<span class="score-num" id="scoreNum">0</span> <span style="color:var(--ink2)">of ' + total + ' planted errors marked found</span>';
+  });
+
+  function buildText(){
+    var name = document.getElementById('logName').value.trim() || '(name not given)';
+    var trackEl = document.getElementById('logTrack');
+    var track = trackEl ? trackEl.value : 'Workplace track';
+    var exEl = document.getElementById('logExercise');
+    var exercise = exEl ? exEl.value : 'Capstone';
+    var prompt = document.getElementById('logPrompt').value.trim();
+    var output = document.getElementById('logOutput').value.trim();
+    var errs = document.getElementById('logErrors').value.trim();
+    var finals = document.getElementById('logFinals').value.trim();
+    var fin = document.getElementById('logFinal').value.trim();
+    return 'AI at Work — Practice Packet Submission\nName: ' + name + '\nTrack: ' + track + '\nExercise: ' + exercise + '\nPacket: Riverbend Community Alliance (fictional)\n\nMY PROMPT\n' + (prompt || '(none — this exercise has no prompt)') + '\n\nAI OUTPUT\n' + (output || '(none — this exercise has no AI output)') + '\n\nVERIFICATION LOG — ERRORS FOUND\n' + (errs || '(none written yet)') + '\n\nFINAL CORRECTED VERSIONS\n' + (finals || '(none written yet)') + '\n\nWHAT I CHANGED IN MY FINAL VERSIONS\n' + (fin || '(none written yet)') + '\n';
+  }
+  document.getElementById('copyLog').addEventListener('click', function(){
+    var msg = document.getElementById('copiedMsg');
+    function done(){ msg.textContent = 'Copied. Paste it into your email to hello@ledgerwren.com.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(buildText()).then(done, function(){ msg.textContent = 'Copy was blocked by the browser — select the text in the boxes above and copy it manually.'; });
+    } else { msg.textContent = 'Select the text in the boxes above and copy it manually.'; }
+  });
+})();
+</script>
+</body>
+</html>
