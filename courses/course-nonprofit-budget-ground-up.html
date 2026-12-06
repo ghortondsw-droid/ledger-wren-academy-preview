@@ -73,6 +73,8 @@ li{margin-bottom:6px}
 .template-box h4{margin-top:0;color:var(--navy)}
 details.answer{margin:12px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
 details.answer summary{cursor:pointer;font-weight:700;color:var(--navy);padding:8px 0;min-height:44px;display:flex;align-items:center}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-scroll table{margin:0 0 6px}
 table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.94rem;background:var(--surface);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--surface2);font-weight:700}
@@ -109,7 +111,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
     <strong>Self-paced · Text-first · No video</strong><br>
     No cohort dates — start when you are ready, and work at your own pace. About 3 hours in total.<br><br>
     <strong>Planned price: $147</strong> for individual enrollment.<br><br>
-    This course carries no CEU credit and no certificate beyond completion.
+    Certificate of completion. CE credit is not currently available.
   </div>
 </aside>
 
@@ -131,7 +133,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="warnbox">
     <h4>What this course is not</h4>
-    <p>This course is not accounting training, tax advice, or audit advice, and it does not prepare or file a Form 990. It does not replace your CPA, your auditor, or your board's finance committee. Where this course and your auditor disagree, follow your auditor. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers, and they are not a template you can paste your own organization's name onto without doing the work. This course carries no CEU credit and no certificate beyond completion. It is a working skill, not a credential.</p>
+    <p>This course is not accounting training, tax advice, or audit advice, and it does not prepare or file a Form 990. It does not replace your CPA, your auditor, or your board's finance committee. Where this course and your auditor disagree, follow your auditor. The figures in both fictional cases are invented for teaching; they are not any real organization's numbers, and they are not a template you can paste your own organization's name onto without doing the work. This course carries a certificate of completion. CE credit is not currently available. It is a working skill, not a credential.</p>
   </div>
 
   <div class="outcomes">
@@ -200,9 +202,9 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
   <div class="template-box">
     <h4>Template: Known changes, before you start</h4>
     <p>Fill this in before you build a single line. If a change has no source, it is not a change yet.</p>
-    <table><thead><tr><th>Change</th><th>Effect on the budget</th><th>Source (signed, awarded, decided — or not yet)</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>Change</th><th>Effect on the budget</th><th>Source (signed, awarded, decided — or not yet)</th></tr></thead><tbody>
     <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
-    </tbody></table>
+    </tbody></table></div>
   </div>
 
   <div class="unit-actions"><button class="btn mark-btn" data-section="1">Mark Lesson 1 as read</button></div>
@@ -231,7 +233,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
   <div class="example">
     <h4>Worked example: Hillside's income, line by line</h4>
     <p>Hillside's income for the year is $369,000. Government contracts $214,000: the county contract at $214,000, signed, is 58% of all income — that concentration is a fact the board needs to see, not a problem to hide. Foundation grants $68,000: three awards, $30,000, $22,000 and $16,000, all held, none ending before December. Individual donations $42,000: last year $39,800, and the spring appeal is budgeted $2,200 higher because two named donors have already pledged it. Fundraising events $18,500: the spring event's net last year, held flat. Program fees $24,000: 120 families at $200, the same as last year. Other $2,500: interest and small sales.</p>
-    <table><thead><tr><th>Income line</th><th class="num">This year</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>Income line</th><th class="num">This year</th></tr></thead><tbody>
       <tr><td>Government contracts</td><td class="num">$214,000</td></tr>
       <tr><td>Foundation grants</td><td class="num">$68,000</td></tr>
       <tr><td>Individual donations</td><td class="num">$42,000</td></tr>
@@ -239,7 +241,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
       <tr><td>Program fees</td><td class="num">$24,000</td></tr>
       <tr><td>Other (interest, misc)</td><td class="num">$2,500</td></tr>
       <tr class="total"><td>Total income</td><td class="num">$369,000</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p class="notice"><em>Notice what is not in this budget: a $25,000 grant Hillside applied for in October and has not heard about, and a $10,000 gift a board member "expects" from a friend. Both are $0 until they are real. If either lands, it is good news, not a rescue.</em></p>
   </div>
 
@@ -256,7 +258,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="template-box">
     <h4>Template: Income, line by line</h4>
-    <table><thead><tr><th>Income line</th><th>Last year actual</th><th>This year</th><th>Assumption (one sentence)</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>Income line</th><th>Last year actual</th><th>This year</th><th>Assumption (one sentence)</th></tr></thead><tbody>
       <tr><td>Government contracts</td><td></td><td></td><td></td></tr>
       <tr><td>Foundation grants</td><td></td><td></td><td></td></tr>
       <tr><td>Individual donations</td><td></td><td></td><td></td></tr>
@@ -265,7 +267,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
       <tr><td>Other</td><td></td><td></td><td></td></tr>
       <tr class="total"><td>Total</td><td></td><td></td><td></td></tr>
       <tr><td colspan="4">Money we are NOT budgeting (and why):</td></tr>
-    </tbody></table>
+    </tbody></table></div>
   </div>
 
   <div class="unit-actions"><button class="btn mark-btn" data-section="2">Mark Lesson 2 as read</button></div>
@@ -286,20 +288,20 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
   <div class="example">
     <h4>Worked example: Hillside's people</h4>
     <p>Hillside employs four people. Executive Director $68,000. Program Director $52,000. Two Family Specialists $38,000 each, $76,000 together. Admin Coordinator $32,000 — full-time this year, up from $24,000 part-time. Salaries total $228,000. Fringe at 22% is $50,160: payroll taxes at 7.65% are $17,442; health insurance is $24,000; retirement at 3% is $6,840; workers' compensation and other is $1,878. People cost $278,160 in total — about 75% of all spending. That is normal for a service nonprofit, and it is why a hiring decision is a budget decision: one Family Specialist at $38,000 costs $46,360 once fringe is in ($38,000 × 1.22 = $46,360).</p>
-    <table><thead><tr><th>Person / role</th><th class="num">Salary</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>Person / role</th><th class="num">Salary</th></tr></thead><tbody>
       <tr><td>Executive Director</td><td class="num">$68,000</td></tr>
       <tr><td>Program Director</td><td class="num">$52,000</td></tr>
       <tr><td>Two Family Specialists ($38,000 each)</td><td class="num">$76,000</td></tr>
       <tr><td>Admin Coordinator</td><td class="num">$32,000</td></tr>
       <tr class="total"><td>Total salaries</td><td class="num">$228,000</td></tr>
-    </tbody></table>
-    <table><thead><tr><th>Fringe at 22% of salaries</th><th class="num">Amount</th></tr></thead><tbody>
+    </tbody></table></div>
+    <div class="table-scroll"><table><thead><tr><th>Fringe at 22% of salaries</th><th class="num">Amount</th></tr></thead><tbody>
       <tr><td>Payroll taxes 7.65%</td><td class="num">$17,442</td></tr>
       <tr><td>Health insurance</td><td class="num">$24,000</td></tr>
       <tr><td>Retirement 3%</td><td class="num">$6,840</td></tr>
       <tr><td>Workers' compensation and other</td><td class="num">$1,878</td></tr>
       <tr class="total"><td>Total fringe</td><td class="num">$50,160</td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p class="notice"><em>Notice the discipline: the Admin Coordinator's move to full-time is a known change from Lesson 1, and it lands here as $8,000 of salary and $1,760 of fringe — $9,760 in total. A raise is never just the salary number.</em></p>
   </div>
 
@@ -320,10 +322,10 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="template-box">
     <h4>Template: People costs</h4>
-    <table><thead><tr><th>Person / role</th><th>Salary</th><th>Fringe (rate)</th><th>Total cost</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>Person / role</th><th>Salary</th><th>Fringe (rate)</th><th>Total cost</th></tr></thead><tbody>
       <tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
       <tr class="total"><td>Total</td><td></td><td></td><td></td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p>Fringe rate used: ___%. How it was worked out: last year's fringe $___ ÷ last year's salaries $___ = ___%.</p>
   </div>
 
@@ -341,7 +343,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <h3 class="lesson"><span class="lno">4.1</span>The rest of Hillside's budget</h3>
   <p>Hillside's non-people spending is $92,800: occupancy (rent, utilities, maintenance) $28,400; program supplies and direct costs $19,800; professional fees (audit, legal, CPA) $9,600; insurance $7,200; technology and communications $6,300; travel and mileage $4,800; training and development $3,900; fundraising costs $5,100; office and miscellaneous admin $4,700. Depreciation is $3,000 — a non-cash line, shown so the board sees the full cost, and then added back when you look at cash. Total expenses $370,960; total income $369,000; net −$1,960.</p>
-  <table><thead><tr><th>Expense line</th><th class="num">Amount</th></tr></thead><tbody>
+  <div class="table-scroll"><table><thead><tr><th>Expense line</th><th class="num">Amount</th></tr></thead><tbody>
     <tr><td>Salaries</td><td class="num">$228,000</td></tr>
     <tr><td>Fringe / benefits</td><td class="num">$50,160</td></tr>
     <tr><td>Occupancy</td><td class="num">$28,400</td></tr>
@@ -355,7 +357,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
     <tr><td>Office &amp; misc admin</td><td class="num">$4,700</td></tr>
     <tr><td>Depreciation (non-cash)</td><td class="num">$3,000</td></tr>
     <tr class="total"><td>Total expenses</td><td class="num">$370,960</td></tr>
-  </tbody></table>
+  </tbody></table></div>
 
   <h3 class="lesson"><span class="lno">4.2</span>The lines people forget</h3>
   <ul>
@@ -387,16 +389,16 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <h3 class="lesson"><span class="lno">5.1</span>Spread it across the year</h3>
   <p>An annual total hides timing. Hillside's income of $369,000 does not arrive evenly: Q1 $78,000, Q2 $96,500, Q3 $88,000, Q4 $106,500. Its expenses are steadier — $92,740 a quarter, because salaries and rent are monthly. So the year looks like this: Q1 −$14,740; Q2 +$3,760; Q3 −$4,740; Q4 +$13,760. The year ends −$1,960, but the story is the quarters: Hillside spends more than it takes in for half the year, and the bank balance carries it through.</p>
-  <table><thead><tr><th>Quarter</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Net</th></tr></thead><tbody>
+  <div class="table-scroll"><table><thead><tr><th>Quarter</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Net</th></tr></thead><tbody>
     <tr><td>Q1</td><td class="num">$78,000</td><td class="num">$92,740</td><td class="num">−$14,740</td></tr>
     <tr><td>Q2</td><td class="num">$96,500</td><td class="num">$92,740</td><td class="num">+$3,760</td></tr>
     <tr><td>Q3</td><td class="num">$88,000</td><td class="num">$92,740</td><td class="num">−$4,740</td></tr>
     <tr><td>Q4</td><td class="num">$106,500</td><td class="num">$92,740</td><td class="num">+$13,760</td></tr>
     <tr class="total"><td>Total</td><td class="num">$369,000</td><td class="num">$370,960</td><td class="num">−$1,960</td></tr>
-  </tbody></table>
+  </tbody></table></div>
 
   <h3 class="lesson"><span class="lno">5.2</span>The bank balance is the real budget</h3>
-  <p>Hillside starts the year with $64,000 in the bank. After Q1 it holds $49,260. After Q2, $53,020. After Q3, $48,280. After Q4, $62,040. Monthly spending is $370,960 ÷ 12 = $30,913, so the bank holds about 2.1 months of spending at the start of the year — and about 1.6 months at the lowest point, the end of Q3 ($48,280 ÷ $30,913). That is the number the board needs to hear: not the annual surplus or deficit, but how many months of spending the bank holds, and when it is thinnest. A nonprofit with 1.6 months at its lowest point is not in trouble. It is a nonprofit that cannot afford a surprise in September.</p>
+  <p>Hillside starts the year with $64,000 in the bank. After Q1 it holds $49,260. After Q2, $53,020. After Q3, $48,280. After Q4, $62,040. Monthly spending is $370,960 ÷ 12 = $30,913, so the bank holds about 2.1 months of spending at the start of the year — and about 1.6 months at the lowest point, the end of Q3 ($48,280 ÷ $30,913). That is the number the board needs to hear: not the annual surplus or deficit, but how many months of spending the bank holds, and when it is thinnest. A nonprofit with 1.6 months at its lowest point is not in trouble. It is a nonprofit that cannot afford a surprise in September. For simplicity this walk treats every expense as cash, including the $3,000 of depreciation; adding it back would leave the bank $750 a quarter higher.</p>
 
   <h3 class="lesson"><span class="lno">5.3</span>The tight month</h3>
   <p>Every nonprofit has one. Find it before the year starts: the month where a big cost lands and the income has not. For Hillside it is the third quarter — the grant that pays late, the summer when fees dip. The answer is not to panic. The answer is to know: hold the reserve, delay the optional spend, and tell the board in advance. A tight month you saw coming is a plan. A tight month you did not see is a crisis.</p>
@@ -411,13 +413,13 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="template-box">
     <h4>Template: Quarterly cash view</h4>
-    <table><thead><tr><th>Quarter</th><th>Income</th><th>Expenses</th><th>Net</th><th>Bank at end of quarter</th><th>Months of spending held</th></tr></thead><tbody>
+    <div class="table-scroll"><table><thead><tr><th>Quarter</th><th>Income</th><th>Expenses</th><th>Net</th><th>Bank at end of quarter</th><th>Months of spending held</th></tr></thead><tbody>
       <tr><td>Q1</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td>Q2</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td>Q3</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td>Q4</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr class="total"><td>Total</td><td></td><td></td><td></td><td></td><td></td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p>Tightest quarter: ___. What we will do about it: ___.</p>
   </div>
 
@@ -448,7 +450,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="example">
     <h4>Worked example: closing Hillside's gap</h4>
-    <p>Hillside closes its $1,960 gap in front of you. Raise the spring event target from $18,500 to $21,000 — an extra $2,500, because two sponsors have already said yes in writing and the ticket price is going up $5. Trim training from $3,900 to $3,400 — $500 less, because one conference moves online. The swing is $3,000. The revised budget ends +$1,040. That $1,040 is not a surplus to spend. It is a margin of about a third of one percent, and it stays in the bank.</p>
+    <p>Hillside closes its $1,960 gap in front of you. Raise the spring event target from $18,500 to $21,000 — an extra $2,500, because two sponsors have already said yes in writing and the ticket price is going up $5. Trim training from $3,900 to $3,400 — $500 less, because one conference moves online. The swing is $3,000. The revised budget ends +$1,040. That $1,040 is not a surplus to spend. It is a margin of under a third of one percent, and it stays in the bank.</p>
     <p class="notice"><em>Notice what did not happen: nobody invented $25,000 of grant income, and nobody cut the audit. The gap was closed with a named sponsor, a named ticket rise, and a named conference.</em></p>
   </div>
 
@@ -487,7 +489,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="example">
     <h4>Worked example: Hillside's one page</h4>
-    <p>Hillside Family Services — FY2027 budget summary. Income $369,000 (last year actual $351,200). Expenses $370,960 (last year $349,800). Net +$1,040 after the gap close (last year +$1,400). Largest source: the county contract, $214,000, 58% of income. Reserve: 2.1 months at the start of the year, 1.6 months at the lowest point (end of Q3). Gap closed by a $2,500 event rise and a $500 training trim. Decision asked: approve the budget as presented.</p>
+    <p>Hillside Family Services — FY2027 budget summary. Income $371,500 (last year actual $351,200). Expenses $370,460 (last year $349,800). Net +$1,040 (last year +$1,400). Largest source: the county contract, $214,000, 58% of income. Reserve: 2.1 months at the start of the year, 1.6 months at the lowest point (end of Q3). Gap closed by a $2,500 event rise and a $500 training trim. Decision asked: approve the budget as presented.</p>
   </div>
 
   <div class="exercise">
@@ -500,7 +502,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="template-box">
     <h4>Template: The one-page board summary</h4>
-    <table><tbody>
+    <div class="table-scroll"><table><tbody>
       <tr><th style="width:42%">Income (this year / last year actual)</th><td></td></tr>
       <tr><th>Expenses (this year / last year actual)</th><td></td></tr>
       <tr><th>Net</th><td></td></tr>
@@ -509,7 +511,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
       <tr><th>Reserve at lowest point (months)</th><td></td></tr>
       <tr><th>Gap or surplus, and how it is handled</th><td></td></tr>
       <tr><th>Decision asked</th><td></td></tr>
-    </tbody></table>
+    </tbody></table></div>
     <p class="small">One line each, no jargon.</p>
   </div>
 
@@ -540,7 +542,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
 
   <div class="exercise">
     <h4>Exercise 8 — Brookfield in June</h4>
-    <p>It is June. Brookfield's city contract has paid $59,000 of the $118,000 budgeted — exactly half, on time. Donations are $11,000 against a half-year plan of $13,200 — $2,200 behind. The Family Specialist post was empty in January and February, so salaries are $5,500 under plan. In writing: (a) is Brookfield ahead or behind, and by how much, (b) what would you tell the board, and (c) would you revise the budget?</p>
+    <p>It is June. Brookfield's city contract has paid $59,000 of the $118,000 budgeted — exactly half, on time. Donations are $11,000 against a half-year plan of $13,200 — $2,200 behind. The Family Specialist post was empty in January and February, so salaries are $5,500 under plan. (Brookfield's approved budget carried the post for all twelve months.) In writing: (a) is Brookfield ahead or behind, and by how much, (b) what would you tell the board, and (c) would you revise the budget?</p>
     <details class="answer"><summary>Show model answer</summary>
       <p>(a) Roughly level, and slightly ahead: donations are $2,200 behind, but salaries are $5,500 under plan, so Brookfield is about $3,300 ahead of where the budget said it would be — but the $2,200 of missing donations is a real shortfall, and the $5,500 of salary saving is a vacancy, not a saving that lasts. (b) Tell the board both facts, plainly: the contract is on track, donations are soft, and the vacancy saving ends when the post is filled. (c) Not yet. A $2,200 donation shortfall in June is weather, not a changed year — watch July and August, and revise in September if donations are still behind.</p>
     </details>
@@ -575,7 +577,7 @@ blockquote, .notice{margin:14px 0;padding:12px 18px;border-left:3px solid var(--
   <h3 class="lesson">Instructor</h3>
   <p>Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing The Vine and the Ledger. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
 
-  <p class="small">Building a Nonprofit Budget from the Ground Up · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not legal advice, tax advice, or accounting advice.</p>
+  <p class="small">Building a Nonprofit Budget from the Ground Up · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion. CE credit is not currently available. All cases are fictional. Not legal advice, tax advice, or accounting advice.</p>
 
   <div class="unit-actions"><button class="btn mark-btn" data-section="9">Mark Glossary + About as read</button></div>
   <div class="pager"><button data-prev>← Lesson 8</button><button data-next disabled>End of course</button></div>

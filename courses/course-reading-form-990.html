@@ -214,6 +214,7 @@
 
       .template { margin: 24px 0; }
       .template h3 { margin-bottom: 10px; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       table.template-table {
         width: 100%; border-collapse: collapse;
         background: var(--surface);
@@ -335,7 +336,7 @@
 
             <div class="warnbox">
               <h3>What this course is not</h3>
-              <p>This course teaches you to read the Form 990, not to prepare or file it. It is not tax advice and not legal advice. The tax facts in it were verified against the IRS's own pages (IRS Publication 4839 and the Instructions for Form 990) on December 4, 2026, and tax rules change — check the current Instructions for Form 990 every year before you file. Every organization in it is fictional, and every figure is invented for teaching; they are not any real organization's numbers. This course carries no CEU credit and no certificate beyond completion.</p>
+              <p>This course teaches you to read the Form 990, not to prepare or file it. It is not tax advice and not legal advice. The tax facts in it were verified against the IRS's own pages (IRS Publication 4839 and the Instructions for Form 990) on December 4, 2026, and tax rules change — check the current Instructions for Form 990 every year before you file. Every organization in it is fictional, and every figure is invented for teaching; they are not any real organization's numbers. This course carries a certificate of completion. CE credit is not currently available.</p>
             </div>
 
             <div class="outcomes">
@@ -395,7 +396,7 @@
 
             <div class="template">
               <h3>Template: The filing facts</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
                 <tbody>
                   <tr><td>Fiscal year ends</td><td class="entry">&nbsp;</td></tr>
@@ -404,7 +405,7 @@
                   <tr><td>Three most recent returns available (yes/no)</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>Posted on the website (yes/no)</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -439,7 +440,7 @@
 
             <div class="template">
               <h3>Template: Which form</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
                 <tbody>
                   <tr><td>Gross receipts</td><td class="entry">&nbsp;</td></tr>
@@ -448,7 +449,7 @@
                   <tr><td>$200,000 / $500,000 lines (990-EZ or 990?)</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>Form to file</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -483,7 +484,7 @@
 
             <div class="template">
               <h3>Template: Part I — the summary</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
                 <tbody>
                   <tr><td>Total revenue</td><td class="entry">&nbsp;</td></tr>
@@ -494,7 +495,7 @@
                   <tr><td>Net assets</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>One-sentence read of the year</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -504,7 +505,7 @@
             <p class="lede">Part III is the only part of the 990 that says what the organization actually did. Everything else is money. This is the mission.</p>
 
             <h3>4.1 The three largest programs</h3>
-            <p>Part III asks for the organization's three largest program services, each with its expenses and its revenue. Riverside's three: adult literacy, $120,000 in expenses; children's reading, $65,000; family workshops, $32,600. The three add to $217,600 — exactly the program expense total from Part IX. If they do not add up, something is wrong in the return.</p>
+            <p>Part III asks for the organization's three largest program services, each with its expenses and its revenue. Riverside's three: adult literacy, $120,000 in expenses; children's reading, $65,000; family workshops, $32,600. The three add to $217,600 — the program expense total from Part IX, because Riverside has only three programs. An organization with more programs adds the 'other program services' line too; if the total does not match Part IX, something is wrong in the return.</p>
 
             <h3>4.2 Expenses against revenue</h3>
             <p>Each program shows its expenses and the revenue it brought in. A program that costs $120,000 and brings in $40,000 is subsidized by the rest of the organization — which is fine, if the board knows it and chose it. A program that costs $120,000 and brings in $130,000 is self-sustaining. The point is not that every program must pay for itself; the point is that the board knows which ones do and which ones do not.</p>
@@ -523,13 +524,13 @@
               <button class="reveal-btn" type="button" aria-expanded="false">Show model answer</button>
               <div class="model-answer">
                 <p class="ma-label">Model answer</p>
-                <p>(a) $78,000 + $41,000 + $20,620 = $139,620 — the program expense total from Part IX. If they do not add up, something is wrong in the return. (b) How many people the program reached, and with what result — a description that names numbers is a program that can be checked.</p>
+                <p>(a) $78,000 + $41,000 + $20,620 = $139,620 — the program expense total from Part IX. (Maplewood has only these three programs.) (b) How many people the program reached, and with what result — a description that names numbers is a program that can be checked.</p>
               </div>
             </div>
 
             <div class="template">
               <h3>Template: Part III — the programs</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
                 <tbody>
                   <tr><td>Program 1 (name, expenses, revenue, people reached, result)</td><td class="entry">&nbsp;</td></tr>
@@ -538,7 +539,7 @@
                   <tr><td>Total program expenses</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>Does the total match Part IX?</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -573,7 +574,7 @@
 
             <div class="template">
               <h3>Template: Part VIII — the revenue</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
                 <tbody>
                   <tr><td>Contributions and grants</td><td class="entry">&nbsp;</td></tr>
@@ -585,7 +586,7 @@
                   <tr><td>Largest single source</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>Its share of revenue</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -620,7 +621,7 @@
 
             <div class="template">
               <h3>Template: Part IX — the expenses</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your entry</th></tr></thead>
                 <tbody>
                   <tr><td>Program services</td><td class="entry">&nbsp;</td></tr>
@@ -632,7 +633,7 @@
                   <tr><td>Allocation method (rent, salaries)</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>Method written down (yes/no)</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -667,7 +668,7 @@
 
             <div class="template">
               <h3>Template: Part X — the balance sheet</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Item</th><th scope="col">Your number</th></tr></thead>
                 <tbody>
                   <tr><td>Cash</td><td class="entry">&nbsp;</td></tr>
@@ -679,7 +680,7 @@
                   <tr><td>Monthly expenses (total ÷ 12)</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>Cash in months</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -714,7 +715,7 @@
 
             <div class="template">
               <h3>Template: The five checks, every year</h3>
-              <table class="template-table">
+              <div class="table-scroll"><table class="template-table">
                 <thead><tr><th scope="col">Check</th><th scope="col">Your answer</th><th scope="col">Action if it fails</th></tr></thead>
                 <tbody>
                   <tr><td>(1) Which form — and do both threshold numbers agree?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
@@ -723,7 +724,7 @@
                   <tr><td>(4) Part X — how many months of cash?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
                   <tr><td>(5) Part VII and Schedule A — who is paid, and is the public support above 33 1/3%?</td><td class="entry">&nbsp;</td><td class="entry">&nbsp;</td></tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </section>
 
@@ -763,7 +764,7 @@
             <p>Reading Your Form 990 is a course of Ledger Wren Online Academy, under the Financial &amp; Operational Readiness pillar. The legal entity is Ledger Wren Financial Services LLC, doing business as Ledger Wren Online Academy. This course is text-first and asynchronous: read the lessons in order, work the exercises, and use the templates with your own organization's 990.</p>
             <p><strong>Instructor:</strong> Georgina Horton, DSW, is the founder of Ledger Wren Online Academy (Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy). She holds a Doctor of Social Work from Walden University and a Master of Social Work from Loyola University Chicago, and she is a Stewards of Children Certified Facilitator (Darkness to Light, 2026). She has more than 30 years in human services, from front-line child welfare practice with Indiana DCS to nonprofit executive leadership in the U.S. and internationally. She is writing <em>The Vine and the Ledger</em>. She holds Intuit QuickBooks Online Certified User and Intuit ProAdvisor, Level 1.</p>
 
-            <p class="small-print">Reading Your Form 990 · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion only. All cases are fictional. Not tax advice. Not legal advice. Tax facts verified against IRS Publication 4839 and the Instructions for Form 990, December 4, 2026. Check the current Instructions for Form 990 every year before you file.</p>
+            <p class="small-print">Reading Your Form 990 · Ledger Wren Online Academy · First edition · Planned price: $147 · Certificate of completion. CE credit is not currently available. All cases are fictional. Not tax advice. Not legal advice. Tax facts verified against IRS Publication 4839 and the Instructions for Form 990, December 4, 2026. Check the current Instructions for Form 990 every year before you file.</p>
           </section>
 
         </div>

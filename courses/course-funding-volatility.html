@@ -91,6 +91,7 @@
   .keybox h4{margin-top:0}
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  .table-scroll{overflow-x:auto}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
@@ -120,7 +121,7 @@
     <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 5 sections (overview + 4 modules)</span></div>
     <div class="progress"><div id="progressBar"></div></div>
     <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
-    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete. Certificate of completion. CE credit is not currently available. The model answers in the Answers section are for self-checking.</p>
   </div>
   <nav class="units" id="unitNav" aria-label="Course modules"></nav>
   <div class="side-note">
@@ -133,7 +134,7 @@
 <main id="mainCol">
 <section class="unit visible" id="u0" data-title="Start here: how this course works">
   <div class="unit-head">
-    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion. CE credit is not currently available.</span><span class="badge occ">Preview course</span></div>
     <h2>Navigating Funding Volatility &amp; Revenue Diversification</h2>
     <p class="subtitle">An advanced course for executive directors, treasurers and finance committees — best taken after Cash Flow &amp; Reserves</p>
     <p class="lede">Grant cuts, terminations and shifting foundation priorities are now part of normal planning. This course shows you how to measure how exposed you are, build a budget with three scenarios and decision triggers, respond in the first 30 days after a cut, and set a diversification plan that is realistic for a small organization.</p>
@@ -177,7 +178,7 @@
   </div>
 
   <h4>Why this course exists</h4>
-  <p>In the Nonprofit Finance Fund&rsquo;s 2025 State of the Nonprofit Sector Survey, 84% of respondents with government funding said they expected cuts, and 52% held three months of cash or less. The Center for Effective Philanthropy&rsquo;s 2026 survey found that 36% of nonprofits had seen reduced federal funding since January 2025, and 34% reduced state or local funding.</p>
+  <p>In the Nonprofit Finance Fund&rsquo;s 2025 State of the Nonprofit Sector Survey, 84% of respondents with government funding said they expected cuts, and 52% of all respondents held three months of cash or less. The Center for Effective Philanthropy&rsquo;s 2026 survey found that 36% of nonprofits had seen reduced federal funding since January 2025, and 34% reduced state or local funding.</p>
   <p>Organizations that come through a cut well have usually decided in advance what they will do, and when. That is what this course builds.</p>
   <h4>How it fits with other Academy courses</h4>
   <p>Prerequisites: <strong>Cash Flow &amp; Reserves</strong> (forecasting and reserve policy) and <strong>Fundraising Beyond Grants</strong>. Related: <strong>Government Contracts &amp; Fee-for-Service</strong> for unit costing, and <strong>Gift Acceptance Policies &amp; Major Donor Stewardship</strong> for the major-donor pipeline.</p>
@@ -201,7 +202,7 @@
 
   <div class="example">
     <h4>Worked example — Sycamore Family Resource Center</h4>
-        <table>
+        <div class="table-scroll"><table>
       <tr><th>Source</th><th class="num">Income</th><th class="num">Share</th></tr>
       <tr><td>State contract (federal pass-through)</td><td class="num">$640,000</td><td class="num">58.2%</td></tr>
       <tr><td>County contract</td><td class="num">$180,000</td><td class="num">16.4%</td></tr>
@@ -209,7 +210,7 @@
       <tr><td>Individual giving</td><td class="num">$90,000</td><td class="num">8.2%</td></tr>
       <tr><td>Program fees</td><td class="num">$40,000</td><td class="num">3.6%</td></tr>
       <tr class="total"><td>Total</td><td class="num">$1,100,000</td><td class="num">100%</td></tr>
-    </table>
+    </table></div>
     <p>Check: $640,000 + $180,000 + $150,000 + $90,000 + $40,000 = $1,100,000. Unrestricted cash: $260,000. Monthly spending: $90,000. Months of cash: 2.9.</p>
     <p><strong>Reading it.</strong> Sycamore&rsquo;s largest source is 58% of income; public money together is 75%. Its cash would cover the state contract&rsquo;s share of spending for about five months — enough to adjust, not enough to wait.</p>
   </div>
@@ -238,14 +239,14 @@
 
   <div class="example">
     <h4>Worked example — Sycamore&rsquo;s three scenarios for the coming year</h4>
-        <table>
+        <div class="table-scroll"><table>
       <tr><th></th><th>Base</th><th>Downside: state contract cut 25% from July</th><th>Severe: state contract ends in July</th></tr>
       <tr><td>Income</td><td>$1,100,000</td><td>$1,020,000</td><td>$780,000</td></tr>
       <tr><td>Planned expenses</td><td>$1,080,000</td><td>$1,080,000</td><td>$1,080,000</td></tr>
       <tr><td>Actions</td><td>—</td><td>Hold one vacancy (&minus;$45,000); cut discretionary spending (&minus;$15,000)</td><td>Close the parenting program (&minus;$210,000); reduce administration (&minus;$40,000)</td></tr>
       <tr><td>Expenses after actions</td><td>$1,080,000</td><td>$1,020,000</td><td>$830,000</td></tr>
       <tr><td>Result</td><td>+$20,000</td><td>$0</td><td>&minus;$50,000, covered from reserves</td></tr>
-    </table>
+    </table></div>
     <p>Check the downside: half a year of a 25% cut is $640,000 &times; 25% &times; &frac12; = $80,000; $1,100,000 &minus; $80,000 = $1,020,000. Actions: $45,000 + $15,000 = $60,000; $1,080,000 &minus; $60,000 = $1,020,000.</p>
     <p>Check the severe case: half a year of the contract is $320,000; $1,100,000 &minus; $320,000 = $780,000. Actions: $210,000 + $40,000 = $250,000; $1,080,000 &minus; $250,000 = $830,000. $780,000 &minus; $830,000 = &minus;$50,000, leaving $210,000 of the $260,000 reserve.</p>
   </div>
@@ -278,14 +279,14 @@
   </div>
 
   <h3 class="lesson"><span class="lno">1</span>The first 30 days after a cut or termination</h3>
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>When</th><th>What to do</th></tr>
       <tr><td>Days 1&ndash;2</td><td>Read the notice closely: effective date, reason, what costs remain allowable, any appeal or objection process and deadline. Tell the board chair and treasurer. Pause new commitments on the affected award.</td></tr>
       <tr><td>Days 3&ndash;5</td><td>Get legal and grants advice if the award is federal or federal pass-through. Confirm what you can still bill for work already done, and for orderly closeout.</td></tr>
       <tr><td>Days 5&ndash;10</td><td>Start the approved scenario plan. Update the cash-flow forecast. Talk to staff affected before rumors do.</td></tr>
       <tr><td>Days 10&ndash;20</td><td>Plan for participants: who continues, who is referred, how records are kept. Tell other funders early, with your plan.</td></tr>
       <tr><td>Days 20&ndash;30</td><td>Report to the board: actions taken, cash position, decisions still needed.</td></tr>
-    </table>
+    </table></div>
   <h3 class="lesson"><span class="lno">2</span>Federal awards: know the termination clause</h3>
   <p>Under 2 CFR 200.340, a federal award may be terminated for noncompliance, by mutual consent, at the recipient&rsquo;s request, or by the agency under the award&rsquo;s terms — including, to the extent authorized by law, where an award no longer effectuates program goals or agency priorities. That last ground was widely used in 2025, and was challenged in court. OMB&rsquo;s proposed rewrite of May 29, 2026 would broaden discretionary termination; as of this edition it is not final. Read your award&rsquo;s own terms, and check the current rule and any litigation that applies to you.</p>
 
@@ -313,13 +314,13 @@
 
   <div class="example">
     <h4>Worked example — Sycamore&rsquo;s three-year diversification plan</h4>
-        <table>
+        <div class="table-scroll"><table>
       <tr><th>Measure</th><th class="num">Now</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th></tr>
       <tr><td>State contract share</td><td class="num">58%</td><td class="num">55%</td><td class="num">52%</td><td class="num">50%</td></tr>
       <tr><td>Individual giving</td><td class="num">$90,000</td><td class="num">$110,000</td><td class="num">$135,000</td><td class="num">$160,000</td></tr>
       <tr><td>Fee-for-service and training</td><td class="num">$40,000</td><td class="num">$60,000</td><td class="num">$85,000</td><td class="num">$110,000</td></tr>
       <tr><td>Unrestricted reserve (months)</td><td class="num">2.9</td><td class="num">3.2</td><td class="num">3.6</td><td class="num">4.0</td></tr>
-    </table>
+    </table></div>
     <p><strong>What it costs.</strong> A part-time development associate ($28,000 a year) to support the director&rsquo;s major-donor portfolio, and $6,000 a year to market contracted training. <strong>Why these.</strong> Sycamore already delivers parenting education that local employers have asked to buy, and has 40 donors who give $1,000 or more who have never been visited.</p>
   </div>
 

@@ -92,7 +92,8 @@
   .keybox h4{margin-top:0}
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
-  table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px}
+  table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--surface)}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
   td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
@@ -121,7 +122,7 @@
     <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 modules)</span></div>
     <div class="progress"><div id="progressBar"></div></div>
     <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
-    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no graded completion. A Certificate of completion is the only completion recognition. The model answers in the Answers section are for self-checking.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no graded completion. Certificate of completion. CE credit is not currently available. The model answers in the Answers section are for self-checking.</p>
   </div>
   <nav class="units" id="unitNav" aria-label="Course modules"></nav>
   <div class="side-note">
@@ -151,7 +152,7 @@
 
   <p><em>Lakeside Literacy Project and Juniper Arts Collective are invented. Every figure in this course was built for teaching and describes no real organization. Any resemblance to a real nonprofit&rsquo;s numbers is coincidence. All figures reconcile: if you add a column, you get the total shown.</em></p>
 
-  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice; confirm anything consequential with your accountant. Certificate of completion only; there is no graded completion in this course.</p>
+  <p class="small">&copy; Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal, tax or accounting advice; confirm anything consequential with your accountant. Certificate of completion. CE credit is not currently available.</p>
 
   <h3 class="lesson">Who it is for</h3>
   <ul>
@@ -183,7 +184,7 @@
   <h3 class="lesson">The cases</h3>
   <h4>Meet Lakeside Literacy Project — the worked case</h4>
   <p>Lakeside Literacy Project runs after-school reading tutoring and adult literacy classes in a lakeside town. It employs 9 people. Its fiscal year ends in December. Its annual budget is $450,000 of income and $408,000 of expenses, for a budgeted net result of $42,000. You will meet its September board packet in Module 2 and follow it through the rest of the course.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Income, annual budget</th><th class="num">Amount</th><th class="num">Share</th></tr>
     <tr><td>City literacy contract</td><td class="num">$240,000</td><td class="num">53.3%</td></tr>
     <tr><td>State grant</td><td class="num">$96,000</td><td class="num">21.3%</td></tr>
@@ -192,8 +193,8 @@
     <tr><td>Special event, net</td><td class="num">$18,000</td><td class="num">4.0%</td></tr>
     <tr><td>Program fees</td><td class="num">$12,000</td><td class="num">2.7%</td></tr>
     <tr class="total"><td>Total income</td><td class="num">$450,000</td><td class="num">100.0%</td></tr>
-  </table>
-  <table>
+  </table></div>
+  <div class="table-scroll"><table>
     <tr><th>Expenses, annual budget</th><th class="num">Amount</th></tr>
     <tr><td>Salaries and wages</td><td class="num">$252,000</td></tr>
     <tr><td>Payroll taxes and benefits</td><td class="num">$50,400</td></tr>
@@ -206,12 +207,12 @@
     <tr><td>Marketing and communications</td><td class="num">$4,800</td></tr>
     <tr class="total"><td>Total expenses</td><td class="num">$408,000</td></tr>
     <tr class="total"><td>Budgeted net result</td><td class="num">$42,000</td></tr>
-  </table>
+  </table></div>
   <p>People are the cost base here: salaries of $252,000 plus payroll taxes and benefits of $50,400 come to $302,400, which is 74.1% of total expenses. Average monthly spending on this budget is $408,000 divided by 12, or $34,000 a month. Keep that $34,000 in mind — it is the denominator for every reserves calculation in this course.</p>
 
   <h4>Meet Juniper Arts Collective — the exercise case</h4>
   <p>Juniper Arts Collective runs community theater, youth art classes, and a small gallery in a different town. It employs 7 people. Its fiscal year also ends in December. Its annual budget is $300,000 of income and $276,000 of expenses, for a budgeted net result of $24,000. Average monthly spending is $276,000 divided by 12, or $23,000 a month. Juniper appears only in the exercises and the model answers — never in a worked example — so the worked examples cannot do your exercises for you.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Income, annual budget</th><th class="num">Amount</th><th class="num">Share</th></tr>
     <tr><td>City arts grant</td><td class="num">$120,000</td><td class="num">40.0%</td></tr>
     <tr><td>State grant</td><td class="num">$60,000</td><td class="num">20.0%</td></tr>
@@ -220,8 +221,8 @@
     <tr><td>Ticket sales</td><td class="num">$24,000</td><td class="num">8.0%</td></tr>
     <tr><td>Workshop fees</td><td class="num">$12,000</td><td class="num">4.0%</td></tr>
     <tr class="total"><td>Total income</td><td class="num">$300,000</td><td class="num">100.0%</td></tr>
-  </table>
-  <table>
+  </table></div>
+  <div class="table-scroll"><table>
     <tr><th>Expenses, annual budget</th><th class="num">Amount</th></tr>
     <tr><td>Salaries and wages</td><td class="num">$168,000</td></tr>
     <tr><td>Payroll taxes and benefits</td><td class="num">$33,600</td></tr>
@@ -234,7 +235,7 @@
     <tr><td>Marketing and communications</td><td class="num">$3,000</td></tr>
     <tr class="total"><td>Total expenses</td><td class="num">$276,000</td></tr>
     <tr class="total"><td>Budgeted net result</td><td class="num">$24,000</td></tr>
-  </table>
+  </table></div>
   <p>Juniper&rsquo;s people cost is salaries of $168,000 plus payroll taxes and benefits of $33,600, or $201,600 — 73.0% of its total expenses. The two organizations rhyme on purpose: same shape, different numbers, so the method transfers and the arithmetic does not.</p>
 </section>
 
@@ -247,13 +248,13 @@
   </div>
 
   <h3 class="lesson"><span class="lno">1</span>What the role actually owns</h3>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Role</th><th>Owns</th><th>Does not own</th></tr>
     <tr><td>Executive director</td><td>Preparing the budget, running to it, reporting honestly and early</td><td>Approving their own compensation; deciding what the board sees</td></tr>
     <tr><td>Treasurer</td><td>Presenting the financials so the board can act; asking the first hard question</td><td>Doing the bookkeeping; being the only board member who understands the numbers</td></tr>
     <tr><td>Finance committee</td><td>Testing assumptions between meetings; bringing the board clear recommendations</td><td>Deciding on behalf of the board; managing staff</td></tr>
     <tr><td>Full board</td><td>Approving the budget, holding fiduciary duty, approving reserve policy and draws on the reserve</td><td>Line-item management; re-deriving the staff&rsquo;s arithmetic</td></tr>
-  </table>
+  </table></div>
   <p>If you remember one line from this module, make it this: your job is not to be the person who understands the numbers. It is to be the person who makes sure everyone else does.</p>
 
   <h3 class="lesson"><span class="lno">2</span>Your first month: four things to do before your first meeting</h3>
@@ -309,7 +310,7 @@
   <p>Lakeside&rsquo;s fiscal year ends in December. The September packet reports the first nine months — January through September — against the year-to-date budget, which is three quarters of the annual budget. Work through it the way a treasurer would: totals first, then the lines that moved.</p>
 
   <h4>Income, January through September</h4>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Income</th><th class="num">YTD budget</th><th class="num">YTD actual</th><th class="num">Variance</th></tr>
     <tr><td>City literacy contract</td><td class="num">$180,000</td><td class="num">$168,000</td><td class="num">($12,000)</td></tr>
     <tr><td>State grant</td><td class="num">$72,000</td><td class="num">$72,000</td><td class="num">$0</td></tr>
@@ -318,11 +319,11 @@
     <tr><td>Special event, net</td><td class="num">$13,500</td><td class="num">$15,000</td><td class="num">$1,500</td></tr>
     <tr><td>Program fees</td><td class="num">$9,000</td><td class="num">$7,500</td><td class="num">($1,500)</td></tr>
     <tr class="total"><td>Total income</td><td class="num">$337,500</td><td class="num">$334,500</td><td class="num">($3,000)</td></tr>
-  </table>
+  </table></div>
   <p>Income is $3,000 behind the year-to-date budget. The variances add up exactly: &minus;$12,000, plus $0, plus $6,000, plus $3,000, plus $1,500, minus $1,500, equals &minus;$3,000. The single largest line is the city contract, $12,000 behind — and the foundation grants, donations, and the event together are $10,500 ahead, which is why the total shortfall is small even though the largest line is not.</p>
 
   <h4>Expenses, January through September</h4>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Expenses</th><th class="num">YTD budget</th><th class="num">YTD actual</th><th class="num">Variance</th></tr>
     <tr><td>Salaries and wages</td><td class="num">$189,000</td><td class="num">$189,000</td><td class="num">$0</td></tr>
     <tr><td>Payroll taxes and benefits</td><td class="num">$37,800</td><td class="num">$37,800</td><td class="num">$0</td></tr>
@@ -334,28 +335,28 @@
     <tr><td>Travel and training</td><td class="num">$4,500</td><td class="num">$3,600</td><td class="num">($900)</td></tr>
     <tr><td>Marketing and communications</td><td class="num">$3,600</td><td class="num">$3,300</td><td class="num">($300)</td></tr>
     <tr class="total"><td>Total expenses</td><td class="num">$306,000</td><td class="num">$310,200</td><td class="num">$4,200</td></tr>
-  </table>
+  </table></div>
   <p>Expenses are $4,200 over the year-to-date budget. The variances add up exactly: $3,000 plus $1,500 plus $900, minus $900, minus $300, equals $4,200. Three lines are over — program supplies, professional fees, and technology — and two are under, travel and training and marketing. Salaries, payroll taxes and benefits, occupancy, and insurance are exactly on budget.</p>
 
   <h4>The net result, and what it means</h4>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>January through September</th><th class="num">YTD budget</th><th class="num">YTD actual</th><th class="num">Variance</th></tr>
     <tr><td>Total income</td><td class="num">$337,500</td><td class="num">$334,500</td><td class="num">($3,000)</td></tr>
     <tr><td>Total expenses</td><td class="num">$306,000</td><td class="num">$310,200</td><td class="num">$4,200</td></tr>
     <tr class="total"><td>Net result</td><td class="num">$31,500</td><td class="num">$24,300</td><td class="num">($7,200)</td></tr>
-  </table>
+  </table></div>
   <p>The net result is $24,300, against a year-to-date budget of $31,500 — a shortfall of $7,200. That $7,200 is the $3,000 income shortfall plus the $4,200 expense overage: $3,000 + $4,200 = $7,200. Check it the other way too: $334,500 minus $310,200 is $24,300, and $337,500 minus $306,000 is $31,500. Both routes land on the same numbers, which is how you know the packet reconciles.</p>
 
   <div class="example">
     <h4>Worked example: the treasurer&rsquo;s first read of the September packet</h4>
     <p><strong>What the treasurer notices first:</strong> the net result is $7,200 behind budget, and both sides contributed — income $3,000 short and expenses $4,200 over. Neither side alone explains it.<br>
-    <strong>What the treasurer does not do:</strong> call the $4,200 expense overage a problem on its own. Program supplies are $3,000 over, and Lakeside served more tutoring students than planned in the fall term — the same reason the city contract is behind, because the city pays per student session and the September sessions are billed in October. The two variances may be the same story told twice.<br>
-    <strong>What the treasurer asks for before the meeting:</strong> the aged receivables list, to confirm how much of the $12,000 city shortfall is a receivable rather than a loss; and the full-year forecast, to see whether the $7,200 shortfall is expected to hold, grow, or reverse by December.</p>
+    <strong>What the treasurer does not do:</strong> call the $4,200 expense overage a problem on its own. Program supplies are $3,000 over because Lakeside served more students than planned — the same growth that put foundation grants $6,000 ahead. The city contract is behind for a different reason: the city pays per session, and September sessions are billed in October.<br>
+    <strong>What the treasurer asks for before the meeting:</strong> the aged receivables list, to confirm how much of the $12,000 city shortfall is September sessions not yet billed rather than sessions lost; and the full-year forecast, to see whether the $7,200 shortfall is expected to hold, grow, or reverse by December.</p>
   </div>
 
   <h4>The rest of the packet</h4>
   <p><strong>Cash at September 30:</strong> $102,000 in the bank. Of that, $18,000 is donor-restricted and $34,000 is board-designated, leaving $50,000 free to spend. Module 4 works that calculation in full.<br>
-  <strong>Receivables at September 30:</strong> $27,000 owed to Lakeside, of which $21,000 is the city contract for September sessions and $6,000 is a state grant installment due in October. None of it is over 60 days old.<br>
+  <strong>Receivables at September 30:</strong> $27,000 owed to Lakeside, of which $21,000 is the city contract for August sessions, billed in September and $6,000 is a state grant installment due in October. None of it is over 60 days old.<br>
   <strong>Restricted fund balance:</strong> a foundation grant of $48,000 for new reading materials, of which $30,000 has been spent and $18,000 remains, to be spent by June next year. That $18,000 is the same $18,000 inside the bank balance above — one number, appearing in two places, as it should.</p>
 
   <div class="warnbox">
@@ -388,13 +389,13 @@
   <p>Ask in this order: is the month actually finished? Is it timing, or is it level? Is it volume, or is it rate? Is it one line, or many? Does it change the year?</p>
 
   <h3 class="lesson"><span class="lno">2</span>Worked example: Lakeside&rsquo;s three variances, sorted</h3>
-  <p><strong>City literacy contract, $12,000 behind.</strong> Timing and volume together. September sessions were billed in October, so $12,000 of the shortfall is a receivable, not a loss — it reverses next month. But the sessions themselves were fewer than the city expected for September, because two tutors were on leave, so part of the gap is volume that will not fully reverse. The treasurer&rsquo;s question: how much of the $12,000 is billed and waiting, and how much is sessions that never happened?</p>
+  <p><strong>City literacy contract, $12,000 behind.</strong> Timing and volume together. Lakeside records city income when it bills, and September sessions are billed in October, so up to $12,000 of the shortfall is income not yet recorded rather than income lost — that part reverses next month. But the sessions themselves were fewer than the city expected for September, because two tutors were on leave, so part of the gap is volume that will not fully reverse. The treasurer&rsquo;s question: how much of the $12,000 is billed and waiting, and how much is sessions that never happened?</p>
   <p><strong>Program supplies, $3,000 over.</strong> Volume. Lakeside served more students than planned, and each student uses reading materials. The overage is the cost of the same activity that produced the foundation grant income ahead of budget. The treasurer&rsquo;s question: did the extra students bring income with them, or only cost?</p>
   <p><strong>Professional fees, $1,500 over.</strong> Rate and timing together. The audit fee rose by $900 and was billed a month early, and a one-time legal review cost $600. The audit rise is rate — it will not reverse. The early billing is timing — it will. The treasurer&rsquo;s question: which part of the $1,500 repeats next year?</p>
 
   <div class="example">
     <h4>Worked example: the favorable variance that is not a saving</h4>
-    <p>Lakeside budgeted $6,000 for travel and training for the first nine months and spent $3,600 — $900 under budget, which the packet shows as favorable. Nothing was saved. Two training courses were postponed to November, so the $900 will be spent in the fourth quarter, and the staff who missed the training are a term behind. A budget line that is never used is not harmless: it overstates planned spending and trains readers to skim variances. The treasurer&rsquo;s sentence for the meeting: &ldquo;Travel is $900 under budget because two courses moved to November, not because we spent less.&rdquo;</p>
+    <p>Lakeside budgeted $4,500 for travel and training for the first nine months and spent $3,600 — $900 under budget, which the packet shows as favorable. Nothing was saved. Two training courses were postponed to November, so the $900 will be spent in the fourth quarter, and the staff who missed the training are a term behind. A budget line that is never used is not harmless: it overstates planned spending and trains readers to skim variances. The treasurer&rsquo;s sentence for the meeting: &ldquo;Travel is $900 under budget because two courses moved to November, not because we spent less.&rdquo;</p>
   </div>
 
   <h3 class="lesson"><span class="lno">3</span>Does it change the year? Lakeside&rsquo;s forecast</h3>
@@ -402,7 +403,7 @@
 
   <div class="warnbox">
     <h4>Recurring cost, one-time balance</h4>
-    <p>A 3% raise for Lakeside&rsquo;s staff would cost $7,560 a year — 3% of salaries of $252,000. Lakeside holds $50,000 of free cash, so it could write the checks. But the raise is permanent and the cash is not. Paying for a recurring cost out of a one-time balance is how an organization converts a reserve into a structural shortfall, quietly, over about three years. The honest answer is not no. It is: name the recurring income that will cover it, or name what comes out to make room.</p>
+    <p>A 3% raise for Lakeside&rsquo;s staff would cost $7,560 a year in salaries — about $9,070 with payroll taxes and benefits. Lakeside holds $50,000 of free cash, so it could write the checks. But the raise is permanent and the cash is not. Paying for a recurring cost out of a one-time balance is how an organization converts a reserve into a structural shortfall, quietly, over about three years. The honest answer is not no. It is: name the recurring income that will cover it, or name what comes out to make room.</p>
   </div>
 
   <div class="exercise">
@@ -423,13 +424,13 @@
 
   <h3 class="lesson"><span class="lno">1</span>The same organization, four true answers — Lakeside</h3>
   <p>Every row below divides by the same $34,000 of monthly spending — Lakeside&rsquo;s annual budgeted expenses of $408,000 divided by 12. Only the numerator changes. Figures are rounded to one decimal place.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>What you count as available</th><th class="num">Amount</th><th class="num">Months</th></tr>
     <tr><td>Cash plus money owed to us ($102,000 + $27,000)</td><td class="num">$129,000</td><td class="num">3.8</td></tr>
     <tr><td>Cash in the bank</td><td class="num">$102,000</td><td class="num">3.0</td></tr>
     <tr><td>Less donor-restricted ($102,000 &minus; $18,000)</td><td class="num">$84,000</td><td class="num">2.5</td></tr>
     <tr class="total"><td>Less the board&rsquo;s own reserve ($84,000 &minus; $34,000)</td><td class="num">$50,000</td><td class="num">1.5</td></tr>
-  </table>
+  </table></div>
   <p>Check the arithmetic: $102,000 + $27,000 = $129,000, and $129,000 divided by $34,000 is 3.8 months. $102,000 divided by $34,000 is 3.0 months. $102,000 minus $18,000 is $84,000, and $84,000 divided by $34,000 is 2.5 months. $84,000 minus $34,000 is $50,000, and $50,000 divided by $34,000 is 1.5 months. A treasurer quoting the first row and an executive director quoting the last will appear to be describing different organizations. They are describing the same one with different definitions.</p>
 
   <div class="example">
@@ -481,7 +482,7 @@
       <li>What has changed in the full-year forecast since last month, and why?</li>
     </ol>
   </div>
-  <p>For Lakeside in September, the answers are: $50,000 free, or 1.5 months; $27,000 in receivables, none of it over 60 days old; the year-to-date net result of $24,300, with the city contract the assumption most likely to be wrong; and the forecast now points to a full-year net result of $34,800 against a budget of $42,000.</p>
+  <p>For Lakeside in September, the answers are: $50,000 free, or 1.5 months; $27,000 in receivables, none of it over 60 days old; operating cash for the month is not in the September packet, so the treasurer asks for it (the year-to-date net result of $24,300 is not the same thing), with the city contract the assumption most likely to be wrong; and the forecast now points to a full-year net result of $34,800 against a budget of $42,000.</p>
 
   <h3 class="lesson"><span class="lno">2</span>How to ask without starting a fight</h3>
   <ul>
@@ -534,16 +535,16 @@
   </div>
 
   <h3 class="lesson"><span class="lno">2</span>Words that help, and words that do not</h3>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Instead of</th><th>Say</th></tr>
     <tr><td>&ldquo;Expenses were favorable to budget.&rdquo;</td><td>&ldquo;We spent $900 less than authorized, mostly because two courses moved to November.&rdquo;</td></tr>
     <tr><td>&ldquo;We have $102,000 in the bank.&rdquo;</td><td>&ldquo;We have $102,000 in the bank, of which $50,000 is free to spend — a month and a half of costs.&rdquo;</td></tr>
     <tr><td>&ldquo;The variance is adverse.&rdquo;</td><td>&ldquo;We are $7,200 behind budget: income $3,000 short and expenses $4,200 over.&rdquo;</td></tr>
     <tr><td>&ldquo;The forecast is broadly in line.&rdquo;</td><td>&ldquo;If the last quarter lands on budget, we finish $7,200 behind the annual budget.&rdquo;</td></tr>
-  </table>
+  </table></div>
 
   <h3 class="lesson"><span class="lno">3</span>The treasurer&rsquo;s year, month by month</h3>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>When</th><th>What happens</th></tr>
     <tr><td>Month 1&ndash;2</td><td>Prior year closes. Draft financials to the finance committee.</td></tr>
     <tr><td>Month 3&ndash;4</td><td>Audit or review fieldwork. Management letter discussed by the committee, not just filed.</td></tr>
@@ -553,7 +554,7 @@
     <tr><td>Month 9&ndash;10</td><td>Next year&rsquo;s budget built. Assumptions named in writing and tested by the committee.</td></tr>
     <tr><td>Month 11</td><td>Budget approved by the board, with the two or three assumptions it depends on recorded in the minutes.</td></tr>
     <tr><td>Month 12</td><td>Year-end close prepared. Restricted balances and reporting deadlines confirmed.</td></tr>
-  </table>
+  </table></div>
 
   <h3 class="lesson"><span class="lno">4</span>The treasurer&rsquo;s checklist — take this into your next meeting</h3>
   <div class="outcomes">
@@ -571,7 +572,7 @@
   <div class="exercise">
     <h4>Exercise 6</h4>
     <p><strong>6.1</strong>&nbsp; Write Juniper Arts Collective&rsquo;s two-minute board briefing for the June meeting, in the five-part shape above, using only Juniper&rsquo;s June figures: net result $4,500 against a budget of $12,000; free cash $34,000, or 1.5 months; largest variance the city arts grant, $6,000 behind; full-year forecast $16,500 against a budget of $24,000 if the second half lands on budget.<br>
-    <strong>6.2</strong>&nbsp; A Juniper board member asks how both of these can be true: Juniper holds $69,000 in the bank, and it cannot afford a 3% raise for staff, which would cost $5,040 a year (3% of salaries of $168,000). Write the two-sentence answer.<br>
+    <strong>6.2</strong>&nbsp; A Juniper board member asks how both of these can be true: Juniper holds $69,000 in the bank, and it cannot afford a 3% raise for staff, which would cost $5,040 a year in salaries (3% of $168,000), about $6,050 with payroll taxes and benefits. Write the two-sentence answer.<br>
     <strong>6.3</strong>&nbsp; Rewrite this sentence for a Juniper board packet: &ldquo;We have three months of reserves.&rdquo; Use Juniper&rsquo;s actual cash figures and state the definition.</p>
   </div>
 </section>
@@ -601,7 +602,7 @@
     <p>Income, January through June: city arts grant $60,000 budget, $54,000 actual, variance ($6,000); state grant $30,000, $30,000, $0; foundation grants $18,000, $21,000, $3,000; individual donations $24,000, $27,000, $3,000; ticket sales $12,000, $9,000, ($3,000); workshop fees $6,000, $4,500, ($1,500). Total income $150,000 budget, $145,500 actual, variance ($4,500). Expenses: salaries $84,000, $84,000, $0; payroll taxes and benefits $16,800, $16,800, $0; occupancy $15,000, $15,000, $0; program supplies $9,000, $10,800, $1,800; professional fees $4,500, $5,400, $900; insurance $3,000, $3,000, $0; technology $2,400, $3,000, $600; travel and training $1,800, $1,200, ($600); marketing $1,500, $1,800, $300. Total expenses $138,000 budget, $141,000 actual, variance $3,000. Net result $12,000 budget, $4,500 actual, variance ($7,500) — the $4,500 income shortfall plus the $3,000 expense overage. Check: $145,500 minus $141,000 is $4,500, and $150,000 minus $138,000 is $12,000.</p>
   </details>
   <details class="answer"><summary>Show the model answer for 2.2</summary>
-    <p>The city arts grant, $6,000 behind budget, is the largest single variance in either direction. It hurts the net result: it is income that did not arrive, so it reduces the net result dollar for dollar unless something else offsets it — and in Juniper&rsquo;s June packet, the $3,000 ahead on foundation grants and $3,000 ahead on donations together offset only half of it before the ticket and workshop shortfalls.</p>
+    <p>The city arts grant, $6,000 behind budget, is the largest single variance in either direction. It hurts the net result: it is income that did not arrive, so it reduces the net result dollar for dollar unless something else offsets it — and in Juniper&rsquo;s June packet, the $3,000 ahead on foundation grants and $3,000 ahead on donations together offset all of it; the ticket and workshop shortfalls ($4,500) are what leave income $4,500 behind.</p>
   </details>
   <details class="answer"><summary>Show the model answer for 2.3</summary>
     <p>Free cash is $34,000: $69,000 in the bank, minus $12,000 donor-restricted, minus $23,000 board-designated. What to say: &ldquo;$69,000 is the bank balance. $12,000 of it belongs to a donor&rsquo;s purpose and $23,000 is the reserve the board set aside, so $34,000 — a month and a half of costs — is free to spend.&rdquo;</p>
@@ -615,7 +616,7 @@
     <p>The full-year net result is $16,500: the year-to-date actual of $4,500 plus the second-half budget of $12,000. Against the annual budget of $24,000, that is $7,500 behind — the same $7,500 shortfall already visible in June. Check: $150,000 second-half income plus $145,500 first-half actual income is $295,500, and $138,000 plus $141,000 is $279,000; $295,500 minus $279,000 is $16,500.</p>
   </details>
   <details class="answer"><summary>Show the model answer for 3.3</summary>
-    <p>&ldquo;We spent $600 less than authorized on travel, mostly because one training course moved to the second half of the year rather than because costs were controlled. The full-year travel figure is unchanged.&rdquo; The rewrite names the amount, the reason, and whether the year changes — which the original sentence does none of.</p>
+    <p>If the reason is a postponed course (check first): &ldquo;We spent $600 less than authorized on travel, mostly because one training course moved to the second half of the year rather than because costs were controlled. The full-year travel figure is unchanged.&rdquo; The rewrite names the amount, the reason, and whether the year changes — which the original sentence does none of.</p>
   </details>
 
   <h3 class="lesson">Exercise 4</h3>
@@ -634,7 +635,7 @@
     <p>&ldquo;Ticket sales are $3,000 behind and workshop fees are $1,500 behind, while donations are $3,000 ahead. Can you tell me whether the ticket shortfall is fewer people coming, or the same people paying less — and whether the donations ahead are a gift that arrived early or a new donor who will give again?&rdquo; One question, two parts, both answerable from documents the organization already holds.</p>
   </details>
   <details class="answer"><summary>Show the model answer for 5.2</summary>
-    <p>Mechanically, moving the money is possible if both lines are unrestricted: money is fungible and the board may reallocate within its own budget. The governance question underneath is different. The $600 travel saving is timing — a course postponed — so spending it does not free up resources, and it covers only a third of the $1,800 supplies overage in any case. The board should either cancel the training explicitly or fund the overspend from somewhere it has actually chosen, and it should ask whether the supplies overage is volume that brought income with it.</p>
+    <p>If the $600 is a postponed course, it is timing — Mechanically, moving the money is possible if both lines are unrestricted: money is fungible and the board may reallocate within its own budget. The governance question underneath is different. The $600 travel saving is timing — a course postponed — so spending it does not free up resources, and it covers only a third of the $1,800 supplies overage in any case. The board should either cancel the training explicitly or fund the overspend from somewhere it has actually chosen, and it should ask whether the supplies overage is volume that brought income with it.</p>
   </details>
   <h4>5.3</h4>
   <p>No model answer — this one is about your reading of Juniper&rsquo;s packet. The most common items no learner can answer from the June packet as given are the age of the oldest receivable and whether the full-year forecast has been updated since May. If you cannot answer four or more, the packet is the problem rather than your understanding of it.</p>
@@ -683,12 +684,12 @@
   </div>
 
   <p>Ledger Wren Online Academy builds practical training for the people who keep small organizations running — bookkeepers, operations staff, executive directors and the boards they report to. Our courses are text-first and self-paced, built around worked cases rather than theory, and written so that someone can finish a module and do something differently the same week.</p>
-  <p>This course was written by Georgina Horton, founder of Ledger Wren Online Academy, from thirty years of answering a board&rsquo;s questions about finances.</p>
+  <p>This course was written by Georgina Horton, founder of Ledger Wren Online Academy, from more than thirty years in human services and nonprofit leadership.</p>
 
   <h3 class="lesson">Also from the Academy</h3>
   <ul>
     <li><strong>Reading the Numbers</strong> — the companion to this course. Where this course teaches the treasurer&rsquo;s job in the meeting, Reading the Numbers teaches how to read nonprofit financial statements, including restricted money, accrual versus cash, and reserves in depth.</li>
-    <li><strong>Clean Books for Nonprofits</strong> — for the people who keep the books, rather than the people who read them. Where this course stops at reading a statement, Clean Books covers producing one.</li>
+    <li><strong>Clean Books for Nonprofits</strong> — for a new treasurer or staff member who works with a bookkeeper: checking the monthly close and building the board pack, with a graded capstone.</li>
   </ul>
 
   <h3 class="lesson">Using this course with a board</h3>
@@ -697,7 +698,7 @@
   <h3 class="lesson">A closing note</h3>
   <p>Nothing in this course requires an accounting background, and none of it is a substitute for an accountant. What it is meant to do is narrower and more useful: make you the person in the room who knows which question to ask, and who asks it while the answer is still cheap.</p>
 
-  <p class="small">The Treasurer&rsquo;s Table &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147 &middot; Certificate of completion only</p>
+  <p class="small">The Treasurer&rsquo;s Table &middot; Ledger Wren Online Academy &middot; First edition &middot; Planned price: $147 &middot; Certificate of completion. CE credit is not currently available.</p>
 </section>
 
 </main>

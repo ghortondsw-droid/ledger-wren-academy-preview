@@ -96,6 +96,8 @@
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px}
+  .table-scroll table{margin:0}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
   td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
@@ -113,6 +115,7 @@
   .template h4{margin-top:0;color:var(--navy)}
   @media (prefers-color-scheme: dark){ .template h4{color:var(--ink)} }
   .template td:first-child{font-weight:600;width:38%}
+
   @media print{
     aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
     .unit-actions,.pager{display:none}
@@ -175,7 +178,7 @@
 
   <h3 class="lesson">Timed agenda — 180 minutes of instruction</h3>
   <p>The total below is instruction time only. The post-test (15 questions, about 15–20 minutes) and the evaluation survey are in addition to the 180 minutes and are not counted as instruction time.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Time</th><th class="num">Minutes</th><th>Module / lesson</th></tr>
     <tr><td>0:00–0:05</td><td class="num">5</td><td>Welcome &amp; how to use this course</td></tr>
     <tr><td>0:05–0:35</td><td class="num">30</td><td>Module 1 — Why ethics is a system, not a feeling</td></tr>
@@ -186,7 +189,7 @@
     <tr><td>2:35–2:55</td><td class="num">20</td><td>Module 6 — When your supervisor says don&rsquo;t report</td></tr>
     <tr><td>2:55–3:00</td><td class="num">5</td><td>Closing, post-test instructions &amp; evaluation</td></tr>
     <tr class="total"><td>Total instruction</td><td class="num">180</td><td>3 hours</td></tr>
-  </table>
+  </table></div>
 
   <h3 class="lesson">How to use this course</h3>
   <p>Each module opens with the idea, works it through on a fictional example, and closes with a case scenario for you to work before you read the model answer. The model answers sit behind reveal toggles — write your own answer first. The point is the reasoning, not the matching.</p>
@@ -256,7 +259,7 @@
   <div class="template">
     <h4>Template: Boundary Decision Log</h4>
     <p>Use one log for every boundary decision. Copy this table and keep it with your case notes.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date and time</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Client (use your agency&rsquo;s identifier, not a name, if your policy requires it)</td><td></td></tr>
@@ -266,7 +269,7 @@
       <tr><td>Who else knows, and how they were told</td><td></td></tr>
       <tr><td>Discussed in supervision? (date, with whom, what was advised)</td><td></td></tr>
       <tr><td>What happens next, and when you will review it</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -291,7 +294,7 @@
   <div class="example">
     <h4>Worked example: What a teenager says after group</h4>
     <p><strong>The situation.</strong> Marcus Bell runs an after-school program at Riverbend Youth Services, a fictional community program. After group, a 14-year-old stays behind and says an adult at home &ldquo;gets rough&rdquo; when he has been drinking, and that she has started sleeping at a friend&rsquo;s house some nights. She does not want Marcus to tell anyone. She has no bruises Marcus can see, and she will not give details about the last incident.</p>
-    <p><strong>Working it through.</strong> Marcus does not have proof, and he does not need it. The standard is reasonable suspicion, not certainty. A teenager describing rough treatment at home, changing where she sleeps to avoid it, and asking for secrecy is enough to trigger the duty. Her request for secrecy does not remove it — it is part of the picture, and it is the reason the decision cannot be left to the young person alone. Marcus&rsquo;s job is not to investigate, and it is not to decide whether the adult meant harm. His job is to report what he was told, in her words where he can, and to let the agency that receives reports decide what happens next.</p>
+    <p><strong>Working it through.</strong> Marcus does not have proof, and he does not need it. The standard is reason to believe, not certainty. A teenager describing rough treatment at home, changing where she sleeps to avoid it, and asking for secrecy is enough to trigger the duty. Her request for secrecy does not remove it — it is part of the picture, and it is the reason the decision cannot be left to the young person alone. Marcus&rsquo;s job is not to investigate, and it is not to decide whether the adult meant harm. His job is to report what he was told, in her words where he can, and to let the agency that receives reports decide what happens next.</p>
     <p><strong>What he does.</strong> Marcus writes down what she said, in quotes where he remembers her exact words, with the date, time, place, and the fact that no one else was present. He tells his supervisor the same day — and he makes the report himself, the same day, by calling the statewide DCS hotline, 1-800-800-5556. Reporting to his supervisor does not end his duty: the law does not relieve him of the obligation to report on his own behalf unless a report has already been made, to the best of his belief (IC 31-33-5-3). His agency&rsquo;s reporting channel is an extra step, not a substitute. He writes in his Reporting Decision Log that he reported, when, and to whom. He does not promise the teenager that nothing will happen — he tells her, honestly, that he has to pass on what she told him because keeping her safe matters more than keeping the secret.</p>
     <p><em>Notice the shape of this: the report is specific, dated and behavioral. It says what was said and what was observed. It does not say what Marcus thinks the adult intended, and it does not say what should happen to the adult. That restraint is what makes the report useful.</em></p>
   </div>
@@ -315,7 +318,7 @@
   <div class="template">
     <h4>Template: Reporting Decision Log</h4>
     <p>Use this log for every concern, even the ones you decide not to report.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date and time of the observation or disclosure</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Child or adult concerned (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
@@ -329,13 +332,13 @@
       <tr><td>Who you told, and when</td><td></td></tr>
       <tr><td>If reported: where you reported, and any reference given</td><td></td></tr>
       <tr><td>Follow-up planned, and by when</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 
   <div class="template">
     <h4>Template: Indiana Reporting Contacts (fill-in sheet)</h4>
     <p>Fill this in before you finish this module, with your own agency details. The two statewide numbers are printed in this module and do not go in this sheet: the DCS Child Abuse and Neglect Hotline, 1-800-800-5556, and the Adult Protective Services hotline, 1-800-992-6978. Check your agency&rsquo;s numbers with your supervisor and re-check this sheet at least once a year.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Your agency&rsquo;s reporting contact (name)</td><td></td></tr>
       <tr><td>Your agency&rsquo;s reporting contact (phone)</td><td></td></tr>
       <tr><td>Indiana DCS Child Abuse and Neglect Hotline (statewide) — 1-800-800-5556</td><td></td></tr>
@@ -343,7 +346,7 @@
       <tr><td>Your supervisor (name and phone)</td><td></td></tr>
       <tr><td>Your agency&rsquo;s after-hours contact (name and phone)</td><td></td></tr>
       <tr><td>Date this sheet was last checked</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -437,7 +440,7 @@
   <div class="template">
     <h4>Template: Dual Relationship Disclosure Form</h4>
     <p>Complete one form for each overlap, as soon as you become aware of it. Give a copy to your supervisor and keep a copy in the case file.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Client (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
@@ -451,7 +454,7 @@
       <tr><td>Review date</td><td></td></tr>
       <tr><td>Your signature</td><td></td></tr>
       <tr><td>Supervisor signature</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -496,7 +499,7 @@
 
   <div class="template">
     <h4>Template: Decision Note</h4>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date and time of the decision</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Client or case (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
@@ -506,12 +509,12 @@
       <tr><td>Why you decided it</td><td></td></tr>
       <tr><td>Who you told</td><td></td></tr>
       <tr><td>What happens next, and by when</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 
   <div class="template">
     <h4>Template: Supervision Note</h4>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date and time of the supervision discussion</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Supervisor&rsquo;s name</td><td></td></tr>
@@ -520,12 +523,12 @@
       <tr><td>What was advised</td><td></td></tr>
       <tr><td>Whether you followed the advice (and if not, why not)</td><td></td></tr>
       <tr><td>What happens next, and by when</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 
   <div class="template">
     <h4>Template: Follow-up Note</h4>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date and time of the follow-up</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Client or case (use your agency&rsquo;s identifier if your policy requires it)</td><td></td></tr>
@@ -533,7 +536,7 @@
       <tr><td>Whether the plan held</td><td></td></tr>
       <tr><td>What changed, if anything</td><td></td></tr>
       <tr><td>What happens next, and by when</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -570,7 +573,7 @@
   <div class="template">
     <h4>Template: Supervisor Instruction Log</h4>
     <p>Use this log whenever a supervisor instructs you about a reportable concern — including an instruction to wait, to handle it internally, or not to report.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><td>Date and time of the instruction</td><td></td></tr>
       <tr><td>Your name and role</td><td></td></tr>
       <tr><td>Supervisor&rsquo;s name</td><td></td></tr>
@@ -584,8 +587,27 @@
       <tr><td>Supervisor told in writing that you reported (date)</td><td></td></tr>
       <tr><td>Copy kept outside the agency file? (yes / no — only if your agency policy allows it)</td><td></td></tr>
       <tr><td>Any retaliation, and how you documented it</td><td></td></tr>
-    </table>
+    </table></div>
   </div>
+</section>
+
+<!-- ================= POST-TEST ================= -->
+<section class="unit" id="upt" data-title="Post-test">
+  <div class="unit-head">
+    <div class="badges"><span class="badge">Post-test</span><span class="badge">15 questions</span></div>
+    <h2>Post-test</h2>
+    <p class="lede">The post-test covers the six modules: the reporting standard, crossings and violations, the five boundary areas, dual relationships and their safeguards, what a good report and a good note contain, and what to do when a supervisor says not to report.</p>
+  </div>
+
+  <p>This post-test has 15 questions, multiple choice, one correct answer each. You need 12 of 15 (80%) to pass. One retake is allowed — two attempts in total. Allow about 15–20 minutes. The post-test is in addition to the 180 minutes of instruction and is not counted as instruction time.</p>
+
+  <div class="keybox">
+    <h4>Take the post-test on the course platform</h4>
+    <p>The scored post-test is not taken on this page. It is delivered through the course platform, where your score, your one retake, and your completion record are held.</p>
+    <p>The link to the platform test will be added here when the course platform is live. Until then, there is no scored test and no certificate on this page.</p>
+  </div>
+
+  <p>After the post-test, complete the short evaluation survey on the course platform — see the Closing section for the survey questions and for how the certificate unlocks once both the post-test and the survey are done.</p>
 </section>
 
 <!-- ================= CLOSING ================= -->
@@ -609,11 +631,11 @@
   <h3 class="lesson">The evaluation survey</h3>
   <p>After the post-test, complete the short evaluation survey, delivered through the course platform. It is required before your certificate unlocks. It has five questions and takes about two minutes:</p>
   <ol>
-    <li>Overall, how useful was this course for your work? (1–5)</li>
+    <li>Overall, how useful was this course for your work? (1 = not useful, 5 = very useful)</li>
     <li>The learning objectives were clear and met. (Agree / Neutral / Disagree)</li>
     <li>The case scenarios reflected situations you face at work. (Agree / Neutral / Disagree)</li>
-    <li>The templates are ones you will use. (Yes / No — which one?)</li>
-    <li>What would you change, add, or remove? (Free text)</li>
+    <li>The templates are ones you will use. (Yes / No. If no, which one?)</li>
+    <li>What would you change, add, or remove? (Free text, optional length)</li>
   </ol>
 
   <h3 class="lesson">Your certificate</h3>
@@ -630,7 +652,7 @@
 
   <h3 class="lesson">Your templates, in one place</h3>
   <p>All of the templates are printed in full in the lessons where they belong. Copy them into your own files before you need them.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Template</th><th>Where it is printed</th></tr>
     <tr><td>Boundary Decision Log</td><td>Module 1</td></tr>
     <tr><td>Reporting Decision Log</td><td>Module 2</td></tr>
@@ -638,7 +660,7 @@
     <tr><td>Dual Relationship Disclosure Form</td><td>Module 4</td></tr>
     <tr><td>Decision Note, Supervision Note, Follow-up Note</td><td>Module 5</td></tr>
     <tr><td>Supervisor Instruction Log</td><td>Module 6</td></tr>
-  </table>
+  </table></div>
   <p>Remember: fill in your agency&rsquo;s reporting contact in the Indiana Reporting Contacts sheet before you finish. The statewide hotlines are printed in Module 2. A blank template is not a plan.</p>
 </section>
 
@@ -660,8 +682,8 @@
     <dd>A situation where a second interest — personal, financial, or organizational — could affect, or appear to affect, a professional decision about a client.</dd>
     <dt><strong>Mandatory reporting</strong></dt>
     <dd>The legal duty of any person who has reason to believe a child is a victim of abuse or neglect &mdash; and any person who believes or has reason to believe another person is an endangered adult who is a victim of battery, neglect or exploitation &mdash; to report to the proper authority (IC 31-33-5-1; IC 12-10-3-9).</dd>
-    <dt><strong>Reasonable suspicion</strong></dt>
-    <dd>The standard for making a mandatory report: enough to suspect, not proof. The standard in this course is reasonable suspicion, not certainty.</dd>
+    <dt><strong>Reason to believe</strong></dt>
+    <dd>The standard for making a mandatory report under Indiana law (IC 31-33-5-1): reason to believe, not proof or certainty.</dd>
     <dt><strong>Endangered adult</strong></dt>
     <dd>An adult who, because of age, disability, or circumstance, is at risk of abuse, neglect or exploitation and may need protection.</dd>
     <dt><strong>Good-faith report</strong></dt>
@@ -724,6 +746,7 @@
     {id:'u4',  n:'4', t:'Dual relationships & conflicts in small communities', h:'Module 4 · 30 min'},
     {id:'u5',  n:'5', t:'Documentation that survives an audit', h:'Module 5 · 30 min'},
     {id:'u6',  n:'6', t:"When your supervisor says don't report", h:'Module 6 · 20 min'},
+    {id:'upt', n:'T', t:'Post-test', h:'Post-test · 15 questions'},
     {id:'u7',  n:'✓', t:'Closing: post-test, evaluation & certificate', h:'Closing · 5 min'},
     {id:'u8',  n:'G', t:'Glossary', h:'Reference'},
     {id:'u9',  n:'A', t:'About this course', h:'Reference'}

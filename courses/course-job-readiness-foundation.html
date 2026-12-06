@@ -98,6 +98,9 @@
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  .table-scroll{overflow-x:auto}
+  .table-scroll table{margin-top:0;margin-bottom:0}
+  table{display:block;overflow-x:auto}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
   td.num,th.num{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88rem;white-space:nowrap}
@@ -138,6 +141,10 @@
   .cert h3{margin:0 0 4px}
   .cert .cert-name{font-size:1.4rem;font-weight:700;margin:12px 0}
   #certSheet{display:none}
+  body.print-cert .layout{display:none}
+  body.print-cert #certSheet{display:block}
+  #certSheet .sheet-actions{text-align:center;margin:18px 0}
+  @media print{ #certSheet .sheet-actions{display:none} }
   @media print{
     aside{display:none} .layout{grid-template-columns:1fr} section.unit{display:block !important;page-break-before:always}
     .unit-actions,.pager{display:none}
@@ -212,7 +219,7 @@
   <h3 class="lesson"><span class="lno">HOW COMPLETION WORKS</span>Reading is not completion</h3>
   <p>Reading and completion are two different things in this course. <strong>Reading progress</strong> is what you mark yourself in the sidebar — "Mark as read" records that you have read a unit. It is not graded, and it earns no certificate. <strong>Completion</strong> is separate: it is earned by submitting your work.</p>
   <ul>
-    <li><strong>Certificate of completion:</strong> the Ledger Wren certificate of completion is issued automatically, here in the course, when you submit the finished capstone portfolio plus the unit exercises, self-checked against the checklists in the Toolkit. There is no pass or fail grading, and there is no answer key. The certificate says you completed the course — it is not a credential and it is not a grade. It is self-reported — not verified by Ledger Wren: the course checks that your work is present, not whether the content is good; that judgment is yours, against the checklists. Once it is issued, it stays as issued — submitting an updated version of your work afterwards does not change it.</li>
+    <li><strong>Certificate of completion:</strong> the Ledger Wren certificate of completion is issued automatically, here in the course, when you submit the finished capstone portfolio plus the unit exercises, self-checked against the checklists in the Toolkit. There is no pass or fail grading, and there is no answer key. The certificate says you completed the course — it is not a credential and it is not a grade. It is self-reported — not verified by Ledger Wren: the course checks that your work is present, not whether the content is good; that judgment is yours, against the checklists. Once it is issued, it stays as issued — submitting an updated version of your work afterward does not change it.</li>
     <li><strong>Self-check, not a grade:</strong> each unit ends with exercises and a "Check before you submit" list. Use the checklist, fix anything it catches, and submit your first complete version. Nobody else will catch it for you, and that is the point. The habit of checking your own work is the skill employers pay for.</li>
     <li><strong>Reviewer:</strong> the designated reviewer is the Ledger Wren Academy reviewer. The reviewer looks only at work a learner sends by email asking for a review — nothing is sent automatically, and no submission is reviewed unless the learner asks. See "Who does what" below.</li>
     <li><strong>Exercises:</strong> each unit ends with exercises. Use the checklist, fix anything it catches, and submit your first complete version.</li>
@@ -221,13 +228,13 @@
   <div id="certBox"></div>
 
   <h3 class="lesson"><span class="lno">HOW TO SUBMIT</span>In this course</h3>
-  <p>Submit your work here, in the course. Each unit has a submission box, and the capstone has three — one for the résumé, one for the cover letter, and one for the interview prep sheet. Paste your work into them, tick the self-check box, and submit. Your work is saved on this device, and the completion tracker records it straight away — that is your receipt. Use the checklist, fix anything it catches, and submit your first complete version.</p>
+  <p>Submit your work here, in the course. Each unit has a submission box, and the capstone has three — one for the resume, one for the cover letter, and one for the interview prep sheet. Paste your work into them, tick the self-check box, and submit. Your work is saved on this device, and the completion tracker records it straight away — that is your receipt. Use the checklist, fix anything it catches, and submit your first complete version.</p>
   <p class="small">Your submissions stay on this device. Nothing is sent to Ledger Wren when you submit — the course only records that you submitted, and what you submitted, here in your browser.</p>
 
   <h3 class="lesson"><span class="lno">WHO DOES WHAT</span>Receipt, certificate, and review</h3>
   <ul>
     <li><strong>Receipt:</strong> confirmed automatically by the in-course tracker. When you submit a unit or the capstone here, the tracker records it straight away — that is your receipt. There is no email confirmation.</li>
-    <li><strong>Certificate:</strong> issued automatically by the course when all four units' exercises and the capstone portfolio have been submitted and self-checked. No one issues it by hand, and once it is issued it is not re-issued or re-dated — submitting an updated version afterwards leaves the original certificate untouched. The certificate is self-reported — not verified by Ledger Wren.</li>
+    <li><strong>Certificate:</strong> issued automatically by the course when all four units' exercises and the capstone portfolio have been submitted and self-checked. No one issues it by hand, and once it is issued it is not re-issued or re-dated — submitting an updated version afterward leaves the original certificate untouched. The certificate is self-reported — not verified by Ledger Wren.</li>
     <li><strong>Questions:</strong> if you get stuck, email <strong>hello@ledgerwren.com</strong> and ask — say what you tried and where you are stuck. That email address is for questions and review requests. It is not the submission route: work is submitted here, in the course, never by email.</li>
     <li><strong>Review on request:</strong> the Ledger Wren Academy reviewer looks at your work only when you send it by email and ask for a review. Email <strong>hello@ledgerwren.com</strong> with the subject <span class="mono">Job-Readiness Foundation — [Your name] — Review request</span>, paste or attach the work you want reviewed, and say what you need. The reviewer never sees your submissions unless you send them yourself.</li>
   </ul>
@@ -235,11 +242,12 @@
 
   <h3 class="lesson"><span class="lno">FREE</span>This course costs nothing</h3>
   <p>This course is free. There is no charge, no checkout, and no payment of any kind. The certificate of completion is included — there is no fee for it.</p>
+  <p>Certificate of completion. CE credit is not currently available.</p>
 
   <h3 class="lesson"><span class="lno">WHAT NEXT</span>Where this course leads</h3>
   <p>This is the Academy's front door. When you have finished it, these are the next steps:</p>
   <ul>
-    <li><strong>Bookkeeping and Business Operations Certificate</strong> — learn bookkeeping and QuickBooks, and prepare for the QuickBooks Online Certified User exam. The credential is a separate step — the exam is taken after the course, and the credential is earned by passing it, not by completing the course. The occupational course this foundation was built from.</li>
+    <li><strong>Bookkeeping and Business Operations Certificate</strong> — learn bookkeeping and QuickBooks, and prepare for the QuickBooks Online Certified User exam. The credential is a separate step — the exam is taken after the course, and the credential is earned by passing it, not by completing the course. It is the occupational course this foundation was built from.</li>
     <li><strong>AI at Work for Non-Technical Staff</strong> — use AI well at work: drafting, summarizing, organizing, and checking AI's output before you send it. Its job-seeker track uses the same fictional case as this course, for a different purpose: checking AI drafts against sources.</li>
     <li><strong>Clean Books for Nonprofits</strong> — read a nonprofit's financial reports, spot what needs attention, and brief a board with confidence. For a new nonprofit treasurer or staff member.</li>
   </ul>
@@ -379,7 +387,7 @@
 
   <div class="passbar"><h4>Check before you submit — Unit 2</h4>
     <p>Use the checklist, fix anything it catches, and submit your first complete version.</p>
-    <p>The original AI draft is kept and shown; every invented, generic, or wrong claim is listed with what the posting or Jamie's history actually says; the corrected letter is written; each resume bullet is traced to Jamie's history; the AI log entry is complete; and the data-protection response refuses the Social Security number paste and substitutes a redacted, details-free alternative. Sending AI output "as received" anywhere in the exercise fails the check.</p>
+    <p>The original AI draft is kept and shown; every invented, generic, or wrong claim is listed with what the posting or Jamie's history actually says; the corrected letter is written; each resume bullet is traced to Jamie's history; the AI log entry is complete; and the data-protection response refuses the Social Security number paste and substitutes a redacted, details-free alternative. Sending AI output "as received" anywhere in the exercise means the check is not met — fix it before you submit.</p>
   </div>
 
   <div class="aifeedback">
@@ -423,7 +431,7 @@
     <p><strong>Before:</strong></p>
     <blockquote>Subject: checking in<br>Hi, hope you're well!! I applied for the job a while ago and was just wondering if there's any news, let me know, thanks.</blockquote>
     <p><strong>After:</strong></p>
-    <blockquote>Subject: Application for Pantry Coordinator — Jamie Alvarez<br>Hi Dana Lee, I applied for the Pantry Coordinator role on April 28, and I wanted to check in before the May 7 closing date. My background is grocery work since 2023, including lifting and food handling, and two years volunteering in a community kitchen. If there is anything further you need from me, just reply to this email. Thank you for your time — Jamie Alvarez</blockquote>
+    <blockquote>Subject: Application for Pantry Coordinator — Jamie Alvarez<br>Hi Dana Lee, I applied for the Pantry Coordinator role on May 4, and I wanted to check in before the May 7 closing date. My background is grocery work since 2023, including lifting and food handling, and two years volunteering in a community kitchen. If there is anything further you need from me, just reply to this email. Thank you for your time — Jamie Alvarez</blockquote>
     <p>The after version names the role, the date, the reason for writing now, and the reply path — and gives the reader a reason to remember the applicant, which is how you get the next thing.</p>
   </div>
 
@@ -572,7 +580,7 @@
   <p>The fictional Pantry Coordinator posting and Jamie Alvarez's candidate history, both in Sources &amp; notes. The resume is built from Jamie's history; the cover letter is built from the posting's requirements; the interview prep is built from both. If a detail is not in the posting or in Jamie's history, do not invent it — say so in your log instead.</p>
 
   <h3 class="lesson"><span class="lno">HOW IT IS COMPLETED</span>Submit, self-checked</h3>
-  <p>Submit all three parts here in the course, in the three fields below — one for the résumé, one for the cover letter, and one for the interview prep sheet. All three are required: the capstone counts as complete only when all three are filled in. Use the checklist, fix anything it catches, and submit your first complete version. The certificate of completion is issued automatically, here in the course, once all four units' exercises and the capstone portfolio have been submitted and self-checked. There is no pass or fail grading and no answer key. The check confirms all three parts are present and filled in; it does not judge whether the content is good — that judgment is yours, against the checklists. Receipt is confirmed by the completion tracker. If you want a review, email the Ledger Wren Academy reviewer — see "Who does what" in the overview.</p>
+  <p>Submit all three parts here in the course, in the three fields below — one for the resume, one for the cover letter, and one for the interview prep sheet. All three are required: the capstone counts as complete only when all three are filled in. Use the checklist, fix anything it catches, and submit your first complete version. The certificate of completion is issued automatically, here in the course, once all four units' exercises and the capstone portfolio have been submitted and self-checked. There is no pass or fail grading and no answer key. The check confirms all three parts are present and filled in; it does not judge whether the content is good — that judgment is yours, against the checklists. Receipt is confirmed by the completion tracker. If you want a review, email the Ledger Wren Academy reviewer — see "Who does what" in the overview.</p>
 
   <h3 class="lesson"><span class="lno">BUILD YOUR OWN, TOO</span>The version that is yours</h3>
   <p>Once you have built Jamie's portfolio, repeat the same steps with your own history for your own job search: your resume, your cover letter for a real posting, your interview prep. That version is yours. It is not submitted, and it is not checked by anyone — but it is the version that gets you the job, and it will be better because you already built one once.</p>
@@ -895,9 +903,9 @@
     try { var d = new Date(iso); return d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); } catch(e){ return iso; }
   }
   // The capstone is one portfolio in three parts. It counts as complete
-  // only when all three parts are present — a résumé alone is not a portfolio.
+  // only when all three parts are present — a resume alone is not a portfolio.
   var CAP_PARTS = [
-    {key:'resume', label:'résumé'},
+    {key:'resume', label:'resume'},
     {key:'letter', label:'cover letter'},
     {key:'interview', label:'interview prep sheet'}
   ];
@@ -908,7 +916,7 @@
     if (w && typeof w === 'object') {
       CAP_PARTS.forEach(function(p){ out[p.key] = w[p.key] ? String(w[p.key]) : ''; });
     } else if (typeof w === 'string' && w) {
-      // Legacy single-field capstone submission: it holds one document, treated as the résumé.
+      // Legacy single-field capstone submission: it holds one document, treated as the resume.
       out.resume = w;
     }
     return out;
@@ -1162,13 +1170,17 @@
       var pb = document.getElementById('printCertBtn');
       if (pb) pb.addEventListener('click', function(){
         document.body.classList.add('print-cert');
-        try { window.print(); } catch(e){}
-        setTimeout(function(){ document.body.classList.remove('print-cert'); }, 500);
+        window.scrollTo(0,0);
       });
       var db = document.getElementById('dlCertBtn');
       if (db) db.addEventListener('click', function(){ downloadCert(c); });
     }
-    if (sheet) sheet.innerHTML = certHTML(c);
+    if (sheet) {
+      sheet.innerHTML = certHTML(c) +
+        '<p class="sheet-actions"><button type="button" class="btn" id="certBackBtn">Back to course</button></p>';
+      var bb = document.getElementById('certBackBtn');
+      if (bb) bb.addEventListener('click', function(){ document.body.classList.remove('print-cert'); });
+    }
   }
   function renderAll(){ renderSubmitBoxes(); renderTracker(); renderCert(); }
   document.querySelectorAll('[data-copyprompt]').forEach(function(btn){

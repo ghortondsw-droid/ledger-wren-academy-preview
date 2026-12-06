@@ -95,6 +95,7 @@
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  .table-scroll{overflow-x:auto}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
   td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
@@ -138,7 +139,7 @@
 <!-- ================= START HERE ================= -->
 <section class="unit visible" id="u0" data-title="Start here: how this course works">
   <div class="unit-head">
-    <div class="badges"><span class="badge">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <div class="badges"><span class="badge">Course</span><span class="badge">8 lessons</span><span class="badge">About 3 hours</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion. CE credit is not currently available.</span><span class="badge occ">Preview course</span></div>
     <h2>Documentation &amp; Case Notes That Hold Up</h2>
     <p class="subtitle">Writing case notes that survive billing review, court, and audit</p>
     <p class="lede">A case note is the only proof that the work happened. This course teaches frontline workers to write notes that hold up when a billing auditor reads them, when a judge reads them aloud, and when the worker who wrote them has to stand behind them a year later.</p>
@@ -181,6 +182,7 @@
 
   <h3 class="lesson">How to use this course</h3>
   <p>Read the lessons in order. The eight lessons total exactly 180 minutes — about 3 hours. Work the exercises in writing before you read the model answer — the model answers sit behind reveal toggles in the Answers section.</p>
+  <div class="table-scroll">
   <table>
     <tr><th>Lesson</th><th>Title</th><th class="num">Minutes</th></tr>
     <tr><td>1</td><td>What a case note is for</td><td class="num">20</td></tr>
@@ -193,6 +195,7 @@
     <tr><td>8</td><td>Keeping records: retention, storage, and the end of a case</td><td class="num">25</td></tr>
     <tr class="total"><td colspan="2">Total</td><td class="num">180</td></tr>
   </table>
+  </div>
 
   <p class="small">&copy; Ledger Wren Online Academy — Ledger Wren Financial Services LLC d/b/a Ledger Wren Online Academy. One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only. Not legal advice; check your agency&rsquo;s current policy and refer legal questions to a lawyer.</p>
 </section>
@@ -212,7 +215,7 @@
   <p>Five people read your notes, and each one wants something different. The client, or the client&rsquo;s family, wants a fair record of what was said — in their own words, not yours. The supervisor wants to see the plan moving: what was agreed, what happened, what is next. The billing auditor wants proof the service was delivered: who, when, where, for how long, and what was done. The judge wants facts that can be trusted: what was seen and heard, written at or near the time, by someone with knowledge. And the future you — the worker who picks this file up in six months — wants a note clear enough to act on without having to guess. One note serves all five. That is the standard this course holds you to.</p>
 
   <h3 class="lesson"><span class="lno">1.3</span>What a note is not</h3>
-  <p>A note is not a place for your feelings about a client, your guess about their motives, or your opinion of their character. It is not a place to settle a disagreement with a colleague, or to record something you heard second-hand as if you saw it yourself. It is not a draft you can tidy later — once it is written and signed, it is the record. And it is not private: assume anyone with a lawful right to the file will read it, including the client. Write every note as if the person it is about will read it — because one day, they may.</p>
+  <p>A note is not a place for your feelings about a client, your guess about their motives, or your opinion of their character. It is not a place to settle a disagreement with a colleague, or to record something you heard secondhand as if you saw it yourself. It is not a draft you can tidy later — once it is written and signed, it is the record. And it is not private: assume anyone with a lawful right to the file will read it, including the client. Write every note as if the person it is about will read it — because one day, they may.</p>
 
   <div class="example">
     <h4>Worked example — Nadia: one note, five readers</h4>
@@ -240,10 +243,10 @@
   <p>Indiana&rsquo;s Medicaid program sets out what a record must contain to support a billed service. Under 405 IAC 1-1.4-2, as the Indiana Health Coverage Programs (IHCP) remind providers in Banner BR202006, a record must include, at a minimum: the identity of the person the service was rendered to; the identity of the provider who rendered the service, including a dated signature or initials; the identity and position of the provider&rsquo;s employee who rendered the service, if applicable; the date on which the service was rendered; a detailed statement describing the services rendered, including the duration; the location at which the services were rendered; and the amount claimed through Medicaid for each specific service. The diagnosis item in the same rule applies to physicians and dentists only. A copy of a claim form submitted for reimbursement is not sufficient documentation by itself — the record must stand on its own, independent of the claim.</p>
 
   <h3 class="lesson"><span class="lno">2.2</span>Why each item earns its place</h3>
-  <p>Each item answers a question an auditor or a reviewer will ask. Who was served — so the service cannot be billed to the wrong person. Who provided it, signed and dated — so the service is tied to a real worker on a real day. When — so the service can be matched to the claim and to the plan. What was done, and for how long — so the time billed is the time worked, with start and stop times where the service is timed. Where — so the service can be matched to the setting the program is funded for. What the client said and did in response, tied to the plan — so the service is not only delivered but purposeful; one IHCP bulletin on applied behavior analysis requires session notes to show the session-specific skills worked on and the person&rsquo;s response against the treatment plan goals. And the amount claimed — so the money follows the record, not the other way round.</p>
+  <p>Each item answers a question an auditor or a reviewer will ask. Who was served — so the service cannot be billed to the wrong person. Who provided it, signed and dated — so the service is tied to a real worker on a real day. When — so the service can be matched to the claim and to the plan. What was done, and for how long — so the time billed is the time worked, with start and stop times where the service is timed. Where — so the service can be matched to the setting the program is funded for. What the client said and did in response, tied to the plan — so the service is not only delivered but purposeful; one IHCP bulletin on applied behavior analysis requires session notes to show the session-specific skills worked on and the person&rsquo;s response against the treatment plan goals. And the amount claimed — so the money follows the record, not the other way around.</p>
 
   <h3 class="lesson"><span class="lno">2.3</span>The seven, as a habit</h3>
-  <p>Seven items is a lot to remember in a busy week, so make it a habit, not a memory test. Write the note from a template that has a place for each item, and check the template before you sign: name, worker and signature, date, what was done and for how long, where, what the client said and did, and the amount or units claimed. If your program is not Medicaid-funded, the same seven still hold — every funder and every contract asks for the same proof in different words, and a note that carries all seven will satisfy any of them. The one item workers most often skip is the duration, and it is the one that costs the most: a note without a duration cannot support a timed service at all.</p>
+  <p>The course&rsquo;s seven fold the rule&rsquo;s provider and employee items into one — who provided it — and add the client&rsquo;s response, which the rule does not list for every service but which IHCP requires for some services and every reviewer looks for. Seven items is a lot to remember in a busy week, so make it a habit, not a memory test. Write the note from a template that has a place for each item, and check the template before you sign: name, worker and signature, date, what was done and for how long, where, what the client said and did, and the amount or units claimed. If your program is not Medicaid-funded, the same seven still hold — every funder and every contract asks for the same proof in different words, and a note that carries all seven will satisfy any of them. The one item workers most often skip is the duration, and it is the one that costs the most: a note without a duration cannot support a timed service at all.</p>
 
   <div class="example">
     <h4>Worked example — Nadia: the note that carries all seven</h4>
@@ -310,7 +313,7 @@
   <div class="example">
     <h4>Worked example — Nadia: March, counted</h4>
     <p><em>Nadia Ferreira and the Bennett family are fictional composites, invented for teaching. They describe no real person or agency.</em></p>
-    <p>In March, Nadia wrote 36 notes: 28 the same day, 5 the next day, and 3 written 3 or more days after the visit. Her same-day rate was 28 out of 36 — about 78%. The three late notes were the three hardest to defend in the audit: one had no duration, because Nadia could not remember whether the visit had run 60 or 90 minutes, and one had a quote she had to mark &ldquo;in substance&rdquo; because the exact words were gone. The lesson Nadia took from March was not to work harder. It was to change the routine: documentation time blocked after every visit, the template open during the visit, and no new visit started until the last note was written. In April, the audit sample found only 1 incomplete note in 12 — down from 6.</p>
+    <p>In March, Nadia wrote 36 notes: 28 the same day, 5 the next day, and 3 written 3 or more days after the visit. Her same-day rate was 28 out of 36 — about 78%. The three late notes were the three hardest to defend in the audit. Two show why: one had no duration, because Nadia could not remember whether the visit had run 60 or 90 minutes, and one had a quote she had to mark &ldquo;in substance&rdquo; because the exact words were gone. The lesson Nadia took from March was not to work harder. It was to change the routine: documentation time blocked after every visit, the template open during the visit, and no new visit started until the last note was written. In April, the audit sample found only 1 incomplete note in 12 — down from 6.</p>
   </div>
 
   <div class="exercise">

@@ -91,6 +91,8 @@
   .keybox h4{margin-top:0}
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  .table-wrap{overflow-x:auto}
+  .table-wrap table{margin-top:0;margin-bottom:0}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
@@ -120,7 +122,7 @@
     <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 6 sections (overview + 5 modules)</span></div>
     <div class="progress"><div id="progressBar"></div></div>
     <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
-    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no test to complete for the Certificate of completion. CE credit is not currently available. The model answers in the Answers section are for self-checking.</p>
   </div>
   <nav class="units" id="unitNav" aria-label="Course modules"></nav>
   <div class="side-note">
@@ -201,12 +203,12 @@
 
   <h3 class="lesson"><span class="lno">1</span>Three things that look alike</h3>
   <p>Most directors describe how they feel with one word: tired. The word covers three different conditions, and each needs a different response. Getting the name right is the first practical step, because the fix for one can make another worse.</p>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th>Condition</th><th>What it is</th><th>How it tends to feel</th><th>What actually helps</th></tr>
       <tr><td>A hard season</td><td>A heavy stretch with a visible end — an audit, a move, a grant deadline cluster.</td><td>Energy returns when the stretch ends. You still care about the work.</td><td>Plan it, protect recovery time after it, and do not mistake it for the normal year.</td></tr>
       <tr><td>Burnout</td><td>A response to chronic workplace strain that has not been managed. The World Health Organization describes it with three features: exhaustion, growing mental distance or cynicism about the job, and a falling sense of being effective.</td><td>Rest helps for days, not weeks. You start to resent work you used to love.</td><td>Change the load and the design of the job, not just your habits.</td></tr>
       <tr><td>Moral injury</td><td>Distress that comes from being unable to do what you believe is right — turning families away, under-paying staff you value, carrying a funder requirement you think harms people.</td><td>Feels like guilt, anger or grief more than tiredness. Rest does not touch it.</td><td>Name the conflict out loud, decide what is yours to fix, and take the rest to the board as a governance question.</td></tr>
-    </table>
+    </table></div>
   <h3 class="lesson"><span class="lno">2</span>The worked example: Larkspur Family Services</h3>
 
   <div class="example">
@@ -256,7 +258,7 @@
 
   <div class="example">
     <h4>Worked example — Larkspur&rsquo;s dependency audit (hours per week)</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Task family</th><th class="num">Now</th><th>Decision</th><th class="num">After</th><th>How</th></tr>
       <tr><td>Grant writing and reports</td><td class="num">10</td><td>Share</td><td class="num">6</td><td>Contract grant writer for drafts</td></tr>
       <tr><td>Finance review and payroll approval</td><td class="num">4</td><td>Share</td><td class="num">2</td><td>Bookkeeper preps; ED approves</td></tr>
@@ -269,7 +271,7 @@
       <tr><td>Email and admin</td><td class="num">5</td><td>Share</td><td class="num">4</td><td>Shared inbox rules; office manager triage</td></tr>
       <tr><td>Protected strategy and donor time</td><td class="num">0</td><td>New</td><td class="num">8</td><td>Blocked on the calendar</td></tr>
       <tr class="total"><td>Total</td><td class="num">58</td><td></td><td class="num">45</td><td></td></tr>
-    </table>
+    </table></div>
     <p>Check the walk: 58 hours now. The Share and Transfer moves take out 4 + 2 + 4 + 6 + 3 + 1 + 1 = 21 hours. Protected strategy time adds 8. 58 &minus; 21 + 8 = 45.</p>
     <p>Only two families are genuine Keeps: board relations and funder meetings. Everything else is work Dana does because the organization was never set up for anyone else to do it.</p>
   </div>
@@ -278,7 +280,7 @@
 
   <div class="example">
     <h4>Worked example — the annual cost of Larkspur&rsquo;s moves</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Move</th><th class="num">Cost a year</th></tr>
       <tr><td>Contract grant writer, 4 hours a week &times; 50 weeks at $45</td><td class="num">$9,000</td></tr>
       <tr><td>Part-time relief staff, 6 hours a week &times; 50 weeks at $22</td><td class="num">$6,600</td></tr>
@@ -286,7 +288,7 @@
       <tr><td>Managed IT plan, $250 a month</td><td class="num">$3,000</td></tr>
       <tr><td>Pay increase for the program manager taking on supervision</td><td class="num">$3,000</td></tr>
       <tr class="total"><td>Total</td><td class="num">$25,600</td></tr>
-    </table>
+    </table></div>
     <p>Check: $9,000 + $6,600 + $4,000 + $3,000 + $3,000 = $25,600. That is 4% of Larkspur&rsquo;s $640,000 budget. It is not small. It is also less than the cost of an executive director vacancy, which typically means months of interim cover, a search, and funder relationships put at risk.</p>
   </div>
 
@@ -326,7 +328,7 @@
 
   <div class="example">
     <h4>Worked example — Dana&rsquo;s weekly hours budget</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Allocation</th><th class="num">Hours</th></tr>
       <tr><td>Funder and partner meetings</td><td class="num">7</td></tr>
       <tr><td>Protected strategy and donor time</td><td class="num">8</td></tr>
@@ -341,7 +343,7 @@
       <tr><td>Total allocated</td><td class="num">45</td></tr>
       <tr><td>Buffer</td><td class="num">3</td></tr>
       <tr><td>Ceiling</td><td class="num">48</td></tr>
-    </table>
+    </table></div>
     <p>Check: 7 + 8 + 6 + 5 + 4 + 4 + 4 + 3 + 2 + 2 = 45 hours allocated, plus a 3-hour buffer, gives the 48-hour ceiling.</p>
   </div>
 
@@ -356,7 +358,7 @@
 
   <div class="warnbox">
     <h4>Why the evening text matters</h4>
-    <p>Lean teams often run on the director&rsquo;s phone. If staff can reach you at any hour, they will, because you are the fastest route to an answer. An on-call rota for program questions protects you and builds the next layer of leaders. Make sure anything involving safety or a crisis still has a clear route to the right person.</p>
+    <p>Lean teams often run on the director&rsquo;s phone. If staff can reach you at any hour, they will, because you are the fastest route to an answer. An on-call schedule for program questions protects you and builds the next layer of leaders. Make sure anything involving safety or a crisis still has a clear route to the right person.</p>
   </div>
 
   <div class="exercise">
@@ -376,25 +378,25 @@
 
   <h3 class="lesson"><span class="lno">1</span>Coverage at three distances</h3>
   <p>A lean organization needs a plan for its director being out for a day, for a month and for good. Only about three in ten nonprofits report a written succession plan in BoardSource&rsquo;s <em>Leading with Intent</em> surveys (27% in 2017, 29% in 2021). The emergency plan is the cheapest and most useful part, and it is the one most often missing.</p>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th>Distance</th><th>The question</th><th>What you need</th></tr>
       <tr><td>A day to two weeks</td><td>Who signs, who answers funders, who handles a staff or safety issue.</td><td>A one-page delegation list and shared access to the essentials.</td></tr>
       <tr><td>Two weeks to three months</td><td>An acting director with defined authority, and a board contact.</td><td>A board resolution naming the acting role and its limits, plus a handover binder.</td></tr>
       <tr><td>Permanent</td><td>How the board will find, hire and introduce the next director.</td><td>A written succession policy, reviewed each year.</td></tr>
-    </table>
+    </table></div>
   <h3 class="lesson"><span class="lno">2</span>Two-deep on critical tasks</h3>
   <p>For every task that could stop the organization, at least two people should know how to do it and have access to do it. At Larkspur the critical list was short: running payroll, paying bills, filing the monthly contract billing, accessing the client database, and calling the insurer. Dana was the only person who could do four of the five.</p>
 
   <div class="example">
     <h4>Worked example — Larkspur&rsquo;s two-deep table</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Critical task</th><th>Primary</th><th>Backup</th><th>What it took</th></tr>
       <tr><td>Run payroll</td><td>Dana</td><td>Bookkeeper</td><td>Already trained; needs approval rights</td></tr>
       <tr><td>Approve and pay bills</td><td>Dana</td><td>Board treasurer</td><td>Second signer added at the bank</td></tr>
       <tr><td>Submit monthly contract billing</td><td>Dana</td><td>Office manager</td><td>Two training sessions; written steps</td></tr>
       <tr><td>Client database administration</td><td>Dana</td><td>Program manager</td><td>Admin account created</td></tr>
       <tr><td>Insurance claims</td><td>Office manager</td><td>Dana</td><td>Already two-deep</td></tr>
-    </table>
+    </table></div>
   </div>
 
   <h3 class="lesson"><span class="lno">3</span>Planning a sabbatical</h3>
@@ -402,14 +404,14 @@
 
   <div class="example">
     <h4>Worked example — pricing Dana&rsquo;s four-week sabbatical</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Item</th><th class="num">Cost</th></tr>
       <tr><td>Acting director stipend: program manager, $800 a week &times; 4</td><td class="num">$3,200</td></tr>
       <tr><td>Extra relief-staff hours to back-fill the program manager, 15 hours a week &times; 4 at $22</td><td class="num">$1,320</td></tr>
       <tr><td>Bookkeeper check-ins, 2 hours a week &times; 4 at $40</td><td class="num">$320</td></tr>
       <tr><td>Board chair contingency (no cost; time only)</td><td class="num">$0</td></tr>
       <tr class="total"><td>Total</td><td class="num">$4,840</td></tr>
-    </table>
+    </table></div>
     <p>Check: $3,200 + $1,320 + $320 = $4,840. Dana&rsquo;s salary continues; the sabbatical cost is the cover, not the leave. The board approves it with three conditions: the two-deep table is complete, the acting director&rsquo;s authority is written down, and Dana is not contacted except under the emergency rule.</p>
   </div>
 
@@ -451,7 +453,7 @@
     <h4>Worked example — Dana&rsquo;s one-page summary for the executive committee</h4>
     <p><strong>What I am asking for.</strong> Approval of $25,600 in the next budget to move 21 hours a week of my current work to others; a four-week sabbatical next summer, cost $4,840; and a workload-aware evaluation and pay review in December.</p>
     <p><strong>Why.</strong> I average 58 hours a week. Four of five critical tasks depend only on me. We have no written succession plan. The changes bring my week to 45 hours and make every critical task two-deep.</p>
-    <p><strong>Comparison pay.</strong> Six family services organizations in our region with budgets of $500,000 to $900,000 report executive pay of $72,000 to $94,000 on their most recent Form 990s, with a midpoint of $81,000. My pay is $68,000.</p>
+    <p><strong>Comparison pay.</strong> Six family services organizations in our region with budgets of $500,000 to $900,000 report executive pay of $72,000 to $94,000 on their most recent Form 990s, with a median of $81,000. My pay is $68,000.</p>
     <p><strong>Pay for front-line staff.</strong> Our Family Advocates earn $17.50 an hour. I would like the finance committee to model $19 for the next budget so we can see the cost before we decide.</p>
   </div>
   <p>Notice what the summary does not do. It does not describe how tired Dana is, and it does not threaten to leave. It sets out the facts, the proposal and the price, and it hands the pay decisions to the people whose decision they are.</p>

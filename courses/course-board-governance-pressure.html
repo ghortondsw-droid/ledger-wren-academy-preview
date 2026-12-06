@@ -91,6 +91,8 @@
   .keybox h4{margin-top:0}
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .table-wrap table{margin:14px 0 20px}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
@@ -115,7 +117,7 @@
 <body><style>.lw-bar{position:relative;z-index:99990;background:#1C4633;color:#F2F6F1;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:.6rem .9rem;display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;border-bottom:3px solid #A67C1F;font-size:.86rem;line-height:1.4;}.lw-bar a.lw-back{display:inline-flex;align-items:center;min-height:2.25rem;background:#FFFEF9;color:#1C4633;font-weight:700;text-decoration:none;border-radius:999px;padding:.42rem .85rem;}.lw-bar a.lw-back:hover{background:#FBF3D9;}.lw-bar a.lw-ghost{background:transparent;color:#F2F6F1;border:1px solid rgba(255,255,255,.55);}.lw-bar .lw-note{flex:1 1 15rem;min-width:0;}.lw-bar .lw-note strong{color:#fff;}@media print{.lw-bar{display:none;}}</style><div class="lw-bar"><a class="lw-back" href="../index.html">&larr; Back to catalog</a><span class="lw-note"><strong>Enrollment — preview:</strong> enrollment, payment, grading, and certificate steps for this course are still being set up. They are shown here for preview only — this is not a live checkout.</span></div>
 <div class="layout">
 <aside>
-  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Board Governance Under Pressure</div>
+  <div class="brand"><span class="brand-logo"><span>LW</span></span><small>Ledger Wren Online Academy</small>Board Governance in High-Pressure Times</div>
   <div class="progress-wrap">
     <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 5 sections (overview + 4 modules)</span></div>
     <div class="progress"><div id="progressBar"></div></div>
@@ -133,7 +135,7 @@
 <main id="mainCol">
 <section class="unit visible" id="u0" data-title="Start here: how this course works">
   <div class="unit-head">
-    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion</span><span class="badge occ">Preview course</span></div>
+    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion. CE credit is not currently available.</span><span class="badge occ">Preview course</span></div>
     <h2>Board Governance in High-Pressure Times</h2>
     <p class="subtitle">An advanced course for board chairs, officers and executive directors — best taken after Working With Your Board</p>
     <p class="lede">When money is tight and the stakes are high, boards tend either to step into management or to step back from fundraising. This course tackles the friction points that matter most under pressure: where governance ends and management begins, real board fundraising, the skills a board is missing, a workload-aware evaluation of the director, and succession.</p>
@@ -203,7 +205,7 @@
 
   <div class="example">
     <h4>Worked example — Ashgrove Community Services&rsquo; decision-rights table</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Decision</th><th>Board</th><th>Executive director</th></tr>
       <tr><td>Annual budget and three-scenario plan</td><td>Approves</td><td>Proposes</td></tr>
       <tr><td>Activating an approved scenario plan</td><td>Is informed within 10 days</td><td>Decides</td></tr>
@@ -212,7 +214,7 @@
       <tr><td>Closing a program</td><td>Approves</td><td>Proposes</td></tr>
       <tr><td>Responding to media about a crisis</td><td>Chair is consulted</td><td>Director speaks</td></tr>
       <tr><td>Hiring, evaluating and setting pay for the director</td><td>Decides</td><td>Provides information</td></tr>
-    </table>
+    </table></div>
     <p>Ashgrove is a $1.4 million organization. During a funding cut, two board members began calling program managers directly to ask about staffing. The table, adopted at the next meeting, ended the calls: questions about staff go to the director, and the board gets its answers in the monthly report.</p>
   </div>
 
@@ -246,14 +248,14 @@
 
   <div class="example">
     <h4>Worked example — Ashgrove&rsquo;s board fundraising report, third quarter</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Measure</th><th>Result</th></tr>
       <tr><td>Personal gifts made</td><td>10 of 12 members (83%)</td></tr>
       <tr><td>Introductions made this year</td><td>31 (target 48)</td></tr>
       <tr><td>Introductions that led to a meeting</td><td>14</td></tr>
       <tr><td>Thank-you calls completed this quarter</td><td>42 of 60 assigned</td></tr>
       <tr><td>New gifts from board introductions</td><td>$27,500</td></tr>
-    </table>
+    </table></div>
   </div>
 
   <div class="warnbox">
@@ -280,7 +282,7 @@
 
   <div class="example">
     <h4>Worked example — Ashgrove&rsquo;s matrix (12 members)</h4>
-        <table>
+        <div class="table-wrap"><table>
       <tr><th>Skill or perspective</th><th>Members</th><th>Status</th></tr>
       <tr><td>Finance and audit</td><td>3</td><td>Enough</td></tr>
       <tr><td>Law</td><td>1</td><td>Enough</td></tr>
@@ -290,7 +292,7 @@
       <tr><td>Experience of the services Ashgrove provides</td><td>0</td><td>Gap</td></tr>
       <tr><td>Connections to the neighborhoods served</td><td>2</td><td>Need one more</td></tr>
       <tr><td>Program and clinical expertise</td><td>2</td><td>Enough</td></tr>
-    </table>
+    </table></div>
     <p>Ashgrove&rsquo;s two clear gaps were technology and data — just as it was adopting AI tools and a new case management system — and the perspective of people who have used services like Ashgrove&rsquo;s. It recruited for both in the next cycle, with support to make board service possible (meeting times, mentoring, and covering costs of attending).</p>
   </div>
 
@@ -324,12 +326,12 @@
   </ol>
 
   <h3 class="lesson"><span class="lno">2</span>Succession: emergency and planned</h3>
-    <table>
+    <div class="table-wrap"><table>
       <tr><th>Plan</th><th>What it covers</th><th>Who owns it</th></tr>
       <tr><td>Emergency plan</td><td>Who acts as director at once; what authority they have; who tells staff, funders and partners; where the passwords and key documents are.</td><td>Adopted by the board; reviewed every year.</td></tr>
       <tr><td>Planned transition</td><td>How much notice the director will give; who leads the search; how the outgoing director hands over relationships; interim arrangements.</td><td>A written policy; the board, not the outgoing director, leads the hire.</td></tr>
       <tr><td>Leadership development</td><td>Who on staff could grow into senior roles, and what experience they need.</td><td>Part of the director&rsquo;s annual goals.</td></tr>
-    </table>
+    </table></div>
   <div class="example">
     <h4>Worked example — Ashgrove&rsquo;s evaluation summary</h4>
     <p>&ldquo;Results: four of five goals met; the fifth (a new site) was postponed when the state contract was cut, a decision the board approved. Conditions: 18% cut in state funding from July. Load: the director averaged 56 hours a week; three critical tasks depend on her alone. Board: 83% gave; introductions were below target. Pay: $8,000 below the midpoint of six comparable organizations. Next year: fund the two-deep plan for critical tasks, adopt an emergency succession plan by March, and move pay to the midpoint over two years.&rdquo;</p>

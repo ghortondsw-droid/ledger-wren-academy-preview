@@ -96,6 +96,8 @@
   details.answer{margin:10px 0 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
   details.answer summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
   table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:.95rem;background:var(--surface)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0 20px}
+  .table-scroll table{margin:0}
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
   th{background:var(--surface2);font-weight:600}
   td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.88rem;white-space:nowrap}
@@ -124,7 +126,7 @@
     <div class="progress-label"><span>Course progress</span><span id="progressText">0 of 7 sections (overview + 6 modules)</span></div>
     <div class="progress"><div id="progressBar"></div></div>
     <p class="small" style="margin:6px 0 0">Progress is saved on this device — it stays when you close the page, and returns when you come back.</p>
-    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no graded completion. Learners who work through all six modules receive a Certificate of completion. The model answers in the Answers section are for self-checking.</p>
+    <p class="small" style="margin:6px 0 0">Marking a section as read records your reading only. This is a self-study course: there is no graded completion. Certificate of completion. CE credit is not currently available. The model answers in the Answers section are for self-checking.</p>
   </div>
   <nav class="units" id="unitNav" aria-label="Course modules"></nav>
   <div class="side-note">
@@ -149,7 +151,7 @@
     <p>Six modules, each with worked examples and exercises.<br>
     One fictional case carried through the worked examples, and a second fictional case for the exercises, so no worked example solves an exercise for you.<br>
     Model answers to every exercise, a glossary, and a funder-report template you can put straight to work.<br>
-    Planned price: $147. Certificate of completion on finishing all six modules. No graded completion.</p>
+    Planned price: $147. Certificate of completion. CE credit is not currently available. No graded completion.</p>
   </div>
 
   <p><em>Elm Street Family Center, Heartland Community Fund, Prairie Roots Housing Alliance, Meridian Foundation, Riverbend Neighbors Fund, Brookfield Housing Trust and the City of Brookfield are invented. Every figure in this course was built for teaching and describes no real organization or funder. Any resemblance to a real organization&rsquo;s numbers is coincidence.</em></p>
@@ -159,7 +161,7 @@
   <h3 class="lesson">Before you start</h3>
 
   <h4>How to use this course</h4>
-  <p>This is not a bookkeeping course and it is not a course in reading financial statements. Its companions cover those: <strong>Clean Books for Nonprofits</strong> covers producing the statements, and <strong>Reading the Numbers</strong> covers reading them. This course is the grant layer neither one covers — the budget you submit with the application, the tracking that keeps restricted money separate while the year runs, and the report you send back at the end of it.</p>
+  <p>This is not a bookkeeping course and it is not a course in reading financial statements. Its companions cover those: <strong>Clean Books for Nonprofits</strong> covers checking the monthly books and building the board pack, and <strong>Reading the Numbers</strong> covers reading them. This course is the grant layer neither one covers — the budget you submit with the application, the tracking that keeps restricted money separate while the year runs, and the report you send back at the end of it.</p>
 
   <h4>Who it is for</h4>
   <ul>
@@ -209,11 +211,11 @@
   <p>Prairie Roots Housing Alliance runs a housing stability program — case management, deposits and moving-cost help for families at risk of losing their home. It holds a grant from the Meridian Foundation. It is the exercise case: every exercise in this course uses Prairie Roots, and no worked example touches its numbers, so the exercises are genuinely yours to work.</p>
 
   <h4>The grants at a glance</h4>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Organization</th><th>Funder</th><th class="num">Award</th><th>Grant period</th></tr>
     <tr><td>Elm Street Family Center</td><td>Heartland Community Fund</td><td class="num">$55,000</td><td>July 1, 2026 – June 30, 2027</td></tr>
     <tr><td>Prairie Roots Housing Alliance</td><td>Meridian Foundation</td><td class="num">$44,000</td><td>July 1, 2026 – June 30, 2027</td></tr>
-  </table>
+  </table></div>
   <p>Both grants run the same twelve months, which is what makes them comparable — and what makes it easy to confuse one with the other if your tracking is sloppy. Module 3 is about making sure that never happens.</p>
 </section>
 
@@ -237,7 +239,7 @@
 
   <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s award letter</h3>
   <p>Elm Street Family Center received this award from the Heartland Community Fund for its Neighborhood Tutoring and Family Support program. The letter, in short, says:</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>The award</th><th>What the letter says</th></tr>
     <tr><td>Amount</td><td>$55,000</td></tr>
     <tr><td>Grant period</td><td>July 1, 2026 – June 30, 2027</td></tr>
@@ -246,7 +248,7 @@
     <tr><td>Not allowed</td><td>Fundraising, alcohol, lobbying, and any cost incurred before July 1, 2026 or after June 30, 2027</td></tr>
     <tr><td>Reporting</td><td>Interim financial report due January 31, 2027 (six months); final report due July 31, 2027 (30 days after the period ends)</td></tr>
     <tr><td>Unspent funds</td><td>Any unspent amount over $500 must be returned with the final report</td></tr>
-  </table>
+  </table></div>
   <p>Notice what the letter does not say. It does not say how much goes to each line — that is the budget&rsquo;s job, and Module 2 is where it happens. It does not say Elm Street may move money between lines freely; most funders allow small moves and require written approval for large ones, and the letter is silent, which means Elm Street should ask before moving anything material. Silence in an award letter is not permission. It is a question to ask.</p>
 
   <h3 class="lesson"><span class="lno">3</span>Three words that decide whether a cost counts</h3>
@@ -291,7 +293,7 @@
 
   <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s $55,000 budget</h3>
   <p>Here is the budget Elm Street submitted with its application to the Heartland Community Fund, and which the award letter accepted. Read the basis column before the amount column — the basis is what makes the amount believable.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Budget line</th><th>Basis</th><th class="num">Amount</th></tr>
     <tr><td>Program coordinator (0.5 FTE)</td><td>Half of a $48,000 salary for 12 months</td><td class="num">$24,000</td></tr>
     <tr><td>Two part-time tutors</td><td>2 tutors × 12 hrs/week × $12/hr × 50 weeks</td><td class="num">$14,400</td></tr>
@@ -305,7 +307,7 @@
     <tr class="total"><td>Direct costs</td><td></td><td class="num">$50,000</td></tr>
     <tr><td>Indirect costs (10% of direct costs)</td><td>10% × $50,000</td><td class="num">$5,000</td></tr>
     <tr class="total"><td>Total budget</td><td></td><td class="num">$55,000</td></tr>
-  </table>
+  </table></div>
   <p>Check it: $24,000 + $14,400 + $3,800 + $2,400 + $1,200 + $1,800 + $1,200 + $600 + $600 = $50,000 of direct costs. Ten percent of $50,000 is $5,000 of indirect costs. $50,000 + $5,000 = $55,000 — exactly the award. Nothing left over, nothing missing.</p>
   <p>Two things to notice. First, the coordinator is 43.6% of the whole budget ($24,000 of $55,000) and the two tutors another 26.2% — people are nearly 70% of this grant, which is normal for a tutoring program and is exactly what a funder expects to see. A budget for a people program that spends most of its money on things would be the suspicious one. Second, indirect costs are computed last, from the direct total. If a direct line changes, the indirect line changes with it — by $50 for every $500 of direct cost. That matters in Module 4, when a variance appears.</p>
 
@@ -329,7 +331,7 @@
     <strong>2.1</strong>&nbsp; Add the draft&rsquo;s direct costs and compute indirect costs at 10% of direct costs. What is the draft total, and by how much does it exceed the $44,000 award?<br>
     <strong>2.2</strong>&nbsp; Name the line that does not belong, and say why.<br>
     <strong>2.3</strong>&nbsp; Rebuild the corrected budget. Show the direct total, the indirect amount, and the final total — and confirm it equals the award.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Draft budget line</th><th class="num">Amount</th></tr>
       <tr><td>Program coordinator (0.6 FTE)</td><td class="num">$21,600</td></tr>
       <tr><td>Housing case manager (part-time)</td><td class="num">$10,800</td></tr>
@@ -340,7 +342,7 @@
       <tr><td>Technology share</td><td class="num">$600</td></tr>
       <tr><td>Evaluation and reporting</td><td class="num">$400</td></tr>
       <tr><td>Fundraising gala tickets</td><td class="num">$500</td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -358,21 +360,21 @@
 
   <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street at December 31, 2026</h3>
   <p>Elm Street holds three grants. Here is its tracking table at the halfway point of the Heartland grant year:</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Grant</th><th class="num">Awarded</th><th class="num">Spent to date</th><th class="num">Remaining</th></tr>
     <tr><td>Heartland Community Fund — tutoring</td><td class="num">$55,000</td><td class="num">$28,050</td><td class="num">$26,950</td></tr>
     <tr><td>Riverbend Neighbors Fund — food pantry</td><td class="num">$20,000</td><td class="num">$12,000</td><td class="num">$8,000</td></tr>
     <tr><td>City of Brookfield — after-school meals</td><td class="num">$15,000</td><td class="num">$15,000</td><td class="num">$0</td></tr>
     <tr class="total"><td>Total</td><td class="num">$90,000</td><td class="num">$55,050</td><td class="num">$34,950</td></tr>
-  </table>
+  </table></div>
   <p>Check it: $55,000 + $20,000 + $15,000 = $90,000 awarded. $28,050 + $12,000 + $15,000 = $55,050 spent. $26,950 + $8,000 + $0 = $34,950 remaining. And $90,000 − $55,050 = $34,950 — the columns agree with each other, which is the first thing to check every time you open the table.</p>
   <p>Now the bank split, which is the answer to the board meeting&rsquo;s question:</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Elm Street&rsquo;s bank balance, December 31, 2026</th><th class="num">Amount</th></tr>
     <tr><td>Cash in the bank</td><td class="num">$48,000</td></tr>
     <tr><td>Less restricted grant money still to be spent</td><td class="num">$34,950</td></tr>
     <tr class="total"><td>Unrestricted money free to spend</td><td class="num">$13,050</td></tr>
-  </table>
+  </table></div>
   <p>That is the two-sentence answer from the Start here page: Elm Street has $48,000 in the bank, and $34,950 of it is restricted grant money that must be spent on the purposes its funders named. Only $13,050 is free — and a $2,000 copier repair, while affordable, still has to be checked against the unrestricted column first, because the restricted money is not available for it.</p>
   <p>Notice the third grant in the table: the City of Brookfield meals grant is fully spent, with $0 remaining. It stays on the table until the final report is filed, because a grant with a zero balance and no final report is still an open obligation.</p>
 
@@ -409,7 +411,7 @@
 
   <h3 class="lesson"><span class="lno">2</span>The worked example: Elm Street&rsquo;s six-month report</h3>
   <p>Elm Street&rsquo;s interim report to the Heartland Community Fund covers July 1 – December 31, 2026, the first six months of the grant. The budget column is half of the annual budget, because the grant year is exactly half over.</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>Budget line</th><th class="num">6-month budget</th><th class="num">Actual</th><th class="num">Variance</th></tr>
     <tr><td>Program coordinator (0.5 FTE)</td><td class="num">$12,000</td><td class="num">$12,000</td><td class="num">$0</td></tr>
     <tr><td>Two part-time tutors</td><td class="num">$7,200</td><td class="num">$8,100</td><td class="num">($900)</td></tr>
@@ -423,7 +425,7 @@
     <tr class="total"><td>Direct costs</td><td class="num">$25,000</td><td class="num">$25,500</td><td class="num">($500)</td></tr>
     <tr><td>Indirect costs (10% of direct costs)</td><td class="num">$2,500</td><td class="num">$2,550</td><td class="num">($50)</td></tr>
     <tr class="total"><td>Total</td><td class="num">$27,500</td><td class="num">$28,050</td><td class="num">($550)</td></tr>
-  </table>
+  </table></div>
   <p>Check it: the budget column adds to $25,000 of direct costs and $27,500 in total. The actual column adds to $25,500 of direct costs and $28,050 in total. The variance column adds to ($500) on direct costs and ($550) in total — and $0 − $900 + $250 − $180 + $180 + $0 − $150 + $0 + $300 = ($500), so the lines agree with the total. The indirect line is 10% of direct costs on both sides: 10% of $25,000 is $2,500, and 10% of $25,500 is $2,550. That is the point made in Module 2 — when a direct line moves, the indirect line moves with it, by $50 here.</p>
   <p>What the table says, in plain language: Elm Street has spent $28,050 of its $55,000 award in six months — 51.0% of the award, against 50% of the year gone. It is $550 over the six-month budget, and $26,950 remains for the second half. That is a small overage, and the explanations matter more than the size:</p>
   <ul>
@@ -455,7 +457,7 @@
     <strong>4.1</strong>&nbsp; For each line, write the six-month budget (half the annual line), the actual, and the variance (budget minus actual). Show the direct total, the indirect line at 10% of direct costs, and the final total.<br>
     <strong>4.2</strong>&nbsp; What percentage of the $44,000 award has been spent, and how much remains?<br>
     <strong>4.3</strong>&nbsp; Name the variance type — timing, volume or rate — for the case manager line and for the evaluation line, and say why.</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Budget line</th><th class="num">Annual budget</th><th class="num">6-month actual</th></tr>
       <tr><td>Program coordinator (0.6 FTE)</td><td class="num">$21,600</td><td class="num">$10,800</td></tr>
       <tr><td>Housing case manager (part-time)</td><td class="num">$10,800</td><td class="num">$5,940</td></tr>
@@ -465,7 +467,7 @@
       <tr><td>Rent — program space share</td><td class="num">$1,200</td><td class="num">$600</td></tr>
       <tr><td>Technology share</td><td class="num">$600</td><td class="num">$360</td></tr>
       <tr><td>Evaluation and reporting</td><td class="num">$400</td><td class="num">$0</td></tr>
-    </table>
+    </table></div>
   </div>
 </section>
 
@@ -538,18 +540,18 @@
   <h3 class="lesson"><span class="lno">2</span>What funders ask before they renew</h3>
   <p>When Elm Street applies to Heartland again, the funder will not start from the new application. It will start from the file: did the last grant&rsquo;s reports arrive on time, did the numbers reconcile, did the variances come with explanations, and did the program do what it said it would do? The application is the second thing they read. The reporting file is the first.</p>
   <p>Four questions recur, and each one is answered by a document this course has already built:</p>
-  <table>
+  <div class="table-scroll"><table>
     <tr><th>What the funder asks</th><th>Where the answer lives</th></tr>
     <tr><td>Did you spend what you said you would spend?</td><td>The final budget-to-actual report (Module 4)</td></tr>
     <tr><td>Did you keep our money separate?</td><td>The restricted-funds tracking table (Module 3)</td></tr>
     <tr><td>Did the program work?</td><td>The funder report&rsquo;s program notes (Module 5)</td></tr>
     <tr><td>What would you change next time?</td><td>The closeout notes — the honest paragraph about what the budget got wrong</td></tr>
-  </table>
+  </table></div>
   <p>That last question is the one most organizations skip, and it is the one that most impresses a funder. Elm Street&rsquo;s honest paragraph would say: the tutoring budget assumed 50 children and the program served 64, so the tutor line was under-budgeted by design, not by accident — and the next budget should price the tutors for the participation the program actually draws.</p>
 
   <h3 class="lesson"><span class="lno">3</span>The renewal file</h3>
   <p>Keep one folder per grant, and keep it after the grant closes. It should hold the award letter, the approved budget, every interim and final report, the funder&rsquo;s replies, and the closeout reconciliation. When the next application asks for the organization&rsquo;s track record with this funder, the folder is the answer — not your memory of it.</p>
-  <p>And keep the habit, not just the folder. The discipline this course teaches — read the letter, price the work, track the money, explain the variance, report on time — is the same at $5,000 as at $500,000. The organizations that win the second grant are rarely the ones with the best first application. They are the ones whose first grant was the easiest to read about afterwards.</p>
+  <p>And keep the habit, not just the folder. The discipline this course teaches — read the letter, price the work, track the money, explain the variance, report on time — is the same at $5,000 as at $500,000. The organizations that win the second grant are rarely the ones with the best first application. They are the ones whose first grant was the easiest to read about afterward.</p>
 
   <div class="exercise">
     <h4>Exercise 6</h4>
@@ -686,12 +688,12 @@
 
   <h3 class="lesson">Also from the Academy</h3>
   <ul>
-    <li><strong>Clean Books for Nonprofits</strong> — for the people who keep the books. Where this course stops at the grant budget and the funder report, Clean Books covers producing the statements themselves.</li>
+    <li><strong>Clean Books for Nonprofits</strong> — for a new treasurer or staff member who works with a bookkeeper: checking the monthly close and building the board pack.</li>
     <li><strong>Reading the Numbers</strong> — for the people who read the statements. Where this course covers one grant at a time, Reading the Numbers covers the whole organization&rsquo;s year — restricted and unrestricted money, reserves, and the variance discussion in the board meeting.</li>
   </ul>
 
   <h3 class="lesson">About this course</h3>
-  <p>Grant Budgeting &amp; Grant Reporting for Small Nonprofits is a self-study course of about three hours, in the Financial &amp; Operational Readiness pillar. Planned price: $147. Learners who work through all six modules receive a Certificate of completion. There is no graded completion.</p>
+  <p>Grant Budgeting &amp; Grant Reporting for Small Nonprofits is a self-study course of about three hours, in the Financial &amp; Operational Readiness pillar. Planned price: $147. Certificate of completion. CE credit is not currently available. There is no graded completion.</p>
   <p>Every organization, funder and figure in this course is fictional and invented for teaching. The course is written for the women who most often carry grant reporting in small nonprofits, and it is open to everyone who does the work.</p>
 
   <h3 class="lesson">Using this course with a team</h3>
