@@ -35,7 +35,7 @@
 
   /* ---------- Layout ---------- */
   .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
-  aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
   .brand{font-family:"Lora",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
   .brand-logo{display:block;width:104px;height:104px;border-radius:22px;background:#f7f5f0;padding:10px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;position:relative;animation:logo-float 6s ease-in-out infinite}
   .brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
@@ -59,6 +59,8 @@
   nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
   .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
   main{padding:28px 34px 80px;min-width:0}
+  .course-footer{max-width:1240px;margin:0 auto;padding:0 34px 32px}
+  @media (max-width:860px){ .course-footer{padding:0 16px 32px} }
   @media (max-width:860px){
     .layout{grid-template-columns:1fr}
     aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
@@ -689,7 +691,7 @@ ___</pre>
 
   <h3 class="lesson"><span class="lno">CAPSTONE SOURCE PACKET</span>April 2027 — the records you build from</h3>
   <p>This packet is the only source for the capstone. Every figure in your April pack must trace to a record below. Do not use March figures where an April figure is needed, and do not invent a figure the packet does not give you.</p>
-  <p><a href="clean-books-april-2027-source-packet.html">Download the source packet (print-friendly)</a> — the same packet as a separate file, so you can keep it open beside your own work while you build the pack.</p>
+  <p><a href="clean-books-april-2027-source-packet.html" download>Download the source packet (print-friendly)</a> — the same packet as a separate file, so you can keep it open beside your own work while you build the pack.</p>
   <h4>Opening balances — April 1, 2027 (from the March 31 close)</h4>
   <div class="tscroll"><table>
     <tr><th>Item</th><th class="num">Amount</th><th>Note</th></tr>
@@ -987,7 +989,7 @@ ___</pre>
 </main>
 </div>
 
-<p class="small">One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only.</p>
+<p class="small course-footer">One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only.</p>
 <script>
 (function(){
   var META = [
@@ -1047,6 +1049,14 @@ ___</pre>
     }
   });
 
+  function scrollNavTo(b){
+    if (!b) return;
+    var aside = b.closest('aside');
+    if (!aside || aside.scrollHeight <= aside.clientHeight) return;
+    var ar = aside.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (br.top < ar.top) aside.scrollTop -= (ar.top - br.top) + 8;
+    else if (br.bottom > ar.bottom) aside.scrollTop += (br.bottom - ar.bottom) + 8;
+  }
   function show(id){
     current = id;
     saveProgress();
@@ -1057,11 +1067,13 @@ ___</pre>
       if (b) b.classList.toggle('active', m.id === id);
     });
     window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    scrollNavTo(document.getElementById('nav-' + id));
   }
   function toggleDone(id){
     done[id] = !done[id];
     var b = document.getElementById('nav-' + id);
     if (b) b.classList.toggle('is-done', !!done[id]);
+    if (done[id]) scrollNavTo(b);
     var mark = document.getElementById('mark-' + id);
     if (mark) {
       mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';

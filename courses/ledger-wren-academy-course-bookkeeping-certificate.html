@@ -58,6 +58,8 @@
   nav.units button .hrs{display:block;font-size:.76rem;color:var(--ink2);font-weight:400}
   .side-note{font-size:.8rem;color:var(--ink2);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
   main{padding:28px 34px 80px;min-width:0}
+  .course-footer{max-width:1240px;margin:0 auto;padding:0 34px 32px}
+  @media (max-width:860px){ .course-footer{padding:0 16px 32px} }
   @media (max-width:860px){
     .layout{grid-template-columns:1fr}
     aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
@@ -571,7 +573,7 @@ ___</pre>
   <h3 class="lesson"><span class="lno">LESSON 5.1</span>Anatomy of a pay check: gross to net</h3>
   <p><strong>Gross pay</strong> is what the employee earned. <strong>Net pay</strong> is what lands in their account. Between the two sit <strong>withholdings</strong> — money the employer takes out of the employee’s pay and sends to governments on the employee’s behalf: federal income tax, Social Security and Medicare (FICA: 6.2% + 1.45% = <strong>7.65%</strong>), state income tax, and in Indiana a county income tax. The employer is a courier for this money, not its owner: from the moment it is withheld it sits in the books as a <strong>liability</strong> (payroll taxes payable) until remitted.</p>
   <p>Separately, the employer owes <strong>employer taxes</strong> on top of gross pay — these are a real business expense and never come out of the employee’s check: the FICA match (another 7.65%), federal unemployment (FUTA), and state unemployment insurance. Lesson 5.3 works the numbers.</p>
-  <p>Before any of it: every employee completes a federal W-4 and, in Indiana, a <strong>Form WH-4</strong> (Employee’s Withholding Exemption and County Status Certificate) on hire; the employer verifies work eligibility with Form I-9 and reports the new hire to the state. Form I-9 retention and inspection rules are federal immigration and employment-eligibility compliance, separate from tax withholding — a correct I-9 does not prove correct withholding. No WH-4, no correct county tax — chase the form, don’t guess the county.</p>
+  <p><strong>Before any of it:</strong> every employee completes a federal W-4 and, in Indiana, a <strong>Form WH-4</strong> (Employee’s Withholding Exemption and County Status Certificate) on hire; the employer verifies work eligibility with Form I-9 and reports the new hire to the state. Form I-9 retention and inspection rules are federal immigration and employment-eligibility compliance, separate from tax withholding — a correct I-9 does not prove correct withholding. No WH-4, no correct county tax — chase the form, don’t guess the county.</p>
 
   <h3 class="lesson"><span class="lno">LESSON 5.2</span>Indiana withholding and county tax</h3>
   <ul>
@@ -616,7 +618,7 @@ ___</pre>
     <li><strong>Registration:</strong> a seller registers through INBiz (BT-1) and receives a <strong>Registered Retail Merchant Certificate ($25 per location)</strong>, displayed at the business.</li>
     <li><strong>The core rule:</strong> tax you collect from a customer is <strong>not revenue</strong>. It is a liability — Sales Tax Payable — from the moment of sale until you remit it through INTIME. On a $640 sale: Dr Cash/AR $684.80 / Cr Sales $640 / Cr Sales Tax Payable $44.80. Booking the full $684.80 as sales overstates revenue and leaves the state’s money spent.</li>
     <li><strong>Exemptions:</strong> food and food ingredients for home consumption and prescription drugs are exempt; exempt organizations buy tax-free by presenting <strong>Form ST-105</strong> — keep a copy on file for every exempt sale, or the liability comes back to the seller.</li>
-    <li><strong>Use tax</strong> mirrors sales tax at 7%: if the business buys taxable goods from out of state without being charged tax, it owes the 7% itself.</li>
+    <li><strong>Use tax:</strong> mirrors sales tax at 7%: if the business buys taxable goods from out of state without being charged tax, it owes the 7% itself.</li>
     <li><strong>File even when you owe nothing.</strong> A period with no taxable sales still requires its return. The two classic Unit 5 errors, stated plainly: treating collected sales tax as income, and skipping $0 returns.</li>
   </ul>
 
@@ -1042,7 +1044,7 @@ ___</pre>
 </main>
 </div>
 
-<p class="small">One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only.</p>
+<p class="small course-footer">One paid purchase covers one named learner. Organizations buy seats separately under a group license. You may use the templates you complete in your own work, including sharing a finished report with your board. The course itself and blank templates are for licensed learners only.</p>
 <script>
 (function(){
   var META = [
@@ -1105,6 +1107,14 @@ ___</pre>
     }
   });
 
+  function scrollNavTo(b){
+    if (!b) return;
+    var aside = b.closest('aside');
+    if (!aside || aside.scrollHeight <= aside.clientHeight) return;
+    var ar = aside.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (br.top < ar.top) aside.scrollTop -= (ar.top - br.top) + 8;
+    else if (br.bottom > ar.bottom) aside.scrollTop += (br.bottom - ar.bottom) + 8;
+  }
   function show(id){
     current = id;
     saveProgress();
@@ -1115,11 +1125,13 @@ ___</pre>
       if (b) b.classList.toggle('active', m.id === id);
     });
     window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    scrollNavTo(document.getElementById('nav-' + id));
   }
   function toggleDone(id){
     done[id] = !done[id];
     var b = document.getElementById('nav-' + id);
     if (b) b.classList.toggle('is-done', !!done[id]);
+    if (done[id]) scrollNavTo(b);
     var mark = document.getElementById('mark-' + id);
     if (mark) {
       mark.textContent = done[id] ? 'Completed ✓ — tap to undo' : 'Mark this unit complete';

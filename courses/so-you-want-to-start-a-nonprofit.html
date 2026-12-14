@@ -39,6 +39,8 @@ button,[role="button"],summary{min-height:2.25rem}
 .side-nav a:hover{background:var(--navy-2)}
 .side-nav a.active{background:var(--green);color:#fff}
 .side-nav a.active .n{color:#cfe8da}
+.side-nav a .done-check{margin-left:auto;flex:none;color:#7fc49b;font-weight:700;visibility:hidden}
+.side-nav a.is-done .done-check{visibility:visible}
 .side-note{margin-top:24px;border-top:1px solid #31456b;padding-top:16px;font-size:.83rem;color:#c3cede;line-height:1.55}
 .side-note strong{color:#fff}
 .reset-btn{margin-top:14px;background:transparent;border:1px solid #4a618c;color:#c3cede;border-radius:7px;padding:8px 12px;font:inherit;font-size:.8rem;cursor:pointer;min-height:2.25rem}
@@ -139,16 +141,16 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:.83rem;color:
     </div>
     <nav class="side-nav" aria-label="Course sections">
       <a href="#overview"><span class="n">—</span>Overview: start here</a>
-      <a href="#lesson-1"><span class="n">1</span>Is a nonprofit the right vehicle?</a>
-      <a href="#lesson-2"><span class="n">2</span>Name, mission, and the problem</a>
-      <a href="#lesson-3"><span class="n">3</span>Incorporate in your state</a>
-      <a href="#lesson-4"><span class="n">4</span>Your first board</a>
-      <a href="#lesson-5"><span class="n">5</span>Bylaws and the first meeting</a>
-      <a href="#lesson-6"><span class="n">6</span>Money from day one</a>
-      <a href="#lesson-7"><span class="n">7</span>501(c)(3): 1023 vs 1023-EZ</a>
-      <a href="#lesson-8"><span class="n">8</span>State filings after incorporation</a>
-      <a href="#lesson-9"><span class="n">9</span>Staying compliant: the annual cycle</a>
-      <a href="#lesson-10"><span class="n">10</span>Your first year</a>
+      <a href="#lesson-1"><span class="n">1</span>Is a nonprofit the right vehicle?<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-2"><span class="n">2</span>Name, mission, and the problem<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-3"><span class="n">3</span>Incorporate in your state<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-4"><span class="n">4</span>Your first board<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-5"><span class="n">5</span>Bylaws and the first meeting<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-6"><span class="n">6</span>Money from day one<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-7"><span class="n">7</span>501(c)(3): 1023 vs 1023-EZ<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-8"><span class="n">8</span>State filings after incorporation<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-9"><span class="n">9</span>Staying compliant: the annual cycle<span class="done-check" aria-hidden="true">✓</span></a>
+      <a href="#lesson-10"><span class="n">10</span>Your first year<span class="done-check" aria-hidden="true">✓</span></a>
       <a href="#toolkit"><span class="n">—</span>Toolkit: templates to keep</a>
       <a href="#sources"><span class="n">—</span>Sources</a>
     </nav>
@@ -913,11 +915,21 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:.83rem;color:
       cb.checked = on;
       var row = cb.closest('.complete-row');
       if (row) row.classList.toggle('is-done', on);
+      var navLink = document.querySelector('.side-nav a[href="#lesson-' + cb.getAttribute('data-lesson') + '"]');
+      if (navLink) navLink.classList.toggle('is-done', on);
       if (on) done++;
     });
     var pct = total ? Math.round(done / total * 100) : 0;
     fills.forEach(function(f){ f.style.width = pct + '%'; });
     pcts.forEach(function(p){ p.textContent = pct + '%'; });
+  }
+  function scrollSideNav(a){
+    if (!a) return;
+    var sb = a.closest('.sidebar');
+    if (!sb || sb.scrollHeight <= sb.clientHeight) return;
+    var sr = sb.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    if (ar.top < sr.top) sb.scrollTop -= (sr.top - ar.top) + 8;
+    else if (ar.bottom > sr.bottom) sb.scrollTop += (ar.bottom - sr.bottom) + 8;
   }
   var state = load();
   render(state);
@@ -926,6 +938,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:.83rem;color:
       state['lesson-' + cb.getAttribute('data-lesson')] = cb.checked;
       save(state);
       render(state);
+      if (cb.checked) scrollSideNav(document.querySelector('.side-nav a[href="#lesson-' + cb.getAttribute('data-lesson') + '"]'));
     });
   });
   var reset = document.getElementById('resetProgress');
@@ -956,7 +969,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;font-size:.83rem;color:
         if (en.isIntersecting){
           links.forEach(function(a){ a.classList.remove('active'); });
           var a = map[en.target.id];
-          if (a) a.classList.add('active');
+          if (a) { a.classList.add('active'); scrollSideNav(a); }
         }
       });
     }, { rootMargin: '-30% 0px -60% 0px' });

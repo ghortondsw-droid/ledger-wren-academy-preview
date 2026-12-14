@@ -35,7 +35,7 @@
   .layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1240px;margin:0 auto}
   aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 16px 32px;border-right:1px solid var(--line);background:var(--surface)}
   .brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.3}
-  .brand-logo{display:block;width:104px;height:104px;border-radius:22px;background:#f7f5f0;padding:10px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;position:relative;animation:logo-float 6s ease-in-out infinite}
+  .brand-logo{display:block;width:104px;height:104px;max-width:100%;border-radius:22px;background:#f7f5f0;padding:14px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;position:relative;animation:logo-float 6s ease-in-out infinite}
   .brand-logo img{display:block;width:100%;height:100%;object-fit:contain}
   .brand-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(154,107,31,.28) 50%,transparent 70%);transform:translateX(-120%);animation:logo-shine 6s ease-in-out infinite}
   @keyframes logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -793,6 +793,14 @@
     }
   });
 
+  function scrollNavTo(b){
+    if (!b) return;
+    var aside = b.closest('aside');
+    if (!aside || aside.scrollHeight <= aside.clientHeight) return;
+    var ar = aside.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (br.top < ar.top) aside.scrollTop -= (ar.top - br.top) + 8;
+    else if (br.bottom > ar.bottom) aside.scrollTop += (br.bottom - ar.bottom) + 8;
+  }
   function show(id){
     current = id;
     saveProgress();
@@ -803,11 +811,13 @@
       if (b) b.classList.toggle('active', m.id === id);
     });
     window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    scrollNavTo(document.getElementById('nav-' + id));
   }
   function toggleDone(id){
     done[id] = !done[id];
     var b = document.getElementById('nav-' + id);
     if (b) b.classList.toggle('is-done', !!done[id]);
+    if (done[id]) scrollNavTo(b);
     var mark = document.getElementById('mark-' + id);
     if (mark) {
       mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read';
