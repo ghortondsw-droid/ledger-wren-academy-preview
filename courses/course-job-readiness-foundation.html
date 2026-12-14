@@ -1056,7 +1056,9 @@
       var workEl = box.querySelector('[data-work]');
       var work = workEl ? workEl.value.trim() : '';
       if (!name) { if (msg) msg.textContent = 'Add your name first — it is the name that will appear on the certificate.'; return; }
+      if (!/[A-Za-z]/.test(name)) { if (msg) msg.textContent = 'That does not look like a name — add your name as it should appear on the certificate.'; return; }
       if (!work) { if (msg) msg.textContent = 'Paste your work first — a blank submission cannot be submitted.'; return; }
+      if (!/[A-Za-z0-9]/.test(work)) { if (msg) msg.textContent = 'Paste your actual work first — symbols alone cannot be submitted.'; return; }
       if (!checked) { if (msg) msg.textContent = 'Tick the self-check box first — use the checklist, fix anything it catches, then submit.'; return; }
       submitItem(key, work, name, true);
     });
@@ -1068,6 +1070,7 @@
       parts[p.key] = el ? el.value.trim() : '';
     });
     var missing = CAP_PARTS.filter(function(p){ return !parts[p.key]; }).map(function(p){ return p.label; });
+    if (name && !/[A-Za-z]/.test(name)) { if (msg) msg.textContent = 'That does not look like a name — add your name as it should appear on the certificate.'; return; }
     if (!name) {
       if (msg) msg.textContent = 'Add your name first — it is the name that will appear on the certificate.';
       saveCapDraft(parts); renderTracker(); return;
@@ -1166,7 +1169,7 @@
       box.innerHTML = certHTML(c) +
         '<p><button type="button" class="btn" id="printCertBtn">Print certificate</button> ' +
         '<button type="button" class="btn ghost" id="dlCertBtn">Download certificate</button></p>' +
-        '<p class="small">This is your original certificate, issued ' + esc(fmtDate(c.issuedAt)) + '. Submitting updated work afterwards does not change it.</p>';
+        '<p class="small">This is your original certificate, issued ' + esc(fmtDate(c.issuedAt)) + '. Submitting updated work afterward does not change it.</p>';
       var pb = document.getElementById('printCertBtn');
       if (pb) pb.addEventListener('click', function(){
         document.body.classList.add('print-cert');
