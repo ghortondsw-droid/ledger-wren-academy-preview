@@ -134,7 +134,7 @@
 <main id="mainCol">
 <section class="unit visible" id="u0" data-title="Start here: how this course works">
   <div class="unit-head">
-    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Certificate of completion. CE credit is not currently available.</span><span class="badge occ">Preview course</span></div>
+    <div class="badges"><span class="badge">Advanced course</span><span class="badge">4 modules</span><span class="badge">Self-paced</span><span class="badge occ">Preview course</span></div>
     <h2>Navigating Funding Volatility &amp; Revenue Diversification</h2>
     <p class="subtitle">An advanced course for executive directors, treasurers and finance committees — best taken after Cash Flow &amp; Reserves</p>
     <p class="lede">Grant cuts, terminations and shifting foundation priorities are now part of normal planning. This course shows you how to measure how exposed you are, build a budget with three scenarios and decision triggers, respond in the first 30 days after a cut, and set a diversification plan that is realistic for a small organization.</p>
@@ -443,6 +443,14 @@
       pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
     }
   });
+  function scrollNavTo(b){
+    if (!b) return;
+    var aside = b.closest('aside');
+    if (!aside || aside.scrollHeight <= aside.clientHeight) return;
+    var ar = aside.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (br.top < ar.top) aside.scrollTop -= (ar.top - br.top) + 8;
+    else if (br.bottom > ar.bottom) aside.scrollTop += (br.bottom - ar.bottom) + 8;
+  }
   function show(id){
     current = id; saveProgress();
     META.forEach(function(m){
@@ -450,6 +458,7 @@
       var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
     });
     window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    scrollNavTo(document.getElementById('nav-' + id));
   }
   function refresh(){
     var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
@@ -460,6 +469,7 @@
   function toggleDone(id){
     done[id] = !done[id];
     var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    if (done[id]) scrollNavTo(b);
     var mark = document.getElementById('mark-' + id);
     if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
     saveProgress(); refresh();

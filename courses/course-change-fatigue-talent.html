@@ -446,6 +446,14 @@
       pager.appendChild(prev); pager.appendChild(next); sec.appendChild(pager);
     }
   });
+  function scrollNavTo(b){
+    if (!b) return;
+    var aside = b.closest('aside');
+    if (!aside || aside.scrollHeight <= aside.clientHeight) return;
+    var ar = aside.getBoundingClientRect(), br = b.getBoundingClientRect();
+    if (br.top < ar.top) aside.scrollTop -= (ar.top - br.top) + 8;
+    else if (br.bottom > ar.bottom) aside.scrollTop += (br.bottom - ar.bottom) + 8;
+  }
   function show(id){
     current = id; saveProgress();
     META.forEach(function(m){
@@ -453,6 +461,7 @@
       var b = document.getElementById('nav-' + m.id); if (b) b.classList.toggle('active', m.id === id);
     });
     window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    scrollNavTo(document.getElementById('nav-' + id));
   }
   function refresh(){
     var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
@@ -463,6 +472,7 @@
   function toggleDone(id){
     done[id] = !done[id];
     var b = document.getElementById('nav-' + id); if (b) b.classList.toggle('is-done', !!done[id]);
+    if (done[id]) scrollNavTo(b);
     var mark = document.getElementById('mark-' + id);
     if (mark) { mark.textContent = done[id] ? 'Read ✓ — tap to undo' : 'Mark as read'; mark.classList.toggle('done-state', !!done[id]); }
     saveProgress(); refresh();
